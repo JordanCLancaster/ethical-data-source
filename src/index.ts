@@ -34,11 +34,13 @@ export interface Env {
   STRIPE_SECRET_KEY?: string;
   AI?: Ai; // Workers AI, for Ed
   RL_WRITE?: RateLimit; RL_ED?: RateLimit; RL_READ?: RateLimit; // rate limits (wrangler.toml [[ratelimits]])
+  TURNSTILE_SITE_KEY?: string; TURNSTILE_SECRET_KEY?: string; // human check (Jordan said yes 19 Dec)
   PRIVATE?: PrivateRpc; // Service Binding to the private Worker (repo ethical-data-source-private), once deployed
 }
 // RPC surface of the private Worker (fraud checks, Willing Witness, restricted topics). Optional: until the binding
 // exists the site runs on its own built-in checks.
 type PrivateRpc = {
+  handleWitnessSubmission(i: { category: string; area: string; what: string; onCamera?: boolean; carrier?: string; notEmergency: boolean; ageOk: boolean }): Promise<{ ok: boolean; receipt?: string; error?: string; channels?: { name: string; how: string; url?: string; phone?: string }[]; note?: string }>;
   checkSubmissionIntegrity(i: { topic: string; lane: string; nq: number; clientMs?: number; serverSec: number; mismatch?: string | null; story?: string; ip: string }): Promise<{ weight: number; flags: string[]; hold: boolean }>;
   evaluateRestrictedTopic(i: { topic: string; lane: string; title?: string; text?: string }): Promise<{ restricted: boolean; categories: string[]; route: string; publicSummary: boolean; autoApprove: boolean; notice: string }>;
 };
@@ -381,7 +383,7 @@ function page(title: string, body: string, desc = "Real outcomes from people it 
 <p class="small" style="color:#B6C2CF">Reports from people it already happened to. We never ask anyone to test anything. This is not medical, veterinary or legal advice. In an emergency, call 911.</p>
 <p class="small" style="color:#FDF3DC">We're new and growing fast, so we may get things wrong. Spot a problem or have an idea? <a href="/feedback">Tell us</a>.</p>
 <p class="small" style="color:#B6C2CF">Reading font: <button type="button" class="fontopt" data-font="std" aria-pressed="true">Standard</button> <button type="button" class="fontopt" data-font="lx" aria-pressed="false">Easier reading</button></p>
-<p><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/support">Support us</a><a href="/guides">Guides</a><a href="/licenses">Licenses</a><a href="/anonymous#tips">How to stay anonymous</a><a href="/my">Update or delete a report</a></p>
+<p><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/support">Support us</a><a href="/guides">Guides</a><a href="/licenses">Licenses</a><a href="/anonymous#tips">How to stay anonymous</a><a href="/witness">Willing Witness</a><a href="/my">Update or delete a report</a></p>
 <p class="small" style="color:#B6C2CF">Run by Global Panopticon LLC. Contact: <a href="mailto:hello@ethicaldatasource.com">hello@ethicaldatasource.com</a>.</p></div></footer></body></html>`;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
 }
@@ -594,7 +596,7 @@ async function topicPage(env: Env, slug: string, url: URL) {
 <div class="chk"><input type="checkbox" id="age_ok" name="age_ok" value="1" required><label for="age_ok">I'm 18 or older.</label></div>
 <div class="chk"><input type="checkbox" id="consent_ok" name="consent_ok" value="1" required><label for="consent_ok">I agree to the consent statement above.</label></div>
 <div class="chk"><input type="checkbox" id="release_ok" name="release_ok" value="1" required><label for="release_ok">${esc(RELEASE)}</label></div>
-<button class="btn" style="width:100%">Show my result</button>`, "final"),
+${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`, "final"),
   ];
   const answer = `<section class="card survey-intro" id="survey"><h2 style="margin-top:0">Get the result for ${esc(set.who)}</h2>
 <p><strong>Your answers decide which result you see.</strong> Answer for ${esc(set.who)}, exactly as things are, or the result won't match. It takes about a minute and you don't need an account.</p>
@@ -603,7 +605,7 @@ async function topicPage(env: Env, slug: string, url: URL) {
 <input type="hidden" name="t0" value="${Date.now()}"><input type="hidden" name="ms" value="">
 <p class="qprog small" aria-live="polite" hidden></p>${steps.join("")}
 <div class="qnav" hidden><button type="button" class="btn out qback">Back</button></div></form>`;
-  return page(topic.ti, `${topicHead(topic)}<div class="grid2"><div>${answer}${CAVEAT}</div>${topicAside(topic)}</div>`, topic.q, topicLd(topic, sum.n));
+  return page(topic.ti, `${topicHead(topic)}<div class="grid2"><div>${answer}${CAVEAT}</div>${topicAside(topic)}</div>`, topic.q, topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
 }
 
 async function matchedResult(env: Env, slug: string, set: QSet, a: Record<string, string>, min: number) {
@@ -642,6 +644,8 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   if (mode === "done" && (!CARE.some(([k]) => k === care) || !LASTING.some(([k]) => k === lasting))) return page("A question was missed", `<div class="card"><p>Please answer the questions about care and lasting harm. Nothing was saved.</p>${back}</div>`);
   if (f.get("age_ok") !== "1" || f.get("consent_ok") !== "1" || f.get("release_ok") !== "1")
     return page("One more step", `<div class="card"><h1>One more step</h1><p>Please tick all three boxes at the end: that you're 18 or older, that you agree to the consent statement, and that you understand what these results are. Nothing was saved.</p>${back}</div>`);
+  const hv = await humanCheck(env, f);
+  if (hv === false) return humanFail(back);
   // Speed and consistency checks: flagged answers get one chance to be confirmed, then count for less.
   const nq = set.qs.length + 1 + (mode === "done" ? 3 : 0);
   const serverSec = (Date.now() - Number(f.get("t0") ?? 0)) / 1000;
@@ -651,7 +655,7 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   const mismatch = set.mismatch?.(a) ?? null;
   const label = labelOf(set, a);
   if ((fast || mismatch) && f.get("checked") !== "1") {
-    const keep = [...f.entries()].filter(([k]) => typeof k === "string").map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(String(v))}">`).join("");
+    const keep = [...f.entries()].filter(([k]) => typeof k === "string" && k !== "cf-turnstile-response" && k !== "hv").map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(String(v))}">`).join("") + (typeof hv === "string" ? `<input type="hidden" name="hv" value="${esc(hv)}">` : "");
     return page("Check your answers", `<div class="card" style="max-width:720px"><h1>Check your answers</h1>
 <p>${mismatch ? esc(mismatch) + " " : ""}${fast ? "You went through those very quickly. " : ""}Your result is matched to these answers, so a wrong answer gets you the result for a different case.</p>
 <ul class="list">${set.qs.map((q) => `<li><strong>${esc(q.q)}</strong> ${esc(label(q.id))}</li>`).join("")}</ul>
@@ -880,7 +884,120 @@ ${t ? `<input type="hidden" name="topic" value="${esc(t.t)}">` : `<div class="ca
 <div class="chk"><input type="checkbox" id="consent_ok" name="consent_ok" value="1" required><label for="consent_ok">I agree to the consent statement above.</label></div>
 <div class="chk"><input type="checkbox" id="research_ok" name="research_ok" value="1"><label for="research_ok">Optional: include my report, with personal details removed, in data shared with approved researchers.</label></div>
 <p class="small">You'll get a private code to update or delete your report. We don't ask for your email. Want extra privacy? <a href="/anonymous#tips">How to stay anonymous</a>.</p>
-<button class="btn" style="width:100%">Send my report</button></div></aside></form>`);
+${humanBox(env)}<button class="btn" style="width:100%">Send my report</button></div></aside></form>`, undefined, humanOn(env) ? TS_SCRIPT : "");
+}
+
+// ---------------- human check (Cloudflare Turnstile) ----------------
+// Only switched on when both the site key (wrangler.toml var) and the secret (Worker secret) are set.
+// A token can be used once, so after it passes we hand the page a short-lived signed pass ("hv") for the
+// "check your answers" / "did you mean" steps that post the same form again.
+const TS_SCRIPT = `<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>`;
+const humanOn = (env: Env) => !!(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY);
+function humanBox(env: Env): string {
+  return humanOn(env) ? `<div class="cf-turnstile" data-sitekey="${esc(env.TURNSTILE_SITE_KEY)}" data-size="flexible" data-theme="light" style="margin:12px 0"></div>` : "";
+}
+async function hmacHex(key: string, msg: string): Promise<string> {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(key), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return [...new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(msg)))].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+/** true = passed (or the check is off); a string = passed, and this is the signed pass to carry; false = failed. */
+async function humanCheck(env: Env, f: FormData): Promise<boolean | string> {
+  if (!humanOn(env)) return true;
+  const secret = env.TURNSTILE_SECRET_KEY!;
+  const hv = String(f.get("hv") ?? "");
+  const m = /^(\d{10,13})\.([a-f0-9]{64})$/.exec(hv);
+  if (m && Date.now() - Number(m[1]) < 2 * 3600 * 1000 && (await hmacHex(secret, `hv:${m[1]}`)) === m[2]) return hv;
+  const token = String(f.get("cf-turnstile-response") ?? "");
+  if (!token || token.length > 2048) return false;
+  try {
+    const body = new FormData(); body.append("secret", secret); body.append("response", token); // no IP sent
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
+    const d = (await r.json()) as { success?: boolean; hostname?: string };
+    if (!d.success) return false;
+  } catch { return false; }
+  const ts = String(Date.now());
+  return `${ts}.${await hmacHex(secret, `hv:${ts}`)}`;
+}
+const humanFail = (back: string) => page("One more step", `<div class="card"><h1>One more step</h1><p>Please finish the quick check that you're a person (the box just above the button), then press the button again. Nothing was saved.</p>${back}</div>`);
+
+// ---------------- Willing Witness (Jordan, 19 Dec: "yes" to the public page) ----------------
+// Transitional setup: we keep a stripped record of what someone saw (through the private Worker) and send them
+// to the official place to report it. We are not law enforcement and don't pass on single reports.
+// Child safety: nothing is stored here; people go straight to 911 / the NCMEC CyberTipline.
+type Chan = { name: string; how: string; url?: string; phone?: string };
+// Checked against each agency's own site on 19 Dec 2026 (same list as the private Worker).
+const CHAN: Record<string, Chan> = {
+  emergency: { name: "Emergency", how: "If anyone is in danger right now, call 911.", phone: "911" },
+  police: { name: "Your local police (non-emergency line)", how: "For a crime that already happened near you, call your local police non-emergency number or report it on their website." },
+  fbi: { name: "FBI tips", how: "Federal crimes and threats.", url: "https://tips.fbi.gov", phone: "1-800-CALL-FBI" },
+  dea: { name: "DEA", how: "Possible drug law violations, including fentanyl dealing.", url: "https://www.dea.gov/submit-tip" },
+  uspis: { name: "U.S. Postal Inspection Service", how: "Only for mail or packages carried by USPS.", url: "https://www.uspis.gov/report", phone: "1-877-876-2455" },
+  ncmec: { name: "NCMEC CyberTipline", how: "Online sexual exploitation of a child.", url: "https://report.cybertip.org", phone: "1-800-843-5678" },
+};
+const W_CATS: [string, string, string][] = [
+  ["package-theft", "A package marked delivered that never arrived, or was taken", "package"],
+  ["drug-activity", "Drug dealing or drug activity", "pill"],
+  ["other-crime", "Another crime I saw", "eye"],
+  ["child-safety", "A child being harmed or exploited", "shield-alert"],
+];
+function chanList(list: Chan[]): string {
+  return `<ul class="trows">${list.map((c) => `<li><div class="trow" style="--bg:#E0F2FE;--fg:#075985"><span class="tt"><span class="ttl">${esc(c.name)}</span><span class="tq">${esc(c.how)}</span><span class="tbs">${c.phone ? `<a class="tb" href="tel:${esc(c.phone.replace(/[^0-9A-Z+]/gi, ""))}">${esc(c.phone)}</a>` : ""}${c.url ? `<a class="tb" href="${esc(c.url)}" rel="noopener" target="_blank">${esc(c.url.replace(/^https:\/\//, ""))}</a>` : ""}</span></span></div></li>`).join("")}</ul>`;
+}
+function witnessChannels(cat: string, carrier: string): Chan[] {
+  if (cat === "package-theft") return carrier === "usps" ? [CHAN.uspis, CHAN.police] : [CHAN.police];
+  if (cat === "drug-activity") return [CHAN.police, CHAN.dea];
+  if (cat === "child-safety") return [CHAN.emergency, CHAN.ncmec, CHAN.fbi];
+  return [CHAN.police, CHAN.fbi];
+}
+function witnessPage(env: Env, url: URL) {
+  const cat = url.searchParams.get("c") ?? "";
+  if (cat === "child-safety") {
+    return page("A child being harmed", `<div class="banner" role="alert"><p><strong>If a child is in danger right now, call 911.</strong></p></div>
+<div class="card" style="max-width:760px"><h1>Report it to the people who can act</h1><p>We don't take reports about a child being harmed or exploited. Please go straight to one of these. They can act on it and we can't.</p>${chanList(witnessChannels("child-safety", ""))}<p class="small"><a href="/witness">Back</a></p></div>`, "Where to report a child being harmed or exploited.");
+  }
+  const cats = W_CATS.map(([k, v, ic]) => k === "child-safety"
+    ? `<a class="trow" href="/witness?c=child-safety" style="--bg:#FFF4F1;--fg:#991B1B"><span class="lic">${icon("shield-alert", "ic")}</span><span class="tt"><span class="ttl">${esc(v)}</span><span class="tq">Goes straight to 911 and the national tip line. We don't store these.</span></span>${icon("chevron-right", "ic chev")}</a>`
+    : `<label class="trow" style="--bg:#E0F2FE;--fg:#075985;cursor:pointer"><input type="radio" name="category" value="${k}" required style="width:22px;height:22px;flex:none"><span class="lic">${icon(ic, "ic")}</span><span class="tt"><span class="ttl">${esc(v)}</span></span></label>`).join("");
+  return page("Willing Witness: tell us what you saw", `<div class="banner"><p><strong>If anyone is in danger right now, call 911.</strong> We are not the police.</p></div>
+<div class="pagehead" style="--bg:#FEF3C7;--fg:#92400E"><span class="lic">${icon("eye", "ic ic-lg")}</span><h1>Willing Witness</h1></div>
+<p class="muted" style="max-width:70ch">Saw something you know won't make the news? Tell us what, without telling us who you are. We keep it stripped of anything that points to you, count it with others from your area, and show you the official place to report it so it can actually be looked into.</p>
+<form method="post" action="/witness" class="grid2"><div>
+<fieldset class="card"><legend><strong>What did you see?</strong></legend><div class="trows" style="margin:8px 0 0">${cats}</div></fieldset>
+<div class="card"><label><strong>Where, roughly?</strong><br><span class="small">A city or ZIP code. We keep only the first 3 digits of a ZIP. No street names.</span><input type="text" name="area" maxlength="60" required placeholder="For example: Clinton Township, or 48038"></label>
+<label style="display:block;margin-top:12px"><strong>For packages: who delivered it?</strong> <span class="small">(optional)</span><select name="carrier"><option value="unsure">Not sure</option><option value="usps">USPS</option><option value="ups">UPS</option><option value="fedex">FedEx</option><option value="amazon">Amazon</option><option value="other">Someone else</option></select></label>
+<div class="chk"><input type="checkbox" id="oncam" name="on_camera" value="1"><label for="oncam">It was caught on camera.</label></div></div>
+<div class="card"><label><strong>What happened?</strong><br><span class="small">What you saw, in your own words. Leave out names, phone numbers, addresses and exact times. We remove any we spot.</span><textarea name="what" maxlength="4000" required></textarea></label></div>
+</div><aside><div class="card"><h2 style="margin-top:0;font-size:20px">Before you send</h2>
+<p class="small">We save the kind of thing you saw, the rough area, the month and your words with personal details removed. Never your name, email, IP address, exact time or address. We don't hand single reports to anyone. Counts by area may be published.</p>
+<div class="chk"><input type="checkbox" id="w_age" name="age_ok" value="1" required><label for="w_age">I'm 18 or older.</label></div>
+<div class="chk"><input type="checkbox" id="w_safe" name="not_emergency" value="1" required><label for="w_safe">Nobody is in danger right now.</label></div>
+${humanBox(env)}<button class="btn" style="width:100%">Send</button>
+<p class="small">Want extra privacy? <a href="/anonymous#tips">How to stay anonymous</a>.</p></div></aside></form>`, "Tell us what you saw, anonymously, and find the official place to report it.", humanOn(env) ? TS_SCRIPT : "");
+}
+async function witnessSubmit(req: Request, env: Env) {
+  const f = await req.formData();
+  const backTxt = `<p>Use your browser's Back button to return; what you wrote is still there.</p>`;
+  const hv = await humanCheck(env, f);
+  if (hv === false) return humanFail(backTxt);
+  const cat = String(f.get("category") ?? "");
+  const carrier = String(f.get("carrier") ?? "unsure");
+  if (cat === "child-safety") return Response.redirect(`${ORIGIN}/witness?c=child-safety`, 303);
+  if (!W_CATS.some(([k]) => k === cat)) return page("One more step", `<div class="card"><h1>One more step</h1><p>Please pick what kind of thing you saw. Nothing was saved.</p>${backTxt}</div>`);
+  if (f.get("age_ok") !== "1") return page("One more step", `<div class="card"><h1>One more step</h1><p>You need to be 18 or older to send this. Nothing was saved.</p></div>`);
+  if (f.get("not_emergency") !== "1") return page("Call 911", `<div class="banner" role="alert"><p><strong>If anyone is in danger right now, call 911.</strong></p></div>${backTxt}`);
+  const channels = witnessChannels(cat, carrier);
+  let saved = false;
+  if (env.PRIVATE) {
+    try {
+      const r = await env.PRIVATE.handleWitnessSubmission({ category: cat, area: lim(f.get("area"), 60), what: lim(f.get("what"), 4000), onCamera: f.get("on_camera") === "1", carrier, notEmergency: true, ageOk: true });
+      if (!r.ok) return page("One more step", `<div class="card"><h1>One more step</h1><p>${esc(r.error ?? "Something was missing.")} Nothing was saved.</p>${backTxt}</div>`);
+      saved = true;
+    } catch { console.error("witness store unavailable"); }
+  }
+  return page("Thank you", `<div class="card" style="max-width:760px"><h1>Thank you</h1>
+<p>${saved ? "We saved what you saw, without anything that points to you. It counts toward what's happening in your area." : "We couldn't save it on our side just now, but you can still report it where it counts."}</p>
+<h2 style="font-size:20px">Report it where it can be looked into</h2><p class="small">We're not the police and we don't pass on single reports. These are the official places:</p>${chanList(channels)}
+<p class="small"><a href="/witness">Report something else</a></p></div>`);
 }
 
 async function restrictedHold(env: Env, topic: string, lane: string, text: string): Promise<boolean> {
@@ -892,6 +1009,8 @@ async function submitReport(req: Request, env: Env) {
   // Server re-checks both required consents; nothing is stored without them.
   if (f.get("age_ok") !== "1" || f.get("consent_ok") !== "1")
     return new Response((await page("One more step", `<div class="card"><h1>One more step</h1><p>Please tick both boxes: that you're 18 or older, and that you agree to the consent statement. Nothing was saved.</p><p><a href="/report">Back to the form</a></p></div>`).text()), { status: 400, headers: { "content-type": "text/html; charset=utf-8" } });
+  const hv = await humanCheck(env, f);
+  if (hv === false) return humanFail(`<p>Use your browser's Back button to return to your report; your answers are still there.</p>`);
   const outcome = String(f.get("outcome") ?? "");
   if (!OUTCOMES.some(([k]) => k === outcome))
     return new Response(await page("Missing answer", `<div class="card"><p>Please choose how it turned out. Nothing was saved.</p></div>`).text(), { status: 400, headers: { "content-type": "text/html; charset=utf-8" } });
@@ -910,7 +1029,7 @@ async function submitReport(req: Request, env: Env) {
     let hits: { topic: string; title: string }[] = [];
     if (terms.length) hits = (await env.CORE.prepare("SELECT topic,title FROM topics_fts WHERE topics_fts MATCH ? ORDER BY rank LIMIT 6").bind(terms.map((w) => `"${w}"*`).join(" OR ")).all<{ topic: string; title: string }>()).results ?? [];
     if (hits.length) {
-      const keep = ["lane", "new_title", "outcome", "story", "difference", "found", "research_ok", "age_ok", "consent_ok"].map((k) => `<input type="hidden" name="${k}" value="${esc(String(f.get(k) ?? ""))}">`).join("");
+      const keep = ["lane", "new_title", "outcome", "story", "difference", "found", "research_ok", "age_ok", "consent_ok"].map((k) => `<input type="hidden" name="${k}" value="${esc(String(f.get(k) ?? ""))}">`).join("") + (typeof hv === "string" ? `<input type="hidden" name="hv" value="${esc(hv)}">` : "");
       return page("Is it one of these?", `<div class="card" style="max-width:760px"><h1>Before we add a new topic</h1>
 <p>We checked everything we already have. Is what happened one of these? Picking an existing topic means your report counts straight away.</p>
 <ul class="trows">${hits.map((h) => { const m = LANE_META[h.topic.split("/")[0]] ?? LANE_META.other; return `<li><a class="trow" href="/report?topic=${encodeURIComponent(h.topic)}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon(m.icon, "ic")}</span><span class="tt"><span class="ttl">${esc(h.title)}</span></span>${icon("chevron-right", "ic chev")}</a></li>`; }).join("")}</ul>
@@ -1176,6 +1295,7 @@ function anonymousPage() {
 <p>No account, no name, no email. You get a private code instead, and only that code can change or delete your report.</p>
 <div class="cards" style="margin-top:14px">
 <a class="lcard" href="/report" style="--bg:#DCFCE7;--fg:#166534;text-decoration:none;color:inherit"><span class="lhead"><span class="lic">${icon("plus", "ic ic-lg")}</span><span><span class="ltitle">New anonymous report</span><span class="lcount">Tell us what happened</span></span></span></a>
+<a class="lcard" href="/witness" style="--bg:#FEF3C7;--fg:#92400E;text-decoration:none;color:inherit"><span class="lhead"><span class="lic">${icon("eye", "ic ic-lg")}</span><span><span class="ltitle">Saw something? Willing Witness</span><span class="lcount">Tell us what, not who you are</span></span></span></a>
 <a class="lcard" href="/my" style="--bg:#E0F2FE;--fg:#075985;text-decoration:none;color:inherit"><span class="lhead"><span class="lic">${icon("file-text", "ic ic-lg")}</span><span><span class="ltitle">Continue with my code</span><span class="lcount">Check, update or delete a report</span></span></span></a>
 </div></div>
 <div class="card" style="max-width:720px" id="tips"><h2 style="margin-top:0">How to stay anonymous</h2>
@@ -1243,7 +1363,7 @@ function secure(res: Response): Response {
   h.set("x-frame-options", "DENY");
   h.set("permissions-policy", "camera=(), microphone=(), geolocation=()");
   h.set("strict-transport-security", "max-age=31536000; includeSubDomains");
-  h.set("content-security-policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'self' mailto:; frame-ancestors 'none'; base-uri 'none'");
+  h.set("content-security-policy", "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'self' mailto:; frame-ancestors 'none'; base-uri 'none'");
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
 }
 
@@ -1318,7 +1438,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/donate") return Response.redirect(`${ORIGIN}/support`, 301);
   if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /my\nDisallow: /account\nDisallow: /search\n\nSitemap: ${ORIGIN}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
   if (p === "/sitemap.xml") {
-    const urls = ["/", "/explore", "/report", "/anonymous", "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/terms", "/privacy", "/consent", ...Object.keys(LANES).map((l) => `/${l}`), ...(TOPICS as any[]).map((t) => `/t/${t.t}`)];
+    const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/terms", "/privacy", "/consent", ...Object.keys(LANES).map((l) => `/${l}`), ...(TOPICS as any[]).map((t) => `/t/${t.t}`)];
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${ORIGIN}${u.split("/").map(encodeURIComponent).join("/")}</loc><lastmod>${SITE_UPDATED}</lastmod></url>`).join("")}</urlset>`;
     return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8" } });
   }
@@ -1330,6 +1450,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/report") return req.method === "POST" ? submitReport(req, env) : reportForm(env, url);
   if (p === "/my") return withNoindex(await myPage(req, env));
   if (p === "/account") return withNoindex(await accountPage(req, env));
+  if (p === "/witness") return req.method === "POST" ? witnessSubmit(req, env) : witnessPage(env, url);
   if (p === "/anonymous") return anonymousPage();
   if (p === "/offline") return page("You're offline", `<div class="card" style="max-width:640px"><h1>You're offline</h1><p>Ed can't reach the internet right now. Check your connection and try again.</p><p>If an animal or person is in danger, call your vet, Poison Control at 1-800-222-1222, or 911. Those don't need this site.</p><p><a class="btn" href="/">Try again</a></p></div>`);
   if (p === "/feedback") return feedback(req, env);

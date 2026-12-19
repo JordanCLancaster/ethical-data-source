@@ -78,4 +78,5 @@ bucket_name = "eds-audit"
 EMAIL_PROVIDER = "resend" # chosen 19 Dec; key set with: npx wrangler secret put EMAIL_API_KEY
 EMAIL_FROM = "Ethical Data Source <no-reply@ethicaldatasource.com>"
 MIN_REPORTS_TO_PUBLISH = "10"
-DELETE_GRACE_DAYS = "14"   # single setting for the deletion undo window
+DELETE_GRACE_DAYS = "14"
+TURNSTILE_SITE_KEY = "0x4AAAAAAG4GeVgHQM61lIVO" # public site key (widget "ethicaldatasource.com forms"); the check turns on once the TURNSTILE_SECRET_KEY secret is set   # single setting for the deletion undo window

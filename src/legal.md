@@ -135,7 +135,15 @@ We may show public data from other sources, such as Google Trends search interes
 ## 9. AI transparency
 AI assists with intake questions, extracting details from reports, photo-based suggestions, fraud review, and plain-English summaries. AI-generated text is labeled. Summaries reflect only the number of reports behind them and the confidence in them.
 
+**Ed, our site helper.** Ed runs on Cloudflare's AI service inside our own account, not an outside AI company. Chats are not saved on our side; they stay in your browser tab until you close it.
+
 **Using us through AI apps.** You can look up topics through AI assistants such as ChatGPT or Claude. Anything you type into those apps goes through the company that runs them and is handled under that company's own privacy rules, so it is not anonymous. Our tools inside those apps only search topics and show summaries; to report, they send you to our website. For the most anonymous report, use ethicaldatasource.com directly, in a private window, without signing in.
+
+## 9a. Human check
+Some forms use Cloudflare Turnstile to tell people from bots. Cloudflare may process a limited amount of technical information from your browser to run that check. We don't send it your IP address, and we don't receive anything that identifies you from it.
+
+## 9b. Willing Witness
+If you tell us about something you saw, we keep the kind of thing, a rough area (a city, or the first 3 digits of a ZIP code), the month and your description with personal details removed, in storage separate from other reports. We don't keep your name, email, IP address, exact time or street address. We don't pass on single witness reports; we may publish counts by area. We don't take reports about a child being harmed; we send you to 911 and the NCMEC CyberTipline instead.
 
 ## 10. Children
 The Site is not intended for anyone under 18, and we do not knowingly collect information from children.
