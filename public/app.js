@@ -5,7 +5,7 @@
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   var f = get("eds-font");
   if (f === "lx" || f === "od") root.classList.add("lx");
-  var btns = document.querySelectorAll(".textmenu button[data-font]");
+  var btns = document.querySelectorAll("button[data-font]");
   function mark() { var on = root.classList.contains("lx"); btns.forEach(function (b) { b.setAttribute("aria-pressed", (b.getAttribute("data-font") === "lx") === on ? "true" : "false"); }); }
   btns.forEach(function (b) {
     b.addEventListener("click", function () {
@@ -45,3 +45,5 @@
     });
   }
 })();
+// Installable app: register the service worker (pages stay live; only the shell is cached).
+if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); }); }
