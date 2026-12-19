@@ -420,6 +420,7 @@ main{padding-top:4px}.hero{padding:14px 0 4px}.hero h1{font-size:clamp(24px,4.4v
 /* Text size follows the phone (Jordan, 19 Dec): 100% base = the browser/phone setting; iPhones also get Dynamic Type. */
 @supports (font: -apple-system-body){html{font:-apple-system-body;font-family:Atkinson,Verdana,Arial,sans-serif}html.lx{font-family:Lexend,Verdana,Arial,sans-serif}}
 /* Topic page density */
+.firstaid{border-left:6px solid #166534}.firstaid h2{font-size:1.0625rem;margin:0 0 4px;display:flex;align-items:center;gap:6px;color:#166534}.firstaid ol{margin:4px 0;padding-left:20px}.firstaid li{margin:2px 0}.firstaid .ic{width:18px;height:18px}
 fieldset>legend{float:left;width:100%;padding:0;margin:0 0 6px}fieldset>legend+*{clear:both}
 main h1{font-size:clamp(1.5rem,5.5vw,2rem);margin:4px 0}
 @media(max-width:599px){.banner h2{font-size:1rem}.banner .small{font-size:.875rem}.banner .btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}.banner .btn.red{grid-column:1/-1}.banner .btn{font-size:.875rem;padding:6px 8px;text-align:center}}
@@ -629,6 +630,31 @@ function topicHead(topic: Topic) {
 <p class="small"><a href="/${topic.l}">${esc(LANES[topic.l] ?? topic.l)}</a></p>
 <h1 style="margin-top:4px">${esc(topic.ti)}</h1><p class="muted">${esc(topic.q)}</p>`;
 }
+// First-aid steps for injury topics (Jordan, 19 Dec: a groomer-cut page should say how to stop the bleeding and clean it).
+// Taken from the cited source pages (checked 19 Dec 2026), in our words, never doses. Shown above the questions.
+// Matched narrowly on purpose: snake, spider and insect bites need different first aid, so "bite" alone doesn't count.
+const PET_WOUND = /\b(cut|cuts|lacerations?|gash(es)?|wounds?|torn nail|nail quick|quicked|injured at groomer)\b/i;
+const PERSON_CUT = /\b(cut (myself|my \w+)|lacerations?|gash(es)?|sliced (my|a) \w+)\b/i;
+function firstSteps(topic: Topic): string {
+  const hay = `${topic.t.replace(/[/-]/g, " ")} ${topic.ti}`;
+  if (topic.l === "pets" && PET_WOUND.test(hay)) return `<section class="card firstaid"><h2>${icon("plus-circle", "ic")} First steps for a cut or bleeding</h2><ol>
+<li>Press a clean cloth or towel firmly on the bleeding spot and hold it for at least 3 minutes before you check.</li>
+<li>If blood soaks through, leave it on and add more cloth on top, so you don't pull off a clot.</li>
+<li>Heavy bleeding: go to the nearest vet hospital now.</li>
+<li>To rinse a wound, use saline (contact-lens saline works). Don't put hydrogen peroxide on it.</li>
+<li>A hurt animal may bite: keep your face away from its mouth. A muzzle helps, but never on an animal that's vomiting.</li>
+<li>First aid doesn't replace a vet. Call yours after.</li></ol>
+<p class="small">Source: <a href="https://www.avma.org/resources-tools/pet-owners/emergencycare/first-aid-tips-pet-owners" rel="noopener">American Veterinary Medical Association, First aid tips for pet owners</a>. General information, not veterinary advice.</p></section>`;
+  if (topic.l !== "pets" && PERSON_CUT.test(hay)) return `<section class="card firstaid"><h2>${icon("plus-circle", "ic")} First steps for a cut</h2><ol>
+<li>Wash your hands.</li>
+<li>Press gently with a clean bandage or cloth and raise the area until it stops bleeding.</li>
+<li>Rinse under running water and wash around it with soap, keeping soap out of the cut. Skip hydrogen peroxide and iodine.</li>
+<li>A thin layer of antibiotic ointment or petroleum jelly, then cover it. Change the cover daily or when it gets wet or dirty.</li>
+<li>Get care if it won't stop bleeding, there's dirt you can't get out, signs of infection (spreading redness, more pain, warmth, swelling, drainage), or it's deep or dirty and your last tetanus shot was over 5 years ago.</li></ol>
+<p class="small">Source: <a href="https://www.mayoclinic.org/first-aid/first-aid-cuts/basics/art-20056711" rel="noopener">Mayo Clinic, Cuts and scrapes: First aid</a>. General information, not medical advice. Heavy bleeding: call 911.</p></section>`;
+  return "";
+}
+
 function topicAside(topic: Topic) {
   return `<aside><div class="card"><a class="btn" href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a>
 <p class="small">Want to tell the whole story? The full report has room for it. Anonymous by default.</p></div>
@@ -686,7 +712,7 @@ ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`,
 <input type="hidden" name="t0" value="${Date.now()}"><input type="hidden" name="ms" value="">
 <p class="qprog small" aria-live="polite" hidden></p>${steps.join("")}
 <div class="qnav" hidden><button type="button" class="btn out qback">Back</button></div></form>`;
-  return page(topic.ti, `${topicHead(topic)}<div class="grid2"><div>${answer}${await refRecordsBox(env, topic.t)}${CAVEAT}</div>${topicAside(topic)}</div>`, topic.q, topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
+  return page(topic.ti, `${topicHead(topic)}<div class="grid2"><div>${firstSteps(topic)}${answer}${await refRecordsBox(env, topic.t)}${CAVEAT}</div>${topicAside(topic)}</div>`, topic.q, topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
 }
 
 async function matchedResult(env: Env, slug: string, set: QSet, a: Record<string, string>, min: number) {
