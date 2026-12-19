@@ -12,7 +12,7 @@ const DROPPED = (MOVES as any).dropped as Record<string, string>;
 import LEGAL from "./legal.md";
 import CONSENT_DOC from "./consent.md";
 import { mcpEndpoint } from "./mcp";
-import { edChat } from "./edchat";
+import { edChat, ED_MODELS } from "./edchat";
 import { ARTICLES } from "./articles";
 import { SUPPORT_OPTIONS, isSupportOption, createSupportCheckout } from "./support";
 import { questionsFor, labelOf, CARE, LASTING, type QSet } from "./survey";
@@ -163,6 +163,7 @@ const DDL = [
   `CREATE TABLE IF NOT EXISTS account_reports (account_id TEXT NOT NULL, report_id TEXT NOT NULL, PRIMARY KEY (account_id, report_id))`,
   `CREATE TABLE IF NOT EXISTS followup_stats (variant TEXT NOT NULL, step INTEGER NOT NULL, month TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (variant, step, month))`,
   `CREATE TABLE IF NOT EXISTS tokens (h TEXT PRIMARY KEY, val TEXT NOT NULL)`, // hashed report codes + follow-up tokens (moved off KV 19 Dec: KV free = 1,000 writes/day)
+  `CREATE TABLE IF NOT EXISTS verifications (k TEXT PRIMARY KEY, url TEXT NOT NULL, claim TEXT NOT NULL, verdict TEXT NOT NULL, model TEXT, note TEXT, checked_at INTEGER NOT NULL)`, // AI source checks (Jordan, 19 Dec)
   `CREATE TABLE IF NOT EXISTS moderation_queue (flag_id TEXT PRIMARY KEY, report_id TEXT NOT NULL, reason TEXT NOT NULL, ai_verdict TEXT, human_decision TEXT, decided_by TEXT)`,
 ];
 // Hashed report codes ("code:") and follow-up tokens ("fu:") live in D1 (100k writes/day free) instead of KV
@@ -351,6 +352,9 @@ footer{padding-bottom:110px}
 .edform .btn{padding:10px 14px}
 .ednote{font-size:13px;color:#64748B;padding:0 12px 10px;margin:0;max-width:none}.ednote a{color:#475569}
 .edtyping{align-self:flex-start;color:#64748B;font-size:15px}
+.verif{display:inline-block;vertical-align:baseline;margin-right:4px}.verif summary{list-style:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-weight:700;font-size:14px;cursor:pointer;border:1.5px solid}.verif summary::-webkit-details-marker{display:none}
+.verif.vok summary{background:#DCFCE7;color:#166534;border-color:#166534}.verif.vpart summary{background:#FEF3C7;color:#92400E;border-color:#92400E}.verif.vbad summary{background:#FEE2E2;color:#991B1B;border-color:#991B1B}.verif.vpend summary{background:#F1F5F9;color:#475569;border-color:#94A3B8}
+.verif[open]{display:block;margin:4px 0}.verif[open] .small{display:block;background:#FFFEFA;border:1px solid #D9CCB2;border-radius:8px;padding:6px 10px;margin-top:4px}
 .edtopic{display:flex;flex-direction:column;gap:4px}.edfill{align-self:flex-start;font:inherit;font-size:15px;font-weight:700;color:#0C4A6E;background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:2px 4px;cursor:pointer}
 .edq{display:flex;flex-direction:column;gap:8px}.edopts{display:flex;flex-direction:column;gap:6px}
 .edopts button{font:inherit;font-size:16px;text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid #CBD5E1;background:#FFFEFA;color:#0F2A3D;cursor:pointer}
@@ -728,6 +732,59 @@ function guidesIndex() {
 <p>Plain-language guides to things people look up after something happens, checked against vet and medical sources and linked to what other people reported.</p>${list}
 <p class="small">${esc(PUBLISHER_LINE)}</p>`, "Plain-language guides, checked against vet and medical sources, linked to real reported outcomes.", `<link rel="canonical" href="${ORIGIN}/guides">`);
 }
+// ---------------- AI source verification (Jordan, 19 Dec) ----------------
+// Anything we take from existing studies or public records is checked by our own AI (Workers AI, in this account):
+// it reads the source page and says whether the page supports the line we cite it for. The result shows as a
+// clickable check mark naming the model and the date. A few per cron run, to stay inside the free AI allowance.
+const MODEL_NAMES: Record<string, string> = { "@cf/google/gemma-4-26b-a4b-it": "Gemma 4 26B", "@cf/zai-org/glm-4.7-flash": "GLM 4.7 Flash", "@cf/meta/llama-3.3-70b-instruct-fp8-fast": "Llama 3.3 70B" };
+type Verif = { k: string; url: string; claim: string; verdict: string; model: string | null; note: string | null; checked_at: number };
+const verifKey = (url: string, claim: string) => sha(`v1|${url}|${claim}`);
+function allSourceClaims(): { url: string; claim: string }[] {
+  return ARTICLES.flatMap((a) => a.sources.map((s) => ({ url: s.url, claim: s.note })));
+}
+async function verifyOne(env: Env, url: string, claim: string): Promise<{ verdict: string; model: string | null; note: string }> {
+  let text = "";
+  try {
+    const r = await fetch(url, { headers: { "user-agent": "EthicalDataSource-SourceCheck/1.0 (+https://ethicaldatasource.com/how-we-count)", accept: "text/html,application/xhtml+xml" }, redirect: "follow" });
+    if (!r.ok) return { verdict: "unreachable", model: null, note: `The page answered ${r.status}, so it couldn't be read automatically.` };
+    text = (await r.text()).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/g, " ").replace(/\s+/g, " ").slice(0, 12000);
+  } catch { return { verdict: "unreachable", model: null, note: "The page couldn't be reached." }; }
+  if (!env.AI || text.length < 200) return { verdict: "unreachable", model: null, note: "Not enough page text to check." };
+  const prompt = `Page text (from ${url}):\n"""${text}"""\n\nClaim we cite this page for: "${claim}"\n\nDoes the page text support every part of the claim? Reply with JSON only: {"verdict":"supported"|"partly"|"not_supported","reason":"one short sentence"}`;
+  for (const model of ED_MODELS) {
+    try {
+      const out: any = await env.AI.run(model as any, { messages: [{ role: "system", content: "You check citations. Judge only from the page text given. Be strict: if part of the claim isn't in the text, say partly." }, { role: "user", content: prompt }], max_tokens: 120, temperature: 0 } as any);
+      const raw = String(typeof out?.response === "string" ? out.response : out?.choices?.[0]?.message?.content ?? "").replace(/<think>[\s\S]*?<\/think>/g, "");
+      const j = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
+      if (["supported", "partly", "not_supported"].includes(j.verdict)) return { verdict: j.verdict, model, note: String(j.reason ?? "").slice(0, 300) };
+    } catch { /* try the next model */ }
+  }
+  return { verdict: "unreachable", model: null, note: "The AI check didn't finish; it will run again." };
+}
+async function runVerifications(env: Env, max = 3) {
+  const due = Date.now() - 30 * 86400000; let done = 0;
+  for (const { url, claim } of allSourceClaims()) {
+    if (done >= max) break;
+    const k = await verifKey(url, claim);
+    const row = await env.CORE.prepare("SELECT verdict,checked_at FROM verifications WHERE k=?").bind(k).first<{ verdict: string; checked_at: number }>();
+    if (row && row.checked_at > due && row.verdict !== "unreachable") continue;
+    if (row && row.verdict === "unreachable" && row.checked_at > Date.now() - 86400000) continue; // retry blocked pages once a day
+    const v = await verifyOne(env, url, claim); done++;
+    await env.CORE.prepare("INSERT OR REPLACE INTO verifications (k,url,claim,verdict,model,note,checked_at) VALUES (?,?,?,?,?,?,?)").bind(k, url, claim, v.verdict, v.model, v.note, Date.now()).run();
+  }
+}
+async function verifBadge(env: Env, url: string, claim: string): Promise<string> {
+  const v = await env.CORE.prepare("SELECT * FROM verifications WHERE k=?").bind(await verifKey(url, claim)).first<Verif>();
+  const when = v ? new Date(v.checked_at).toISOString().slice(0, 10) : "";
+  const model = v?.model ? `${MODEL_NAMES[v.model] ?? v.model} on Cloudflare Workers AI` : "";
+  const [mark, cls, label] = !v ? ["○", "vpend", "Not checked yet"]
+    : v.verdict === "supported" ? ["✓", "vok", "AI-checked: the source supports this"]
+    : v.verdict === "partly" ? ["◐", "vpart", "AI-checked: the source supports part of this"]
+    : v.verdict === "not_supported" ? ["!", "vbad", "AI-checked: the source didn't support this; under review"]
+    : ["○", "vpend", "Couldn't be checked automatically"];
+  return `<details class="verif ${cls}"><summary aria-label="${esc(label)}">${mark}</summary><span class="small">${esc(label)}.${model ? ` Checked by ${esc(model)}, ${esc(when)}.` : when ? ` Last tried ${esc(when)}.` : ""}${v?.note ? ` ${esc(v.note)}` : ""} AI checks can be wrong; open the source to read it yourself.</span></details>`;
+}
+
 async function guidePage(env: Env, slug: string) {
   const a = ARTICLES.find((x) => x.slug === slug);
   if (!a) return notFound();
@@ -742,7 +799,7 @@ async function guidePage(env: Env, slug: string) {
 ${md(a.body).replace('<div class="md card">', '<div class="md">')}
 <div class="card cta"><h2 style="margin-top:0">See what happened to dogs like yours</h2><p>Answer a few quick questions. Your answers decide which result you see, and they help the next person.</p><a class="btn" href="/t/${a.topic}#survey">Answer the questions</a></div>
 ${rel.length ? `<h2>Related topics</h2>${topicRows(rel, counts, min)}` : ""}
-<h2>Sources</h2><ul class="list">${a.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>. <span class="small">${esc(s.note)}</span></li>`).join("")}</ul>
+<h2>Sources</h2><ul class="list">${(await Promise.all(a.sources.map(async (s) => `<li>${await verifBadge(env, s.url, s.note)} <a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>. <span class="small">${esc(s.note)}</span></li>`))).join("")}</ul>
 <p class="small">Written by the Ed's Ethical Data Source team and checked against the sources above. Not yet reviewed by a veterinarian. Published ${esc(a.published)}, updated ${esc(a.updated)}. This is general information, not veterinary, medical or legal advice.</p></article>${CAVEAT}`;
   return page(a.title, html, a.description, `<link rel="canonical" href="${ORIGIN}/guides/${a.slug}"><script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.description, datePublished: a.published, dateModified: a.updated,
@@ -1502,6 +1559,7 @@ async function runCron(env: Env) {
   await env.VAULT.put("sum:site", JSON.stringify({ reports: total, topics: tn?.n ?? TOPIC_LIST.length }));
   await env.VAULT.put("sum:batch_at", String(Date.now()));
   await sendFollowups(env);
+  try { await runVerifications(env); } catch (e) { console.error("verifications"); }
   const graceMs = graceDays(env) * 24 * 3600 * 1000;
   let cursor: string | undefined;
   do {
