@@ -1,5 +1,6 @@
 // Ethical Data Source - v1 Worker (19 Dec 2026)
 // Pages, report intake, code-based delete with a grace period, batch summaries via cron.
+import { icon } from "./icons";
 import TOPICS from "./topics.json";
 import LEGAL from "./legal.md";
 import CONSENT_DOC from "./consent.md";
@@ -18,6 +19,29 @@ export interface Env {
 type Topic = { t: string; l: string; ti: string; q: string; f: string[] };
 const TOPIC_LIST = TOPICS as Topic[];
 const TOPIC_MAP = new Map(TOPIC_LIST.map((x) => [x.t, x]));
+
+// Per-topic look for cards: Lucide icon, tint colours, one-line description, example topics (titles must exist).
+const LANE_META: Record<string, { icon: string; bg: string; fg: string; blurb: string; ex: string[] }> = {
+  pets: { icon: "paw-print", bg: "#FEF3C7", fg: "#92400E", blurb: "Something your pet ate, touched or got into.", ex: ["Dog swallowed a sock", "Dog ate cooked chicken bones", "Bird ate avocado"] },
+  supplements: { icon: "leaf", bg: "#DCFCE7", fg: "#166534", blurb: "Vitamins, energy drinks, pre-workout and herbal products.", ex: ["Heart racing on pre-workout", "Vitamin D and heart palpitations", "Black or green stool on iron"] },
+  prescriptions: { icon: "pill", bg: "#EDE9FE", fg: "#5B21B6", blurb: "Medicines, mix-ups, side effects and stopping a drug.", ex: ["Benadryl with alcohol", "NyQuil after drinking", "Used an expired EpiPen"] },
+  cars: { icon: "car", bg: "#E0F2FE", fg: "#075985", blurb: "Breakdowns, recalls, repairs and what got covered.", ex: ["Highway tire blowout", "Nissan Rogue CVT failure", "Park-it / do-not-drive recall"] },
+  appliances: { icon: "plug", bg: "#FFEDD5", fg: "#9A3412", blurb: "Fires, failures, batteries and warranty fights.", ex: ["Dryer caught fire", "Phone battery swelled", "Microwave sparked, smoked or caught fire"] },
+  diy: { icon: "hammer", bg: "#E2E8F0", fg: "#334155", blurb: "Cleaners, fumes, tools and home projects.", ex: ["Mixed bleach and vinegar", "Mixed bleach and ammonia", "Used paint thinner or mineral spirits indoors"] },
+  other: { icon: "sparkles", bg: "#FCE7F3", fg: "#9D174D", blurb: "Beauty, food, moving, packages and everything else.", ex: ["Package stolen from porch (on camera)", "Infected new tattoo", "Mover held belongings for more money"] },
+};
+const POPULAR = ["Dog ate cooked chicken bones", "Mixed bleach and ammonia", "Heart racing after an energy drink", "Phone battery swelled", "Package stolen from porch (on camera)"];
+const TITLE_MAP = new Map(TOPIC_LIST.map((x) => [x.ti, x]));
+const laneCount = (k: string) => TOPIC_LIST.filter((x) => x.l === k).length;
+function laneCards(): string {
+  return `<div class="cards">${Object.entries(LANES).map(([k, v]) => {
+    const m = LANE_META[k];
+    const ex = m.ex.map((t) => TITLE_MAP.get(t)).filter(Boolean).map((t) => `<li><a href="/t/${t!.t}">${esc(t!.ti)}</a></li>`).join("");
+    return `<article class="lcard" style="--bg:${m.bg};--fg:${m.fg}">
+<a class="lhead" href="/${k}"><span class="lic">${icon(m.icon, "ic ic-lg")}</span><span><span class="ltitle">${esc(v)}</span><span class="lcount">${laneCount(k)} topics</span></span>${icon("chevron-right", "ic chev")}</a>
+<p class="lblurb">${esc(m.blurb)}</p>${ex ? `<ul class="lex">${ex}</ul>` : ""}<a class="lall" href="/${k}">See all ${laneCount(k)} topics ${icon("arrow-right", "ic ic-sm")}</a></article>`;
+  }).join("")}</div>`;
+}
 
 const CONSENT_VERSION = "consent-statement-v1-2026-12-19";
 const LANES: Record<string, string> = {
@@ -145,6 +169,35 @@ textarea{field-sizing:content;min-height:110px;max-height:60vh;line-height:1.6}
 @media(max-width:560px){.barrow{grid-template-columns:1fr 40px}.barrow>div{grid-column:1/-1;order:3}}
 .count{background:#EEF2F6;border-radius:12px;padding:14px}
 ul.list{padding-left:20px}ul.list li{margin:8px 0}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}.ic-sm{width:1em;height:1em}.ic-lg{width:28px;height:28px}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px}.nav a,#fonttoggle{display:inline-flex;align-items:center;gap:6px;margin-left:0;padding:8px 10px;border-radius:8px;min-height:44px}
+.nav a:hover{background:rgba(255,255,255,.12)}#fonttoggle{margin-left:4px}
+.hero{padding:28px 0 8px}.hero h1{font-size:clamp(26px,5vw,40px);margin:0 0 8px;max-width:22ch}.hero .lede{font-size:clamp(18px,2.2vw,21px);color:#334155;margin:0 0 18px}
+.searchbox{display:flex;gap:8px;align-items:stretch;background:#FFFEFA;border:2px solid #0C4A6E;border-radius:14px;padding:6px;max-width:720px}
+.searchbox .ic{align-self:center;margin-left:8px;color:#0C4A6E;width:24px;height:24px}
+.searchbox input[type=search]{border:0;padding:10px 6px;min-width:0}.searchbox input:focus{outline:none}.searchbox:focus-within{box-shadow:0 0 0 3px #F59E0B}
+.searchbox .btn{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;padding:0;list-style:none}.chips li{margin:0}
+.chips a{display:inline-block;background:#FFFEFA;border:1px solid #CBD5E1;border-radius:999px;padding:6px 14px;font-size:16px;text-decoration:none}
+.chips a:hover{border-color:#0C4A6E;background:#F0F9FF}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin:32px 0 12px}.sechead h2{margin:0;font-size:26px}
+.cards{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}@media(min-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}}
+.lcard{background:#FFFEFA;border:1px solid #E2E8F0;border-top:5px solid var(--fg);border-radius:14px;padding:16px;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
+.lcard:hover{box-shadow:0 6px 20px rgba(15,42,61,.10);transform:translateY(-2px)}
+@media(min-width:1000px){.cards>.lcard:last-child:nth-child(3n+1){grid-column:1/-1;display:grid;grid-template-columns:minmax(260px,1fr) 2fr;column-gap:24px;align-items:start}.cards>.lcard:last-child:nth-child(3n+1) .lex{grid-column:2;grid-row:1/span 3;margin-top:6px}}
+@media(min-width:640px) and (max-width:999px){.cards>.lcard:last-child:nth-child(2n+1){grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.lcard{transition:none}.lcard:hover{transform:none}}
+.lhead{display:flex;align-items:center;gap:12px;text-decoration:none;color:#0F2A3D}.lhead .chev{margin-left:auto;color:#64748B}
+.lic{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--bg);color:var(--fg);flex:none}
+.ltitle{display:block;font-weight:700;font-size:20px;line-height:1.3}.lcount{display:block;font-size:15px;color:#475569}
+.lblurb{margin:10px 0 6px;color:#334155}.lex{list-style:none;padding:0;margin:0 0 10px}.lex li{margin:4px 0;font-size:16px}
+.lex li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fg);margin:0 8px 2px 2px}
+.lall{margin-top:auto;font-weight:700;display:inline-flex;align-items:center;gap:6px;padding-top:4px}
+.steps{display:grid;gap:14px;grid-template-columns:1fr;counter-reset:s}@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:#FFFEFA;border:1px solid #E2E8F0;border-radius:14px;padding:16px}.step .lic{width:44px;height:44px;margin-bottom:8px}.step h3{margin:0 0 4px;font-size:19px}.step p{margin:0;color:#334155}
+.stat{display:flex;align-items:center;gap:14px;background:#0C4A6E;color:#FFFEFA;border-radius:14px;padding:18px;margin:28px 0}.stat .ic{width:36px;height:36px}.stat strong{font-size:24px}
+.stat p{margin:0;max-width:none}.stat a{color:#FFFEFA}
+.pagehead{display:flex;align-items:center;gap:14px;margin:20px 0 4px}.pagehead h1{margin:0}
 footer{background:#13202E;color:#D7DEE6;margin-top:48px;padding:32px 0 64px}footer a{color:#EEF2F6;margin-right:16px;display:inline-block;margin-bottom:6px}
 .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:24px;letter-spacing:3px;background:#EEF2F6;padding:12px;border-radius:10px;word-break:break-all}
 .md h1{font-size:26px}.md h2{font-size:21px;margin-top:28px}.md h3{font-size:19px}
@@ -154,7 +207,7 @@ const ORIGIN = "https://ethicaldatasource.com";
 function page(title: string, body: string, desc = "Real outcomes from people it already happened to.", head = ""): Response {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} | Ethical Data Source</title><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ethical Data Source"><meta property="og:type" content="website">${head}<style>${CSS}</style><script src="/app.js" defer></script></head><body>
-<header><div class="wrap"><a class="logo" href="/">Ethical Data Source</a><nav class="nav"><a href="/explore">Explore</a><a href="/report">Add a report</a><a href="/my">My report</a><button id="fonttoggle" type="button" aria-pressed="false">Dyslexia font</button></nav></div></header>
+<header><div class="wrap"><a class="logo" href="/">Ethical Data Source</a><nav class="nav" aria-label="Main"><a href="/explore">${icon("compass")}Explore</a><a href="/report">${icon("plus-circle")}Add a report</a><a href="/my">${icon("file-text")}My report</a><button id="fonttoggle" type="button" aria-pressed="false">${icon("type")}Dyslexia font</button></nav></div></header>
 <div class="newbar"><div class="wrap">We're new and growing fast, so we may get things wrong. Spot a problem or have an idea? <a href="/feedback">Tell us</a>.</div></div>
 <main class="wrap">${body}</main>
 <footer><div class="wrap"><div style="font-weight:700;color:#FFFEFA;margin-bottom:8px;font-size:20px">Ethical Data Source</div>
@@ -238,27 +291,37 @@ function legalPart(which: "terms" | "privacy"): string {
 // ---------------- pages ----------------
 async function home(env: Env) {
   const tot = await siteTotals(env);
-  const tiles = Object.entries(LANES).map(([k, v]) => `<a class="tile" href="/${k}">${esc(v)}</a>`).join("");
+  const chips = POPULAR.map((t) => TITLE_MAP.get(t)).filter(Boolean).map((t) => `<li><a href="/t/${t!.t}">${esc(t!.ti)}</a></li>`).join("");
   return page("What happened to others", `
-<h1 style="font-size:30px;margin:20px 0 6px">What happened to others when it happened to them?</h1>
-<p class="muted">Real outcomes, counted from people it already happened to.</p>
+<section class="hero"><h1>What happened to others when it happened to them?</h1>
+<p class="lede">Real outcomes, counted from people it already happened to.</p>
+<form action="/search" role="search"><label for="q" class="small"><strong>Search what happened</strong></label>
+<div class="searchbox">${icon("search")}<input id="q" type="search" name="q" placeholder="For example: dog ate grapes" required><button class="btn">Search</button></div></form>
+${chips ? `<p class="small" style="margin:14px 0 0">People often look up:</p><ul class="chips">${chips}</ul>` : ""}</section>
 ${banner(undefined, "pets")}
-<form action="/search" class="card" role="search"><label for="q"><strong>Search what happened</strong></label>
-<div style="display:flex;gap:8px;margin-top:8px"><input id="q" type="search" name="q" placeholder="For example: dog ate grapes" required><button class="btn">Search</button></div></form>
-<h2>Pick a topic</h2><div class="tiles">${tiles}</div>
-<p style="margin-top:20px"><a class="btn" href="/report">Add your report</a></p>
-<p class="muted" data-nosnippet>Across the whole site: <strong>${tot.reports}</strong> reports on <strong>${tot.topics}</strong> topics.</p>`);
+<div class="sechead"><h2>Pick a topic</h2><a href="/explore">${icon("compass")} Explore everything</a></div>
+${laneCards()}
+<div class="sechead"><h2>How it works</h2></div>
+<div class="steps">
+<div class="step" style="--bg:#E0F2FE;--fg:#075985"><span class="lic">${icon("search", "ic ic-lg")}</span><h3>Look it up</h3><p>Find the thing that happened to you, your pet, your car or your home.</p></div>
+<div class="step" style="--bg:#DCFCE7;--fg:#166534"><span class="lic">${icon("bar-chart-3", "ic ic-lg")}</span><h3>See what happened to others</h3><p>Real counts of how it turned out, never single stories picked to scare you.</p></div>
+<div class="step" style="--bg:#FEF3C7;--fg:#92400E"><span class="lic">${icon("plus-circle", "ic ic-lg")}</span><h3>Add yours</h3><p>Anonymous by default. Every report makes the next answer more certain.</p></div>
+</div>
+<div class="stat" data-nosnippet>${icon("users")}<p>Across the whole site: <strong>${tot.reports}</strong> reports on <strong>${tot.topics}</strong> topics. <a href="/report">Add your report</a>.</p></div>
+<p class="small">${icon("shield-check")} We never ask anyone to test anything. We only count what already happened. <a href="/how-we-count">How we count</a>.</p>`);
 }
 
 async function lanePage(env: Env, lane: string) {
   const rows = await env.CORE.prepare("SELECT topic,title FROM topics WHERE lane=? AND status='live' ORDER BY title").bind(lane).all<{ topic: string; title: string }>();
   const items = (rows.results ?? []).map((r) => `<li><a href="/t/${r.topic}">${esc(r.title)}</a></li>`).join("");
-  return page(LANES[lane], `${banner(undefined, lane)}<h1>${esc(LANES[lane])}</h1><p class="muted">${rows.results?.length ?? 0} topics. Don't see yours? <a href="/report?new=1&lane=${lane}">Start a new topic</a>.</p><ul class="list">${items}</ul>`);
+  return page(LANES[lane], `${banner(undefined, lane)}<div class="pagehead" style="--bg:${LANE_META[lane]?.bg};--fg:${LANE_META[lane]?.fg}"><span class="lic">${icon(LANE_META[lane]?.icon ?? "sparkles", "ic ic-lg")}</span><h1>${esc(LANES[lane])}</h1></div><p class="muted">${rows.results?.length ?? 0} topics. Don't see yours? <a href="/report?new=1&lane=${lane}">Start a new topic</a>.</p><ul class="list">${items}</ul>`);
 }
 
 function explore() {
-  const parts = Object.entries(LANES).map(([k, v]) => `<li><a href="/${k}">${esc(v)}</a> <span class="muted">(${TOPIC_LIST.filter((x) => x.l === k).length} topics)</span></li>`).join("");
-  return page("Explore all topics", `<h1>Explore all topics</h1><ul class="list">${parts}</ul>`);
+  return page("Explore all topics", `<div class="pagehead" style="--bg:#E0F2FE;--fg:#075985"><span class="lic">${icon("compass", "ic ic-lg")}</span><h1>Explore all topics</h1></div>
+<p class="muted">${TOPIC_LIST.length} topics in ${Object.keys(LANES).length} areas. Don't see yours? <a href="/report?new=1">Start a new topic</a>.</p>
+<form action="/search" role="search" style="margin:12px 0 20px"><label for="q" class="small"><strong>Search all topics</strong></label><div class="searchbox">${icon("search")}<input id="q" type="search" name="q" placeholder="For example: dryer caught fire" required><button class="btn">Search</button></div></form>
+${laneCards()}`);
 }
 
 async function search(env: Env, q: string) {
