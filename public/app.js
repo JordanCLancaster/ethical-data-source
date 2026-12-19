@@ -209,3 +209,51 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
   input.addEventListener("input", function () { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 140) + "px"; });
   if (ss("ed-open") === "1") open();
 })();
+
+// Find-as-you-type (density pass, 19 Dec): suggestions under every find box; on list pages, also narrows the list.
+(function () {
+  [].forEach.call(document.querySelectorAll("form[data-find]"), function (form) {
+    var input = form.querySelector("input[type=search]"), list = form.querySelector(".findlist");
+    var filterSel = form.getAttribute("data-filter"), rows = filterSel ? [].slice.call(document.querySelectorAll(filterSel)) : [];
+    var timer = 0, last = "";
+    function words(s) { return s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(function (w) { return w.length > 1; }); }
+    function narrow(q) {
+      if (!rows.length) return;
+      var w = words(q);
+      rows.forEach(function (li) { var t = li.textContent.toLowerCase(); li.hidden = w.length > 0 && !w.every(function (x) { return t.indexOf(x) >= 0; }); });
+      [].forEach.call(document.querySelectorAll(".tgrp"), function (g) { g.classList.toggle("none", !g.querySelector(".trows li:not([hidden])")); });
+    }
+    function show(items, q) {
+      list.innerHTML = "";
+      if (!q) { list.hidden = true; return; }
+      if (!items.length) { var n = document.createElement("li"); n.className = "none"; n.textContent = "No topic yet. Press Search, or start a new topic."; list.appendChild(n); }
+      items.forEach(function (it) {
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "/t/" + it.id.split("/").map(encodeURIComponent).join("/"); a.textContent = it.title;
+        var sp = document.createElement("span"); sp.textContent = it.lane; a.appendChild(sp); li.appendChild(a); list.appendChild(li);
+      });
+      list.hidden = false;
+    }
+    input.addEventListener("input", function () {
+      var q = input.value.trim(); narrow(q); clearTimeout(timer);
+      if (rows.length) { list.hidden = true; return; } // list pages: the list itself is the result
+      if (q.length < 2) { show([], ""); return; }
+      timer = setTimeout(function () {
+        if (q === last) return; last = q;
+        fetch("/api/topics?q=" + encodeURIComponent(q)).then(function (r) { return r.ok ? r.json() : []; }).then(function (d) { if (input.value.trim() === q) show(d, q); }).catch(function () {});
+      }, 200);
+    });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" && !list.hidden) { var f = list.querySelector("a"); if (f) { e.preventDefault(); f.focus(); } }
+      if (e.key === "Escape") list.hidden = true;
+    });
+    list.addEventListener("keydown", function (e) {
+      var a = document.activeElement; if (!a || a.tagName !== "A") return;
+      var li = a.parentNode;
+      if (e.key === "ArrowDown" && li.nextSibling) { e.preventDefault(); li.nextSibling.querySelector("a").focus(); }
+      if (e.key === "ArrowUp") { e.preventDefault(); if (li.previousSibling) li.previousSibling.querySelector("a").focus(); else input.focus(); }
+      if (e.key === "Escape") { list.hidden = true; input.focus(); }
+    });
+    document.addEventListener("click", function (e) { if (!form.contains(e.target)) list.hidden = true; });
+  });
+})();

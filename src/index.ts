@@ -72,6 +72,17 @@ const LANE_META: Record<string, { icon: string; bg: string; fg: string; blurb: s
 const POPULAR = ["Dog ate cooked chicken bones", "Mixed bleach and ammonia", "Heart racing after an energy drink", "Phone battery swelled", "Package stolen from porch (on camera)"];
 const TITLE_MAP = new Map(TOPIC_LIST.map((x) => [x.ti, x]));
 const laneCount = (k: string) => TOPIC_LIST.filter((x) => x.l === k).length;
+// Find-as-you-type box (Jordan, 19 Dec: search right above the topics, not only at the top). Suggestions come from
+// /api/topics; with data-filter it also hides non-matching rows already on the page, instantly.
+function findBox(id: string, label: string, placeholder: string, filter = ""): string {
+  return `<form action="/search" role="search" class="find" data-find${filter ? ` data-filter="${esc(filter)}"` : ""}><label for="${id}" class="small"><strong>${esc(label)}</strong></label>
+<div class="searchbox">${icon("search")}<input id="${id}" type="search" name="q" placeholder="${esc(placeholder)}" autocomplete="off" required aria-controls="${id}-list" aria-autocomplete="list"><button class="btn">Search</button></div>
+<ul class="findlist" id="${id}-list" hidden></ul></form>`;
+}
+// Compact category tiles: icon, name and count, two per row on phones (density pass, 19 Dec).
+function laneTiles(): string {
+  return `<ul class="tiles">${Object.entries(LANES).map(([k, v]) => { const m = LANE_META[k]; return `<li><a class="tile" href="/${k}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon(m.icon, "ic")}</span><span class="tt"><span class="ttl">${esc(v)}</span><span class="tq">${laneCount(k)} topics</span></span></a></li>`; }).join("")}</ul>`;
+}
 function laneCards(): string {
   return `<div class="cards">${Object.entries(LANES).map(([k, v]) => {
     const m = LANE_META[k];
@@ -92,7 +103,7 @@ function topicRows(list: TRow[], counts: Record<string, number>, min: number, sh
     const lane = r.lane ?? r.topic.split("/")[0];
     const m = LANE_META[lane] ?? LANE_META.other;
     const n = counts[r.topic] ?? 0;
-    const badge = n >= min ? `<span class="tb ok">${icon("bar-chart-3", "ic ic-sm")}Has a result</span>` : n > 0 ? `<span class="tb grow">${icon("users", "ic ic-sm")}Growing</span>` : `<span class="tb need">${icon("plus", "ic ic-sm")}Needs reports</span>`;
+    const badge = n >= min ? `<span class="tb ok">${icon("bar-chart-3", "ic ic-sm")}Has a result</span>` : n > 0 ? `<span class="tb grow">${icon("users", "ic ic-sm")}Growing</span>` : ""; // no badge on empty topics: it was on every row and cost a line each
     return `<li><a class="trow" href="/t/${r.topic}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon(m.icon, "ic")}</span><span class="tt"><span class="ttl">${esc(r.title)}</span>${r.question ? `<span class="tq">${esc(r.question)}</span>` : ""}<span class="tbs">${showArea ? `<span class="tb area">${esc(LANES[lane] ?? lane)}</span>` : ""}${n ? `<span class="tb">${n} report${n === 1 ? "" : "s"}</span>` : ""}${badge}</span></span>${icon("chevron-right", "ic chev")}</a></li>`;
   }).join("")}</ul>`;
 }
@@ -378,7 +389,34 @@ footer{padding-bottom:110px}
 .pub{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:#5B3B0A;background:#FDF3DC;border:1.5px dashed #E0A63E;border-radius:10px;padding:10px 12px}
 .quick{background:#FFFCF4;border:2px solid #0C4A6E;border-radius:12px;padding:14px 16px;margin:16px 0;box-shadow:4px 4px 0 #0C4A6E33}.quick p{margin:6px 0 0;font-size:19px}
 .cta{border-left:6px solid #0C4A6E}
-.skip{position:absolute;left:-9999px;top:0;background:#FFFCF4;color:#0F2A3D;padding:10px 14px;z-index:99;font-weight:700}.skip:focus{left:8px;top:8px}.yours summary{cursor:pointer;font-weight:700;margin-top:10px}`;
+.skip{position:absolute;left:-9999px;top:0;background:#FFFCF4;color:#0F2A3D;padding:10px 14px;z-index:99;font-weight:700}.skip:focus{left:8px;top:8px}.yours summary{cursor:pointer;font-weight:700;margin-top:10px}
+/* Density pass (Jordan, 19 Dec: "every single thing takes up the entire page"). Compact rows, tiles and cards;
+   text stays readable (font size and line spacing unchanged), only padding, icon sizes and stacking shrink. */
+main{padding-top:4px}.hero{padding:14px 0 4px}.hero h1{font-size:clamp(24px,4.4vw,34px);margin:0 0 4px}.hero .lede{margin:0 0 10px;font-size:17px}
+.card,.lcard,.step,.count{padding:12px;margin:8px 0}.sechead{margin:18px 0 6px}.sechead h2{font-size:21px;margin:0}.pagehead{margin:10px 0 6px}.pagehead h1{font-size:clamp(24px,4vw,30px)}
+.pagehead .lic{width:40px;height:40px}
+.trows{gap:4px;margin:6px 0 10px}.trow{min-height:48px;padding:8px 12px;gap:10px;box-shadow:2px 2px 0 #E7DBC1;border-radius:10px}
+.trow .lic{width:32px;height:32px;border-radius:8px}.trow .lic .ic{width:18px;height:18px}.ttl{font-size:17px}
+.tq{font-size:15px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.tbs{margin-top:2px}.tb{font-size:13px;padding:1px 8px}
+.tgroup{font-size:19px;margin:14px 0 4px}
+.tiles{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tiles li{margin:0;max-width:none}.tile{display:flex;align-items:center;gap:8px;padding:8px 10px;min-height:52px;background:#FFFCF4;border:1.5px solid #D9CCB2;border-top:4px solid var(--fg);border-radius:10px;text-decoration:none;color:#0F2A3D;box-shadow:2px 2px 0 #E7DBC1}
+.tile:hover{background:#FDF6E3}.tile .lic{width:30px;height:30px;border-radius:8px;flex:none}.tile .lic .ic{width:18px;height:18px}.tile .ttl{font-size:16px;line-height:1.25}.tile .tq{font-size:13px}
+.find{margin:6px 0 8px;position:relative;max-width:720px}.find .searchbox{padding:4px}.find .btn{padding:8px 14px}
+.findlist{list-style:none;margin:4px 0 0;padding:4px;background:#FFFEFA;border:1.5px solid #0C4A6E;border-radius:10px;box-shadow:3px 3px 0 #0C4A6E33;position:absolute;left:0;right:0;z-index:30}
+.findlist li{margin:0;max-width:none}.findlist a{display:block;padding:8px 10px;border-radius:6px;text-decoration:none;color:#0F2A3D;font-weight:600;font-size:16px;line-height:1.3}.findlist a span{display:block;font-weight:400;font-size:13px;color:#64748B}
+.findlist a:hover,.findlist a:focus{background:#F0F9FF;outline:none}.findlist .none{padding:8px 10px;font-size:15px}
+.jump{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 0 4px;scrollbar-width:thin}.jump a{flex:none;font-size:14px;padding:4px 10px;border:1.5px solid #D9CCB2;border-radius:999px;background:#FFFCF4;text-decoration:none;color:#0F2A3D;white-space:nowrap}.jump a span{color:#64748B}
+.slimsos{margin:8px 0;padding:6px 10px;font-size:15px;line-height:1.5;background:#FFF4F1;border:1.5px solid #F3C4BC;border-left:6px solid #DC2626;border-radius:8px;max-width:none}.slimsos a{font-weight:700;color:#991B1B;white-space:nowrap}
+.howto{margin:6px 0 10px;padding-left:22px}.howto li{margin:2px 0}
+.chips{margin:8px 0 2px;gap:6px}.chips a{padding:4px 10px;font-size:15px}
+.banner{padding:10px 12px;margin:10px 0}.banner h2{font-size:17px;margin:0 0 6px}.banner .btn{padding:8px 12px;font-size:15px}.banner .small{margin:6px 0 0}
+.stat{padding:12px;margin:14px 0}.stat strong{font-size:20px}
+@media(max-width:599px){.banner .btns{gap:6px}.banner .btn{flex:1 1 auto;text-align:center}}
+.tgrp.none{display:none}
+.herogrid>div{min-width:0}.tbs:empty{display:none}.tgrp .trow .lic{display:none}
+@media(max-width:599px){.trow .tq{display:none}.trow{min-height:44px;padding:8px 10px}.ttl{font-size:16px}.tile .ttl{font-size:15px}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chips a{white-space:nowrap}}
+`;
 
 const ORIGIN = "https://ethicaldatasource.com";
 const SITE_UPDATED = "2026-12-19"; // bump when page content changes (sitemap lastmod)
@@ -396,6 +434,12 @@ function page(title: string, body: string, desc = "Real outcomes from people it 
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
 }
 
+// One-line emergency strip for browsing pages (home, lists); topic pages keep the full banner.
+function slimBanner(lane = "pets"): string {
+  return lane === "pets"
+    ? `<p class="slimsos" role="note"><strong>Animal in trouble now?</strong> <a href="https://www.google.com/maps/search/24+hour+emergency+vet+near+me" rel="noopener">24-hour vet near me</a> · <a href="tel:+18884264435">ASPCA (888) 426-4435</a> · <a href="tel:+18557647661">Pet Poison Helpline (855) 764-7661</a></p>`
+    : `<p class="slimsos" role="note"><strong>Someone in danger now?</strong> <a href="tel:911">Call 911</a> · <a href="tel:+18002221222">Poison Control 1-800-222-1222</a></p>`;
+}
 function banner(t: Topic | undefined, lane: string): string {
   const human = ["supplements", "prescriptions", "other", "diy"].includes(lane);
   if (lane === "pets") {
@@ -475,21 +519,17 @@ async function home(env: Env) {
   return page("What happened to others", `
 <section class="hero"><div class="herogrid"><div><h1>What happened to others when it happened to them?</h1>
 <p class="lede">Real outcomes, counted from people it already happened to.</p>
-<form action="/search" role="search"><label for="q" class="small"><strong>Search what happened</strong></label>
-<div class="searchbox">${icon("search")}<input id="q" type="search" name="q" placeholder="For example: dog ate grapes" required><button class="btn">Search</button></div></form>
+${findBox("q", "Search what happened", "For example: dog ate grapes")}
 ${chips ? `<p class="small" style="margin:14px 0 0">People often look up:</p><ul class="chips">${chips}</ul>` : ""}</div>${SHOW_ED ? `<div class="heroed">${ED_SVG}<p class="small" style="text-align:center;margin:4px 0 0">Hi, I'm Ed. I count what really happened.</p></div>` : ""}</div></section>
-${banner(undefined, "pets")}
+${slimBanner()}
 <div class="sechead"><h2>Pick a topic</h2><a href="/explore">${icon("compass")} Explore everything</a></div>
-${laneCards()}
+${findBox("q2", "Find your topic", "Type what happened")}
+${laneTiles()}
 <p class="small" style="margin-top:12px">Can't find what happened to you? <a href="/report?new=1">Start a new topic</a> and we'll check it against everything we already have.</p>
 <div class="sechead"><h2>Guides</h2><a href="/guides">${icon("file-text")} All guides</a></div>
 <ul class="trows">${ARTICLES.slice(0, 3).map((a) => { const m = LANE_META[a.lane] ?? LANE_META.other; return `<li><a class="trow" href="/guides/${a.slug}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon("file-text", "ic")}</span><span class="tt"><span class="ttl">${esc(a.title)}</span></span>${icon("chevron-right", "ic chev")}</a></li>`; }).join("")}</ul>
 <div class="sechead"><h2>How it works</h2></div>
-<div class="steps">
-<div class="step" style="--bg:#E0F2FE;--fg:#075985"><span class="lic">${icon("search", "ic ic-lg")}</span><h3>Look it up</h3><p>Find the thing that happened to you, your pet, your car or your home.</p></div>
-<div class="step" style="--bg:#DCFCE7;--fg:#166534"><span class="lic">${icon("bar-chart-3", "ic ic-lg")}</span><h3>See what happened to others</h3><p>Real counts of how it turned out, never single stories picked to scare you.</p></div>
-<div class="step" style="--bg:#FEF3C7;--fg:#92400E"><span class="lic">${icon("plus-circle", "ic ic-lg")}</span><h3>Add yours</h3><p>Anonymous by default. Every report makes the next answer more certain.</p></div>
-</div>
+<ol class="howto"><li><strong>Look it up.</strong> Find what happened to you, your pet, your car or your home.</li><li><strong>See what happened to others.</strong> Real counts of how it turned out, not stories picked to scare you.</li><li><strong>Add yours.</strong> Anonymous by default; every report makes the next answer surer.</li></ol>
 <div class="stat" data-nosnippet>${icon("users")}<p>Across the whole site: <strong>${tot.reports}</strong> reports on <strong>${tot.topics}</strong> topics. <a href="/report">Add your report</a>.</p></div>
 <p class="small">${icon("shield-check")} We never ask anyone to test anything. We only count what already happened. <a href="/how-we-count">How we count</a>.</p>`, "Real outcomes from people it already happened to: pets, supplements, medicines, cars, appliances and home projects.",
   `<link rel="canonical" href="${ORIGIN}/"><script type="application/ld+json">${JSON.stringify([
@@ -503,15 +543,20 @@ async function lanePage(env: Env, lane: string) {
   const counts = await reportCounts(env), min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
   const groups = new Map<string, TRow[]>();
   for (const r of rows.results ?? []) { const parts = r.topic.split("/"); const g = parts.length > 2 ? parts[1] : ""; (groups.get(g) ?? groups.set(g, []).get(g)!).push({ ...r, question: (r.question ?? "").replace(/^["\u201c]|["\u201d]$/g, ""), lane }); }
-  const items = [...groups.entries()].sort((a, b) => b[1].length - a[1].length).map(([g, l]) => `${groups.size > 1 ? `<h2 class="tgroup">${esc(GROUP_NAMES[g] ?? (g ? g[0].toUpperCase() + g.slice(1).replace(/-/g, " ") : "General"))} <span class="small">${l.length} topics</span></h2>` : ""}${topicRows(l, counts, min)}`).join("");
-  return page(LANES[lane], `${banner(undefined, lane)}<div class="pagehead" style="--bg:${LANE_META[lane]?.bg};--fg:${LANE_META[lane]?.fg}"><span class="lic">${icon(LANE_META[lane]?.icon ?? "sparkles", "ic ic-lg")}</span><h1>${esc(LANES[lane])}</h1></div>${items}
+  const gname = (g: string) => GROUP_NAMES[g] ?? (g ? g[0].toUpperCase() + g.slice(1).replace(/-/g, " ") : "General");
+  const sorted = [...groups.entries()].sort((a, b) => b[1].length - a[1].length);
+  const items = sorted.map(([g, l]) => `<section class="tgrp"${g ? ` id="g-${esc(g)}"` : ""}>${groups.size > 1 ? `<h2 class="tgroup">${esc(gname(g))} <span class="small">${l.length}</span></h2>` : ""}${topicRows(l, counts, min)}</section>`).join("");
+  const jump = groups.size > 1 ? `<nav class="jump" aria-label="Jump to a group">${sorted.map(([g, l]) => `<a href="#g-${esc(g)}">${esc(gname(g))} <span>${l.length}</span></a>`).join("")}</nav>` : "";
+  const sos = banner(undefined, lane) ? slimBanner(lane === "pets" ? "pets" : "people") : "";
+  return page(LANES[lane], `${sos}<div class="pagehead" style="--bg:${LANE_META[lane]?.bg};--fg:${LANE_META[lane]?.fg}"><span class="lic">${icon(LANE_META[lane]?.icon ?? "sparkles", "ic ic-lg")}</span><h1>${esc(LANES[lane])}</h1></div>
+${findBox("lq", `Find it in ${LANES[lane]}`, "Type to narrow this list", ".tgrp .trows li")}${jump}${items}
 <a class="lcard newtopic" href="/report?new=1&lane=${lane}" style="--bg:#FEF3C7;--fg:#92400E;text-decoration:none;color:inherit;margin-top:18px;max-width:560px"><span class="lhead"><span class="lic">${icon("plus", "ic ic-lg")}</span><span><span class="ltitle">Don't see yours? Start a new topic</span><span class="lcount">Tell us what happened and we'll add it</span></span>${icon("chevron-right", "ic chev")}</span></a>`);
 }
 
 function explore() {
   return page("Explore all topics", `<div class="pagehead" style="--bg:#E0F2FE;--fg:#075985"><span class="lic">${icon("compass", "ic ic-lg")}</span><h1>Explore all topics</h1></div>
-<form action="/search" role="search" style="margin:12px 0 20px"><label for="q" class="small"><strong>Search all topics</strong></label><div class="searchbox">${icon("search")}<input id="q" type="search" name="q" placeholder="For example: dryer caught fire" required><button class="btn">Search</button></div></form>
-${laneCards()}
+${findBox("q", "Search all topics", "For example: dryer caught fire")}
+${laneTiles()}
 <a class="lcard newtopic" href="/report?new=1" style="--bg:#FEF3C7;--fg:#92400E;text-decoration:none;color:inherit;margin-top:14px"><span class="lhead"><span class="lic">${icon("plus", "ic ic-lg")}</span><span><span class="ltitle">Don't see yours? Start a new topic</span><span class="lcount">Tell us what happened and we'll add it</span></span>${icon("chevron-right", "ic chev")}</span></a>`);
 }
 
@@ -535,6 +580,21 @@ ${list || `<div class="card"><p>We don't have a topic for that yet.</p></div>`}
 <div class="card"><p><strong>Not what happened to you?</strong> Start a new topic. We ask the basics, then anything you think matters. It gets reviewed, and your experience helps the next person.</p>
 <a class="btn" href="/report?new=1&q=${encodeURIComponent(qq)}">Start a new topic</a></div>`);
 }
+
+// Shared topic ranking (Ed, the find-as-you-type box): topics with more of the typed words rank first.
+async function rankTopics(env: Env, q: string, limit: number): Promise<{ topic: string; title: string }[]> {
+    const terms = q.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 1).slice(0, 8);
+    if (!terms.length) return [];
+    // Score every topic that has any of the words by how many it has (title, question and id), so
+    // "dog swallowed a tube sock this morning" ranks the dog sock topic above "anesthesia tube".
+    const rows = (await env.CORE.prepare("SELECT topic,title FROM topics_fts WHERE topics_fts MATCH ? LIMIT 200").bind(terms.map((t) => `"${t}"*`).join(" OR ")).all<{ topic: string; title: string }>()).results ?? [];
+    const scored = rows.map((x) => { const hay = `${x.topic.replace(/[/-]/g, " ")} ${x.title} ${TOPIC_MAP.get(x.topic)?.q ?? ""}`.toLowerCase(); return { x, n: terms.filter((t) => hay.includes(t.replace(/s$/, ""))).length }; }).sort((p, q) => q.n - p.n);
+    const top = scored[0]?.n ?? 0;
+    const r = { results: scored.filter((s) => s.n >= Math.max(1, top >= 3 ? top - 1 : top)).map((s) => s.x) };
+    const seen = new Set<string>(), out: { topic: string; title: string }[] = [];
+    for (const x of r.results ?? []) { const id = REDIRECTS[x.topic] ?? x.topic; if (DROPPED[id] || seen.has(id)) continue; seen.add(id); out.push({ topic: id, title: TOPIC_MAP.get(id)?.ti ?? x.title }); if (out.length >= limit) break; }
+    return out;
+  }
 
 // ---------------- topic page: answer about your own case, then see the result for cases like yours ----------------
 // Decided by Jordan 19 Dec: people trade their answers for the result; one question at a time; anonymous allowed;
@@ -1535,6 +1595,14 @@ async function route(req: Request, env: Env): Promise<Response> {
     if (origin && origin !== url.origin) return new Response("Bad origin", { status: 403 });
     if (p !== "/api/ed") { const rl = await overLimit(env.RL_WRITE, req, "write"); if (rl) return rl; }
   } else if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
+  if (p === "/api/topics") { // find-as-you-type box
+    const rl = await overLimit(env.RL_READ, req, "find"); if (rl) return rl;
+    await ensure(env);
+    const q = (url.searchParams.get("q") ?? "").slice(0, 80);
+    const words = q.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !["my", "the", "a", "an", "ate", "and", "or", "of", "to", "in", "on", "after", "with"].includes(w)).join(" ");
+    const hits = words ? await rankTopics(env, words, 8) : [];
+    return new Response(JSON.stringify(hits.map((h) => ({ id: h.topic, title: h.title, lane: LANES[h.topic.split("/")[0]] ?? "" }))), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300" } });
+  }
   if (p === "/api/ed/questions") { // the same questions the topic page asks, so Ed can walk someone through them
     const id = REDIRECTS[url.searchParams.get("topic") ?? ""] ?? url.searchParams.get("topic") ?? "";
     const topic = TOPIC_MAP.get(id);
@@ -1554,19 +1622,7 @@ async function route(req: Request, env: Env): Promise<Response> {
     const rl = await overLimit(env.RL_ED, req, "ed"); if (rl) return rl;
     await ensure(env);
     return edChat(req, env, {
-      searchTopics: async (q, limit) => {
-        const terms = q.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 1).slice(0, 8);
-        if (!terms.length) return [];
-        // Score every topic that has any of the words by how many it has (title, question and id), so
-        // "dog swallowed a tube sock this morning" ranks the dog sock topic above "anesthesia tube".
-        const rows = (await env.CORE.prepare("SELECT topic,title FROM topics_fts WHERE topics_fts MATCH ? LIMIT 200").bind(terms.map((t) => `"${t}"*`).join(" OR ")).all<{ topic: string; title: string }>()).results ?? [];
-        const scored = rows.map((x) => { const hay = `${x.topic.replace(/[/-]/g, " ")} ${x.title} ${TOPIC_MAP.get(x.topic)?.q ?? ""}`.toLowerCase(); return { x, n: terms.filter((t) => hay.includes(t.replace(/s$/, ""))).length }; }).sort((p, q) => q.n - p.n);
-        const top = scored[0]?.n ?? 0;
-        const r = { results: scored.filter((s) => s.n >= Math.max(1, top >= 3 ? top - 1 : top)).map((s) => s.x) };
-        const seen = new Set<string>(), out: { topic: string; title: string }[] = [];
-        for (const x of r.results ?? []) { const id = REDIRECTS[x.topic] ?? x.topic; if (DROPPED[id] || seen.has(id)) continue; seen.add(id); out.push({ topic: id, title: TOPIC_MAP.get(id)?.ti ?? x.title }); if (out.length >= limit) break; }
-        return out;
-      },
+      searchTopics: (q, limit) => rankTopics(env, q, limit),
       topicInfo: (id) => TOPIC_MAP.get(REDIRECTS[id] ?? id),
       lanes: LANES, scrub,
     });
