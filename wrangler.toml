@@ -33,6 +33,11 @@ namespace_id = "7103"
   limit = 60
   period = 60
 
+# Private Worker (fraud checks, Willing Witness, restricted topics). Deploy eds-private FIRST, then uncomment:
+# [[services]]
+# binding = "PRIVATE"
+# service = "eds-private"
+
 [assets]
 directory = "./public"
 

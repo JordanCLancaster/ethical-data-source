@@ -34,7 +34,14 @@ export interface Env {
   STRIPE_SECRET_KEY?: string;
   AI?: Ai; // Workers AI, for Ed
   RL_WRITE?: RateLimit; RL_ED?: RateLimit; RL_READ?: RateLimit; // rate limits (wrangler.toml [[ratelimits]])
+  PRIVATE?: PrivateRpc; // Service Binding to the private Worker (repo ethical-data-source-private), once deployed
 }
+// RPC surface of the private Worker (fraud checks, Willing Witness, restricted topics). Optional: until the binding
+// exists the site runs on its own built-in checks.
+type PrivateRpc = {
+  checkSubmissionIntegrity(i: { topic: string; lane: string; nq: number; clientMs?: number; serverSec: number; mismatch?: string | null; story?: string; ip: string }): Promise<{ weight: number; flags: string[]; hold: boolean }>;
+  evaluateRestrictedTopic(i: { topic: string; lane: string; title?: string; text?: string }): Promise<{ restricted: boolean; categories: string[]; route: string; publicSummary: boolean; autoApprove: boolean; notice: string }>;
+};
 type RateLimit = { limit(o: { key: string }): Promise<{ success: boolean }> };
 // Returns a 429 page when this visitor is over the limit; null otherwise (or when the binding isn't set up).
 async function overLimit(rl: RateLimit | undefined, req: Request, what: string): Promise<Response | null> {
@@ -650,14 +657,24 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
 <ul class="list">${set.qs.map((q) => `<li><strong>${esc(q.q)}</strong> ${esc(label(q.id))}</li>`).join("")}</ul>
 <form method="post" action="/t/${topic.t}">${keep}<input type="hidden" name="checked" value="1"><div class="btns"><button class="btn">These are right. Show my result</button><a class="btn out" href="/t/${topic.t}#survey">Fix my answers</a></div></form></div>`);
   }
-  const weight = fast || mismatch ? 0.5 : 1;
+  let weight = fast || mismatch ? 0.5 : 1;
   const id = rand(26), m = month(), now = Date.now();
   const story = mode === "done" ? lim(f.get("story"), 4000) : "";
+  // Private Worker checks (when bound): repeat reports, topic bursts, spam text, restricted subjects.
+  let held = false;
+  if (env.PRIVATE) {
+    try {
+      const ig = await env.PRIVATE.checkSubmissionIntegrity({ topic: topic.t, lane: topic.l, nq, clientMs: Number(f.get("ms") ?? 0) || undefined, serverSec, mismatch, story, ip: req.headers.get("cf-connecting-ip") ?? "" });
+      weight = Math.min(weight, ig.weight); held = ig.hold;
+      const rs = await env.PRIVATE.evaluateRestrictedTopic({ topic: topic.t, lane: topic.l, title: topic.ti, text: story });
+      if (!rs.publicSummary) held = true;
+    } catch (e) { console.error("private checks unavailable"); }
+  }
   const rawKey = `reports/${m}/${id}.json`;
   const quality = { sec: Math.round(sec), fast, mismatch: !!mismatch, confirmed: f.get("checked") === "1" };
   await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: topic.t, lane: topic.l, mode, answers: a, outcome, care, lasting, story: story ? scrub(story) : "", month: m, template: set.id, quality }));
   await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,subject_json,outcome,extra_json,free_text_scrub,trust_weight,status,created_at) VALUES (?,?,?,?,?,1,'survey',1,1,?,?,?,?,?,?,?,?)`)
-    .bind(id, rawKey, topic.l, topic.t, set.id, m, JSON.stringify(a), outcome, mode === "done" ? JSON.stringify({ care, lasting }) : null, story ? scrub(story) : null, weight, mode === "done" ? "live" : "pending", now).run();
+    .bind(id, rawKey, topic.l, topic.t, set.id, m, JSON.stringify(a), outcome, mode === "done" ? JSON.stringify({ care, lasting }) : null, story ? scrub(story) : null, weight, held ? "held" : mode === "done" ? "live" : "pending", now).run();
   await env.AUDIT.put(`consents/${m}/${id}.json`, JSON.stringify({ report_id: id, month: m, consent_text_version: CONSENT_VERSION, age_ok: true, consent_ok: true, release_ok: true, release_text: RELEASE }));
   const code = rand(20);
   await tokPut(env, `code:${await sha(code)}`, id);
@@ -866,6 +883,10 @@ ${t ? `<input type="hidden" name="topic" value="${esc(t.t)}">` : `<div class="ca
 <button class="btn" style="width:100%">Send my report</button></div></aside></form>`);
 }
 
+async function restrictedHold(env: Env, topic: string, lane: string, text: string): Promise<boolean> {
+  if (!env.PRIVATE) return false;
+  try { return !(await env.PRIVATE.evaluateRestrictedTopic({ topic, lane, text })).publicSummary; } catch { return false; }
+}
 async function submitReport(req: Request, env: Env) {
   const f = await req.formData();
   // Server re-checks both required consents; nothing is stored without them.
@@ -912,7 +933,7 @@ async function submitReport(req: Request, env: Env) {
   const rawKey = `reports/${m}/${id}.json`;
   await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: slug, lane, outcome, story: scrub(story), difference: scrub(diff), found, month: m, research_ok: research, candidate }));
   await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,outcome,extra_json,free_text_scrub,status) VALUES (?,?,?,?,'generic.v1',1,'web',1,1,?,?,?,?,?)`)
-    .bind(id, rawKey, lane, slug, m, outcome, JSON.stringify({ difference: scrub(diff), found, research_ok: research }), scrub(story), t ? "live" : "held").run();
+    .bind(id, rawKey, lane, slug, m, outcome, JSON.stringify({ difference: scrub(diff), found, research_ok: research }), scrub(story), t && !(await restrictedHold(env, slug, lane, story)) ? "live" : "held").run();
   await env.AUDIT.put(`consents/${m}/${id}.json`, JSON.stringify({ report_id: id, month: m, consent_text_version: CONSENT_VERSION, age_ok: true, consent_ok: true, research_ok: research }));
   const code = rand(20);
   await tokPut(env, `code:${await sha(code)}`, id);
