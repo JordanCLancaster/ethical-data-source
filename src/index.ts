@@ -131,23 +131,26 @@ async function ensure(env: Env) {
 }
 
 // ---------------- layout ----------------
-// Dyslexia-friendly by default: Atkinson Hyperlegible (OFL), OpenDyslexic (OFL) as a toggle,
+// Dyslexia-friendly by default: Atkinson Hyperlegible (OFL), Lexend (OFL) as the "Easier reading" option,
 // line-height 1.6, left-aligned, never justified, ~70ch lines, no italics for emphasis,
 // dark slate on warm off-white (no pure black on pure white).
 const CSS = `
 @font-face{font-family:Atkinson;src:url(/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Atkinson;src:url(/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:OpenDyslexic;src:url(/fonts/opendyslexic-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:OpenDyslexic;src:url(/fonts/opendyslexic-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Lexend;src:url(/fonts/lexend-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lexend;src:url(/fonts/lexend-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 *{box-sizing:border-box}
-html{font-family:Atkinson,Verdana,Arial,sans-serif;font-size:18px}html.od{font-family:OpenDyslexic,Verdana,Arial,sans-serif;font-size:17px}
+html{font-family:Atkinson,Verdana,Arial,sans-serif;font-size:18px}html.lx{font-family:Lexend,Verdana,Arial,sans-serif;font-size:18px}
 body{margin:0;color:#1E293B;background:#FAF8F3;line-height:1.6;text-align:left;letter-spacing:.01em;word-spacing:.08em}
 p,li,label,dd{max-width:70ch;text-align:left}em,i{font-style:normal;font-weight:700}
 h1,h2,h3{line-height:1.3;color:#0F2A3D}a{color:#0C4A6E;text-underline-offset:3px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 header{background:#0C4A6E;color:#FFFEFA}header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px}
-header a{color:#FFFEFA;text-decoration:none}.logo{font-weight:700;font-size:20px}.nav a{margin-left:14px}
-#fonttoggle{background:transparent;color:#FFFEFA;border:1px solid #BAE6FD;border-radius:8px;padding:6px 10px;font:inherit;font-size:15px;cursor:pointer;margin-left:14px}
+header a{color:#FFFEFA;text-decoration:none}.logo{font-weight:700;font-size:20px;display:inline-flex;align-items:center;gap:10px}.logo img{border-radius:50%;background:#FAF8F3;border:2px solid #F59E0B}.nav a{margin-left:14px}
+.textset{position:relative}.textset summary{list-style:none;display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid #BAE6FD;border-radius:8px;cursor:pointer;min-height:44px;font-weight:700}.textset summary::-webkit-details-marker{display:none}
+.textmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:#FFFEFA;color:#1E293B;border:1px solid #CBD5E1;border-radius:12px;padding:12px;min-width:190px;box-shadow:0 8px 24px rgba(15,42,61,.15)}
+.textmenu button{display:block;width:100%;text-align:left;font:inherit;padding:10px;margin:4px 0;border:1px solid #CBD5E1;border-radius:8px;background:#fff;color:#0C4A6E;cursor:pointer}.textmenu button[aria-pressed=true]{border:2px solid #0C4A6E;font-weight:700}
+.textmenu button[data-font=lx]{font-family:Lexend,Verdana,sans-serif}
 .newbar{background:#E0F2FE;color:#0C4A6E;font-size:16px;padding:8px 0}
 .banner{background:#FEF2F2;border-left:6px solid #DC2626;border-radius:10px;padding:14px;margin:16px 0}
 .banner h2{margin:0 0 8px;font-size:19px;color:#991B1B}.btns{display:flex;flex-wrap:wrap;gap:8px}
@@ -170,8 +173,8 @@ textarea{field-sizing:content;min-height:110px;max-height:60vh;line-height:1.6}
 .count{background:#EEF2F6;border-radius:12px;padding:14px}
 ul.list{padding-left:20px}ul.list li{margin:8px 0}
 .ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}.ic-sm{width:1em;height:1em}.ic-lg{width:28px;height:28px}
-.nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px}.nav a,#fonttoggle{display:inline-flex;align-items:center;gap:6px;margin-left:0;padding:8px 10px;border-radius:8px;min-height:44px}
-.nav a:hover{background:rgba(255,255,255,.12)}#fonttoggle{margin-left:4px}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px}.nav a{display:inline-flex;align-items:center;gap:6px;margin-left:0;padding:8px 10px;border-radius:8px;min-height:44px}
+.nav a:hover,.textset summary:hover{background:rgba(255,255,255,.12)}
 .hero{padding:28px 0 8px}.hero h1{font-size:clamp(26px,5vw,40px);margin:0 0 8px;max-width:22ch}.hero .lede{font-size:clamp(18px,2.2vw,21px);color:#334155;margin:0 0 18px}
 .searchbox{display:flex;gap:8px;align-items:stretch;background:#FFFEFA;border:2px solid #0C4A6E;border-radius:14px;padding:6px;max-width:720px}
 .searchbox .ic{align-self:center;margin-left:8px;color:#0C4A6E;width:24px;height:24px}
@@ -206,11 +209,11 @@ footer{background:#13202E;color:#D7DEE6;margin-top:48px;padding:32px 0 64px}foot
 const ORIGIN = "https://ethicaldatasource.com";
 function page(title: string, body: string, desc = "Real outcomes from people it already happened to.", head = ""): Response {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} | Ethical Data Source</title><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ethical Data Source"><meta property="og:type" content="website">${head}<style>${CSS}</style><script src="/app.js" defer></script></head><body>
-<header><div class="wrap"><a class="logo" href="/">Ethical Data Source</a><nav class="nav" aria-label="Main"><a href="/explore">${icon("compass")}Explore</a><a href="/report">${icon("plus-circle")}Add a report</a><a href="/my">${icon("file-text")}My report</a><button id="fonttoggle" type="button" aria-pressed="false">${icon("type")}Dyslexia font</button></nav></div></header>
+<title>${esc(title)} | Ed's Ethical Data Source</title><meta name="theme-color" content="#0C4A6E"><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ed's Ethical Data Source"><meta property="og:type" content="website">${head}<style>${CSS}</style><script src="/app.js" defer></script></head><body>
+<header><div class="wrap"><a class="logo" href="/">Ed's Ethical Data Source</a><nav class="nav" aria-label="Main"><a href="/explore">${icon("compass")}Explore</a><a href="/report">${icon("plus-circle")}Add a report</a><a href="/my">${icon("file-text")}My report</a><details class="textset"><summary aria-label="Text settings">${icon("type")}<span aria-hidden="true">Aa</span></summary><div class="textmenu" role="group" aria-label="Reading font"><p class="small" style="margin:0 0 6px">Reading font</p><button type="button" data-font="std" aria-pressed="true">Standard</button><button type="button" data-font="lx" aria-pressed="false">Easier reading</button></div></details></nav></div></header>
 <div class="newbar"><div class="wrap">We're new and growing fast, so we may get things wrong. Spot a problem or have an idea? <a href="/feedback">Tell us</a>.</div></div>
 <main class="wrap">${body}</main>
-<footer><div class="wrap"><div style="font-weight:700;color:#FFFEFA;margin-bottom:8px;font-size:20px">Ethical Data Source</div>
+<footer><div class="wrap"><div style="display:flex;align-items:center;gap:14px;margin-bottom:10px"><span style="font-weight:700;color:#FFFEFA;font-size:20px">Ed's Ethical Data Source</span></div>
 <p class="small" style="color:#B6C2CF">Reports from people it already happened to. We never ask anyone to test anything. This is not medical, veterinary or legal advice. In an emergency, call 911.</p>
 <p><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/my">Update or delete a report</a></p>
 <p class="small" style="color:#B6C2CF">Run by Global Panopticon LLC. Contact: <a href="mailto:hello@ethicaldatasource.com">hello@ethicaldatasource.com</a>.</p></div></footer></body></html>`;

@@ -1,18 +1,20 @@
-// Ethical Data Source - small client script: reading-font toggle and consent gating.
+// Ethical Data Source - small client script: reading-font menu and consent gating.
 (function () {
   var root = document.documentElement;
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  if (get("eds-font") === "od") root.classList.add("od");
-  var t = document.getElementById("fonttoggle");
-  if (t) {
-    t.setAttribute("aria-pressed", root.classList.contains("od") ? "true" : "false");
-    t.addEventListener("click", function () {
-      var on = root.classList.toggle("od");
-      set("eds-font", on ? "od" : "std");
-      t.setAttribute("aria-pressed", on ? "true" : "false");
+  var f = get("eds-font");
+  if (f === "lx" || f === "od") root.classList.add("lx");
+  var btns = document.querySelectorAll(".textmenu button[data-font]");
+  function mark() { var on = root.classList.contains("lx"); btns.forEach(function (b) { b.setAttribute("aria-pressed", (b.getAttribute("data-font") === "lx") === on ? "true" : "false"); }); }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var lx = b.getAttribute("data-font") === "lx";
+      root.classList.toggle("lx", lx); set("eds-font", lx ? "lx" : "std"); mark();
+      var d = b.closest("details"); if (d) d.open = false;
     });
-  }
+  });
+  mark();
   // Consent: box 2 stays disabled until the end of the statement has been reached
   // (by scrolling, or by keyboard focus on the end marker).
   var box = document.getElementById("consent_ok");
