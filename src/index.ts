@@ -12,7 +12,8 @@ const DROPPED = (MOVES as any).dropped as Record<string, string>;
 import LEGAL from "./legal.md";
 import CONSENT_DOC from "./consent.md";
 import { mcpEndpoint } from "./mcp";
-import { edChat, ED_MODELS } from "./edchat";
+import { edChat } from "./edchat";
+import { adminIdentity } from "./admin";
 import { ARTICLES } from "./articles";
 import { SUPPORT_OPTIONS, isSupportOption, createSupportCheckout } from "./support";
 import { questionsFor, labelOf, CARE, LASTING, type QSet } from "./survey";
@@ -34,6 +35,7 @@ export interface Env {
   STRIPE_SECRET_KEY?: string;
   AI?: Ai; // Workers AI, for Ed
   RL_WRITE?: RateLimit; RL_ED?: RateLimit; RL_READ?: RateLimit; // rate limits (wrangler.toml [[ratelimits]])
+  ACCESS_TEAM_DOMAIN?: string; ACCESS_AUD?: string; ADMIN_EMAILS?: string; // admin dashboard (Cloudflare Access)
   TURNSTILE_SITE_KEY?: string; TURNSTILE_SECRET_KEY?: string; // human check (Jordan said yes 19 Dec)
   PRIVATE?: PrivateRpc; // Service Binding to the private Worker (repo ethical-data-source-private), once deployed
 }
@@ -164,6 +166,8 @@ const DDL = [
   `CREATE TABLE IF NOT EXISTS followup_stats (variant TEXT NOT NULL, step INTEGER NOT NULL, month TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (variant, step, month))`,
   `CREATE TABLE IF NOT EXISTS tokens (h TEXT PRIMARY KEY, val TEXT NOT NULL)`, // hashed report codes + follow-up tokens (moved off KV 19 Dec: KV free = 1,000 writes/day)
   `CREATE TABLE IF NOT EXISTS verifications (k TEXT PRIMARY KEY, url TEXT NOT NULL, claim TEXT NOT NULL, verdict TEXT NOT NULL, model TEXT, note TEXT, checked_at INTEGER NOT NULL)`, // AI source checks (Jordan, 19 Dec)
+  `CREATE TABLE IF NOT EXISTS ref_records (id TEXT PRIMARY KEY, topic TEXT NOT NULL, source TEXT NOT NULL, source_url TEXT NOT NULL, title TEXT NOT NULL, summary_json TEXT NOT NULL, period TEXT, verdict TEXT NOT NULL DEFAULT 'unchecked', model TEXT, note TEXT, checked_at INTEGER, imported_at INTEGER NOT NULL)`, // public-record reference data, kept apart from reports
+  `CREATE INDEX IF NOT EXISTS idx_ref_topic ON ref_records(topic)`,
   `CREATE TABLE IF NOT EXISTS moderation_queue (flag_id TEXT PRIMARY KEY, report_id TEXT NOT NULL, reason TEXT NOT NULL, ai_verdict TEXT, human_decision TEXT, decided_by TEXT)`,
 ];
 // Hashed report codes ("code:") and follow-up tokens ("fu:") live in D1 (100k writes/day free) instead of KV
@@ -609,7 +613,7 @@ ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`,
 <input type="hidden" name="t0" value="${Date.now()}"><input type="hidden" name="ms" value="">
 <p class="qprog small" aria-live="polite" hidden></p>${steps.join("")}
 <div class="qnav" hidden><button type="button" class="btn out qback">Back</button></div></form>`;
-  return page(topic.ti, `${topicHead(topic)}<div class="grid2"><div>${answer}${CAVEAT}</div>${topicAside(topic)}</div>`, topic.q, topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
+  return page(topic.ti, `${topicHead(topic)}<div class="grid2"><div>${answer}${await refRecordsBox(env, topic.t)}${CAVEAT}</div>${topicAside(topic)}</div>`, topic.q, topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
 }
 
 async function matchedResult(env: Env, slug: string, set: QSet, a: Record<string, string>, min: number) {
@@ -733,56 +737,127 @@ function guidesIndex() {
 <p class="small">${esc(PUBLISHER_LINE)}</p>`, "Plain-language guides, checked against vet and medical sources, linked to real reported outcomes.", `<link rel="canonical" href="${ORIGIN}/guides">`);
 }
 // ---------------- AI source verification (Jordan, 19 Dec) ----------------
-// Anything we take from existing studies or public records is checked by our own AI (Workers AI, in this account):
-// it reads the source page and says whether the page supports the line we cite it for. The result shows as a
-// clickable check mark naming the model and the date. A few per cron run, to stay inside the free AI allowance.
-const MODEL_NAMES: Record<string, string> = { "@cf/google/gemma-4-26b-a4b-it": "Gemma 4 26B", "@cf/zai-org/glm-4.7-flash": "GLM 4.7 Flash", "@cf/meta/llama-3.3-70b-instruct-fp8-fast": "Llama 3.3 70B" };
+// Anything we take from existing studies or public records is checked on the back end (an AI on our own computer,
+// then confirmed by a person), and the result is loaded here through the admin dashboard or its import API.
+// It shows as a clickable check mark naming the AI model that checked it and the date. (Jordan, 19 Dec: not Workers AI.)
 type Verif = { k: string; url: string; claim: string; verdict: string; model: string | null; note: string | null; checked_at: number };
 const verifKey = (url: string, claim: string) => sha(`v1|${url}|${claim}`);
 function allSourceClaims(): { url: string; claim: string }[] {
   return ARTICLES.flatMap((a) => a.sources.map((s) => ({ url: s.url, claim: s.note })));
 }
-async function verifyOne(env: Env, url: string, claim: string): Promise<{ verdict: string; model: string | null; note: string }> {
-  let text = "";
-  try {
-    const r = await fetch(url, { headers: { "user-agent": "EthicalDataSource-SourceCheck/1.0 (+https://ethicaldatasource.com/how-we-count)", accept: "text/html,application/xhtml+xml" }, redirect: "follow" });
-    if (!r.ok) return { verdict: "unreachable", model: null, note: `The page answered ${r.status}, so it couldn't be read automatically.` };
-    text = (await r.text()).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/g, " ").replace(/\s+/g, " ").slice(0, 12000);
-  } catch { return { verdict: "unreachable", model: null, note: "The page couldn't be reached." }; }
-  if (!env.AI || text.length < 200) return { verdict: "unreachable", model: null, note: "Not enough page text to check." };
-  const prompt = `Page text (from ${url}):\n"""${text}"""\n\nClaim we cite this page for: "${claim}"\n\nDoes the page text support every part of the claim? Reply with JSON only: {"verdict":"supported"|"partly"|"not_supported","reason":"one short sentence"}`;
-  for (const model of ED_MODELS) {
-    try {
-      const out: any = await env.AI.run(model as any, { messages: [{ role: "system", content: "You check citations. Judge only from the page text given. Be strict: if part of the claim isn't in the text, say partly." }, { role: "user", content: prompt }], max_tokens: 120, temperature: 0 } as any);
-      const raw = String(typeof out?.response === "string" ? out.response : out?.choices?.[0]?.message?.content ?? "").replace(/<think>[\s\S]*?<\/think>/g, "");
-      const j = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
-      if (["supported", "partly", "not_supported"].includes(j.verdict)) return { verdict: j.verdict, model, note: String(j.reason ?? "").slice(0, 300) };
-    } catch { /* try the next model */ }
-  }
-  return { verdict: "unreachable", model: null, note: "The AI check didn't finish; it will run again." };
-}
-async function runVerifications(env: Env, max = 3) {
-  const due = Date.now() - 30 * 86400000; let done = 0;
-  for (const { url, claim } of allSourceClaims()) {
-    if (done >= max) break;
-    const k = await verifKey(url, claim);
-    const row = await env.CORE.prepare("SELECT verdict,checked_at FROM verifications WHERE k=?").bind(k).first<{ verdict: string; checked_at: number }>();
-    if (row && row.checked_at > due && row.verdict !== "unreachable") continue;
-    if (row && row.verdict === "unreachable" && row.checked_at > Date.now() - 86400000) continue; // retry blocked pages once a day
-    const v = await verifyOne(env, url, claim); done++;
-    await env.CORE.prepare("INSERT OR REPLACE INTO verifications (k,url,claim,verdict,model,note,checked_at) VALUES (?,?,?,?,?,?,?)").bind(k, url, claim, v.verdict, v.model, v.note, Date.now()).run();
-  }
-}
 async function verifBadge(env: Env, url: string, claim: string): Promise<string> {
   const v = await env.CORE.prepare("SELECT * FROM verifications WHERE k=?").bind(await verifKey(url, claim)).first<Verif>();
   const when = v ? new Date(v.checked_at).toISOString().slice(0, 10) : "";
-  const model = v?.model ? `${MODEL_NAMES[v.model] ?? v.model} on Cloudflare Workers AI` : "";
+  const model = v?.model ? `${v.model}${v.verdict !== "unreachable" ? ", confirmed by our team" : ""}` : "";
   const [mark, cls, label] = !v ? ["○", "vpend", "Not checked yet"]
     : v.verdict === "supported" ? ["✓", "vok", "AI-checked: the source supports this"]
     : v.verdict === "partly" ? ["◐", "vpart", "AI-checked: the source supports part of this"]
     : v.verdict === "not_supported" ? ["!", "vbad", "AI-checked: the source didn't support this; under review"]
     : ["○", "vpend", "Couldn't be checked automatically"];
   return `<details class="verif ${cls}"><summary aria-label="${esc(label)}">${mark}</summary><span class="small">${esc(label)}.${model ? ` Checked by ${esc(model)}, ${esc(when)}.` : when ? ` Last tried ${esc(when)}.` : ""}${v?.note ? ` ${esc(v.note)}` : ""} AI checks can be wrong; open the source to read it yourself.</span></details>`;
+}
+
+// ---------------- admin dashboard (/admin) ----------------
+// Behind Cloudflare Access (see admin.ts). Shows what needs a decision and lets an admin make it.
+// The import APIs take JSON from the back-end pipeline (an AI on our own computer checks sources, a person confirms).
+const VERDICTS = ["supported", "partly", "not_supported", "unreachable"];
+async function adminAudit(env: Env, who: string, action: string, detail: Record<string, unknown>) {
+  await env.AUDIT.put(`admin/${month()}/${Date.now()}-${rand(6)}.json`, JSON.stringify({ who: await sha(who), action, ...detail, at: Date.now() }));
+}
+async function adminPage(env: Env, who: string, msg = "") {
+  const n = async (q: string, ...b: unknown[]) => ((await env.CORE.prepare(q).bind(...b).first<{ n: number }>())?.n ?? 0);
+  const weekAgo = Date.now() - 7 * 86400000;
+  const [live, held, pending, week, cands, refs] = await Promise.all([
+    n("SELECT COUNT(*) AS n FROM reports WHERE status='live'"), n("SELECT COUNT(*) AS n FROM reports WHERE status='held'"),
+    n("SELECT COUNT(*) AS n FROM reports WHERE status='pending'"), n("SELECT COUNT(*) AS n FROM reports WHERE created_at > ?", weekAgo),
+    n("SELECT COUNT(*) AS n FROM topic_candidates WHERE status='queued'"), n("SELECT COUNT(*) AS n FROM ref_records"),
+  ]);
+  const heldRows = (await env.CORE.prepare("SELECT report_id,topic,period_month,trust_weight,free_text_scrub FROM reports WHERE status='held' ORDER BY rowid DESC LIMIT 25").all<any>()).results ?? [];
+  const candRows = (await env.CORE.prepare("SELECT candidate_id,proposed_topic,lane,draft_json,demand FROM topic_candidates WHERE status='queued' ORDER BY created_at DESC LIMIT 25").all<any>()).results ?? [];
+  const misses = (await env.CORE.prepare("SELECT phrase_norm,hits FROM search_misses ORDER BY hits DESC, last_seen DESC LIMIT 20").all<any>()).results ?? [];
+  const claims = ARTICLES.flatMap((a) => a.sources.map((s) => ({ guide: a.slug, name: s.name, url: s.url, claim: s.note })));
+  const vrows = new Map(((await env.CORE.prepare("SELECT k,verdict,model,checked_at FROM verifications").all<any>()).results ?? []).map((r: any) => [r.k, r]));
+  const claimRows = await Promise.all(claims.map(async (c) => ({ ...c, v: vrows.get(await verifKey(c.url, c.claim)) as any })));
+  const btn = (action: string, id: string, label: string, cls = "out") => `<form method="post" action="/admin" style="display:inline"><input type="hidden" name="action" value="${action}"><input type="hidden" name="id" value="${esc(id)}"><button class="btn ${cls}" style="padding:6px 12px;font-size:15px">${label}</button></form>`;
+  const stat = (label: string, v: number) => `<div class="card" style="margin:0"><div class="small">${esc(label)}</div><div style="font-size:28px;font-weight:700">${v}</div></div>`;
+  return withNoindex(page("Admin", `<h1>Admin</h1><p class="small">Signed in as ${esc(who)} through Cloudflare Access.</p>${msg ? `<p class="warn">${esc(msg)}</p>` : ""}
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${stat("Reports counted", live)}${stat("Held for review", held)}${stat("Waiting for outcome", pending)}${stat("New this week", week)}${stat("New topic requests", cands)}${stat("Public records", refs)}</div>
+<h2>Held reports</h2><p class="small">Held by the automatic checks (repeats, bursts, spam, restricted subjects) or because they're on a new topic. Restricted subjects (kids, self-harm, overdose) stay out of public numbers even if kept.</p>
+${heldRows.length ? `<ul class="trows">${heldRows.map((r: any) => `<li><div class="trow" style="display:block"><strong>${esc(r.topic)}</strong> <span class="small">${esc(r.period_month)} · weight ${esc(r.trust_weight)}</span><p class="small" style="margin:6px 0">${esc(String(r.free_text_scrub ?? "").slice(0, 300)) || "<em>No written story.</em>"}</p>${btn("report_live", r.report_id, "Count it", "")} ${btn("report_remove", r.report_id, "Remove")}</div></li>`).join("")}</ul>` : `<p>Nothing held.</p>`}
+<h2>New topic requests</h2>${candRows.length ? `<ul class="trows">${candRows.map((c: any) => { let t = ""; try { t = JSON.parse(c.draft_json ?? "{}").title ?? ""; } catch {} return `<li><div class="trow" style="display:block"><strong>${esc(t || c.proposed_topic)}</strong> <span class="small">${esc(LANES[c.lane] ?? c.lane)} · asked ${esc(c.demand)}×</span><p class="small" style="margin:6px 0">${esc(c.proposed_topic)}</p>${btn("cand_approve", c.candidate_id, "Approve topic", "")} ${btn("cand_reject", c.candidate_id, "Reject")}</div></li>`; }).join("")}</ul>` : `<p>No requests waiting.</p>`}
+<h2>Searches with no topic</h2>${misses.length ? `<ul class="list">${misses.map((m: any) => `<li>${esc(m.phrase_norm)} <span class="small">(${esc(m.hits)})</span></li>`).join("")}</ul>` : `<p>None yet.</p>`}
+<h2>Source checks</h2><p class="small">Set here, or load in bulk from the back-end checker through <code>POST /admin/api/verifications</code>.</p>
+<div style="overflow-x:auto"><table class="list" style="width:100%;border-collapse:collapse;font-size:15px"><tr><th align="left">Guide</th><th align="left">Source</th><th align="left">Result</th><th align="left">Set</th></tr>${claimRows.map((c) => `<tr style="border-top:1px solid #E2E8F0"><td>${esc(c.guide)}</td><td><a href="${esc(c.url)}" rel="noopener">${esc(c.name)}</a></td><td>${c.v ? `${esc(c.v.verdict)}${c.v.model ? ` · ${esc(c.v.model)}` : ""}` : "not checked"}</td><td><form method="post" action="/admin" style="display:flex;gap:4px;flex-wrap:wrap"><input type="hidden" name="action" value="verify"><input type="hidden" name="url" value="${esc(c.url)}"><input type="hidden" name="claim" value="${esc(c.claim)}"><select name="verdict">${VERDICTS.map((v) => `<option${c.v?.verdict === v ? " selected" : ""}>${v}</option>`).join("")}</select><input name="model" placeholder="AI model used" value="${esc(c.v?.model ?? "")}" style="width:140px"><button class="btn out" style="padding:4px 10px;font-size:14px">Save</button></form></td></tr>`).join("")}</table></div>
+<h2>Public records</h2><p class="small">${refs} records loaded. Load through <code>POST /admin/api/records</code>; only records marked supported or partly show on topic pages.</p>`));
+}
+async function adminAction(req: Request, env: Env, who: string): Promise<Response> {
+  const f = await req.formData();
+  const action = String(f.get("action") ?? ""), id = String(f.get("id") ?? "");
+  let msg = "Done.";
+  if (action === "report_live" || action === "report_remove") {
+    await env.CORE.prepare("UPDATE reports SET status=? WHERE report_id=? AND status='held'").bind(action === "report_live" ? "live" : "removed", id).run();
+    msg = action === "report_live" ? "Report counted." : "Report removed.";
+  } else if (action === "cand_approve" || action === "cand_reject") {
+    const c = await env.CORE.prepare("SELECT * FROM topic_candidates WHERE candidate_id=? AND status='queued'").bind(id).first<any>();
+    if (c && action === "cand_approve") {
+      let title = c.proposed_topic; try { title = JSON.parse(c.draft_json ?? "{}").title || title; } catch {}
+      if (c.lane && (await restrictedHold(env, c.proposed_topic, c.lane, title))) msg = "Restricted subject: it stays out of public topics. Reports stay kept.";
+      else {
+        await env.CORE.batch([
+          env.CORE.prepare("INSERT OR IGNORE INTO topics (topic,lane,title,question,status,approved_by,approved_at) VALUES (?,?,?,?,'live',?,?)").bind(c.proposed_topic, c.lane ?? "other", title, title, `admin:${await sha(who)}`, Date.now()),
+          env.CORE.prepare("INSERT INTO topics_fts (topic,title,question,synonyms) VALUES (?,?,?,?)").bind(c.proposed_topic, title, title, c.proposed_topic.replace(/[\/-]/g, " ")),
+          env.CORE.prepare("UPDATE topic_candidates SET status='approved', decided_by=?, decided_at=? WHERE candidate_id=?").bind(`admin:${await sha(who)}`, Date.now(), id),
+          env.CORE.prepare("UPDATE reports SET status='live' WHERE topic=? AND status='held'").bind(c.proposed_topic),
+        ]);
+        msg = "Topic approved and live.";
+      }
+    } else if (c) {
+      await env.CORE.prepare("UPDATE topic_candidates SET status='rejected', decided_by=?, decided_at=? WHERE candidate_id=?").bind(`admin:${await sha(who)}`, Date.now(), id).run();
+      msg = "Topic request rejected.";
+    }
+  } else if (action === "verify") {
+    const v = String(f.get("verdict") ?? "");
+    if (VERDICTS.includes(v)) await saveVerification(env, String(f.get("url") ?? ""), String(f.get("claim") ?? ""), v, lim(f.get("model"), 80), lim(f.get("note"), 300));
+    msg = "Source check saved.";
+  } else msg = "Unknown action.";
+  await adminAudit(env, who, action, { id });
+  return adminPage(env, who, msg);
+}
+async function saveVerification(env: Env, url: string, claim: string, verdict: string, model: string, note: string) {
+  await env.CORE.prepare("INSERT OR REPLACE INTO verifications (k,url,claim,verdict,model,note,checked_at) VALUES (?,?,?,?,?,?,?)").bind(await verifKey(url, claim), url.slice(0, 500), claim.slice(0, 1000), verdict, model || null, note || null, Date.now()).run();
+}
+async function adminApi(req: Request, env: Env, who: string, which: string): Promise<Response> {
+  const j = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
+  let items: any[]; try { items = (await req.json()) as any[]; } catch { return j({ error: "send a JSON array" }, 400); }
+  if (!Array.isArray(items) || items.length > 500) return j({ error: "send a JSON array of at most 500 items" }, 400);
+  let saved = 0; const errors: string[] = [];
+  for (const [i, x] of items.entries()) {
+    if (which === "verifications") {
+      if (!x?.url || !x?.claim || !VERDICTS.includes(x.verdict)) { errors.push(`#${i}: needs url, claim, verdict`); continue; }
+      await saveVerification(env, String(x.url), String(x.claim), x.verdict, String(x.model ?? "").slice(0, 80), String(x.note ?? "").slice(0, 300)); saved++;
+    } else {
+      if (!x?.id || !x?.topic || !x?.source || !x?.source_url || !x?.title || typeof x?.summary !== "object") { errors.push(`#${i}: needs id, topic, source, source_url, title, summary`); continue; }
+      const verdict = VERDICTS.includes(x.verdict) ? x.verdict : "unchecked";
+      await env.CORE.prepare("INSERT OR REPLACE INTO ref_records (id,topic,source,source_url,title,summary_json,period,verdict,model,note,checked_at,imported_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
+        .bind(String(x.id).slice(0, 120), String(x.topic).slice(0, 160), String(x.source).slice(0, 200), String(x.source_url).slice(0, 1000), String(x.title).slice(0, 300), JSON.stringify(x.summary).slice(0, 20000), x.period ? String(x.period).slice(0, 80) : null, verdict, x.model ? String(x.model).slice(0, 80) : null, x.note ? String(x.note).slice(0, 500) : null, verdict === "unchecked" ? null : Date.now(), Date.now()).run();
+      saved++;
+    }
+  }
+  await adminAudit(env, who, `api_${which}`, { saved, errors: errors.length });
+  return j({ saved, errors });
+}
+// Public records on a topic page: only checked ones, clearly apart from people's own reports.
+async function refRecordsBox(env: Env, topic: string): Promise<string> {
+  const rows = (await env.CORE.prepare("SELECT * FROM ref_records WHERE topic=? AND verdict IN ('supported','partly') ORDER BY imported_at DESC LIMIT 5").bind(topic).all<any>()).results ?? [];
+  if (!rows.length) return "";
+  const item = (r: any) => {
+    let sum: any = {}; try { sum = JSON.parse(r.summary_json); } catch {}
+    const lines: string[] = Array.isArray(sum.lines) ? sum.lines.map(String) : [];
+    const when = r.checked_at ? new Date(r.checked_at).toISOString().slice(0, 10) : "";
+    const mark = `<details class="verif ${r.verdict === "supported" ? "vok" : "vpart"}"><summary aria-label="Checked">${r.verdict === "supported" ? "✓" : "◐"}</summary><span class="small">${r.verdict === "supported" ? "Checked against the source" : "Partly matches the source"}${r.model ? ` by ${esc(r.model)}, confirmed by our team` : ""}${when ? `, ${esc(when)}` : ""}.${r.note ? ` ${esc(r.note)}` : ""}</span></details>`;
+    return `<li>${mark} <strong>${esc(r.title)}</strong>${r.period ? ` <span class="small">(${esc(r.period)})</span>` : ""}${lines.length ? `<ul class="small">${lines.slice(0, 8).map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}<span class="small">Source: <a href="${esc(r.source_url)}" rel="noopener">${esc(r.source)}</a></span></li>`;
+  };
+  return `<section class="card" data-nosnippet><h2 style="margin-top:0;font-size:20px">Public records</h2><p class="small">From government and published sources, not from our reporters. They count different things in different ways, so they're shown apart from our numbers.</p><ul class="list">${rows.map(item).join("")}</ul></section>`;
 }
 
 async function guidePage(env: Env, slug: string) {
@@ -1499,7 +1574,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/4bfd41a15579bfb4dda0a7e5b1516d3f.txt") return new Response("4bfd41a15579bfb4dda0a7e5b1516d3f", { headers: { "content-type": "text/plain" } }); // IndexNow key (Bing, Yandex and others)
   if (p === "/favicon.ico") return Response.redirect(`${ORIGIN}/brand/icon-32.png`, 301);
   if (p === "/donate") return Response.redirect(`${ORIGIN}/support`, 301);
-  if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /my\nDisallow: /account\nDisallow: /search\n\nSitemap: ${ORIGIN}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
+  if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /my\nDisallow: /account\nDisallow: /search\nDisallow: /admin\n\nSitemap: ${ORIGIN}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
   if (p === "/sitemap.xml") {
     const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/terms", "/privacy", "/consent", ...Object.keys(LANES).map((l) => `/${l}`), ...(TOPICS as any[]).map((t) => `/t/${t.t}`)];
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${ORIGIN}${u.split("/").map(encodeURIComponent).join("/")}</loc><lastmod>${SITE_UPDATED}</lastmod></url>`).join("")}</urlset>`;
@@ -1513,6 +1588,14 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/report") return req.method === "POST" ? submitReport(req, env) : reportForm(env, url);
   if (p === "/my") return withNoindex(await myPage(req, env));
   if (p === "/account") return withNoindex(await accountPage(req, env));
+  if (p === "/admin" || p.startsWith("/admin/")) {
+    const who = await adminIdentity(req, env);
+    if (!who) return notFound();
+    await ensure(env);
+    if (p === "/admin") return req.method === "POST" ? adminAction(req, env, who) : adminPage(env, who);
+    if (req.method === "POST" && (p === "/admin/api/verifications" || p === "/admin/api/records")) return adminApi(req, env, who, p.endsWith("records") ? "records" : "verifications");
+    return notFound();
+  }
   if (p === "/witness") return req.method === "POST" ? witnessSubmit(req, env) : witnessPage(env, url);
   if (p === "/anonymous") return anonymousPage();
   if (p === "/offline") return page("You're offline", `<div class="card" style="max-width:640px"><h1>You're offline</h1><p>Ed can't reach the internet right now. Check your connection and try again.</p><p>If an animal or person is in danger, call your vet, Poison Control at 1-800-222-1222, or 911. Those don't need this site.</p><p><a class="btn" href="/">Try again</a></p></div>`);
@@ -1559,7 +1642,6 @@ async function runCron(env: Env) {
   await env.VAULT.put("sum:site", JSON.stringify({ reports: total, topics: tn?.n ?? TOPIC_LIST.length }));
   await env.VAULT.put("sum:batch_at", String(Date.now()));
   await sendFollowups(env);
-  try { await runVerifications(env); } catch (e) { console.error("verifications"); }
   const graceMs = graceDays(env) * 24 * 3600 * 1000;
   let cursor: string | undefined;
   do {
