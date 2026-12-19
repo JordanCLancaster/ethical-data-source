@@ -8,6 +8,10 @@ routes = [
   { pattern = "www.ethicaldatasource.com/*", zone_name = "ethicaldatasource.com" }
 ]
 
+# Workers AI, for Ed the assistant (Go from Jordan 19 Dec). Runs inside this Cloudflare account.
+[ai]
+binding = "AI"
+
 [assets]
 directory = "./public"
 

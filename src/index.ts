@@ -6,8 +6,16 @@ import { sendEmail } from "./email";
 import "./email-adapters/resend";
 const SHOW_ED = true; // approved by Jordan 19 Dec as a start
 import TOPICS from "./topics.json";
+import MOVES from "./topic-moves.json"; // 19 Dec topic review: merged ids -> target, dropped ids -> lane
+const REDIRECTS = (MOVES as any).redirects as Record<string, string>;
+const DROPPED = (MOVES as any).dropped as Record<string, string>;
 import LEGAL from "./legal.md";
 import CONSENT_DOC from "./consent.md";
+import { mcpEndpoint } from "./mcp";
+import { edChat } from "./edchat";
+import { ARTICLES } from "./articles";
+import { SUPPORT_OPTIONS, isSupportOption, createSupportCheckout } from "./support";
+import { questionsFor, labelOf, CARE, LASTING, type QSet } from "./survey";
 
 export interface Env {
   CORE: D1Database;
@@ -23,6 +31,8 @@ export interface Env {
   EMAIL_API_KEY?: string;
   EMAIL_FALLBACK?: string;
   EMAIL_FALLBACK_API_KEY?: string;
+  STRIPE_SECRET_KEY?: string;
+  AI?: Ai; // Workers AI, for Ed
 }
 
 type Topic = { t: string; l: string; ti: string; q: string; f: string[] };
@@ -45,12 +55,28 @@ const laneCount = (k: string) => TOPIC_LIST.filter((x) => x.l === k).length;
 function laneCards(): string {
   return `<div class="cards">${Object.entries(LANES).map(([k, v]) => {
     const m = LANE_META[k];
-    const ex = m.ex.map((t) => TITLE_MAP.get(t)).filter(Boolean).map((t) => `<li><a href="/t/${t!.t}">${esc(t!.ti)}</a></li>`).join("");
+    const ex = m.ex.map((t) => TITLE_MAP.get(t)).filter(Boolean).map((t) => `<li><a href="/t/${t!.t}"><span>${esc(t!.ti)}</span>${icon("chevron-right", "ic ic-sm")}</a></li>`).join("");
     return `<article class="lcard" style="--bg:${m.bg};--fg:${m.fg}">
 <a class="lhead" href="/${k}"><span class="lic">${icon(m.icon, "ic ic-lg")}</span><span><span class="ltitle">${esc(v)}</span><span class="lcount">${laneCount(k)} topics</span></span>${icon("chevron-right", "ic chev")}</a>
-<p class="lblurb">${esc(m.blurb)}</p>${ex ? `<ul class="lex">${ex}</ul>` : ""}<a class="lall" href="/${k}">See all ${laneCount(k)} topics ${icon("arrow-right", "ic ic-sm")}</a></article>`;
+<p class="lblurb">${esc(m.blurb)}</p>${ex ? `<ul class="lex">${ex}</ul>` : ""}<a class="lall pill" href="/${k}">See all ${laneCount(k)} topics ${icon("arrow-right", "ic ic-sm")}</a></article>`;
   }).join("")}</div>`;
 }
+
+// Topic rows (replaces blue underlined bullet lists; research 19 Dec: full-width tappable rows, NN/g lists-over-cards for scanning).
+type TRow = { topic: string; title: string; question?: string; lane?: string };
+async function reportCounts(env: Env): Promise<Record<string, number>> {
+  return ((await env.VAULT.get("sum:counts", "json")) as Record<string, number> | null) ?? {};
+}
+function topicRows(list: TRow[], counts: Record<string, number>, min: number, showArea = false): string {
+  return `<ul class="trows">${list.map((r) => {
+    const lane = r.lane ?? r.topic.split("/")[0];
+    const m = LANE_META[lane] ?? LANE_META.other;
+    const n = counts[r.topic] ?? 0;
+    const badge = n >= min ? `<span class="tb ok">${icon("bar-chart-3", "ic ic-sm")}Has a result</span>` : n > 0 ? `<span class="tb grow">${icon("users", "ic ic-sm")}Growing</span>` : `<span class="tb need">${icon("plus", "ic ic-sm")}Needs reports</span>`;
+    return `<li><a class="trow" href="/t/${r.topic}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon(m.icon, "ic")}</span><span class="tt"><span class="ttl">${esc(r.title)}</span>${r.question ? `<span class="tq">${esc(r.question)}</span>` : ""}<span class="tbs">${showArea ? `<span class="tb area">${esc(LANES[lane] ?? lane)}</span>` : ""}${n ? `<span class="tb">${n} report${n === 1 ? "" : "s"}</span>` : ""}${badge}</span></span>${icon("chevron-right", "ic chev")}</a></li>`;
+  }).join("")}</ul>`;
+}
+const GROUP_NAMES: Record<string, string> = { dogs: "Dogs", cats: "Cats", birds: "Birds", small: "Small pets", reptiles: "Reptiles", horses: "Horses", fish: "Fish" };
 
 const CONSENT_VERSION = "consent-statement-v1-2026-12-19";
 const LANES: Record<string, string> = {
@@ -117,6 +143,7 @@ const DDL = [
   `CREATE TABLE IF NOT EXISTS topic_flags (candidate_id TEXT NOT NULL, flag TEXT NOT NULL, detail TEXT, cleared_by TEXT, cleared_at INTEGER, PRIMARY KEY (candidate_id, flag))`,
   `CREATE TABLE IF NOT EXISTS accounts (account_id TEXT PRIMARY KEY, email_hash TEXT NOT NULL UNIQUE, created_month TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS account_reports (account_id TEXT NOT NULL, report_id TEXT NOT NULL, PRIMARY KEY (account_id, report_id))`,
+  `CREATE TABLE IF NOT EXISTS followup_stats (variant TEXT NOT NULL, step INTEGER NOT NULL, month TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (variant, step, month))`,
   `CREATE TABLE IF NOT EXISTS moderation_queue (flag_id TEXT PRIMARY KEY, report_id TEXT NOT NULL, reason TEXT NOT NULL, ai_verdict TEXT, human_decision TEXT, decided_by TEXT)`,
 ];
 async function ensure(env: Env) {
@@ -126,6 +153,8 @@ async function ensure(env: Env) {
   for (const col of ["status TEXT NOT NULL DEFAULT 'live'", "approved_by TEXT", "approved_at INTEGER"]) {
     try { await env.CORE.prepare(`ALTER TABLE topics ADD COLUMN ${col}`).run(); } catch { /* already there */ }
   }
+  try { await env.CORE.prepare("ALTER TABLE reports ADD COLUMN created_at INTEGER").run(); } catch { /* already there */ }
+  await migrateTopics(env);
   const c = await env.CORE.prepare("SELECT COUNT(*) AS n FROM topics").first<{ n: number }>();
   if (!c || c.n === 0) {
     const now = Date.now();
@@ -139,6 +168,22 @@ async function ensure(env: Env) {
     }
   }
   ready = true;
+}
+
+// One-time sync of the live topics table with topics.json (19 Dec review: renames, merges, drops; quote cleanup).
+const TOPIC_MIGRATION = "mig:topics-2026-12-19";
+async function migrateTopics(env: Env) {
+  if (await env.VAULT.get(TOPIC_MIGRATION)) return;
+  await env.VAULT.put(TOPIC_MIGRATION, "running", { expirationTtl: 600 }); // lowers the chance of two copies running at once
+  const gone = [...Object.keys(REDIRECTS), ...Object.keys(DROPPED)];
+  const st: D1PreparedStatement[] = gone.map((t) => env.CORE.prepare("UPDATE topics SET status=? WHERE topic=?").bind(REDIRECTS[t] ? "merged" : "dropped", t));
+  for (const x of TOPIC_LIST) st.push(env.CORE.prepare("INSERT INTO topics (topic,lane,title,question,status,approved_by,approved_at) VALUES (?,?,?,?,'live','jordan',?) ON CONFLICT(topic) DO UPDATE SET title=excluded.title, question=excluded.question").bind(x.t, x.l, x.ti, x.q, Date.now()));
+  st.push(env.CORE.prepare("DELETE FROM topics_fts"));
+  for (const x of TOPIC_LIST) st.push(env.CORE.prepare("INSERT INTO topics_fts (topic,title,question,synonyms) VALUES (?,?,?,?)").bind(x.t, x.ti, x.q, x.t.replace(/[\/-]/g, " ")));
+  const live = await env.CORE.prepare("SELECT topic,lane,title,question FROM topics WHERE status='live' AND approved_by IS NOT 'jordan'").all<any>();
+  for (const r of live.results ?? []) if (!TOPIC_MAP.has(r.topic)) st.push(env.CORE.prepare("INSERT INTO topics_fts (topic,title,question,synonyms) VALUES (?,?,?,?)").bind(r.topic, r.title, r.question, r.topic.replace(/[\/-]/g, " ")));
+  for (let i = 0; i < st.length; i += 90) await env.CORE.batch(st.slice(i, i + 90));
+  await env.VAULT.put(TOPIC_MIGRATION, String(Date.now()));
 }
 
 // ---------------- layout ----------------
@@ -238,19 +283,74 @@ footer{border-top:4px solid #E0A63E}
 .heroed .wing{transform-box:fill-box}.heroed .wing-l{transform-origin:95% 15%;animation:edwave 3.6s ease-in-out infinite}
 @keyframes edwave{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-24deg)}92%{transform:rotate(-8deg)}96%{transform:rotate(-22deg)}}
 .heroed .blink{animation:edblink 5s infinite}@keyframes edblink{0%,95%,100%{height:0}97%{height:34px}}
-@media(prefers-reduced-motion:reduce){.heroed *{animation:none!important}}`;
+@media(prefers-reduced-motion:reduce){.heroed *{animation:none!important}}
+.qstep legend{font-weight:700;font-size:21px;color:#0F2A3D;padding:0}.qstep{border:1.5px solid #D9CCB2}
+.tap label{display:flex;gap:12px;align-items:center;min-height:52px;font-size:18px;border:1.5px solid #CBD5E1;border-radius:12px;padding:10px 14px;margin:8px 0;background:#FFFEFA;cursor:pointer}
+.tap label:hover{border-color:#0C4A6E}.tap input{width:22px;height:22px;flex:none;accent-color:#0C4A6E}.tap label:has(input:checked){border:2px solid #0C4A6E;background:#F0F9FF;font-weight:700}
+.js #qform .qstep{display:none}.js #qform .qstep.on{display:block;animation:qin .2s ease-out}@keyframes qin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.js #qform .qstep.on{animation:none}}
+.qprog{font-weight:700;color:#0C4A6E;margin:12px 0 0}.qbar{height:8px;background:#E7DBC1;border-radius:4px;overflow:hidden;margin-top:6px}.qbar i{display:block;height:100%;background:#E0A63E}
+.qnav{margin:4px 0 12px}.warn{background:#FDF3DC;border-left:5px solid #E0A63E;border-radius:8px;padding:10px 12px;font-size:16px}
+.tease{font-size:21px;font-weight:700;color:#0F2A3D}
+.trows{list-style:none;padding:0;margin:10px 0 18px;display:grid;gap:8px;max-width:760px}.trows li{margin:0;max-width:none}
+.trow{display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 16px;background:#FFFCF4;border:1.5px solid #D9CCB2;border-radius:12px;box-shadow:3px 3px 0 #E7DBC1;text-decoration:none;color:#0F2A3D}
+.trow:hover{background:#FDF6E3;border-color:#B8A47E}.trow:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+.trow .lic{width:48px;height:48px;border-radius:12px}.trow .lic .ic{width:26px;height:26px}
+/* Ed side chat (19 Dec): launcher bottom-right, panel slides in from the right; full screen on phones */
+footer{padding-bottom:110px}
+.edfab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border-radius:999px;background:#0C4A6E;color:#FFFEFA;border:2px solid #0A2238;box-shadow:3px 3px 0 #0A2238;font:inherit;font-weight:700;cursor:pointer}
+.edfab img{width:46px;height:46px;border-radius:50%;background:#FFFCF4;border:2px solid #E0A63E;padding:2px}
+.edfab:hover{background:#0F5A85}.edfab:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0A2238}
+.edpanel{position:fixed;top:0;right:0;bottom:0;z-index:70;width:420px;max-width:100vw;display:flex;flex-direction:column;background:#FFFCF4;border-left:2px solid #0A2238;box-shadow:-6px 0 0 #E7DBC1;transform:translateX(105%);transition:transform .25s ease-out;visibility:hidden}
+.edpanel.open{transform:none;visibility:visible}
+@media(max-width:599px){.edpanel{width:100vw;border-left:0;box-shadow:none}.edfab .edlbl{display:none}.edfab{padding:6px}}
+@media(prefers-reduced-motion:reduce){.edpanel{transition:none}}
+.edhead{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0C4A6E;color:#FFFEFA;border-bottom:4px solid #E0A63E}
+.edhead img{width:40px;height:40px;border-radius:50%;background:#FFFCF4;padding:2px}.edhead strong{font-size:19px;display:block;line-height:1.2}.edhead small{font-size:14px;color:#CFE3F1}
+.edx{margin-left:auto;background:none;border:2px solid #FFFEFA66;color:#FFFEFA;border-radius:10px;width:44px;height:44px;font-size:24px;line-height:1;cursor:pointer}
+.edlog{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px}
+.edm{max-width:88%;padding:10px 13px;border-radius:14px;line-height:1.5;font-size:17px;white-space:pre-wrap;word-wrap:break-word}
+.edm.ed{background:#FFFEFA;border:1.5px solid #D9CCB2;border-radius:4px 14px 14px 14px;align-self:flex-start}
+.edm.me{background:#0C4A6E;color:#FFFEFA;border-radius:14px 4px 14px 14px;align-self:flex-end}
+.edm.sos{background:#FFF4F1;border:1.5px solid #F3C4BC;border-left:6px solid #DC2626;max-width:100%;font-weight:700;color:#7F1414}
+.edcards{display:flex;flex-direction:column;gap:8px;align-self:stretch}
+.edcard{display:block;padding:10px 12px;background:#FFFEFA;border:1.5px solid #D9CCB2;border-radius:12px;box-shadow:2px 2px 0 #E7DBC1;text-decoration:none;color:#0F2A3D}
+.edcard b{display:block;font-size:17px;line-height:1.35}.edcard span{font-size:15px;color:#475569}.edcard:hover{border-color:#0C4A6E}
+.edcard.new{background:#FDF3DC;border-color:#E0A63E}
+.edchips{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 8px}
+.edchips button{font:inherit;font-size:15px;padding:7px 12px;border-radius:999px;border:1.5px solid #D9CCB2;background:#FFFEFA;color:#0F2A3D;cursor:pointer}.edchips button:hover{border-color:#0C4A6E}
+.edform{display:flex;gap:8px;padding:10px 12px;border-top:1.5px solid #D9CCB2;background:#FFFCF4}
+.edform textarea{flex:1;font:inherit;font-size:17px;resize:none;min-height:48px;max-height:140px;padding:10px 12px;border:2px solid #0C4A6E;border-radius:12px;background:#FFFEFA}
+.edform .btn{padding:10px 14px}
+.ednote{font-size:13px;color:#64748B;padding:0 12px 10px;margin:0;max-width:none}.ednote a{color:#475569}
+.edtyping{align-self:flex-start;color:#64748B;font-size:15px}
+.tt{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.ttl{font-weight:700;font-size:18px;line-height:1.35}.tq{font-size:16px;color:#475569;line-height:1.45}
+.tbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.tb{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:700;padding:2px 9px;border-radius:999px;background:#EEF2F6;color:#334155}
+.tb.need{background:#FEF3C7;color:#7A4A06}.tb.grow{background:#E0F2FE;color:#075985}.tb.ok{background:#DCFCE7;color:#166534}.tb.area{background:var(--bg);color:var(--fg)}
+.trow .chev{color:#64748B;width:24px;height:24px;flex:none}
+@media(min-width:1100px){.trows.two{grid-template-columns:1fr 1fr;max-width:none}}
+.tgroup{font-size:22px;margin:26px 0 6px}.tgroup .small{font-weight:400}
+.lex li::before{display:none}.lex li{margin:0;border-top:1px solid #E5DEC9}.lex li:first-child{border-top:0}
+.lex a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:8px 2px;text-decoration:none;color:#0F2A3D;font-weight:600}.lex a:hover{color:var(--fg)}.lex a .ic{color:#94A3B8;flex:none}
+.lall.pill{align-self:flex-start;border:1.5px solid var(--fg);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--fg);margin-top:10px}
+.guide{max-width:760px}.guide .md h2{font-size:23px;margin-top:28px}.guide .md li{margin:6px 0}
+.pub{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:#5B3B0A;background:#FDF3DC;border:1.5px dashed #E0A63E;border-radius:10px;padding:10px 12px}
+.quick{background:#FFFCF4;border:2px solid #0C4A6E;border-radius:12px;padding:14px 16px;margin:16px 0;box-shadow:4px 4px 0 #0C4A6E33}.quick p{margin:6px 0 0;font-size:19px}
+.cta{border-left:6px solid #0C4A6E}
+.skip{position:absolute;left:-9999px;top:0;background:#FFFCF4;color:#0F2A3D;padding:10px 14px;z-index:99;font-weight:700}.skip:focus{left:8px;top:8px}.yours summary{cursor:pointer;font-weight:700;margin-top:10px}`;
 
 const ORIGIN = "https://ethicaldatasource.com";
+const SITE_UPDATED = "2026-12-19"; // bump when page content changes (sitemap lastmod)
 function page(title: string, body: string, desc = "Real outcomes from people it already happened to.", head = ""): Response {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} | Ed's Ethical Data Source</title><link rel="icon" type="image/svg+xml" href="/brand/ed.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0C4A6E"><meta name="apple-mobile-web-app-title" content="Ed's EDS"><meta name="theme-color" content="#0C4A6E"><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ed's Ethical Data Source"><meta property="og:type" content="website">${head}<style>${CSS}</style><script src="/app.js" defer></script></head><body>
+<title>${esc(title)} | Ed's Ethical Data Source</title><link rel="icon" type="image/svg+xml" href="/brand/ed.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0C4A6E"><meta name="apple-mobile-web-app-title" content="Ed's EDS"><meta name="theme-color" content="#0C4A6E"><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ed's Ethical Data Source"><meta property="og:type" content="website"><meta property="og:image" content="${ORIGIN}/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">${head}<style>${CSS}</style><script src="/app.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><a class="logo" href="/"><span class="logoed">${ED_SVG}</span>Ed's Ethical Data Source</a><nav class="nav" aria-label="Main"><a href="/explore">${icon("search")}<span>Search</span></a><a href="/report">${icon("plus")}<span class="lg">Add a report</span><span class="sm">Add report</span></a><a href="/anonymous">${icon("hat-glasses")}<span>Anonymous</span></a><a href="/account">${icon("circle-user")}<span>Account</span></a></nav></div></header>
-<main class="wrap">${body}</main>
+<main class="wrap" id="main" tabindex="-1">${body}</main>
 <footer><div class="wrap"><div style="display:flex;align-items:center;gap:14px;margin-bottom:10px"><span style="font-weight:700;color:#FFFEFA;font-size:20px">Ed's Ethical Data Source</span></div>
 <p class="small" style="color:#B6C2CF">Reports from people it already happened to. We never ask anyone to test anything. This is not medical, veterinary or legal advice. In an emergency, call 911.</p>
 <p class="small" style="color:#FDF3DC">We're new and growing fast, so we may get things wrong. Spot a problem or have an idea? <a href="/feedback">Tell us</a>.</p>
 <p class="small" style="color:#B6C2CF">Reading font: <button type="button" class="fontopt" data-font="std" aria-pressed="true">Standard</button> <button type="button" class="fontopt" data-font="lx" aria-pressed="false">Easier reading</button></p>
-<p><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/my">Update or delete a report</a></p>
+<p><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/support">Support us</a><a href="/guides">Guides</a><a href="/licenses">Licenses</a><a href="/anonymous#tips">How to stay anonymous</a><a href="/my">Update or delete a report</a></p>
 <p class="small" style="color:#B6C2CF">Run by Global Panopticon LLC. Contact: <a href="mailto:hello@ethicaldatasource.com">hello@ethicaldatasource.com</a>.</p></div></footer></body></html>`;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
 }
@@ -299,7 +399,8 @@ async function siteTotals(env: Env): Promise<{ reports: number; topics: number }
 function md(src: string): string {
   const out: string[] = [];
   let list = false;
-  const inline = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "$1");
+  const inline = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "$1")
+    .replace(/\[([^\]]+)\]\((\/[^)\s]*|https:\/\/[^)\s]+|mailto:[^)\s]+)\)/g, (_m, t, u) => `<a href="${u}">${t}</a>`);
   for (const raw of src.split("\n")) {
     const l = raw.trimEnd();
     const li = /^\s*(?:[-*]|\d+\.)\s+(.*)/.exec(l);
@@ -340,6 +441,8 @@ ${banner(undefined, "pets")}
 <div class="sechead"><h2>Pick a topic</h2><a href="/explore">${icon("compass")} Explore everything</a></div>
 ${laneCards()}
 <p class="small" style="margin-top:12px">Can't find what happened to you? <a href="/report?new=1">Start a new topic</a> and we'll check it against everything we already have.</p>
+<div class="sechead"><h2>Guides</h2><a href="/guides">${icon("file-text")} All guides</a></div>
+<ul class="trows">${ARTICLES.slice(0, 3).map((a) => { const m = LANE_META[a.lane] ?? LANE_META.other; return `<li><a class="trow" href="/guides/${a.slug}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon("file-text", "ic")}</span><span class="tt"><span class="ttl">${esc(a.title)}</span></span>${icon("chevron-right", "ic chev")}</a></li>`; }).join("")}</ul>
 <div class="sechead"><h2>How it works</h2></div>
 <div class="steps">
 <div class="step" style="--bg:#E0F2FE;--fg:#075985"><span class="lic">${icon("search", "ic ic-lg")}</span><h3>Look it up</h3><p>Find the thing that happened to you, your pet, your car or your home.</p></div>
@@ -347,13 +450,20 @@ ${laneCards()}
 <div class="step" style="--bg:#FEF3C7;--fg:#92400E"><span class="lic">${icon("plus-circle", "ic ic-lg")}</span><h3>Add yours</h3><p>Anonymous by default. Every report makes the next answer more certain.</p></div>
 </div>
 <div class="stat" data-nosnippet>${icon("users")}<p>Across the whole site: <strong>${tot.reports}</strong> reports on <strong>${tot.topics}</strong> topics. <a href="/report">Add your report</a>.</p></div>
-<p class="small">${icon("shield-check")} We never ask anyone to test anything. We only count what already happened. <a href="/how-we-count">How we count</a>.</p>`);
+<p class="small">${icon("shield-check")} We never ask anyone to test anything. We only count what already happened. <a href="/how-we-count">How we count</a>.</p>`, "Real outcomes from people it already happened to: pets, supplements, medicines, cars, appliances and home projects.",
+  `<link rel="canonical" href="${ORIGIN}/"><script type="application/ld+json">${JSON.stringify([
+    { "@context": "https://schema.org", "@type": "WebSite", name: "Ed's Ethical Data Source", url: `${ORIGIN}/`, potentialAction: { "@type": "SearchAction", target: `${ORIGIN}/search?q={q}`, "query-input": "required name=q" } },
+    { "@context": "https://schema.org", "@type": "Organization", name: "Global Panopticon LLC", url: `${ORIGIN}/`, logo: `${ORIGIN}/brand/icon-512.png`, email: "hello@ethicaldatasource.com", brand: { "@type": "Brand", name: "Ed's Ethical Data Source" } },
+  ]).replace(/</g, "\\u003c")}</script>`);
 }
 
 async function lanePage(env: Env, lane: string) {
-  const rows = await env.CORE.prepare("SELECT topic,title FROM topics WHERE lane=? AND status='live' ORDER BY title").bind(lane).all<{ topic: string; title: string }>();
-  const items = (rows.results ?? []).map((r) => `<li><a href="/t/${r.topic}">${esc(r.title)}</a></li>`).join("");
-  return page(LANES[lane], `${banner(undefined, lane)}<div class="pagehead" style="--bg:${LANE_META[lane]?.bg};--fg:${LANE_META[lane]?.fg}"><span class="lic">${icon(LANE_META[lane]?.icon ?? "sparkles", "ic ic-lg")}</span><h1>${esc(LANES[lane])}</h1></div><ul class="list">${items}</ul>
+  const rows = await env.CORE.prepare("SELECT topic,title,question FROM topics WHERE lane=? AND status='live' ORDER BY title").bind(lane).all<TRow>();
+  const counts = await reportCounts(env), min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
+  const groups = new Map<string, TRow[]>();
+  for (const r of rows.results ?? []) { const parts = r.topic.split("/"); const g = parts.length > 2 ? parts[1] : ""; (groups.get(g) ?? groups.set(g, []).get(g)!).push({ ...r, question: (r.question ?? "").replace(/^["\u201c]|["\u201d]$/g, ""), lane }); }
+  const items = [...groups.entries()].sort((a, b) => b[1].length - a[1].length).map(([g, l]) => `${groups.size > 1 ? `<h2 class="tgroup">${esc(GROUP_NAMES[g] ?? (g ? g[0].toUpperCase() + g.slice(1).replace(/-/g, " ") : "General"))} <span class="small">${l.length} topics</span></h2>` : ""}${topicRows(l, counts, min)}`).join("");
+  return page(LANES[lane], `${banner(undefined, lane)}<div class="pagehead" style="--bg:${LANE_META[lane]?.bg};--fg:${LANE_META[lane]?.fg}"><span class="lic">${icon(LANE_META[lane]?.icon ?? "sparkles", "ic ic-lg")}</span><h1>${esc(LANES[lane])}</h1></div>${items}
 <a class="lcard newtopic" href="/report?new=1&lane=${lane}" style="--bg:#FEF3C7;--fg:#92400E;text-decoration:none;color:inherit;margin-top:18px;max-width:560px"><span class="lhead"><span class="lic">${icon("plus", "ic ic-lg")}</span><span><span class="ltitle">Don't see yours? Start a new topic</span><span class="lcount">Tell us what happened and we'll add it</span></span>${icon("chevron-right", "ic chev")}</span></a>`);
 }
 
@@ -377,52 +487,330 @@ async function search(env: Env, q: string) {
     const now = Date.now();
     await env.CORE.prepare("INSERT INTO search_misses (phrase_norm,hits,first_seen,last_seen) VALUES (?,1,?,?) ON CONFLICT(phrase_norm) DO UPDATE SET hits=hits+1,last_seen=excluded.last_seen").bind(terms.join(" "), now, now).run();
   }
-  const list = results.map((r) => `<li><a href="/t/${r.topic}">${esc(r.title)}</a></li>`).join("");
+  const counts = await reportCounts(env), min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
+  const list = results.length ? topicRows(results.map((r) => ({ ...r, question: TOPIC_MAP.get(r.topic)?.q })), counts, min, true) : "";
   return page(`Search: ${qq}`, `<h1>Results for "${esc(qq)}"</h1>
-${list ? `<ul class="list">${list}</ul>` : `<div class="card"><p>We don't have a topic for that yet.</p></div>`}
+${list || `<div class="card"><p>We don't have a topic for that yet.</p></div>`}
 <div class="card"><p><strong>Not what happened to you?</strong> Start a new topic. We ask the basics, then anything you think matters. It gets reviewed, and your experience helps the next person.</p>
 <a class="btn" href="/report?new=1&q=${encodeURIComponent(qq)}">Start a new topic</a></div>`);
 }
 
-async function topicPage(env: Env, slug: string) {
-  let topic = TOPIC_MAP.get(slug);
-  if (!topic) {
-    const row = await env.CORE.prepare("SELECT topic,lane,title,question FROM topics WHERE topic=? AND status='live'").bind(slug).first<any>();
-    if (row) topic = { t: row.topic, l: row.lane, ti: row.title, q: row.question, f: [] };
-  }
-  if (!topic) return notFound();
-  const min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
-  const sum = ((await env.VAULT.get(`sum:t:${slug}`, "json")) as Sum | null) ?? { n: 0, o: {} };
-  const tot = await siteTotals(env);
-  let answer: string;
-  if (sum.n < min) {
-    const split = OUTCOMES.map(([k, v]) => `<li>${sum.o[k] ?? 0}: ${esc(v)}</li>`).join("");
-    answer = `<section class="card" data-nosnippet><h2 style="margin-top:0">We're sorry. We don't have enough reports to give you an answer yet.</h2>
-<div class="count"><div style="font-weight:700">So far on this topic: ${sum.n} report${sum.n === 1 ? "" : "s"}</div><ul>${split}</ul>
-<div class="small">Too few to draw conclusions. Shown so you can judge the scale yourself.</div>
-<div style="font-weight:700;color:#0C4A6E;margin-top:6px">Across the whole site: ${tot.reports} reports on ${tot.topics} topics</div></div>
-<p>Your report counts, and it brings the answer closer for the next person.</p></section>`;
-  } else {
-    const bars = OUTCOMES.map(([k, v]) => {
-      const n = sum.o[k] ?? 0;
-      return `<div class="barrow"><span>${esc(v)}</span><div><div class="bar" style="width:${Math.round((100 * n) / sum.n)}%"></div></div><span>${n}</span></div>`;
-    }).join("");
-    answer = `<section class="card" data-nosnippet><h2 style="margin-top:0">What happened, from ${sum.n} reports</h2>${bars}</section>`;
-  }
-  return page(topic.ti, `${banner(topic, topic.l)}
+// ---------------- topic page: answer about your own case, then see the result for cases like yours ----------------
+// Decided by Jordan 19 Dec: people trade their answers for the result; one question at a time; anonymous allowed;
+// answers decide which result you see; rushed or contradictory answers get a check step and count for less;
+// a release box before the result; the curious can skip to a teaser with a use-at-your-own-risk warning.
+async function findTopicAny(env: Env, slug: string): Promise<Topic | undefined> {
+  const t = TOPIC_MAP.get(slug); if (t) return t;
+  const row = await env.CORE.prepare("SELECT topic,lane,title,question FROM topics WHERE topic=? AND status='live'").bind(slug).first<any>();
+  return row ? { t: row.topic, l: row.lane, ti: row.title, q: row.question, f: [] } : undefined;
+}
+const topicSum = async (env: Env, slug: string) => ((await env.VAULT.get(`sum:t:${slug}`, "json")) as Sum | null) ?? { n: 0, o: {} };
+const RELEASE = "I understand these are counts of what other people reported, not veterinary, medical or legal advice, and what I do with them is my own responsibility.";
+const riskWarning = (lane: string) => lane === "pets"
+  ? "Results depend on things like your animal's size and breed and exactly what it got into. Answer the questions for a result that may be more accurate. View or use at your own risk."
+  : "Results depend on the details, like the amount, the product and the person. Answer the questions for a result that may be more accurate. View or use at your own risk.";
+const SEC_PER_Q = 1.5; // floor for a real read-and-tap; switch to a share of the median time once there's enough data
+
+function topicHead(topic: Topic) {
+  return `${banner(topic, topic.l)}
 <p class="small"><a href="/${topic.l}">${esc(LANES[topic.l] ?? topic.l)}</a></p>
-<h1 style="margin-top:4px">${esc(topic.ti)}</h1><p class="muted">${esc(topic.q)}</p>
-<div class="grid2"><div>${answer}${CAVEAT}</div>
-<aside><div class="card"><a class="btn" href="/report?topic=${encodeURIComponent(topic.t)}">Add your own report</a>
-<p class="small">Did it happen to you or your animal? Tell us how it turned out. Anonymous by default.</p></div>
+<h1 style="margin-top:4px">${esc(topic.ti)}</h1><p class="muted">${esc(topic.q)}</p>`;
+}
+function topicAside(topic: Topic) {
+  return `<aside><div class="card"><a class="btn" href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a>
+<p class="small">Want to tell the whole story? The full report has room for it. Anonymous by default.</p></div>
 <div class="card"><strong>Not quite what happened?</strong><p class="small">If your situation is different, <a href="/report?new=1&lane=${topic.l}">start a new topic</a>. We'll check it against what we already have first.</p></div>
-<div class="card"><strong>Go deeper</strong><p class="small">Free summary data under CC BY. Report-level data is for approved researchers.</p></div></aside></div>`, topic.q,
-  `<link rel="canonical" href="${ORIGIN}/t/${topic.t}"><script type="application/ld+json">${JSON.stringify({
+<div class="card"><strong>Go deeper</strong><p class="small">Free summary data under CC BY. Report-level data is for approved researchers.</p></div></aside>`;
+}
+function topicLd(topic: Topic, n: number) {
+  return `<link rel="canonical" href="${ORIGIN}/t/${topic.t}"><script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "WebPage", name: topic.ti, description: topic.q, url: `${ORIGIN}/t/${topic.t}`,
-    isPartOf: { "@type": "WebSite", name: "Ethical Data Source", url: ORIGIN },
+    isPartOf: { "@type": "WebSite", name: "Ed's Ethical Data Source", url: ORIGIN },
     about: { "@type": "Question", name: topic.q },
-    mainEntity: { "@type": "Dataset", name: `Reported outcomes: ${topic.ti}`, description: `Counts of outcomes reported by people this happened to. ${sum.n} reports so far.`, license: "https://creativecommons.org/licenses/by/4.0/", creator: { "@type": "Organization", name: "Global Panopticon LLC" } },
+    mainEntity: { "@type": "Dataset", name: `Reported outcomes: ${topic.ti}`, description: `Counts of outcomes reported by people this happened to. ${n} reports so far.`, license: "https://creativecommons.org/licenses/by/4.0/", creator: { "@type": "Organization", name: "Global Panopticon LLC" } },
+  }).replace(/</g, "\\u003c")}</script>`;
+}
+
+async function topicPage(env: Env, slug: string, url: URL) {
+  const topic = await findTopicAny(env, slug);
+  if (!topic) return notFound();
+  const sum = await topicSum(env, slug);
+  const min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
+  if (url.searchParams.get("view") === "teaser") {
+    let tease = "Not enough reports yet to show even a short version. Your answers would help the next person.";
+    if (sum.n >= min) {
+      const top = OUTCOMES.map(([k, v]) => ({ v, n: sum.o[k] ?? 0 })).sort((a, b) => b.n - a.n)[0];
+      tease = `Most people who reported this said: ${top.v}.`;
+    }
+    return withNoindex(page(`${topic.ti}: short version`, `${topicHead(topic)}
+<section class="card"><h2 style="margin-top:0">The short version</h2><p class="tease">${esc(tease)}</p>
+<p class="warn">${esc(riskWarning(topic.l))}</p><p class="small">${esc(RELEASE.replace(/^I understand /, "").replace(/^these/, "These").replace(/what I do with them is my own responsibility\.$/, "what you do with them is your own responsibility."))}</p>
+<p><a class="btn" href="/t/${topic.t}#survey">Answer the questions for a matched result</a></p></section>${CAVEAT}`, topic.q));
+  }
+  const set = questionsFor(topic.t, topic.l);
+  const step = (inner: string, cls = "", only = "") => `<fieldset class="qstep card ${cls}"${only ? ` data-only="${only}"` : ""}>${inner}</fieldset>`;
+  const radio = (name: string, opts: [string, string][], req = true) => `<div class="opts tap">${opts.map(([v, l]) => `<label><input type="radio" name="${name}" value="${esc(v)}"${req ? " required" : ""}> ${esc(l)}</label>`).join("")}</div>`;
+  const steps = [
+    step(`<legend>First, where are you with this?</legend>${radio("mode", [["now", "It's happening now, or just happened"], ["done", "It already happened, and I know how it turned out"], ["curious", "I'm just curious"]])}`),
+    ...set.qs.map((q) => step(`<legend>${esc(q.q)}</legend>${q.help ? `<p class="small">${esc(q.help)}</p>` : ""}${radio(`a_${q.id}`, q.opts)}`)),
+    step(`<legend>How did it turn out?</legend>${radio("outcome", OUTCOMES)}`, "", "done"),
+    step(`<legend>What was the most care needed?</legend>${radio("care", CARE)}`, "", "done"),
+    step(`<legend>Did it leave any lasting harm?</legend>${radio("lasting", LASTING)}`, "", "done"),
+    step(`<legend>Anything else about what happened? <span class="small">(optional)</span></legend><textarea name="story" maxlength="4000" placeholder="What you did, what the vet or doctor said, how long it took"></textarea><p class="small">Please leave out names, phone numbers and addresses. We remove any we spot.</p><button type="button" class="btn out qnext">Next</button>`, "", "done"),
+    step(`<legend>Last step: see your result</legend>
+<div id="consent-box" tabindex="0" role="region" aria-label="Consent statement">${consentStatement(env)}</div>
+<p id="consent-hint" class="small" aria-live="polite">Please read to the end of the statement to unlock the boxes.</p>
+<div class="chk"><input type="checkbox" id="age_ok" name="age_ok" value="1" required><label for="age_ok">I'm 18 or older.</label></div>
+<div class="chk"><input type="checkbox" id="consent_ok" name="consent_ok" value="1" required><label for="consent_ok">I agree to the consent statement above.</label></div>
+<div class="chk"><input type="checkbox" id="release_ok" name="release_ok" value="1" required><label for="release_ok">${esc(RELEASE)}</label></div>
+<button class="btn" style="width:100%">Show my result</button>`, "final"),
+  ];
+  const answer = `<section class="card survey-intro" id="survey"><h2 style="margin-top:0">Get the result for ${esc(set.who)}</h2>
+<p><strong>Your answers decide which result you see.</strong> Answer for ${esc(set.who)}, exactly as things are, or the result won't match. It takes about a minute and you don't need an account.</p>
+<p class="small">Just curious? <a href="/t/${topic.t}?view=teaser" rel="nofollow">See the short version</a> instead.</p></section>
+<form method="post" action="/t/${topic.t}" id="qform" data-total="${set.qs.length + 1}">
+<input type="hidden" name="t0" value="${Date.now()}"><input type="hidden" name="ms" value="">
+<p class="qprog small" aria-live="polite" hidden></p>${steps.join("")}
+<div class="qnav" hidden><button type="button" class="btn out qback">Back</button></div></form>`;
+  return page(topic.ti, `${topicHead(topic)}<div class="grid2"><div>${answer}${CAVEAT}</div>${topicAside(topic)}</div>`, topic.q, topicLd(topic, sum.n));
+}
+
+async function matchedResult(env: Env, slug: string, set: QSet, a: Record<string, string>, min: number) {
+  const keys = set.qs.filter((q) => q.key && a[q.id] && a[q.id] !== "unsure" && a[q.id] !== "skip").sort((x, y) => x.key! - y.key!).map((q) => q.id);
+  const batchAt = Number((await env.VAULT.get("sum:batch_at")) ?? "0");
+  for (let k = keys.length; k >= 0; k--) {
+    const use = keys.slice(0, k);
+    const where = use.map((id) => `json_extract(subject_json,'$.${id}')=?`).join(" AND ");
+    const r = await env.CORE.prepare(`SELECT outcome, COUNT(*) AS n, SUM(trust_weight) AS w FROM reports WHERE topic=? AND status='live' AND outcome IS NOT NULL AND (created_at IS NULL OR created_at<=?)${where ? " AND " + where : ""} GROUP BY outcome`)
+      .bind(slug, batchAt, ...use.map((id) => a[id])).all<{ outcome: string; n: number; w: number }>();
+    const rows = r.results ?? [];
+    const n = rows.reduce((s, x) => s + x.n, 0);
+    if (n >= min || k === 0) return { use, n, rows, enough: n >= min };
+  }
+  return { use: [] as string[], n: 0, rows: [], enough: false };
+}
+
+async function topicSubmit(req: Request, env: Env, slug: string) {
+  const topic = await findTopicAny(env, slug);
+  if (!topic) return notFound();
+  const f = await req.formData();
+  const mode = String(f.get("mode") ?? "");
+  if (mode === "curious") return redirect(`/t/${topic.t}?view=teaser`);
+  const set = questionsFor(topic.t, topic.l);
+  const back = `<p><a class="btn out" href="/t/${topic.t}#survey">Back to the questions</a></p>`;
+  const a: Record<string, string> = {};
+  for (const q of set.qs) {
+    const v = String(f.get(`a_${q.id}`) ?? "");
+    if (!q.opts.some(([o]) => o === v)) return page("A question was missed", `<div class="card"><h1>A question was missed</h1><p>Please answer "${esc(q.q)}". Nothing was saved.</p>${back}</div>`);
+    a[q.id] = v;
+  }
+  if (mode !== "now" && mode !== "done") return page("A question was missed", `<div class="card"><p>Please say where you are with this. Nothing was saved.</p>${back}</div>`);
+  const outcome = mode === "done" ? String(f.get("outcome") ?? "") : null;
+  if (mode === "done" && !OUTCOMES.some(([k]) => k === outcome)) return page("A question was missed", `<div class="card"><p>Please say how it turned out. Nothing was saved.</p>${back}</div>`);
+  const care = mode === "done" ? String(f.get("care") ?? "") : "", lasting = mode === "done" ? String(f.get("lasting") ?? "") : "";
+  if (mode === "done" && (!CARE.some(([k]) => k === care) || !LASTING.some(([k]) => k === lasting))) return page("A question was missed", `<div class="card"><p>Please answer the questions about care and lasting harm. Nothing was saved.</p>${back}</div>`);
+  if (f.get("age_ok") !== "1" || f.get("consent_ok") !== "1" || f.get("release_ok") !== "1")
+    return page("One more step", `<div class="card"><h1>One more step</h1><p>Please tick all three boxes at the end: that you're 18 or older, that you agree to the consent statement, and that you understand what these results are. Nothing was saved.</p>${back}</div>`);
+  // Speed and consistency checks: flagged answers get one chance to be confirmed, then count for less.
+  const nq = set.qs.length + 1 + (mode === "done" ? 3 : 0);
+  const serverSec = (Date.now() - Number(f.get("t0") ?? 0)) / 1000;
+  const clientSec = Number(f.get("ms") ?? 0) / 1000;
+  const sec = clientSec > 0 ? Math.min(clientSec, serverSec) : serverSec;
+  const fast = sec > 0 && sec < nq * SEC_PER_Q;
+  const mismatch = set.mismatch?.(a) ?? null;
+  const label = labelOf(set, a);
+  if ((fast || mismatch) && f.get("checked") !== "1") {
+    const keep = [...f.entries()].filter(([k]) => typeof k === "string").map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(String(v))}">`).join("");
+    return page("Check your answers", `<div class="card" style="max-width:720px"><h1>Check your answers</h1>
+<p>${mismatch ? esc(mismatch) + " " : ""}${fast ? "You went through those very quickly. " : ""}Your result is matched to these answers, so a wrong answer gets you the result for a different case.</p>
+<ul class="list">${set.qs.map((q) => `<li><strong>${esc(q.q)}</strong> ${esc(label(q.id))}</li>`).join("")}</ul>
+<form method="post" action="/t/${topic.t}">${keep}<input type="hidden" name="checked" value="1"><div class="btns"><button class="btn">These are right. Show my result</button><a class="btn out" href="/t/${topic.t}#survey">Fix my answers</a></div></form></div>`);
+  }
+  const weight = fast || mismatch ? 0.5 : 1;
+  const id = rand(26), m = month(), now = Date.now();
+  const story = mode === "done" ? lim(f.get("story"), 4000) : "";
+  const rawKey = `reports/${m}/${id}.json`;
+  const quality = { sec: Math.round(sec), fast, mismatch: !!mismatch, confirmed: f.get("checked") === "1" };
+  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: topic.t, lane: topic.l, mode, answers: a, outcome, care, lasting, story, month: m, template: set.id, quality }));
+  await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,subject_json,outcome,extra_json,free_text_scrub,trust_weight,status,created_at) VALUES (?,?,?,?,?,1,'survey',1,1,?,?,?,?,?,?,?,?)`)
+    .bind(id, rawKey, topic.l, topic.t, set.id, m, JSON.stringify(a), outcome, mode === "done" ? JSON.stringify({ care, lasting }) : null, story ? scrub(story) : null, weight, mode === "done" ? "live" : "pending", now).run();
+  await env.AUDIT.put(`consents/${m}/${id}.json`, JSON.stringify({ report_id: id, month: m, consent_text_version: CONSENT_VERSION, age_ok: true, consent_ok: true, release_ok: true, release_text: RELEASE }));
+  const code = rand(20);
+  await env.VAULT.put(`code:${await sha(code)}`, id);
+  const tok = rand(24);
+  await env.VAULT.put(`fu:${await sha(tok)}`, JSON.stringify({ id, topic: topic.t, mode }));
+  const sess = await getSession(req, env);
+  if (sess) await env.CORE.prepare("INSERT OR IGNORE INTO account_reports (account_id,report_id) VALUES (?,?)").bind(sess.acct, id).run();
+
+  const min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
+  const res = await matchedResult(env, topic.t, set, a, min);
+  const whoLike = set.whoLike(a, label);
+  const dropped = set.qs.filter((q) => q.key && !res.use.includes(q.id) && a[q.id] && a[q.id] !== "unsure" && a[q.id] !== "skip").map((q) => q.q.replace(/\?$/, "").replace(/^(How|What|Where|Who) /, "").toLowerCase());
+  let result: string;
+  if (res.enough) {
+    const tw = res.rows.reduce((s, x) => s + x.w, 0) || 1;
+    const bars = OUTCOMES.map(([k, v]) => {
+      const row = res.rows.find((x) => x.outcome === k);
+      return `<div class="barrow"><span>${esc(v)}</span><div><div class="bar" style="width:${Math.round((100 * (row?.w ?? 0)) / tw)}%"></div></div><span>${row?.n ?? 0}</span></div>`;
+    }).join("");
+    result = `<h2 style="margin-top:0">${res.use.length ? `Cases like yours: ${esc(whoLike)}` : "Everyone who reported this topic"}</h2>
+<p class="small">From ${res.n} reports.${dropped.length ? ` Not enough reports match all your answers yet, so this leaves out: ${esc(dropped.join(", "))}.` : ""} Bars count rushed or contradictory answers at half weight.</p>${bars}`;
+  } else {
+    const tsum = await topicSum(env, topic.t);
+    result = `<h2 style="margin-top:0">We don't have enough reports from cases like yours yet</h2>
+<p>You're one of the first. So far on this topic: ${tsum.n} report${tsum.n === 1 ? "" : "s"}, too few to show a result safely. Your answers just brought it closer for the next person.</p>`;
+  }
+  const yours = `<details class="yours"><summary>Your answers</summary><ul class="list">${set.qs.map((q) => `<li>${esc(q.q)} <strong>${esc(label(q.id))}</strong></li>`).join("")}</ul></details>`;
+  const optin = `<form method="post" action="/f/${tok}" class="card followup"><h2 style="margin-top:0">${mode === "now" ? "Tell us how it turns out" : "Can we check back later?"}</h2>
+<p>${mode === "now" ? "Your answers count fully once we know how it ended. We can email you a short question or two when it's time." : "Some things change over months. We can email you a few short questions later to see how things are."}</p>
+<label><strong>Your email</strong><input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<div class="chk"><input type="checkbox" id="fu_ok" name="fu_ok" value="1" required><label for="fu_ok">Email me these follow-up questions. My email is kept apart from my answers, used only for these follow-ups, and deleted when they end or when I stop them.</label></div>
+<input type="hidden" name="action" value="optin"><button class="btn">Send me the follow-ups</button>
+<p class="small">Rather not give an email? <a href="/f/${tok}">Bookmark this link</a> and come back to it, keep your code below, or <a href="/account">make a free account</a>.${sess ? " This report is already saved to your account." : ""}</p></form>`;
+  return page(`Your result: ${topic.ti}`, `${banner(topic, topic.l)}<h1>${esc(topic.ti)}</h1>
+<section class="card">${result}${yours}<p class="warn">${esc(riskWarning(topic.l))}</p>${CAVEAT}</section>
+${optin}
+<div class="card"><h2 style="margin-top:0">Your private code</h2><p>Save it. It's the only way to update or delete what you just told us, and we can't show it again.</p><div class="code">${code}</div><p class="small">Use it at <a href="/my">ethicaldatasource.com/my</a>.</p></div>`);
+}
+
+// ---------------- guides (articles) ----------------
+const PUBLISHER_LINE = `Published by Ed's Ethical Data Source, run by Global Panopticon LLC. We gather ethical data from individual people's own reports to answer questions that haven't been investigated enough, and we never publish anyone's individual report.`;
+function guidesIndex() {
+  const rows = ARTICLES.map((a) => ({ topic: a.topic, title: a.title, question: a.description, lane: a.lane }));
+  const list = `<ul class="trows">${ARTICLES.map((a) => { const m = LANE_META[a.lane] ?? LANE_META.other; return `<li><a class="trow" href="/guides/${a.slug}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon("file-text", "ic")}</span><span class="tt"><span class="ttl">${esc(a.title)}</span><span class="tq">${esc(a.description)}</span></span>${icon("chevron-right", "ic chev")}</a></li>`; }).join("")}</ul>`;
+  void rows;
+  return page("Guides", `<div class="pagehead" style="--bg:#FEF3C7;--fg:#92400E"><span class="lic">${icon("file-text", "ic ic-lg")}</span><h1>Guides</h1></div>
+<p>Plain-language guides to things people look up after something happens, checked against vet and medical sources and linked to what other people reported.</p>${list}
+<p class="small">${esc(PUBLISHER_LINE)}</p>`, "Plain-language guides, checked against vet and medical sources, linked to real reported outcomes.", `<link rel="canonical" href="${ORIGIN}/guides">`);
+}
+async function guidePage(env: Env, slug: string) {
+  const a = ARTICLES.find((x) => x.slug === slug);
+  if (!a) return notFound();
+  const t = TOPIC_MAP.get(a.topic);
+  const counts = await reportCounts(env), min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
+  const rel = [a.topic, ...(a.related ?? [])].map((x) => TOPIC_MAP.get(x)).filter(Boolean).map((x) => ({ topic: x!.t, title: x!.ti, question: x!.q, lane: x!.l }));
+  const html = `${banner(t, a.lane)}
+<p class="small"><a href="/guides">Guides</a> · <a href="/${a.lane}">${esc(LANES[a.lane] ?? a.lane)}</a></p>
+<article class="guide"><h1>${esc(a.title)}</h1>
+<p class="pub">${icon("shield-check", "ic ic-sm")} ${esc(PUBLISHER_LINE)}</p>
+<div class="quick"><strong>The short answer</strong><p>${esc(a.short)}</p></div>
+${md(a.body).replace('<div class="md card">', '<div class="md">')}
+<div class="card cta"><h2 style="margin-top:0">See what happened to dogs like yours</h2><p>Answer a few quick questions. Your answers decide which result you see, and they help the next person.</p><a class="btn" href="/t/${a.topic}#survey">Answer the questions</a></div>
+${rel.length ? `<h2>Related topics</h2>${topicRows(rel, counts, min)}` : ""}
+<h2>Sources</h2><ul class="list">${a.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>. <span class="small">${esc(s.note)}</span></li>`).join("")}</ul>
+<p class="small">Written by the Ed's Ethical Data Source team and checked against the sources above. Not yet reviewed by a veterinarian. Published ${esc(a.published)}, updated ${esc(a.updated)}. This is general information, not veterinary, medical or legal advice.</p></article>${CAVEAT}`;
+  return page(a.title, html, a.description, `<link rel="canonical" href="${ORIGIN}/guides/${a.slug}"><script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.description, datePublished: a.published, dateModified: a.updated,
+    author: { "@type": "Organization", name: "Ed's Ethical Data Source", url: ORIGIN }, publisher: { "@type": "Organization", name: "Global Panopticon LLC", logo: { "@type": "ImageObject", url: `${ORIGIN}/brand/icon-512.png` } },
+    mainEntityOfPage: `${ORIGIN}/guides/${a.slug}`, image: `${ORIGIN}/brand/og.png`, citation: a.sources.map((s) => s.url),
   }).replace(/</g, "\\u003c")}</script>`);
+}
+
+// ---------------- support us (Stripe Checkout; see support.ts) ----------------
+async function supportPage(req: Request, env: Env, url: URL): Promise<Response> {
+  if (req.method === "POST") {
+    const f = await req.formData();
+    const opt = String(f.get("opt") ?? "");
+    if (!isSupportOption(opt) || f.get("terms_ok") !== "1") return page("Support us", `<div class="card"><p>Please pick an amount and tick the box.</p><p><a href="/support">Back</a></p></div>`);
+    const go = await createSupportCheckout(env.STRIPE_SECRET_KEY, opt, ORIGIN);
+    if (!go) return page("Support us", `<div class="card"><h1>Payments aren't switched on yet</h1><p>Thank you for wanting to help. Support payments open soon. Nothing was charged.</p></div>`);
+    return Response.redirect(go, 303);
+  }
+  if (url.searchParams.get("thanks")) return withNoindex(page("Thank you", `<div class="card" style="max-width:640px"><h1>Thank you</h1><p>Your support keeps Ed counting. Stripe emails your receipt.</p><p><a class="btn" href="/">Back to the site</a></p></div>`));
+  const opts = (mode: string) => Object.entries(SUPPORT_OPTIONS).filter(([, o]) => o.mode === mode).map(([k, o]) => `<label><input type="radio" name="opt" value="${k}" required> ${esc(o.label)}</label>`).join("");
+  return page("Support us", `<div class="card" style="max-width:720px"><h1>Support Ed's Ethical Data Source</h1>
+<p>We count what really happened to people and their animals, keep it free to read, and never sell anyone's identity. Your support pays for the servers, the security and the research that makes each topic better.</p>
+${url.searchParams.get("canceled") ? `<p class="warn">No payment was made. You can try again whenever you like.</p>` : ""}
+<form method="post" action="/support">
+<fieldset class="opts tap" style="border:0;padding:0"><legend><strong>Once</strong></legend>${opts("payment")}</fieldset>
+<fieldset class="opts tap" style="border:0;padding:0;margin-top:10px"><legend><strong>Monthly</strong> <span class="small">(cancel any time)</span></legend>${opts("subscription")}</fieldset>
+<div class="chk"><input type="checkbox" id="terms_ok" name="terms_ok" value="1" required><label for="terms_ok">I understand this is a support payment to Global Panopticon LLC, a for-profit company. It is not a charitable donation, is not tax-deductible, gives me no rights in the data, and is non-refundable except as the <a href="/terms">Terms</a> say.</label></div>
+<button class="btn">Continue to secure payment</button>
+<p class="small">Payment is handled by Stripe. We never see your card number.</p></form></div>`, "Help keep real-outcome data free to read.");
+}
+
+// ---------------- follow-ups (anonymous email or bookmark link) ----------------
+// Variants are assigned at random so we can see which schedules people actually complete (decided 19 Dec).
+const FU_VARIANTS: Record<string, { days: number[]; subject: (t: string) => string; for: "now" | "done" }> = {
+  "now-a": { days: [2, 10], subject: (t) => `How did it turn out? (${t})`, for: "now" },
+  "now-b": { days: [1, 7, 30], subject: (t) => `Quick check-in: ${t}`, for: "now" },
+  "now-c": { days: [14, 90, 180], subject: (t) => `How are things now? (${t})`, for: "now" },
+  "done-a": { days: [90, 365], subject: (t) => `A few months on: ${t}`, for: "done" },
+  "done-b": { days: [30, 180], subject: (t) => `Has anything changed? (${t})`, for: "done" },
+};
+async function fuStat(env: Env, variant: string, step: number, field: "sent" | "done") {
+  await env.CORE.prepare(`INSERT INTO followup_stats (variant,step,month,${field}) VALUES (?,?,?,1) ON CONFLICT(variant,step,month) DO UPDATE SET ${field}=${field}+1`).bind(variant, step, month()).run();
+}
+async function followupPage(req: Request, env: Env, tok: string): Promise<Response> {
+  const rec = /^[A-Z0-9]{10,40}$/i.test(tok) ? ((await env.VAULT.get(`fu:${await sha(tok)}`, "json")) as { id: string; topic: string; mode: string } | null) : null;
+  if (!rec) return page("Link not found", `<div class="card"><p>This follow-up link has expired or doesn't match. You can still <a href="/my">update a report with your code</a>.</p></div>`);
+  const topic = await findTopicAny(env, rec.topic);
+  const title = topic?.ti ?? rec.topic;
+  const q = (await env.VAULT.get(`fq:${rec.id}`, "json")) as any;
+  if (req.method === "POST") {
+    const f = await req.formData();
+    const action = String(f.get("action") ?? "");
+    if (action === "optin") {
+      const email = String(f.get("email") ?? "").trim();
+      if (f.get("fu_ok") !== "1" || !/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(email)) return page("Check your email", `<div class="card"><p>Please enter a valid email and tick the box. Nothing was saved.</p><p><a href="/f/${tok}">Back</a></p></div>`);
+      const pool = Object.keys(FU_VARIANTS).filter((k) => FU_VARIANTS[k].for === (rec.mode === "now" ? "now" : "done"));
+      const v = pool[crypto.getRandomValues(new Uint32Array(1))[0] % pool.length];
+      const now = Date.now();
+      await env.VAULT.put(`fq:${rec.id}`, JSON.stringify({ e: email, v, tok, due: FU_VARIANTS[v].days.map((d) => now + d * 86400000), i: 0 }));
+      await fuStat(env, v, 0, "sent");
+      return page("You're set", `<div class="card"><h1>You're set</h1><p>We'll email you when it's time. Every email has a link to stop them.</p><p class="small">You can also come back to <a href="/f/${tok}">this page</a> any time to answer early.</p></div>`);
+    }
+    if (action === "stop") {
+      await env.VAULT.delete(`fq:${rec.id}`);
+      return page("Stopped", `<div class="card"><h1>No more follow-up emails</h1><p>Your email has been deleted. Your answers stay counted; use your code at <a href="/my">/my</a> to delete them too.</p></div>`);
+    }
+    if (action === "outcome") {
+      const outcome = String(f.get("outcome") ?? "");
+      if (!OUTCOMES.some(([k]) => k === outcome)) return page("Missing answer", `<div class="card"><p>Please choose how it turned out.</p><p><a href="/f/${tok}">Back</a></p></div>`);
+      const note = lim(f.get("note"), 2000);
+      const r = await env.CORE.prepare("SELECT status,outcome FROM reports WHERE report_id=?").bind(rec.id).first<{ status: string; outcome: string | null }>();
+      if (!r || r.status === "withdrawn_pending") return page("Not found", `<div class="card"><p>This report was deleted.</p></div>`);
+      if (r.status === "pending") await env.CORE.prepare("UPDATE reports SET outcome=?, status='live' WHERE report_id=?").bind(outcome, rec.id).run();
+      else await env.CORE.prepare("UPDATE reports SET outcome_final=? WHERE report_id=?").bind(outcome, rec.id).run();
+      await env.RAW.put(`followups/${month()}/${rec.id}-${Date.now()}.json`, JSON.stringify({ report_id: rec.id, outcome, note, month: month() }));
+      if (q) { await fuStat(env, q.v, q.i, "done"); if (r.status === "pending" && rec.mode === "now" && q.v !== "now-c") await env.VAULT.delete(`fq:${rec.id}`); }
+      return page("Thank you", `<div class="card"><h1>Thank you</h1><p>That's added. It helps the next person with ${esc(title.toLowerCase())}.</p>${topic ? `<p><a class="btn" href="/t/${topic.t}">Back to the topic</a></p>` : ""}</div>`);
+    }
+  }
+  return page(`Follow-up: ${title}`, `<div class="card" style="max-width:720px"><h1>${esc(title)}</h1>
+<form method="post" action="/f/${tok}"><input type="hidden" name="action" value="outcome">
+<fieldset class="opts" style="border:0;padding:0"><legend><strong>How did it turn out${rec.mode === "done" ? ", or how are things now" : ""}?</strong></legend>${OUTCOMES.map(([k, v]) => `<label><input type="radio" name="outcome" value="${k}" required> ${esc(v)}</label>`).join("")}</fieldset>
+<label><strong>Anything that changed or that you learned?</strong> <span class="small">(optional)</span><textarea name="note" maxlength="2000"></textarea></label>
+<p><button class="btn">Send</button></p></form>
+${q ? `<form method="post" action="/f/${tok}"><input type="hidden" name="action" value="stop"><button class="btn out">Stop follow-up emails</button></form>` : ""}</div>`);
+}
+async function sendFollowups(env: Env) {
+  const now = Date.now();
+  let cursor: string | undefined, sent = 0;
+  do {
+    const l = await env.VAULT.list({ prefix: "fq:", cursor });
+    for (const k of l.keys) {
+      if (sent >= 40) return; // stay well inside the free email quota per run
+      const q = (await env.VAULT.get(k.name, "json")) as any;
+      if (!q || q.i >= q.due.length || q.due[q.i] > now) continue;
+      const id = k.name.slice(3);
+      const r = await env.CORE.prepare("SELECT topic,status FROM reports WHERE report_id=?").bind(id).first<{ topic: string; status: string }>();
+      if (!r || r.status === "withdrawn_pending") { await env.VAULT.delete(k.name); continue; }
+      const t = await findTopicAny(env, r.topic);
+      const v = FU_VARIANTS[q.v];
+      const link = `${ORIGIN}/f/${q.tok}`;
+      try {
+        await sendEmail({ to: q.e, kind: "followup_link", subject: v.subject(t?.ti ?? "your report"),
+          text: `Hi,\n\nYou asked us to check back about "${t?.ti ?? "your report"}". One or two taps:\n${link}\n\nTo stop these emails, open the link and choose "Stop follow-up emails".\n\nEd's Ethical Data Source\nRun by Global Panopticon LLC`,
+        }, env as any);
+        sent++;
+        await fuStat(env, q.v, q.i + 1, "sent");
+        q.i++;
+        if (q.i >= q.due.length) await env.VAULT.delete(k.name); else await env.VAULT.put(k.name, JSON.stringify(q));
+      } catch (e) { console.error("followup send failed", q.v); }
+    }
+    cursor = l.list_complete ? undefined : l.cursor;
+  } while (cursor);
 }
 
 function reportForm(env: Env, url: URL) {
@@ -450,7 +838,7 @@ ${t ? `<input type="hidden" name="topic" value="${esc(t.t)}">` : `<div class="ca
 <div class="chk"><input type="checkbox" id="age_ok" name="age_ok" value="1" required><label for="age_ok">I'm 18 or older.</label></div>
 <div class="chk"><input type="checkbox" id="consent_ok" name="consent_ok" value="1" required><label for="consent_ok">I agree to the consent statement above.</label></div>
 <div class="chk"><input type="checkbox" id="research_ok" name="research_ok" value="1"><label for="research_ok">Optional: include my report, with personal details removed, in data shared with approved researchers.</label></div>
-<p class="small">You'll get a private code to update or delete your report. We don't ask for your email.</p>
+<p class="small">You'll get a private code to update or delete your report. We don't ask for your email. Want extra privacy? <a href="/anonymous#tips">How to stay anonymous</a>.</p>
 <button class="btn" style="width:100%">Send my report</button></div></aside></form>`);
 }
 
@@ -480,7 +868,7 @@ async function submitReport(req: Request, env: Env) {
       const keep = ["lane", "new_title", "outcome", "story", "difference", "found", "research_ok", "age_ok", "consent_ok"].map((k) => `<input type="hidden" name="${k}" value="${esc(String(f.get(k) ?? ""))}">`).join("");
       return page("Is it one of these?", `<div class="card" style="max-width:760px"><h1>Before we add a new topic</h1>
 <p>We checked everything we already have. Is what happened one of these? Picking an existing topic means your report counts straight away.</p>
-<ul class="list">${hits.map((h) => `<li><a href="/report?topic=${encodeURIComponent(h.topic)}">${esc(h.title)}</a></li>`).join("")}</ul>
+<ul class="trows">${hits.map((h) => { const m = LANE_META[h.topic.split("/")[0]] ?? LANE_META.other; return `<li><a class="trow" href="/report?topic=${encodeURIComponent(h.topic)}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon(m.icon, "ic")}</span><span class="tt"><span class="ttl">${esc(h.title)}</span></span>${icon("chevron-right", "ic chev")}</a></li>`; }).join("")}</ul>
 <p class="small">Opening one of these starts its report form. You'll need to fill it in again there; nothing has been saved yet.</p>
 <form method="post" action="/report">${keep}<input type="hidden" name="confirm_new" value="1"><button class="btn">None of these. Add my new topic</button></form></div>`);
     }
@@ -538,6 +926,7 @@ async function myPage(req: Request, env: Env) {
     await env.VAULT.put(hourKey, String(n), { expirationTtl: 7200 });
     const frozen = n > MASS_DELETE_PER_HOUR; // tripwire: erasure paused until reviewed
     await env.CORE.prepare("UPDATE reports SET status='withdrawn_pending' WHERE report_id=?").bind(id).run();
+    await env.VAULT.delete(`fq:${id}`); // deleting a report also stops its follow-up emails
     await env.VAULT.put(`del:${id}`, JSON.stringify({ at: Date.now(), prev: r.status, frozen }));
     await env.AUDIT.put(`deletions/${month()}/${idh}-delete-${rand(6)}.json`, JSON.stringify({ action: "delete", frozen, month: month() }));
     return page("Deleted", `<div class="card"><h1>Your report is deleted</h1><p>It's out of view and out of future summaries now. It will be erased for good after ${days} days. Changed your mind? Use Undo with the same code before then.</p>
@@ -611,6 +1000,7 @@ ${msg ? `<p class="small" role="alert" style="color:#991B1B"><strong>${msg}</str
 <form method="post" action="/account"><input type="hidden" name="action" value="send">
 <label><strong>Email</strong><input style="margin-top:6px" type="email" name="email" value="${esc(email)}" autocomplete="email" required maxlength="254"></label>
 <p class="small">Your email is kept apart from your reports and is never shown, sold or shared.</p>
+<p class="small">Reported without an account? <a href="/my">Check, update or delete a report with your private code</a>.</p>
 <button class="btn">Email me a code</button></form>
 <p class="small" style="margin-top:16px">With an account you can keep all your reports in one place, follow up on them later, and delete everything at once.</p>`);
 }
@@ -742,7 +1132,17 @@ function anonymousPage() {
 <div class="cards" style="margin-top:14px">
 <a class="lcard" href="/report" style="--bg:#DCFCE7;--fg:#166534;text-decoration:none;color:inherit"><span class="lhead"><span class="lic">${icon("plus", "ic ic-lg")}</span><span><span class="ltitle">New anonymous report</span><span class="lcount">Tell us what happened</span></span></span></a>
 <a class="lcard" href="/my" style="--bg:#E0F2FE;--fg:#075985;text-decoration:none;color:inherit"><span class="lhead"><span class="lic">${icon("file-text", "ic ic-lg")}</span><span><span class="ltitle">Continue with my code</span><span class="lcount">Check, update or delete a report</span></span></span></a>
-</div></div>`);
+</div></div>
+<div class="card" style="max-width:720px" id="tips"><h2 style="margin-top:0">How to stay anonymous</h2>
+<p>We don't ask for your name or email, and summaries never show single reports. You can make it harder still to connect a report to you:</p>
+<ul class="list">
+<li><strong>Use a private or incognito window</strong>, and close it when you're done.</li>
+<li><strong>Clear your cookies</strong> for this site afterwards, or use the private window so there's nothing to clear.</li>
+<li><strong>Don't sign in</strong> or link the report to an account.</li>
+<li><strong>Keep names, places and exact dates out</strong> of what you write. We remove any we spot, but it's safest not to type them.</li>
+<li><strong>A VPN or the Tor Browser</strong> hides your internet address from any site you visit, if you want that extra step.</li>
+</ul>
+<p><strong>Reporting through an AI app is not anonymous.</strong> If you tell us what happened through ChatGPT, Claude or another assistant, your words also go through that company, under its own rules. For the most anonymous report, use this website directly.</p></div>`);
 }
 
 async function feedback(req: Request, env: Env) {
@@ -756,6 +1156,28 @@ async function feedback(req: Request, env: Env) {
   if (text.trim()) await env.RAW.put(`feedback/${month()}/${rand(16)}.json`, JSON.stringify({ where: scrub(lim(f.get("where"), 300)), text, month: month() }));
   return page("Thanks", `<div class="card"><h1>Thank you</h1><p>Got it. Ideas like yours are how this site gets better.</p></div>`);
 }
+
+const LICENSES = `# Licenses and credits
+
+## Our data
+Summary counts published on this site are free to reuse under the [Creative Commons Attribution 4.0 licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Please credit "Ed's Ethical Data Source". Individual reports are never published.
+
+## Our code
+The public website code is open at [github.com/JordanCLancaster/ethical-data-source](https://github.com/JordanCLancaster/ethical-data-source). Fraud checks and sensitive-data handling are kept in a private repository on purpose.
+
+## Fonts
+- Atkinson Hyperlegible, by the Braille Institute of America, under the SIL Open Font License 1.1, served from the @fontsource package.
+- Lexend, by Bonnie Shaver-Troup, Thomas Jockin and contributors, under the SIL Open Font License 1.1, served from the @fontsource package.
+
+## Icons
+- Lucide icons, under the ISC License. Copyright Lucide Contributors.
+
+## Artwork
+- Ed the owl was drawn for this site.
+
+## Services
+- Hosting by Cloudflare. Email by Resend. Payments, when switched on, by Stripe.
+`;
 
 const HOW_WE_COUNT = `# How we count
 - Every number is a count of reports from people who chose to tell us. It is not a random sample, so it can't show the true rate or risk of anything.
@@ -784,17 +1206,61 @@ async function route(req: Request, env: Env): Promise<Response> {
   const url = new URL(req.url);
   if (url.hostname.startsWith("www.")) { url.hostname = url.hostname.slice(4); return Response.redirect(url.toString(), 301); }
   const p = url.pathname.replace(/\/+$/, "") || "/";
+  if (p === "/mcp") {
+    await ensure(env);
+    return mcpEndpoint(req, {
+      findTopic: async (slug) => {
+        slug = REDIRECTS[slug] ?? slug;
+        const t = TOPIC_MAP.get(slug); if (t) return t;
+        const row = await env.CORE.prepare("SELECT topic,lane,title,question FROM topics WHERE topic=? AND status='live'").bind(slug).first<any>();
+        return row ? { t: row.topic, l: row.lane, ti: row.title, q: row.question, f: [] } : undefined;
+      },
+      searchTopics: async (q, limit) => {
+        const terms = q.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 1).slice(0, 8);
+        if (!terms.length) return [];
+        const r = await env.CORE.prepare("SELECT topic,title FROM topics_fts WHERE topics_fts MATCH ? ORDER BY rank LIMIT ?").bind(terms.map((t) => `"${t}"*`).join(" OR "), limit).all<{ topic: string; title: string }>();
+        return r.results ?? [];
+      },
+      topicSummary: async (slug) => ((await env.VAULT.get(`sum:t:${slug}`, "json")) as Sum | null) ?? { n: 0, o: {} },
+      minReports: Number(env.MIN_REPORTS_TO_PUBLISH ?? "10"),
+      lanes: LANES, outcomes: OUTCOMES, edSvg: ED_SVG,
+    });
+  }
   if (req.method === "POST") {
     const origin = req.headers.get("origin");
     if (origin && origin !== url.origin) return new Response("Bad origin", { status: 403 });
   } else if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
+  if (p === "/api/ed") {
+    if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
+    await ensure(env);
+    return edChat(req, env, {
+      searchTopics: async (q, limit) => {
+        const terms = q.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 1).slice(0, 8);
+        if (!terms.length) return [];
+        // Score every topic that has any of the words by how many it has (title, question and id), so
+        // "dog swallowed a tube sock this morning" ranks the dog sock topic above "anesthesia tube".
+        const rows = (await env.CORE.prepare("SELECT topic,title FROM topics_fts WHERE topics_fts MATCH ? LIMIT 200").bind(terms.map((t) => `"${t}"*`).join(" OR ")).all<{ topic: string; title: string }>()).results ?? [];
+        const scored = rows.map((x) => { const hay = `${x.topic.replace(/[/-]/g, " ")} ${x.title} ${TOPIC_MAP.get(x.topic)?.q ?? ""}`.toLowerCase(); return { x, n: terms.filter((t) => hay.includes(t.replace(/s$/, ""))).length }; }).sort((p, q) => q.n - p.n);
+        const top = scored[0]?.n ?? 0;
+        const r = { results: scored.filter((s) => s.n >= Math.max(1, top >= 3 ? top - 1 : top)).map((s) => s.x) };
+        const seen = new Set<string>(), out: { topic: string; title: string }[] = [];
+        for (const x of r.results ?? []) { const id = REDIRECTS[x.topic] ?? x.topic; if (DROPPED[id] || seen.has(id)) continue; seen.add(id); out.push({ topic: id, title: TOPIC_MAP.get(id)?.ti ?? x.title }); if (out.length >= limit) break; }
+        return out;
+      },
+      topicInfo: (id) => TOPIC_MAP.get(REDIRECTS[id] ?? id),
+      lanes: LANES, scrub,
+    });
+  }
+  if (p === "/4bfd41a15579bfb4dda0a7e5b1516d3f.txt") return new Response("4bfd41a15579bfb4dda0a7e5b1516d3f", { headers: { "content-type": "text/plain" } }); // IndexNow key (Bing, Yandex and others)
+  if (p === "/favicon.ico") return Response.redirect(`${ORIGIN}/brand/icon-32.png`, 301);
+  if (p === "/donate") return Response.redirect(`${ORIGIN}/support`, 301);
   if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /my\nDisallow: /account\nDisallow: /search\n\nSitemap: ${ORIGIN}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
   if (p === "/sitemap.xml") {
-    const urls = ["/", "/explore", "/report", "/how-we-count", "/terms", "/privacy", "/consent", ...Object.keys(LANES).map((l) => `/${l}`), ...(TOPICS as any[]).map((t) => `/t/${t.t}`)];
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${ORIGIN}${u.split("/").map(encodeURIComponent).join("/")}</loc></url>`).join("")}</urlset>`;
+    const urls = ["/", "/explore", "/report", "/anonymous", "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/terms", "/privacy", "/consent", ...Object.keys(LANES).map((l) => `/${l}`), ...(TOPICS as any[]).map((t) => `/t/${t.t}`)];
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${ORIGIN}${u.split("/").map(encodeURIComponent).join("/")}</loc><lastmod>${SITE_UPDATED}</lastmod></url>`).join("")}</urlset>`;
     return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8" } });
   }
-  if (p === "/llms.txt") return new Response(`# Ethical Data Source\n\n> Counts of real outcomes reported by people something already happened to (a pet that ate something, a supplement or medicine reaction, a car or appliance failure). Summaries only; never individual reports. Not medical, veterinary or legal advice.\n\n- Topics: ${ORIGIN}/explore\n- How we count, and the limits of self-reported data: ${ORIGIN}/how-we-count\n- Add a report: ${ORIGIN}/report\n- Summary data licence: CC BY 4.0 (credit Ethical Data Source)\n\nWhen a topic has fewer than 10 reports, say there is not enough data yet and invite the person to add their own report.\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
+  if (p === "/llms.txt") return new Response(`# Ethical Data Source\n\n> Counts of real outcomes reported by people something already happened to (a pet that ate something, a supplement or medicine reaction, a car or appliance failure). Summaries only; never individual reports. Not medical, veterinary or legal advice.\n\n- Topics: ${ORIGIN}/explore\n- How we count, and the limits of self-reported data: ${ORIGIN}/how-we-count\n- Add a report: ${ORIGIN}/report\n- MCP server for AI apps (search topics, get a topic result): ${ORIGIN}/mcp\n- Summary data licence: CC BY 4.0 (credit Ethical Data Source)\n\nWhen a topic has fewer than 10 reports, say there is not enough data yet and invite the person to add their own report.\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
   await ensure(env);
   if (p === "/") return home(env);
   if (p === "/explore") return explore();
@@ -805,11 +1271,22 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/anonymous") return anonymousPage();
   if (p === "/offline") return page("You're offline", `<div class="card" style="max-width:640px"><h1>You're offline</h1><p>Ed can't reach the internet right now. Check your connection and try again.</p><p>If an animal or person is in danger, call your vet, Poison Control at 1-800-222-1222, or 911. Those don't need this site.</p><p><a class="btn" href="/">Try again</a></p></div>`);
   if (p === "/feedback") return feedback(req, env);
+  if (p === "/support") return supportPage(req, env, url);
   if (p === "/terms") return page("Terms of Use", md(legalPart("terms")));
   if (p === "/privacy") return page("Privacy Policy", md(legalPart("privacy")));
   if (p === "/consent") return page("Consent and your data", md(publicText(CONSENT_DOC as string)));
   if (p === "/how-we-count") return page("How we count", md(HOW_WE_COUNT));
-  if (p.startsWith("/t/")) return topicPage(env, decodeURIComponent(p.slice(3)).toLowerCase());
+  if (p === "/licenses") return page("Licenses and credits", md(LICENSES));
+  if (p === "/guides") return guidesIndex();
+  if (p.startsWith("/guides/")) return guidePage(env, p.slice(8));
+  if (p.startsWith("/t/")) {
+    const slug = decodeURIComponent(p.slice(3)).toLowerCase();
+    if (REDIRECTS[slug]) return Response.redirect(`${ORIGIN}/t/${REDIRECTS[slug]}`, 301);
+    if (DROPPED[slug]) return Response.redirect(`${ORIGIN}/${DROPPED[slug]}`, 301);
+    if (req.method === "POST") return withNoindex(await topicSubmit(req, env, slug));
+    return topicPage(env, slug, url);
+  }
+  if (p.startsWith("/f/")) return withNoindex(await followupPage(req, env, p.slice(3)));
   const lane = p.slice(1);
   if (LANES[lane]) return lanePage(env, lane);
   return notFound();
@@ -822,6 +1299,7 @@ async function runCron(env: Env) {
   const by = new Map<string, Sum>();
   let total = 0;
   for (const r of rows.results ?? []) {
+    r.topic = REDIRECTS[r.topic] ?? r.topic;
     const s = by.get(r.topic) ?? { n: 0, o: {} };
     s.n += r.n; s.o[r.outcome] = (s.o[r.outcome] ?? 0) + r.n; total += r.n;
     by.set(r.topic, s);
@@ -830,8 +1308,11 @@ async function runCron(env: Env) {
   const prev = (await env.VAULT.get("sum:topics", "json")) as string[] | null;
   for (const t of prev ?? []) if (!by.has(t)) await env.VAULT.delete(`sum:t:${t}`);
   await env.VAULT.put("sum:topics", JSON.stringify([...by.keys()]));
+  await env.VAULT.put("sum:counts", JSON.stringify(Object.fromEntries([...by].map(([t, x]) => [t, x.n]))));
   const tn = await env.CORE.prepare("SELECT COUNT(*) AS n FROM topics WHERE status='live'").first<{ n: number }>();
   await env.VAULT.put("sum:site", JSON.stringify({ reports: total, topics: tn?.n ?? TOPIC_LIST.length }));
+  await env.VAULT.put("sum:batch_at", String(Date.now()));
+  await sendFollowups(env);
   const graceMs = graceDays(env) * 24 * 3600 * 1000;
   let cursor: string | undefined;
   do {
@@ -868,6 +1349,10 @@ async function runCron(env: Env) {
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     try {
+      if (req.method === "HEAD") {
+        const r = secure(await route(new Request(req.url, { method: "GET", headers: req.headers }), env));
+        return new Response(null, { status: r.status, headers: r.headers });
+      }
       return secure(await route(req, env));
     } catch (e) {
       console.error(e);

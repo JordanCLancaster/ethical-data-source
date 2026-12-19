@@ -2,7 +2,7 @@
 
 # PART A: TERMS OF USE
 
-**Effective date:** [launch date]
+**Effective date:** December 19, 2026
 **Operator:** Global Panopticon LLC, an Arizona limited liability company ("Global Panopticon," "we," "us," "our"), operator of ethicaldatasource.com and ethicaldatasource.org (the "Site").
 
 By accessing the Site or submitting a report, you agree to these Terms of Use and to the Privacy Policy in Part B. If you do not agree, do not use the Site.
@@ -104,6 +104,8 @@ You do not need an account to submit. If you ask for a follow-up, we email you a
 
 If you lose your code, you can use "Lost my code." You enter your email and the approximate date of the event, and we send a fresh link to that email address. We store your email only as a one-way scrambled value (a hash) using encryption keys that rotate on a set schedule. The approximate date tells us which key to check. We also check the periods on either side of it in case the date is slightly off. The "Lost my code" page always gives the same response, so it cannot be used to find out who submitted what.
 
+**Follow-up questions by email.** If you choose to get follow-up questions (for example, how something turned out), we keep your email address in a separate store, apart from your answers. We use it only to send those follow-up questions, never for marketing, and we delete it when the follow-ups end, when you press "Stop follow-up emails", or when you delete your report. To learn which follow-up schedules people actually finish, we may send different people questions at different times; we count those results without your email.
+
 
 ## 5a. Consent
 We ask for your consent separately for each use. Boxes are never pre-ticked.
@@ -132,6 +134,8 @@ We may show public data from other sources, such as Google Trends search interes
 
 ## 9. AI transparency
 AI assists with intake questions, extracting details from reports, photo-based suggestions, fraud review, and plain-English summaries. AI-generated text is labeled. Summaries reflect only the number of reports behind them and the confidence in them.
+
+**Using us through AI apps.** You can look up topics through AI assistants such as ChatGPT or Claude. Anything you type into those apps goes through the company that runs them and is handled under that company's own privacy rules, so it is not anonymous. Our tools inside those apps only search topics and show summaries; to report, they send you to our website. For the most anonymous report, use ethicaldatasource.com directly, in a private window, without signing in.
 
 ## 10. Children
 The Site is not intended for anyone under 18, and we do not knowingly collect information from children.
