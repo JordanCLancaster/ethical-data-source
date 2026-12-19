@@ -74,9 +74,13 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
       if (el.value === "curious") { location.href = location.pathname + "?view=teaser"; return; }
       mode = el.value;
     }
+    if (el.value === "other") { var box = el.parentNode.querySelector("input[type=text]"); if (box) box.focus(); showNext(el); return; }
     setTimeout(function () { show(cur + 1); }, 250);
   });
   form.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest(".qnext")) show(cur + 1); });
+  // "Something else": typing picks the option, and a Next button appears (no auto-advance while typing).
+  function showNext(el) { var st = el.closest(".qstep"); if (st && !st.querySelector(".qnext")) { var b = document.createElement("button"); b.type = "button"; b.className = "btn out qnext"; b.textContent = "Next"; b.style.marginTop = "6px"; st.appendChild(b); } }
+  form.addEventListener("input", function (ev) { var el = ev.target; if (el && el.type === "text" && el.name && el.name.indexOf("ao_") === 0) { var r = el.parentNode.querySelector("input[type=radio]"); if (r && !r.checked) { r.checked = true; if (!started) started = Date.now(); } showNext(r); } });
   back.addEventListener("click", function () { show(cur - 1); });
   form.addEventListener("submit", function () { if (started) msIn.value = String(Date.now() - started); });
   show(0);
@@ -86,6 +90,7 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
   if (pre && pre.topic && form.getAttribute("action") === "/t/" + pre.topic && pre.answers) {
     try { sessionStorage.removeItem("ed-prefill"); } catch (e) {}
     Object.keys(pre.answers).forEach(function (name) {
+      if (name.indexOf("ao_") === 0) { var tx = form.querySelector('input[type=text][name="' + name + '"]'); if (tx) tx.value = String(pre.answers[name]).slice(0, 80); return; }
       var el = form.querySelector('input[type=radio][name="' + name + '"][value="' + String(pre.answers[name]).replace(/"/g, "") + '"]');
       if (el) el.checked = true;
     });
@@ -164,7 +169,15 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
       var b = el("button", null, o[1]); b.type = "button";
       b.addEventListener("click", function () {
         [].forEach.call(opts.querySelectorAll("button"), function (x) { x.disabled = true; }); b.classList.add("picked");
-        fill.answers[s.name] = o[0]; fill.labels[s.name] = [s.q, o[1]];
+        fill.answers[s.name] = o[0];
+        if (o[0] === "other" && s.other) { // "Something else": let them type it
+          var row = el("form", "edform"); var tx = el("input"); tx.type = "text"; tx.maxLength = 80; tx.placeholder = "Type it"; tx.style.flex = "1";
+          var ok = el("button", "btn", "OK"); row.appendChild(tx); row.appendChild(ok); box.appendChild(row); tx.focus();
+          row.addEventListener("submit", function (e) { e.preventDefault(); var v = tx.value.trim(); if (!v) return; tx.disabled = true; ok.disabled = true;
+            fill.answers[s.other] = v; fill.labels[s.name] = [s.q, v]; log.appendChild(el("div", "edm me", v)); fill.i++; ask(); });
+          return;
+        }
+        fill.labels[s.name] = [s.q, o[1]];
         log.appendChild(el("div", "edm me", o[1])); fill.i++; ask();
       });
       opts.appendChild(b);

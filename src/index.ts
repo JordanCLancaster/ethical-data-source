@@ -16,7 +16,7 @@ import { edChat } from "./edchat";
 import { adminIdentity } from "./admin";
 import { ARTICLES } from "./articles";
 import { SUPPORT_OPTIONS, isSupportOption, createSupportCheckout } from "./support";
-import { questionsFor, labelOf, CARE, LASTING, type QSet } from "./survey";
+import { questionsFor, labelOf, CARE, LASTING, WRITE_IN, OTHER_LABEL, type QSet } from "./survey";
 
 export interface Env {
   CORE: D1Database;
@@ -420,6 +420,7 @@ main{padding-top:4px}.hero{padding:14px 0 4px}.hero h1{font-size:clamp(24px,4.4v
 /* Text size follows the phone (Jordan, 19 Dec): 100% base = the browser/phone setting; iPhones also get Dynamic Type. */
 @supports (font: -apple-system-body){html{font:-apple-system-body;font-family:Atkinson,Verdana,Arial,sans-serif}html.lx{font-family:Lexend,Verdana,Arial,sans-serif}}
 /* Topic page density */
+.tap label.other{flex-wrap:wrap}.tap label.other input[type=text]{flex:1 1 140px;min-width:0;padding:6px 8px;border:1.5px solid #CBD5E1;border-radius:8px;font:inherit}
 .firstaid{border-left:6px solid #166534}.firstaid h2{font-size:1.0625rem;margin:0 0 4px;display:flex;align-items:center;gap:6px;color:#166534}.firstaid ol{margin:4px 0;padding-left:20px}.firstaid li{margin:2px 0}.firstaid .ic{width:18px;height:18px}
 fieldset>legend{float:left;width:100%;padding:0;margin:0 0 6px}fieldset>legend+*{clear:both}
 main h1{font-size:clamp(1.5rem,5.5vw,2rem);margin:4px 0}
@@ -692,7 +693,7 @@ async function topicPage(env: Env, slug: string, url: URL) {
   const radio = (name: string, opts: [string, string][], req = true) => `<div class="opts tap">${opts.map(([v, l]) => `<label><input type="radio" name="${name}" value="${esc(v)}"${req ? " required" : ""}> ${esc(l)}</label>`).join("")}</div>`;
   const steps = [
     step(`<legend>First, where are you with this?</legend>${radio("mode", [["now", "It's happening now, or just happened"], ["done", "It already happened, and I know how it turned out"], ["curious", "I'm just curious"]])}`),
-    ...set.qs.map((q) => step(`<legend>${esc(q.q)}</legend>${q.help ? `<p class="small">${esc(q.help)}</p>` : ""}${radio(`a_${q.id}`, q.opts)}`)),
+    ...set.qs.map((q) => step(`<legend>${esc(q.q)}</legend>${q.help ? `<p class="small">${esc(q.help)}</p>` : ""}${radio(`a_${q.id}`, q.opts)}${WRITE_IN.has(q.id) ? `<div class="opts tap"><label class="other"><input type="radio" name="a_${q.id}" value="other"> ${OTHER_LABEL}: <input type="text" name="ao_${q.id}" maxlength="80" placeholder="type it" aria-label="${esc(q.q)}: something else"></label></div>` : ""}`)),
     step(`<legend>How did it turn out?</legend>${radio("outcome", OUTCOMES)}`, "", "done"),
     step(`<legend>What was the most care needed?</legend>${radio("care", CARE)}`, "", "done"),
     step(`<legend>Did it leave any lasting harm?</legend>${radio("lasting", LASTING)}`, "", "done"),
@@ -741,6 +742,7 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   const a: Record<string, string> = {};
   for (const q of set.qs) {
     const v = String(f.get(`a_${q.id}`) ?? "");
+    if (v === "other" && WRITE_IN.has(q.id)) { const t = scrub(lim(f.get(`ao_${q.id}`), 80)).trim(); a[q.id] = "other"; if (t) a[`${q.id}_other`] = t; continue; }
     if (!q.opts.some(([o]) => o === v)) return page("A question was missed", `<div class="card"><h1>A question was missed</h1><p>Please answer "${esc(q.q)}". Nothing was saved.</p>${back}</div>`);
     a[q.id] = v;
   }
@@ -1649,7 +1651,7 @@ async function route(req: Request, env: Env): Promise<Response> {
     const set = questionsFor(topic.t, topic.l);
     const steps = [
       { name: "mode", q: "First, where are you with this?", opts: [["now", "It's happening now, or just happened"], ["done", "It already happened, and I know how it turned out"]] },
-      ...set.qs.map((q) => ({ name: `a_${q.id}`, q: q.q, help: q.help ?? "", opts: q.opts, only: "" })),
+      ...set.qs.map((q) => ({ name: `a_${q.id}`, q: q.q, help: q.help ?? "", opts: WRITE_IN.has(q.id) ? [...q.opts, ["other", OTHER_LABEL]] : q.opts, other: WRITE_IN.has(q.id) ? `ao_${q.id}` : "", only: "" })),
       { name: "outcome", q: "How did it turn out?", opts: OUTCOMES, only: "done" },
       { name: "care", q: "What was the most care needed?", opts: CARE, only: "done" },
       { name: "lasting", q: "Did it leave any lasting harm?", opts: LASTING, only: "done" },

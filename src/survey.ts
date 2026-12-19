@@ -136,6 +136,10 @@ export function questionsFor(topic: string, lane: string): QSet {
   return BY_LANE[lane] ?? OTHER;
 }
 
+// Questions where our options aren't the only answers (Jordan, 19 Dec): they get "Something else" with a box to type in.
+// Ranges (size, age, time, amounts) stay closed, because every answer already fits one of them.
+export const WRITE_IN = new Set(["breed", "species", "sock", "signs", "route", "with", "form", "dechal", "event", "hazard", "parts", "air", "gear", "others", "upkeep"]);
+export const OTHER_LABEL = "Something else";
 export function labelOf(set: QSet, a: Record<string, string>) {
-  return (id: string) => set.qs.find((q) => q.id === id)?.opts.find(([v]) => v === a[id])?.[1]?.replace(/:.*$/, "") ?? "";
+  return (id: string) => a[id] === "other" && WRITE_IN.has(id) ? (a[`${id}_other`] || OTHER_LABEL) : set.qs.find((q) => q.id === id)?.opts.find(([v]) => v === a[id])?.[1]?.replace(/:.*$/, "") ?? "";
 }
