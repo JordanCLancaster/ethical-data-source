@@ -80,6 +80,22 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
   back.addEventListener("click", function () { show(cur - 1); });
   form.addEventListener("submit", function () { if (started) msIn.value = String(Date.now() - started); });
   show(0);
+  // Answers given to Ed in the side chat: put them in, then open the last step. Nothing is sent until the
+  // visitor reads the consent, ticks the boxes and presses the button themselves.
+  var pre = null; try { pre = JSON.parse(sessionStorage.getItem("ed-prefill") || "null"); } catch (e) {}
+  if (pre && pre.topic && form.getAttribute("action") === "/t/" + pre.topic && pre.answers) {
+    try { sessionStorage.removeItem("ed-prefill"); } catch (e) {}
+    Object.keys(pre.answers).forEach(function (name) {
+      var el = form.querySelector('input[type=radio][name="' + name + '"][value="' + String(pre.answers[name]).replace(/"/g, "") + '"]');
+      if (el) el.checked = true;
+    });
+    mode = pre.answers.mode || ""; started = Date.now() - (Number(pre.ms) || 0);
+    var t0In = form.querySelector("input[name=t0]"); if (t0In && Number(pre.t0) > 0 && Number(pre.t0) < Number(t0In.value)) t0In.value = String(pre.t0); // time spent answering in Ed counts
+    var steps = live(); show(steps.length - 1);
+    var note = document.createElement("p"); note.className = "warn";
+    note.textContent = "Your answers from Ed are filled in. Press Back to check or change any of them, then read the statement, tick the boxes and press the button to send.";
+    steps[steps.length - 1].insertBefore(note, steps[steps.length - 1].firstChild.nextSibling);
+  }
 })();
 
 // Ed side chat (19 Dec): launcher bottom-right, panel slides in from the right (ModderBot side-chat pattern).
@@ -107,7 +123,11 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
     if (m.emergency) log.appendChild(el("div", "edm sos", m.emergency));
     log.appendChild(el("div", "edm ed", m.content));
     var c = el("div", "edcards");
-    (m.topics || []).forEach(function (t) { c.appendChild(card("/t/" + t.id.split("/").map(encodeURIComponent).join("/"), t.title, t.q || t.lane)); });
+    (m.topics || []).forEach(function (t) {
+      var wrap = el("div", "edtopic"); wrap.appendChild(card("/t/" + t.id.split("/").map(encodeURIComponent).join("/"), t.title, t.q || t.lane));
+      var go = el("button", "edfill", "Answer the questions here with Ed"); go.type = "button"; go.addEventListener("click", function () { startFill(t.id); });
+      wrap.appendChild(go); c.appendChild(wrap);
+    });
     if (m.newTopic) c.appendChild(card("/report?new=1&q=" + encodeURIComponent(m.newTopic), "None of these? Start a new topic", "Tell us what happened and we'll add it", "new"));
     if (c.childNodes.length) log.appendChild(c);
   }
@@ -118,7 +138,56 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
     hist.forEach(render); log.scrollTop = log.scrollHeight; chips.hidden = hist.length > 0;
   }
   var CHIPS = [["Find my topic", "Help me find the right topic for what happened."], ["Add a report", "I want to add a report about something that happened."], ["Start a new topic", null]];
-  CHIPS.forEach(function (c) { var b = el("button", null, c[0]); b.type = "button"; b.addEventListener("click", function () { if (!c[1]) { location.href = "/report?new=1"; return; } send(c[1]); }); chips.appendChild(b); });
+  if (topic) CHIPS.unshift(["Answer this page's questions with Ed", "fill"]);
+  CHIPS.forEach(function (c) { var b = el("button", null, c[0]); b.type = "button"; b.addEventListener("click", function () { if (c[1] === "fill") { startFill(topic); return; } if (!c[1]) { location.href = "/report?new=1"; return; } send(c[1]); }); chips.appendChild(b); });
+
+  // Guided answers: Ed asks the topic's own questions one at a time, as tap buttons (no AI in this part, so
+  // every answer maps exactly to the report's fields). At the end Ed shows every answer and asks the visitor to
+  // confirm. Confirming only fills in the topic page's form; the visitor still reads the consent, ticks the
+  // boxes and sends it themselves. Ed never sends a report or creates a topic.
+  var fill = null;
+  function startFill(id) {
+    if (busy) return; busy = true; chips.hidden = true;
+    fetch("/api/ed/questions?topic=" + encodeURIComponent(id)).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      fill = { topic: d.topic, title: d.title, steps: d.steps, i: 0, answers: {}, labels: {}, t0: Date.now(), st0: d.t0 };
+      log.appendChild(el("div", "edm ed", "Let's do it here. I'll ask the same questions as the page, one at a time, about " + d.who + ". Answer exactly as things are, so the result matches. Nothing is sent until you check it and send it yourself."));
+      busy = false; ask();
+    }).catch(function () { busy = false; log.appendChild(el("div", "edm ed", "I couldn't load those questions. You can answer them on the topic page instead.")); });
+  }
+  function stepsNow() { var mode = fill.answers.mode; return fill.steps.filter(function (s) { return !s.only || s.only === mode; }); }
+  function ask() {
+    var steps = stepsNow(); if (fill.i >= steps.length) return review();
+    var s = steps[fill.i], box = el("div", "edq");
+    box.appendChild(el("div", "edm ed", "(" + (fill.i + 1) + " of " + steps.length + ") " + s.q + (s.help ? "\n" + s.help : "")));
+    var opts = el("div", "edopts");
+    s.opts.forEach(function (o) {
+      var b = el("button", null, o[1]); b.type = "button";
+      b.addEventListener("click", function () {
+        [].forEach.call(opts.querySelectorAll("button"), function (x) { x.disabled = true; }); b.classList.add("picked");
+        fill.answers[s.name] = o[0]; fill.labels[s.name] = [s.q, o[1]];
+        log.appendChild(el("div", "edm me", o[1])); fill.i++; ask();
+      });
+      opts.appendChild(b);
+    });
+    if (fill.i > 0) { var bk = el("button", "edback", "Back"); bk.type = "button"; bk.addEventListener("click", function () { [].forEach.call(opts.querySelectorAll("button"), function (x) { x.disabled = true; }); fill.i--; ask(); }); opts.appendChild(bk); }
+    box.appendChild(opts); log.appendChild(box); box.scrollIntoView({ block: "start" });
+  }
+  function review() {
+    var steps = stepsNow(), box = el("div", "edq");
+    box.appendChild(el("div", "edm ed", "Here's everything you told me for \"" + fill.title + "\". Please check it. Is it all right?"));
+    var ul = el("ul", "edsum");
+    steps.forEach(function (s) { var l = fill.labels[s.name]; if (l) { var li = el("li"); li.appendChild(el("b", null, l[0] + " ")); li.appendChild(el("span", null, l[1])); ul.appendChild(li); } });
+    box.appendChild(ul);
+    var opts = el("div", "edopts");
+    var ok = el("button", "picked", "Yes, that's right. Take me to send it"); ok.type = "button";
+    ok.addEventListener("click", function () {
+      ss("ed-open", "0"); ss("ed-prefill", JSON.stringify({ topic: fill.topic, answers: fill.answers, ms: Date.now() - fill.t0, t0: fill.st0 }));
+      location.href = "/t/" + fill.topic.split("/").map(encodeURIComponent).join("/") + "?from=ed&n=" + Date.now() + "#survey";
+    });
+    var redo = el("button", null, "Change something"); redo.type = "button";
+    redo.addEventListener("click", function () { fill.i = 0; fill.answers = {}; fill.labels = {}; ask(); });
+    opts.appendChild(ok); opts.appendChild(redo); box.appendChild(opts); log.appendChild(box); box.scrollIntoView({ block: "start" });
+  }
 
   function send(text) {
     text = (text || "").trim(); if (!text || busy) return;

@@ -317,13 +317,19 @@ footer{padding-bottom:110px}
 .edcard{display:block;padding:10px 12px;background:#FFFEFA;border:1.5px solid #D9CCB2;border-radius:12px;box-shadow:2px 2px 0 #E7DBC1;text-decoration:none;color:#0F2A3D}
 .edcard b{display:block;font-size:17px;line-height:1.35}.edcard span{font-size:15px;color:#475569}.edcard:hover{border-color:#0C4A6E}
 .edcard.new{background:#FDF3DC;border-color:#E0A63E}
-.edchips{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 8px}
+.edchips[hidden]{display:none}.edchips{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 8px}
 .edchips button{font:inherit;font-size:15px;padding:7px 12px;border-radius:999px;border:1.5px solid #D9CCB2;background:#FFFEFA;color:#0F2A3D;cursor:pointer}.edchips button:hover{border-color:#0C4A6E}
 .edform{display:flex;gap:8px;padding:10px 12px;border-top:1.5px solid #D9CCB2;background:#FFFCF4}
 .edform textarea{flex:1;font:inherit;font-size:17px;resize:none;min-height:48px;max-height:140px;padding:10px 12px;border:2px solid #0C4A6E;border-radius:12px;background:#FFFEFA}
 .edform .btn{padding:10px 14px}
 .ednote{font-size:13px;color:#64748B;padding:0 12px 10px;margin:0;max-width:none}.ednote a{color:#475569}
 .edtyping{align-self:flex-start;color:#64748B;font-size:15px}
+.edtopic{display:flex;flex-direction:column;gap:4px}.edfill{align-self:flex-start;font:inherit;font-size:15px;font-weight:700;color:#0C4A6E;background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:2px 4px;cursor:pointer}
+.edq{display:flex;flex-direction:column;gap:8px}.edopts{display:flex;flex-direction:column;gap:6px}
+.edopts button{font:inherit;font-size:16px;text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid #CBD5E1;background:#FFFEFA;color:#0F2A3D;cursor:pointer}
+.edopts button:hover:not(:disabled){border-color:#0C4A6E}.edopts button:disabled{opacity:.55;cursor:default}.edopts button.picked{border:2px solid #0C4A6E;background:#F0F9FF;font-weight:700;opacity:1}
+.edopts .edback{align-self:flex-start;min-height:36px;font-size:15px;border-style:dashed}
+.edsum{margin:0;padding:10px 12px 10px 28px;background:#FFFEFA;border:1.5px solid #D9CCB2;border-radius:12px;font-size:15px}.edsum li{margin:4px 0}
 .tt{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.ttl{font-weight:700;font-size:18px;line-height:1.35}.tq{font-size:16px;color:#475569;line-height:1.45}
 .tbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.tb{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:700;padding:2px 9px;border-radius:999px;background:#EEF2F6;color:#334155}
 .tb.need{background:#FEF3C7;color:#7A4A06}.tb.grow{background:#E0F2FE;color:#075985}.tb.ok{background:#DCFCE7;color:#166534}.tb.area{background:var(--bg);color:var(--fg)}
@@ -1230,6 +1236,20 @@ async function route(req: Request, env: Env): Promise<Response> {
     const origin = req.headers.get("origin");
     if (origin && origin !== url.origin) return new Response("Bad origin", { status: 403 });
   } else if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
+  if (p === "/api/ed/questions") { // the same questions the topic page asks, so Ed can walk someone through them
+    const id = REDIRECTS[url.searchParams.get("topic") ?? ""] ?? url.searchParams.get("topic") ?? "";
+    const topic = TOPIC_MAP.get(id);
+    if (!topic) return new Response(JSON.stringify({ error: "unknown topic" }), { status: 404, headers: { "content-type": "application/json" } });
+    const set = questionsFor(topic.t, topic.l);
+    const steps = [
+      { name: "mode", q: "First, where are you with this?", opts: [["now", "It's happening now, or just happened"], ["done", "It already happened, and I know how it turned out"]] },
+      ...set.qs.map((q) => ({ name: `a_${q.id}`, q: q.q, help: q.help ?? "", opts: q.opts, only: "" })),
+      { name: "outcome", q: "How did it turn out?", opts: OUTCOMES, only: "done" },
+      { name: "care", q: "What was the most care needed?", opts: CARE, only: "done" },
+      { name: "lasting", q: "Did it leave any lasting harm?", opts: LASTING, only: "done" },
+    ];
+    return new Response(JSON.stringify({ topic: topic.t, title: topic.ti, who: set.who, steps, t0: Date.now() }), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+  }
   if (p === "/api/ed") {
     if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
     await ensure(env);
