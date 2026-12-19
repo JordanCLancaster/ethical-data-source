@@ -1,0 +1,49 @@
+# Ethical Data Source - Cloudflare Worker config (resources created 19 Dec 2026)
+name = "ethicaldatasource"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+
+[triggers]
+crons = ["17 */6 * * *"]
+
+[[rules]]
+type = "Text"
+globs = ["**/*.md"]
+fallthrough = true
+routes = [
+  { pattern = "ethicaldatasource.com/*", zone_name = "ethicaldatasource.com" },
+  { pattern = "www.ethicaldatasource.com/*", zone_name = "ethicaldatasource.com" }
+]
+
+# Store B/E/F/G/I/J/K - everything except contacts (one D1 while the free plan caps databases)
+[[d1_databases]]
+binding = "CORE"
+database_name = "eds-core"
+database_id = "938e536a-7abb-4eda-9293-c2ce37a73235"
+
+# Store C - contact vault, kept OUT of D1 so no query can join emails to reports
+[[kv_namespaces]]
+binding = "VAULT"
+id = "0b5253a95adb429e8e97eb2a29b9d174"
+
+[[r2_buckets]]
+binding = "RAW"          # store A - raw submissions, kept forever
+bucket_name = "eds-raw"
+[[r2_buckets]]
+binding = "PHOTO_TMP"    # store D - deleted after check; bucket rule deletes anything >1 day
+bucket_name = "eds-photo-tmp"
+[[r2_buckets]]
+binding = "RESEARCH"     # store H - paid researcher exports
+bucket_name = "eds-research"
+[[r2_buckets]]
+binding = "AUDIT"        # store L - append-only audit log
+bucket_name = "eds-audit"
+
+[vars]
+EMAIL_PROVIDER = ""      # chosen at launch (resend|postmark|cloudflare|ses)
+EMAIL_FROM = "Ethical Data Source <no-reply@ethicaldatasource.com>"
+MIN_REPORTS_TO_PUBLISH = "10"
+DELETE_GRACE_DAYS = "14"   # single setting for the deletion undo window
