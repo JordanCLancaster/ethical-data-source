@@ -2,6 +2,11 @@
 name = "ethicaldatasource"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
+# Top-level key: must sit above the first [table], or TOML files it under that table
+routes = [
+  { pattern = "ethicaldatasource.com/*", zone_name = "ethicaldatasource.com" },
+  { pattern = "www.ethicaldatasource.com/*", zone_name = "ethicaldatasource.com" }
+]
 
 [assets]
 directory = "./public"
@@ -13,10 +18,6 @@ crons = ["17 */6 * * *"]
 type = "Text"
 globs = ["**/*.md"]
 fallthrough = true
-routes = [
-  { pattern = "ethicaldatasource.com/*", zone_name = "ethicaldatasource.com" },
-  { pattern = "www.ethicaldatasource.com/*", zone_name = "ethicaldatasource.com" }
-]
 
 # Store B/E/F/G/I/J/K - everything except contacts (one D1 while the free plan caps databases)
 [[d1_databases]]
@@ -43,7 +44,7 @@ binding = "AUDIT"        # store L - append-only audit log
 bucket_name = "eds-audit"
 
 [vars]
-EMAIL_PROVIDER = ""      # chosen at launch (resend|postmark|cloudflare|ses)
+EMAIL_PROVIDER = "resend" # chosen 19 Dec; key set with: npx wrangler secret put EMAIL_API_KEY
 EMAIL_FROM = "Ethical Data Source <no-reply@ethicaldatasource.com>"
 MIN_REPORTS_TO_PUBLISH = "10"
 DELETE_GRACE_DAYS = "14"   # single setting for the deletion undo window

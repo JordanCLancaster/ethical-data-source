@@ -1,10 +1,4 @@
-# ethicaldatasource.com: Terms of Use and Privacy Policy (merged draft 1)
-
-Merged from Grokbot's draft (inbox/2026-12-19-legal-and-privacy-drafts.md) and Claude's version, 19 Dec 2026.
-Status: Jordan signed off on the Terms and Privacy Policy on 19 Dec 2026. The consent, deletion and refund additions (marked **[added 19 Dec]**) were approved by Jordan later on 19 Dec. Not legal advice; launching without attorney review, by Jordan's decision.
-Items marked **[proposal]** have not been decided by Jordan yet.
-
----
+# Terms of Use and Privacy Policy
 
 # PART A: TERMS OF USE
 
@@ -68,7 +62,7 @@ The Site may show advertising in limited, clearly labeled locations. It never sh
 
 You may make an optional payment to support the Site. **Support payments are not charitable donations and are not tax-deductible.** Global Panopticon LLC is a for-profit company, not a charity. Support payments give you no rights in the data or the Site.
 
-**Refunds [added 19 Dec].** Support payments are non-refundable except where the law requires otherwise, or where a payment was clearly made by mistake and you tell us within 14 days. Researcher and clinic subscriptions can be cancelled at any time; access continues to the end of the paid period, and partial periods are not refunded unless your contract says otherwise. One-time data purchases are non-refundable once delivered. For any billing problem, contact us first at hello@ethicaldatasource.com; we reply within 5 business days.
+**Refunds.** Support payments are non-refundable except where the law requires otherwise, or where a payment was clearly made by mistake and you tell us within 14 days. Researcher and clinic subscriptions can be cancelled at any time; access continues to the end of the paid period, and partial periods are not refunded unless your contract says otherwise. One-time data purchases are non-refundable once delivered. For any billing problem, contact us first at hello@ethicaldatasource.com; we reply within 5 business days.
 
 ## 12. Acceptable use
 You may not scrape the Site beyond published downloads and approved access, attempt to identify any contributor, interfere with the Site's security or fraud systems, or use the Site for any unlawful purpose.
@@ -110,9 +104,8 @@ You do not need an account to submit. If you ask for a follow-up, we email you a
 
 If you lose your code, you can use "Lost my code." You enter your email and the approximate date of the event, and we send a fresh link to that email address. We store your email only as a one-way scrambled value (a hash) using encryption keys that rotate on a set schedule. The approximate date tells us which key to check. We also check the periods on either side of it in case the date is slightly off. The "Lost my code" page always gives the same response, so it cannot be used to find out who submitted what.
 
-**[proposal]** Keys older than a set age are destroyed. After that, the report is permanently anonymous and can no longer be recovered by email.
 
-## 5a. Consent [added 19 Dec]
+## 5a. Consent
 We ask for your consent separately for each use. Boxes are never pre-ticked.
 - **To collect** your report, including any health information in it (required to submit).
 - **To share** your report, with personal details removed, with approved researchers (optional, and off unless you turn it on).
@@ -125,7 +118,7 @@ We keep a record of which consent you gave and which version of the wording you 
 
 ## 6. Your choices
 - **Withdraw a report:** use your private link or code, or the delete option in your account settings. No support ticket is needed.
-- **Delete your account and all your data:** go to Account Settings. [added 19 Dec] To protect you from someone who has broken into your account, deletion requires a fresh sign-in and a one-time code sent to your email. Deleted data disappears from your view and from future summaries straight away. It is permanently erased after 14 days, and during that time you can undo it from the link we email you. Unusual deletion activity is paused until the account owner confirms it. Copies in backups expire on a rolling schedule.
+- **Delete your account and all your data:** go to Account Settings. To protect you from someone who has broken into your account, deletion requires a fresh sign-in and a one-time code sent to your email. Deleted data disappears from your view and from future summaries straight away. It is permanently erased after 14 days, and during that time you can undo it from the link we email you. Unusual deletion activity is paused until the account owner confirms it. Copies in backups expire on a rolling schedule.
 - Data already published in a summary or released under a research agreement before you withdrew cannot be recalled, but it is left out of all future releases.
 
 ## 7. Who receives data
@@ -147,16 +140,3 @@ The Site is not intended for anyone under 18, and we do not knowingly collect in
 We will post any changes to this policy on this page with a new effective date. Contact: Global Panopticon LLC, hello@ethicaldatasource.com.
 
 ---
-
-# What changed from Grokbot's draft
-- **Added:** an emergency-first section; the no-testing rule with removal of test reports; contributor promises 2 (not causing the event) and 4 (no other people's details); an indemnity clause; a minimum age of 18 (decided 19 Dec: an "I'm 18 or older" checkbox, with no age stored); the liability cap; Michigan law and Macomb County courts (decided 19 Dec); and an acceptable-use section.
-- **Changed the license:** the free public data is **summaries only** under CC BY 4.0, and detailed data goes only to vetted, paying researchers under a no-re-identification agreement. This follows Jordan's 19 Dec money decision. Grokbot's draft licensed individual structured submissions for public distribution.
-- **Added from 19 Dec decisions:** report lock points; rotating encryption keys and "Lost my code" recovery by event date; hidden submission dates and randomized batch releases; wearable data rules; ads kept off emergency pages and the form; the "support the site" payment marked as not tax-deductible; the map-app location note; the AI-then-human moderation order; and the Google Trends 0–100 note.
-- **Kept from Grokbot's draft:** the non-reliance and AS IS wording, assumption of risk, the immediate photo deletion and fingerprint, browser-only search history, the deletion paths, and the AI transparency notice.
-
-# Blanks to fill
-Effective date (set on launch day). Contact email and mailing address filled 19 Dec.
-
-
-
-
