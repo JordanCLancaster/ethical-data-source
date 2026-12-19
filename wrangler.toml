@@ -12,6 +12,27 @@ routes = [
 [ai]
 binding = "AI"
 
+# Rate limits per visitor IP, kept in memory at the edge only (never stored). Added 19 Dec by the security audit.
+# Counts are per Cloudflare location and approximate, which is enough to stop floods and cost blow-ups.
+[[ratelimits]]
+name = "RL_WRITE"        # report, feedback and follow-up submissions, sign-in emails
+namespace_id = "7101"
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+[[ratelimits]]
+name = "RL_ED"           # Ed's chat (each message is a Workers AI call)
+namespace_id = "7102"
+  [ratelimits.simple]
+  limit = 12
+  period = 60
+[[ratelimits]]
+name = "RL_READ"         # search and the MCP endpoint (each hits D1)
+namespace_id = "7103"
+  [ratelimits.simple]
+  limit = 60
+  period = 60
+
 [assets]
 directory = "./public"
 

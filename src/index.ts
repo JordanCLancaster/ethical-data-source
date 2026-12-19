@@ -33,6 +33,15 @@ export interface Env {
   EMAIL_FALLBACK_API_KEY?: string;
   STRIPE_SECRET_KEY?: string;
   AI?: Ai; // Workers AI, for Ed
+  RL_WRITE?: RateLimit; RL_ED?: RateLimit; RL_READ?: RateLimit; // rate limits (wrangler.toml [[ratelimits]])
+}
+type RateLimit = { limit(o: { key: string }): Promise<{ success: boolean }> };
+// Returns a 429 page when this visitor is over the limit; null otherwise (or when the binding isn't set up).
+async function overLimit(rl: RateLimit | undefined, req: Request, what: string): Promise<Response | null> {
+  if (!rl) return null;
+  const ip = req.headers.get("cf-connecting-ip") ?? "unknown";
+  try { if ((await rl.limit({ key: `${what}:${ip}` })).success) return null; } catch { return null; }
+  return new Response("Too many requests in a short time. Please wait a minute and try again.", { status: 429, headers: { "retry-after": "60", "content-type": "text/plain; charset=utf-8" } });
 }
 
 type Topic = { t: string; l: string; ti: string; q: string; f: string[] };
@@ -144,8 +153,17 @@ const DDL = [
   `CREATE TABLE IF NOT EXISTS accounts (account_id TEXT PRIMARY KEY, email_hash TEXT NOT NULL UNIQUE, created_month TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS account_reports (account_id TEXT NOT NULL, report_id TEXT NOT NULL, PRIMARY KEY (account_id, report_id))`,
   `CREATE TABLE IF NOT EXISTS followup_stats (variant TEXT NOT NULL, step INTEGER NOT NULL, month TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (variant, step, month))`,
+  `CREATE TABLE IF NOT EXISTS tokens (h TEXT PRIMARY KEY, val TEXT NOT NULL)`, // hashed report codes + follow-up tokens (moved off KV 19 Dec: KV free = 1,000 writes/day)
   `CREATE TABLE IF NOT EXISTS moderation_queue (flag_id TEXT PRIMARY KEY, report_id TEXT NOT NULL, reason TEXT NOT NULL, ai_verdict TEXT, human_decision TEXT, decided_by TEXT)`,
 ];
+// Hashed report codes ("code:") and follow-up tokens ("fu:") live in D1 (100k writes/day free) instead of KV
+// (1,000 writes/day free), so a busy day can't use up KV and break sign-in. Older ones are still read from KV.
+// Contacts (emails) stay in KV only, so no query can join an email to a report.
+async function tokPut(env: Env, key: string, val: string) { await env.CORE.prepare("INSERT OR REPLACE INTO tokens (h,val) VALUES (?,?)").bind(key, val).run(); }
+async function tokGet(env: Env, key: string): Promise<string | null> {
+  const r = await env.CORE.prepare("SELECT val FROM tokens WHERE h=?").bind(key).first<{ val: string }>();
+  return r?.val ?? (await env.VAULT.get(key));
+}
 async function ensure(env: Env) {
   if (ready) return;
   await env.CORE.batch(DDL.map((q) => env.CORE.prepare(q)));
@@ -637,14 +655,14 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   const story = mode === "done" ? lim(f.get("story"), 4000) : "";
   const rawKey = `reports/${m}/${id}.json`;
   const quality = { sec: Math.round(sec), fast, mismatch: !!mismatch, confirmed: f.get("checked") === "1" };
-  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: topic.t, lane: topic.l, mode, answers: a, outcome, care, lasting, story, month: m, template: set.id, quality }));
+  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: topic.t, lane: topic.l, mode, answers: a, outcome, care, lasting, story: story ? scrub(story) : "", month: m, template: set.id, quality }));
   await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,subject_json,outcome,extra_json,free_text_scrub,trust_weight,status,created_at) VALUES (?,?,?,?,?,1,'survey',1,1,?,?,?,?,?,?,?,?)`)
     .bind(id, rawKey, topic.l, topic.t, set.id, m, JSON.stringify(a), outcome, mode === "done" ? JSON.stringify({ care, lasting }) : null, story ? scrub(story) : null, weight, mode === "done" ? "live" : "pending", now).run();
   await env.AUDIT.put(`consents/${m}/${id}.json`, JSON.stringify({ report_id: id, month: m, consent_text_version: CONSENT_VERSION, age_ok: true, consent_ok: true, release_ok: true, release_text: RELEASE }));
   const code = rand(20);
-  await env.VAULT.put(`code:${await sha(code)}`, id);
+  await tokPut(env, `code:${await sha(code)}`, id);
   const tok = rand(24);
-  await env.VAULT.put(`fu:${await sha(tok)}`, JSON.stringify({ id, topic: topic.t, mode }));
+  await tokPut(env, `fu:${await sha(tok)}`, JSON.stringify({ id, topic: topic.t, mode }));
   const sess = await getSession(req, env);
   if (sess) await env.CORE.prepare("INSERT OR IGNORE INTO account_reports (account_id,report_id) VALUES (?,?)").bind(sess.acct, id).run();
 
@@ -748,7 +766,7 @@ async function fuStat(env: Env, variant: string, step: number, field: "sent" | "
   await env.CORE.prepare(`INSERT INTO followup_stats (variant,step,month,${field}) VALUES (?,?,?,1) ON CONFLICT(variant,step,month) DO UPDATE SET ${field}=${field}+1`).bind(variant, step, month()).run();
 }
 async function followupPage(req: Request, env: Env, tok: string): Promise<Response> {
-  const rec = /^[A-Z0-9]{10,40}$/i.test(tok) ? ((await env.VAULT.get(`fu:${await sha(tok)}`, "json")) as { id: string; topic: string; mode: string } | null) : null;
+  const rec = /^[A-Z0-9]{10,40}$/i.test(tok) ? (JSON.parse((await tokGet(env, `fu:${await sha(tok)}`)) ?? "null") as { id: string; topic: string; mode: string } | null) : null;
   if (!rec) return page("Link not found", `<div class="card"><p>This follow-up link has expired or doesn't match. You can still <a href="/my">update a report with your code</a>.</p></div>`);
   const topic = await findTopicAny(env, rec.topic);
   const title = topic?.ti ?? rec.topic;
@@ -773,7 +791,7 @@ async function followupPage(req: Request, env: Env, tok: string): Promise<Respon
     if (action === "outcome") {
       const outcome = String(f.get("outcome") ?? "");
       if (!OUTCOMES.some(([k]) => k === outcome)) return page("Missing answer", `<div class="card"><p>Please choose how it turned out.</p><p><a href="/f/${tok}">Back</a></p></div>`);
-      const note = lim(f.get("note"), 2000);
+      const note = scrub(lim(f.get("note"), 2000));
       const r = await env.CORE.prepare("SELECT status,outcome FROM reports WHERE report_id=?").bind(rec.id).first<{ status: string; outcome: string | null }>();
       if (!r || r.status === "withdrawn_pending") return page("Not found", `<div class="card"><p>This report was deleted.</p></div>`);
       if (r.status === "pending") await env.CORE.prepare("UPDATE reports SET outcome=?, status='live' WHERE report_id=?").bind(outcome, rec.id).run();
@@ -892,12 +910,12 @@ async function submitReport(req: Request, env: Env) {
   const research = f.get("research_ok") === "1";
   const found = lim(f.get("found"), 20);
   const rawKey = `reports/${m}/${id}.json`;
-  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: slug, lane, outcome, story, difference: diff, found, month: m, research_ok: research, candidate }));
+  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: slug, lane, outcome, story: scrub(story), difference: scrub(diff), found, month: m, research_ok: research, candidate }));
   await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,outcome,extra_json,free_text_scrub,status) VALUES (?,?,?,?,'generic.v1',1,'web',1,1,?,?,?,?,?)`)
     .bind(id, rawKey, lane, slug, m, outcome, JSON.stringify({ difference: scrub(diff), found, research_ok: research }), scrub(story), t ? "live" : "held").run();
   await env.AUDIT.put(`consents/${m}/${id}.json`, JSON.stringify({ report_id: id, month: m, consent_text_version: CONSENT_VERSION, age_ok: true, consent_ok: true, research_ok: research }));
   const code = rand(20);
-  await env.VAULT.put(`code:${await sha(code)}`, id);
+  await tokPut(env, `code:${await sha(code)}`, id);
   const sess = await getSession(req, env);
   if (sess) await env.CORE.prepare("INSERT OR IGNORE INTO account_reports (account_id,report_id) VALUES (?,?)").bind(sess.acct, id).run();
   return page("Thank you", `<div class="card"><h1>Thank you. Your report counts.</h1>
@@ -920,7 +938,7 @@ async function myPage(req: Request, env: Env) {
   const f = await req.formData();
   const code = String(f.get("code") ?? "").trim().toUpperCase().replace(/\s+/g, "");
   const action = String(f.get("action") ?? "status");
-  const id = code ? await env.VAULT.get(`code:${await sha(code)}`) : null;
+  const id = code ? await tokGet(env, `code:${await sha(code)}`) : null;
   if (!id) return page("Not found", `<div class="card"><p>That code didn't match a report. Check it and try again.</p><p><a href="/my">Back</a></p></div>`);
   const r = await env.CORE.prepare("SELECT topic,status FROM reports WHERE report_id=?").bind(id).first<any>();
   if (!r) return page("Erased", `<div class="card"><p>This report has been permanently erased.</p></div>`);
@@ -1082,7 +1100,7 @@ async function accountPage(req: Request, env: Env): Promise<Response> {
   }
   if (action === "link") {
     const code = String(f.get("code") ?? "").trim().toUpperCase().replace(/\s+/g, "");
-    const id = code ? await env.VAULT.get(`code:${await sha(code)}`) : null;
+    const id = code ? await tokGet(env, `code:${await sha(code)}`) : null;
     if (!id) return dashboard(env, s, "That code didn't match a report.");
     await env.CORE.prepare("INSERT OR IGNORE INTO account_reports (account_id,report_id) VALUES (?,?)").bind(s.acct, id).run();
     return dashboard(env, s, "Report added to your account.");
@@ -1213,6 +1231,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (url.hostname.startsWith("www.")) { url.hostname = url.hostname.slice(4); return Response.redirect(url.toString(), 301); }
   const p = url.pathname.replace(/\/+$/, "") || "/";
   if (p === "/mcp") {
+    const rl = await overLimit(env.RL_READ, req, "mcp"); if (rl) return rl;
     await ensure(env);
     return mcpEndpoint(req, {
       findTopic: async (slug) => {
@@ -1235,6 +1254,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (req.method === "POST") {
     const origin = req.headers.get("origin");
     if (origin && origin !== url.origin) return new Response("Bad origin", { status: 403 });
+    if (p !== "/api/ed") { const rl = await overLimit(env.RL_WRITE, req, "write"); if (rl) return rl; }
   } else if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
   if (p === "/api/ed/questions") { // the same questions the topic page asks, so Ed can walk someone through them
     const id = REDIRECTS[url.searchParams.get("topic") ?? ""] ?? url.searchParams.get("topic") ?? "";
@@ -1252,6 +1272,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   }
   if (p === "/api/ed") {
     if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
+    const rl = await overLimit(env.RL_ED, req, "ed"); if (rl) return rl;
     await ensure(env);
     return edChat(req, env, {
       searchTopics: async (q, limit) => {
@@ -1284,7 +1305,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   await ensure(env);
   if (p === "/") return home(env);
   if (p === "/explore") return explore();
-  if (p === "/search") return withNoindex(await search(env, url.searchParams.get("q") ?? ""));
+  if (p === "/search") { const rl = await overLimit(env.RL_READ, req, "search"); if (rl) return rl; return withNoindex(await search(env, url.searchParams.get("q") ?? "")); }
   if (p === "/report") return req.method === "POST" ? submitReport(req, env) : reportForm(env, url);
   if (p === "/my") return withNoindex(await myPage(req, env));
   if (p === "/account") return withNoindex(await accountPage(req, env));
@@ -1324,7 +1345,7 @@ async function runCron(env: Env) {
     s.n += r.n; s.o[r.outcome] = (s.o[r.outcome] ?? 0) + r.n; total += r.n;
     by.set(r.topic, s);
   }
-  for (const [t, s] of by) await env.VAULT.put(`sum:t:${t}`, JSON.stringify(s));
+  for (const [t, s] of by) { const v = JSON.stringify(s); if ((await env.VAULT.get(`sum:t:${t}`)) !== v) await env.VAULT.put(`sum:t:${t}`, v); } // only changed topics: KV free = 1,000 writes/day
   const prev = (await env.VAULT.get("sum:topics", "json")) as string[] | null;
   for (const t of prev ?? []) if (!by.has(t)) await env.VAULT.delete(`sum:t:${t}`);
   await env.VAULT.put("sum:topics", JSON.stringify([...by.keys()]));
