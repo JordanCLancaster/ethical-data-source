@@ -143,7 +143,7 @@ AI assists with intake questions, extracting details from reports, photo-based s
 Some forms use Cloudflare Turnstile to tell people from bots. Cloudflare may process a limited amount of technical information from your browser to run that check. We don't send it your IP address, and we don't receive anything that identifies you from it.
 
 ## 9b. Willing Witness
-If you tell us about something you saw, we keep the kind of thing, a rough area (a city, or the first 3 digits of a ZIP code), the month and your description with personal details removed, in storage separate from other reports. We don't keep your name, email, IP address, exact time or street address. We don't pass on single witness reports; we may publish counts by area. We don't take reports about a child being harmed; we send you to 911 and the NCMEC CyberTipline instead.
+If you tell us about something you saw or that happened to you, we keep whether you saw it or it happened to you, the kind of thing, a rough area (a city, or the first 3 digits of a ZIP code), the month and your description with personal details removed, in storage separate from other reports. We don't keep your name, email, IP address, exact time or street address. We don't pass on single witness reports; we may publish counts by area. We don't take reports about a child being harmed; we send you to 911 and the NCMEC CyberTipline instead.
 
 ## 10. Children
 The Site is not intended for anyone under 18, and we do not knowingly collect information from children.

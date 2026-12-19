@@ -40,7 +40,7 @@ export interface Env {
 // RPC surface of the private Worker (fraud checks, Willing Witness, restricted topics). Optional: until the binding
 // exists the site runs on its own built-in checks.
 type PrivateRpc = {
-  handleWitnessSubmission(i: { category: string; area: string; what: string; onCamera?: boolean; carrier?: string; notEmergency: boolean; ageOk: boolean }): Promise<{ ok: boolean; receipt?: string; error?: string; channels?: { name: string; how: string; url?: string; phone?: string }[]; note?: string }>;
+  handleWitnessSubmission(i: { category: string; area: string; what: string; onCamera?: boolean; carrier?: string; role?: string; pkg?: string; notEmergency: boolean; ageOk: boolean }): Promise<{ ok: boolean; receipt?: string; error?: string; channels?: { name: string; how: string; url?: string; phone?: string }[]; note?: string }>;
   checkSubmissionIntegrity(i: { topic: string; lane: string; nq: number; clientMs?: number; serverSec: number; mismatch?: string | null; story?: string; ip: string }): Promise<{ weight: number; flags: string[]; hold: boolean }>;
   evaluateRestrictedTopic(i: { topic: string; lane: string; title?: string; text?: string }): Promise<{ restricted: boolean; categories: string[]; route: string; publicSummary: boolean; autoApprove: boolean; notice: string }>;
 };
@@ -960,11 +960,15 @@ function witnessPage(env: Env, url: URL) {
     : `<label class="trow" style="--bg:#E0F2FE;--fg:#075985;cursor:pointer"><input type="radio" name="category" value="${k}" required style="width:22px;height:22px;flex:none"><span class="lic">${icon(ic, "ic")}</span><span class="tt"><span class="ttl">${esc(v)}</span></span></label>`).join("");
   return page("Willing Witness: tell us what you saw", `<div class="banner"><p><strong>If anyone is in danger right now, call 911.</strong> We are not the police.</p></div>
 <div class="pagehead" style="--bg:#FEF3C7;--fg:#92400E"><span class="lic">${icon("eye", "ic ic-lg")}</span><h1>Willing Witness</h1></div>
-<p class="muted" style="max-width:70ch">Saw something you know won't make the news? Tell us what, without telling us who you are. We keep it stripped of anything that points to you, count it with others from your area, and show you the official place to report it so it can actually be looked into.</p>
+<p class="muted" style="max-width:70ch">Saw something, or had it happen to you, that you know won't make the news? Tell us what, without telling us who you are. We keep it stripped of anything that points to you, count it with others from your area, and show you the official place to report it so it can actually be looked into.</p>
 <form method="post" action="/witness" class="grid2"><div>
 <fieldset class="card"><legend><strong>What did you see?</strong></legend><div class="trows" style="margin:8px 0 0">${cats}</div></fieldset>
+<fieldset class="card"><legend><strong>How do you know about it?</strong></legend><div class="opts tap">
+<label><input type="radio" name="role" value="victim" required> It happened to me (my package or my property)</label>
+<label><input type="radio" name="role" value="witness"> I saw it happen to someone else</label></div></fieldset>
 <div class="card"><label><strong>Where, roughly?</strong><br><span class="small">A city or ZIP code. We keep only the first 3 digits of a ZIP. No street names.</span><input type="text" name="area" maxlength="60" required placeholder="For example: Clinton Township, or 48038"></label>
 <label style="display:block;margin-top:12px"><strong>For packages: who delivered it?</strong> <span class="small">(optional)</span><select name="carrier"><option value="unsure">Not sure</option><option value="usps">USPS</option><option value="ups">UPS</option><option value="fedex">FedEx</option><option value="amazon">Amazon</option><option value="other">Someone else</option></select></label>
+<label style="display:block;margin-top:12px"><strong>For packages: what happened to it?</strong> <span class="small">(optional)</span><select name="pkg"><option value="">Not a package</option><option value="never-arrived">Marked delivered, never got it</option><option value="taken">Seen being taken</option><option value="unsure">Not sure</option></select></label>
 <div class="chk"><input type="checkbox" id="oncam" name="on_camera" value="1"><label for="oncam">It was caught on camera.</label></div></div>
 <div class="card"><label><strong>What happened?</strong><br><span class="small">What you saw, in your own words. Leave out names, phone numbers, addresses and exact times. We remove any we spot.</span><textarea name="what" maxlength="4000" required></textarea></label></div>
 </div><aside><div class="card"><h2 style="margin-top:0;font-size:20px">Before you send</h2>
@@ -985,17 +989,19 @@ async function witnessSubmit(req: Request, env: Env) {
   if (!W_CATS.some(([k]) => k === cat)) return page("One more step", `<div class="card"><h1>One more step</h1><p>Please pick what kind of thing you saw. Nothing was saved.</p>${backTxt}</div>`);
   if (f.get("age_ok") !== "1") return page("One more step", `<div class="card"><h1>One more step</h1><p>You need to be 18 or older to send this. Nothing was saved.</p></div>`);
   if (f.get("not_emergency") !== "1") return page("Call 911", `<div class="banner" role="alert"><p><strong>If anyone is in danger right now, call 911.</strong></p></div>${backTxt}`);
+  const role = cat === "drug-activity" ? "witness" : f.get("role") === "victim" ? "victim" : "witness"; // victims and witnesses both feed the area counts
+  const pkgRaw = String(f.get("pkg") ?? ""); const pkg = cat === "package-theft" && ["never-arrived", "taken", "unsure"].includes(pkgRaw) ? pkgRaw : undefined;
   const channels = witnessChannels(cat, carrier);
   let saved = false;
   if (env.PRIVATE) {
     try {
-      const r = await env.PRIVATE.handleWitnessSubmission({ category: cat, area: lim(f.get("area"), 60), what: lim(f.get("what"), 4000), onCamera: f.get("on_camera") === "1", carrier, notEmergency: true, ageOk: true });
+      const r = await env.PRIVATE.handleWitnessSubmission({ category: cat, area: lim(f.get("area"), 60), what: lim(f.get("what"), 4000), onCamera: f.get("on_camera") === "1", carrier, role, pkg, notEmergency: true, ageOk: true });
       if (!r.ok) return page("One more step", `<div class="card"><h1>One more step</h1><p>${esc(r.error ?? "Something was missing.")} Nothing was saved.</p>${backTxt}</div>`);
       saved = true;
     } catch { console.error("witness store unavailable"); }
   }
   return page("Thank you", `<div class="card" style="max-width:760px"><h1>Thank you</h1>
-<p>${saved ? "We saved what you saw, without anything that points to you. It counts toward what's happening in your area." : "We couldn't save it on our side just now, but you can still report it where it counts."}</p>
+<p>${saved ? "We saved what you told us, without anything that points to you. It counts toward what's happening in your area." : "We couldn't save it on our side just now, but you can still report it where it counts."}</p>
 <h2 style="font-size:20px">Report it where it can be looked into</h2><p class="small">We're not the police and we don't pass on single reports. These are the official places:</p>${chanList(channels)}
 <p class="small"><a href="/witness">Report something else</a></p></div>`);
 }
