@@ -80,3 +80,7 @@ EMAIL_FROM = "Ethical Data Source <no-reply@ethicaldatasource.com>"
 MIN_REPORTS_TO_PUBLISH = "10"
 DELETE_GRACE_DAYS = "14"
 TURNSTILE_SITE_KEY = "0x4AAAAAAG4GeVgHQM61lIVO" # public site key (widget "ethicaldatasource.com forms"); the check turns on once the TURNSTILE_SECRET_KEY secret is set   # single setting for the deletion undo window
+# Cloudflare Access for /admin (EDS Admin app; Jordan approved 19 Dec 2026). Non-secret values.
+ACCESS_TEAM_DOMAIN = "globalpanopticon.cloudflareaccess.com"
+ACCESS_AUD = "df8567ee1fdfc3097a6cc6ea8b66f5136713dff7ff511bb01502f14befb05a9f"
+ADMIN_EMAILS = "jordanclancaster@gmail.com"
