@@ -1306,5 +1306,667 @@
   "counted": "2026-12-19",
   "methods": "M4",
   "note": ""
+ },
+ {
+  "id": "faers-glp1-weight-increased",
+  "topics": [
+   "prescriptions/glp1/stopped-weight-regain"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SEMAGLUTIDE\"+OR+\"OZEMPIC\"+OR+\"WEGOVY\"+OR+\"RYBELSUS\"+OR+\"TIRZEPATIDE\"+OR+\"MOUNJARO\"+OR+\"ZEPBOUND\")+AND+(patient.reaction.reactionmeddrapt.exact:\"WEIGHT+INCREASED\")&limit=1",
+  "title": "FDA side-effect reports: semaglutide or tirzepatide and weight gain",
+  "lines": [
+   "8,445 reports to FDA list semaglutide or tirzepatide (Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound) together with weight gain.",
+   "That is 2.9% of the 290,517 reports FDA holds that list one of these drugs.",
+   "Per year: about 914 a year over 2021 to 2025; reports for the drug start in 2020, so there is no 10-year figure.",
+   "Share of these drugs' reports: 1.7% in 2016 to 2020, 2.4% in 2021 to 2025 (about the same).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-glp1-blood-glucose-increased",
+  "topics": [
+   "prescriptions/glp1/stopped-blood-sugar-rebound"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SEMAGLUTIDE\"+OR+\"OZEMPIC\"+OR+\"WEGOVY\"+OR+\"RYBELSUS\"+OR+\"TIRZEPATIDE\"+OR+\"MOUNJARO\"+OR+\"ZEPBOUND\")+AND+(patient.reaction.reactionmeddrapt.exact:\"BLOOD+GLUCOSE+INCREASED\"+OR+patient.reaction.reactionmeddrapt.exact:\"HYPERGLYCAEMIA\")&limit=1",
+  "title": "FDA side-effect reports: semaglutide or tirzepatide and raised blood sugar",
+  "lines": [
+   "7,129 reports to FDA list semaglutide or tirzepatide (Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound) together with raised blood sugar.",
+   "That is 2.5% of the 290,517 reports FDA holds that list one of these drugs.",
+   "Per year: about 1,061 a year over 2021 to 2025; reports for the drug start in 2018, so there is no 10-year figure.",
+   "Share of these drugs' reports: 8.1% in 2016 to 2020, 2.8% in 2021 to 2025 (down).",
+   "Terms counted: blood glucose increased 6,831; high blood sugar 339. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-glp1-incorrect-dose-administered",
+  "topics": [
+   "prescriptions/glp1/compounded-dose-measuring-error"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SEMAGLUTIDE\"+OR+\"OZEMPIC\"+OR+\"WEGOVY\"+OR+\"RYBELSUS\"+OR+\"TIRZEPATIDE\"+OR+\"MOUNJARO\"+OR+\"ZEPBOUND\")+AND+(patient.reaction.reactionmeddrapt.exact:\"INCORRECT+DOSE+ADMINISTERED\"+OR+patient.reaction.reactionmeddrapt.exact:\"ACCIDENTAL+OVERDOSE\"+OR+patient.reaction.reactionmeddrapt.exact:\"OVERDOSE\"+OR+patient.reaction.reactionmeddrapt.exact:\"EXTRA+DOSE+ADMINISTERED\")&limit=1",
+  "title": "FDA side-effect reports: semaglutide or tirzepatide and a dosing mistake or overdose",
+  "lines": [
+   "46,836 reports to FDA list semaglutide or tirzepatide (Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound) together with a dosing mistake or overdose.",
+   "That is 16.1% of the 290,517 reports FDA holds that list one of these drugs.",
+   "Per year: about 7,450 a year over 2021 to 2025; reports for the drug start in 2018, so there is no 10-year figure.",
+   "Share of these drugs' reports: 2.2% in 2016 to 2020, 19.4% in 2021 to 2025 (up).",
+   "Terms counted: incorrect dose administered 33,348; extra dose administered 10,576; accidental overdose 2,267; overdose 1,178. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-glp1-suspected-counterfeit-product",
+  "topics": [
+   "prescriptions/glp1/counterfeit-pen"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SEMAGLUTIDE\"+OR+\"OZEMPIC\"+OR+\"WEGOVY\"+OR+\"RYBELSUS\"+OR+\"TIRZEPATIDE\"+OR+\"MOUNJARO\"+OR+\"ZEPBOUND\")+AND+(patient.reaction.reactionmeddrapt.exact:\"SUSPECTED+COUNTERFEIT+PRODUCT\"+OR+patient.reaction.reactionmeddrapt.exact:\"COUNTERFEIT+PRODUCT+ADMINISTERED\")&limit=1",
+  "title": "FDA side-effect reports: semaglutide or tirzepatide and a suspected counterfeit product",
+  "lines": [
+   "615 reports to FDA list semaglutide or tirzepatide (Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound) together with a suspected counterfeit product.",
+   "That is 0.2% of the 290,517 reports FDA holds that list one of these drugs.",
+   "Per year: about 94 a year over 2021 to 2025; reports for the drug start in 2021, so there is no 10-year figure.",
+   "Terms counted: counterfeit product administered 337; suspected counterfeit product 290. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-glp1-product-dose-omission-issue",
+  "topics": [
+   "prescriptions/glp1/missed-one-weekly-dose"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SEMAGLUTIDE\"+OR+\"OZEMPIC\"+OR+\"WEGOVY\"+OR+\"RYBELSUS\"+OR+\"TIRZEPATIDE\"+OR+\"MOUNJARO\"+OR+\"ZEPBOUND\")+AND+(patient.reaction.reactionmeddrapt.exact:\"PRODUCT+DOSE+OMISSION+ISSUE\")&limit=1",
+  "title": "FDA side-effect reports: semaglutide or tirzepatide and a missed dose",
+  "lines": [
+   "7,535 reports to FDA list semaglutide or tirzepatide (Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound) together with a missed dose.",
+   "That is 2.6% of the 290,517 reports FDA holds that list one of these drugs.",
+   "Per year: about 998 a year over 2021 to 2025; reports for the drug start in 2020, so there is no 10-year figure.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-glp1-drug-ineffective",
+  "topics": [
+   "prescriptions/glp1/stopped-working-plateau"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SEMAGLUTIDE\"+OR+\"OZEMPIC\"+OR+\"WEGOVY\"+OR+\"RYBELSUS\"+OR+\"TIRZEPATIDE\"+OR+\"MOUNJARO\"+OR+\"ZEPBOUND\")+AND+(patient.reaction.reactionmeddrapt.exact:\"DRUG+INEFFECTIVE\"+OR+patient.reaction.reactionmeddrapt.exact:\"THERAPEUTIC+PRODUCT+EFFECT+DECREASED\"+OR+patient.reaction.reactionmeddrapt.exact:\"THERAPEUTIC+RESPONSE+DECREASED\")&limit=1",
+  "title": "FDA side-effect reports: semaglutide or tirzepatide and the drug not working or working less",
+  "lines": [
+   "12,214 reports to FDA list semaglutide or tirzepatide (Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound) together with the drug not working or working less.",
+   "That is 4.2% of the 290,517 reports FDA holds that list one of these drugs.",
+   "Per year: about 1,217 a year over 2021 to 2025; reports for the drug start in 2018, so there is no 10-year figure.",
+   "Share of these drugs' reports: 2.0% in 2016 to 2020, 3.2% in 2021 to 2025 (up).",
+   "Terms counted: drug ineffective 11,660; therapeutic product effect decreased 390; therapeutic response decreased 253. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-diphenhydramine-somnolence",
+  "topics": [
+   "prescriptions/otc/benadryl-next-day-grogginess"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"DIPHENHYDRAMINE\"+OR+\"BENADRYL\")+AND+(patient.reaction.reactionmeddrapt.exact:\"SOMNOLENCE\"+OR+patient.reaction.reactionmeddrapt.exact:\"SEDATION\")&limit=1",
+  "title": "FDA side-effect reports: diphenhydramine and drowsiness",
+  "lines": [
+   "5,017 reports to FDA list diphenhydramine (Benadryl and many sleep aids) together with drowsiness.",
+   "That is 2.8% of the 178,098 reports FDA holds that list the drug.",
+   "Per year: about 369 a year over 2021 to 2025; about 369 a year over 2016 to 2025.",
+   "Share of the drug's reports: 3.0% in 2016 to 2020, 2.9% in 2021 to 2025 (about the same).",
+   "Terms counted: somnolence 4,735; sedation 339. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-diphenhydramine-drug-tolerance",
+  "topics": [
+   "prescriptions/otc/benadryl-nightly-tolerance"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"DIPHENHYDRAMINE\"+OR+\"BENADRYL\")+AND+(patient.reaction.reactionmeddrapt.exact:\"DRUG+TOLERANCE\"+OR+patient.reaction.reactionmeddrapt.exact:\"DRUG+DEPENDENCE\"+OR+patient.reaction.reactionmeddrapt.exact:\"DRUG+INEFFECTIVE\")&limit=1",
+  "title": "FDA side-effect reports: diphenhydramine and tolerance, dependence or it not working",
+  "lines": [
+   "12,567 reports to FDA list diphenhydramine (Benadryl and many sleep aids) together with tolerance, dependence or it not working.",
+   "That is 7.1% of the 178,098 reports FDA holds that list the drug.",
+   "Per year: about 1,165 a year over 2021 to 2025; about 1,005 a year over 2016 to 2025.",
+   "Share of the drug's reports: 6.9% in 2016 to 2020, 9.2% in 2021 to 2025 (about the same).",
+   "Terms counted: drug ineffective 12,033; drug dependence 606; drug tolerance 158. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-diphenhydramine-urinary-retention",
+  "topics": [
+   "prescriptions/otc/antihistamine-urinary-retention"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"DIPHENHYDRAMINE\"+OR+\"BENADRYL\")+AND+(patient.reaction.reactionmeddrapt.exact:\"URINARY+RETENTION\")&limit=1",
+  "title": "FDA side-effect reports: diphenhydramine and trouble passing urine",
+  "lines": [
+   "557 reports to FDA list diphenhydramine (Benadryl and many sleep aids) together with trouble passing urine.",
+   "That is 0.3% of the 178,098 reports FDA holds that list the drug.",
+   "Per year: about 47 a year over 2021 to 2025; about 37 a year over 2016 to 2025.",
+   "Share of the drug's reports: 0.2% in 2016 to 2020, 0.4% in 2021 to 2025 (up).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-sleepaid-confusional-state-65plus",
+  "topics": [
+   "prescriptions/otc/sleep-aid-older-adult-confusion"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"DIPHENHYDRAMINE\"+OR+\"BENADRYL\"+OR+\"DOXYLAMINE\"+OR+\"UNISOM\"+OR+\"ZZZQUIL\")+AND+(patient.reaction.reactionmeddrapt.exact:\"CONFUSIONAL+STATE\"+OR+patient.reaction.reactionmeddrapt.exact:\"FALL\"+OR+patient.reaction.reactionmeddrapt.exact:\"DELIRIUM\")+AND+patient.patientonsetageunit:801+AND+patient.patientonsetage:[65+TO+120]&limit=1",
+  "title": "FDA side-effect reports: over-the-counter sleep antihistamines and confusion, delirium or a fall in a person aged 65 or older",
+  "lines": [
+   "2,316 reports to FDA list an over-the-counter sleep antihistamine (diphenhydramine or doxylamine) together with confusion, delirium or a fall in a person aged 65 or older.",
+   "That is 1.2% of the 186,046 reports FDA holds that list one of these drugs.",
+   "Per year: about 181 a year over 2021 to 2025; about 174 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 1.3% in 2016 to 2020, 1.4% in 2021 to 2025 (about the same).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-doxylamine-somnolence",
+  "topics": [
+   "prescriptions/otc/doxylamine-vs-diphenhydramine-morning"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"DOXYLAMINE\"+OR+\"UNISOM\")+AND+(patient.reaction.reactionmeddrapt.exact:\"SOMNOLENCE\"+OR+patient.reaction.reactionmeddrapt.exact:\"SEDATION\")&limit=1",
+  "title": "FDA side-effect reports: doxylamine and drowsiness",
+  "lines": [
+   "664 reports to FDA list doxylamine (Unisom and some night-time cold medicines) together with drowsiness.",
+   "That is 7.8% of the 8,485 reports FDA holds that list the drug.",
+   "Per year: about 72 a year over 2021 to 2025; about 57 a year over 2016 to 2025.",
+   "Share of the drug's reports: 7.8% in 2016 to 2020, 10.0% in 2021 to 2025 (about the same).",
+   "Terms counted: somnolence 643; sedation 28. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-oxymetazoline-rebound-nasal-congestion",
+  "topics": [
+   "prescriptions/otc/afrin-rebound-how-long",
+   "prescriptions/otc/steroid-spray-to-quit-decongestant"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"OXYMETAZOLINE\"+OR+\"AFRIN\")+AND+(patient.reaction.reactionmeddrapt.exact:\"REBOUND+NASAL+CONGESTION\"+OR+patient.reaction.reactionmeddrapt.exact:\"DRUG+DEPENDENCE\"+OR+patient.reaction.reactionmeddrapt.exact:\"REBOUND+EFFECT\")&limit=1",
+  "title": "FDA side-effect reports: oxymetazoline nasal spray and rebound congestion or dependence",
+  "lines": [
+   "1,826 reports to FDA list oxymetazoline nasal spray (Afrin and generics) together with rebound congestion or dependence.",
+   "That is 27.8% of the 6,579 reports FDA holds that list the drug.",
+   "Per year: about 217 a year over 2021 to 2025; about 160 a year over 2016 to 2025.",
+   "Share of the drug's reports: 28.0% in 2016 to 2020, 45.4% in 2021 to 2025 (up).",
+   "Terms counted: drug dependence 1,775; rebound effect 99; rebound nasal congestion 96. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-ibuprofen-hypertension",
+  "topics": [
+   "prescriptions/otc/ibuprofen-with-high-blood-pressure"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"IBUPROFEN\"+OR+\"ADVIL\"+OR+\"MOTRIN\")+AND+(patient.reaction.reactionmeddrapt.exact:\"HYPERTENSION\"+OR+patient.reaction.reactionmeddrapt.exact:\"BLOOD+PRESSURE+INCREASED\")&limit=1",
+  "title": "FDA side-effect reports: ibuprofen and raised blood pressure",
+  "lines": [
+   "8,685 reports to FDA list ibuprofen (Advil, Motrin) together with raised blood pressure.",
+   "That is 2.8% of the 305,604 reports FDA holds that list the drug.",
+   "Per year: about 624 a year over 2021 to 2025; about 572 a year over 2016 to 2025.",
+   "Share of the drug's reports: 2.5% in 2016 to 2020, 3.2% in 2021 to 2025 (about the same).",
+   "Terms counted: hypertension 5,705; blood pressure increased 3,117. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-ibuprofen-gastrointestinal-haemorrhage",
+  "topics": [
+   "prescriptions/otc/daily-ibuprofen-regular-drinker",
+   "prescriptions/otc/ibuprofen-then-drinks",
+   "prescriptions/otc/ibuprofen-for-hangover"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"IBUPROFEN\"+OR+\"ADVIL\"+OR+\"MOTRIN\")+AND+(patient.reaction.reactionmeddrapt.exact:\"GASTROINTESTINAL+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"UPPER+GASTROINTESTINAL+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"GASTRIC+ULCER\"+OR+patient.reaction.reactionmeddrapt.exact:\"GASTRIC+ULCER+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"GASTRIC+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"HAEMATEMESIS\"+OR+patient.reaction.reactionmeddrapt.exact:\"MELAENA\")&limit=1",
+  "title": "FDA side-effect reports: ibuprofen and stomach bleeding or an ulcer",
+  "lines": [
+   "7,773 reports to FDA list ibuprofen (Advil, Motrin) together with stomach bleeding or an ulcer.",
+   "That is 2.5% of the 305,604 reports FDA holds that list the drug.",
+   "Per year: about 358 a year over 2021 to 2025; about 446 a year over 2016 to 2025.",
+   "Share of the drug's reports: 2.6% in 2016 to 2020, 1.9% in 2021 to 2025 (about the same).",
+   "Terms counted: gastrointestinal hemorrhage 2,862; vomiting blood 1,619; gastric ulcer 1,496; black stool 1,310; upper gastrointestinal hemorrhage 1,174; gastric hemorrhage 689; gastric ulcer hemorrhage 408. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-naproxen-gastrointestinal-haemorrhage",
+  "topics": [
+   "prescriptions/otc/naproxen-and-alcohol"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"NAPROXEN\"+OR+\"ALEVE\"+OR+\"NAPROSYN\")+AND+(patient.reaction.reactionmeddrapt.exact:\"GASTROINTESTINAL+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"UPPER+GASTROINTESTINAL+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"GASTRIC+ULCER\"+OR+patient.reaction.reactionmeddrapt.exact:\"GASTRIC+ULCER+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"GASTRIC+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"HAEMATEMESIS\"+OR+patient.reaction.reactionmeddrapt.exact:\"MELAENA\")&limit=1",
+  "title": "FDA side-effect reports: naproxen and stomach bleeding or an ulcer",
+  "lines": [
+   "4,799 reports to FDA list naproxen (Aleve, Naprosyn) together with stomach bleeding or an ulcer.",
+   "That is 2.6% of the 186,651 reports FDA holds that list the drug.",
+   "Per year: about 154 a year over 2021 to 2025; about 237 a year over 2016 to 2025.",
+   "Share of the drug's reports: 2.6% in 2016 to 2020, 1.8% in 2021 to 2025 (about the same).",
+   "Terms counted: gastrointestinal hemorrhage 1,695; gastric ulcer 1,031; vomiting blood 774; upper gastrointestinal hemorrhage 698; black stool 603; gastric hemorrhage 591; gastric ulcer hemorrhage 386. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-acetaminophen-hepatotoxicity",
+  "topics": [
+   "prescriptions/otc/tylenol-for-hangover"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ACETAMINOPHEN\"+OR+\"TYLENOL\"+OR+\"PARACETAMOL\")+AND+(patient.reaction.reactionmeddrapt.exact:\"HEPATOTOXICITY\"+OR+patient.reaction.reactionmeddrapt.exact:\"ACUTE+HEPATIC+FAILURE\"+OR+patient.reaction.reactionmeddrapt.exact:\"HEPATIC+FAILURE\"+OR+patient.reaction.reactionmeddrapt.exact:\"LIVER+INJURY\"+OR+patient.reaction.reactionmeddrapt.exact:\"DRUG-INDUCED+LIVER+INJURY\"+OR+patient.reaction.reactionmeddrapt.exact:\"HEPATIC+ENZYME+INCREASED\")&limit=1",
+  "title": "FDA side-effect reports: acetaminophen and liver injury",
+  "lines": [
+   "26,650 reports to FDA list acetaminophen (Tylenol, paracetamol) together with liver injury.",
+   "That is 3.3% of the 815,946 reports FDA holds that list the drug.",
+   "Per year: about 2,505 a year over 2021 to 2025; about 1,882 a year over 2016 to 2025.",
+   "Share of the drug's reports: 2.4% in 2016 to 2020, 3.8% in 2021 to 2025 (up).",
+   "Terms counted: hepatic enzyme increased 9,900; liver injury 5,832; acute hepatic failure 4,890; drug-induced liver injury 3,788; hepatic failure 3,615; hepatotoxicity 2,834. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-pseudoephedrine-hypertension",
+  "topics": [
+   "prescriptions/otc/decongestant-with-high-blood-pressure"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"PSEUDOEPHEDRINE\"+OR+\"SUDAFED\")+AND+(patient.reaction.reactionmeddrapt.exact:\"HYPERTENSION\"+OR+patient.reaction.reactionmeddrapt.exact:\"BLOOD+PRESSURE+INCREASED\"+OR+patient.reaction.reactionmeddrapt.exact:\"PALPITATIONS\"+OR+patient.reaction.reactionmeddrapt.exact:\"TACHYCARDIA\")&limit=1",
+  "title": "FDA side-effect reports: pseudoephedrine and raised blood pressure or a racing heart",
+  "lines": [
+   "4,628 reports to FDA list pseudoephedrine (Sudafed and combination cold medicines) together with raised blood pressure or a racing heart.",
+   "That is 14.5% of the 31,904 reports FDA holds that list the drug.",
+   "Per year: about 651 a year over 2021 to 2025; about 382 a year over 2016 to 2025.",
+   "Share of the drug's reports: 7.0% in 2016 to 2020, 21.3% in 2021 to 2025 (up).",
+   "Terms counted: hypertension 3,583; tachycardia 521; palpitations 438; blood pressure increased 419. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-bismuth-faeces-discoloured",
+  "topics": [
+   "prescriptions/otc/pepto-black-tongue-or-stool"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"BISMUTH+SUBSALICYLATE\"+OR+\"PEPTO\")+AND+(patient.reaction.reactionmeddrapt.exact:\"FAECES+DISCOLOURED\"+OR+patient.reaction.reactionmeddrapt.exact:\"TONGUE+DISCOLOURATION\")&limit=1",
+  "title": "FDA side-effect reports: bismuth subsalicylate and a dark stool or tongue",
+  "lines": [
+   "207 reports to FDA list bismuth subsalicylate (Pepto-Bismol) together with a dark stool or tongue.",
+   "That is 3.3% of the 6,342 reports FDA holds that list the drug.",
+   "Per year: about 7 a year over 2021 to 2025; about 9 a year over 2016 to 2025.",
+   "Terms counted: feces discoloured 194; tongue discolouration 21. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-epipen-expired-product-administered",
+  "topics": [
+   "prescriptions/otc/expired-epipen-used"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"EPIPEN\")+AND+(patient.reaction.reactionmeddrapt.exact:\"EXPIRED+PRODUCT+ADMINISTERED\")&limit=1",
+  "title": "FDA side-effect reports: EpiPen and use of an expired product",
+  "lines": [
+   "253 reports to FDA list EpiPen together with use of an expired product.",
+   "That is 1.0% of the 24,191 reports FDA holds that list the drug.",
+   "Per year: about 7 a year over 2021 to 2025; about 21 a year over 2016 to 2025.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-stimulant-product-substitution-issue",
+  "topics": [
+   "prescriptions/adhd/generic-manufacturer-switch"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ADDERALL\"+OR+\"AMPHETAMINE\"+OR+\"DEXTROAMPHETAMINE\"+OR+\"METHYLPHENIDATE\"+OR+\"RITALIN\"+OR+\"CONCERTA\"+OR+\"VYVANSE\"+OR+\"LISDEXAMFETAMINE\")+AND+(patient.reaction.reactionmeddrapt.exact:\"PRODUCT+SUBSTITUTION+ISSUE\")&limit=1",
+  "title": "FDA side-effect reports: ADHD stimulants and a switch between versions of the product",
+  "lines": [
+   "4,641 reports to FDA list an ADHD stimulant (amphetamine, methylphenidate or lisdexamfetamine products) together with a switch between versions of the product.",
+   "That is 3.0% of the 154,288 reports FDA holds that list one of these drugs.",
+   "Per year: about 321 a year over 2021 to 2025; about 300 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 2.6% in 2016 to 2020, 3.2% in 2021 to 2025 (about the same).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-stimulant-drug-ineffective",
+  "topics": [
+   "prescriptions/adhd/stimulant-stopped-working"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ADDERALL\"+OR+\"AMPHETAMINE\"+OR+\"DEXTROAMPHETAMINE\"+OR+\"METHYLPHENIDATE\"+OR+\"RITALIN\"+OR+\"CONCERTA\"+OR+\"VYVANSE\"+OR+\"LISDEXAMFETAMINE\")+AND+(patient.reaction.reactionmeddrapt.exact:\"DRUG+INEFFECTIVE\"+OR+patient.reaction.reactionmeddrapt.exact:\"THERAPEUTIC+PRODUCT+EFFECT+DECREASED\"+OR+patient.reaction.reactionmeddrapt.exact:\"THERAPEUTIC+RESPONSE+DECREASED\"+OR+patient.reaction.reactionmeddrapt.exact:\"DRUG+EFFECT+DECREASED\"+OR+patient.reaction.reactionmeddrapt.exact:\"DRUG+TOLERANCE\")&limit=1",
+  "title": "FDA side-effect reports: ADHD stimulants and the drug not working or working less",
+  "lines": [
+   "21,504 reports to FDA list an ADHD stimulant (amphetamine, methylphenidate or lisdexamfetamine products) together with the drug not working or working less.",
+   "That is 13.9% of the 154,288 reports FDA holds that list one of these drugs.",
+   "Per year: about 1,537 a year over 2021 to 2025; about 1,489 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 13.6% in 2016 to 2020, 15.3% in 2021 to 2025 (about the same).",
+   "Terms counted: drug ineffective 18,120; drug effect decreased 1,831; therapeutic response decreased 892; therapeutic product effect decreased 776; drug tolerance 307. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-stimulant-decreased-appetite",
+  "topics": [
+   "prescriptions/adhd/appetite-weight-loss"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ADDERALL\"+OR+\"AMPHETAMINE\"+OR+\"DEXTROAMPHETAMINE\"+OR+\"METHYLPHENIDATE\"+OR+\"RITALIN\"+OR+\"CONCERTA\"+OR+\"VYVANSE\"+OR+\"LISDEXAMFETAMINE\")+AND+(patient.reaction.reactionmeddrapt.exact:\"DECREASED+APPETITE\"+OR+patient.reaction.reactionmeddrapt.exact:\"WEIGHT+DECREASED\")&limit=1",
+  "title": "FDA side-effect reports: ADHD stimulants and loss of appetite or weight",
+  "lines": [
+   "6,463 reports to FDA list an ADHD stimulant (amphetamine, methylphenidate or lisdexamfetamine products) together with loss of appetite or weight.",
+   "That is 4.2% of the 154,288 reports FDA holds that list one of these drugs.",
+   "Per year: about 368 a year over 2021 to 2025; about 403 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 4.1% in 2016 to 2020, 3.7% in 2021 to 2025 (about the same).",
+   "Terms counted: weight decreased 3,917; decreased appetite 3,413. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-stimulant-product-physical-issue",
+  "topics": [
+   "prescriptions/adhd/tablets-crumble"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ADDERALL\"+OR+\"AMPHETAMINE\"+OR+\"DEXTROAMPHETAMINE\"+OR+\"METHYLPHENIDATE\"+OR+\"RITALIN\"+OR+\"CONCERTA\"+OR+\"VYVANSE\"+OR+\"LISDEXAMFETAMINE\")+AND+(patient.reaction.reactionmeddrapt.exact:\"PRODUCT+PHYSICAL+ISSUE\"+OR+patient.reaction.reactionmeddrapt.exact:\"PRODUCT+QUALITY+ISSUE\"+OR+patient.reaction.reactionmeddrapt.exact:\"POOR+QUALITY+PRODUCT+ADMINISTERED\")&limit=1",
+  "title": "FDA side-effect reports: ADHD stimulants and a product quality problem",
+  "lines": [
+   "4,219 reports to FDA list an ADHD stimulant (amphetamine, methylphenidate or lisdexamfetamine products) together with a product quality problem.",
+   "That is 2.7% of the 154,288 reports FDA holds that list one of these drugs.",
+   "Per year: about 224 a year over 2021 to 2025; about 255 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 2.7% in 2016 to 2020, 2.2% in 2021 to 2025 (about the same).",
+   "Terms counted: product quality issue 3,028; product physical issue 1,208; poor quality product administered 122. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-isotretinoin-acne",
+  "topics": [
+   "prescriptions/isotretinoin/initial-breakout",
+   "prescriptions/isotretinoin/relapse-after-course"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ISOTRETINOIN\"+OR+\"ACCUTANE\"+OR+\"ABSORICA\"+OR+\"CLARAVIS\"+OR+\"AMNESTEEM\"+OR+\"MYORISAN\"+OR+\"ZENATANE\")+AND+(patient.reaction.reactionmeddrapt.exact:\"ACNE\")&limit=1",
+  "title": "FDA side-effect reports: isotretinoin and acne",
+  "lines": [
+   "1,200 reports to FDA list isotretinoin (Accutane and generics) together with acne.",
+   "That is 2.0% of the 58,714 reports FDA holds that list the drug.",
+   "Per year: about 61 a year over 2021 to 2025; about 66 a year over 2016 to 2025.",
+   "Share of the drug's reports: 2.5% in 2016 to 2020, 1.6% in 2021 to 2025 (down).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-metoprolol-tachycardia",
+  "topics": [
+   "prescriptions/blood-pressure/beta-blocker-stopping-racing-heart"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"METOPROLOL\"+OR+\"LOPRESSOR\"+OR+\"TOPROL\")+AND+(patient.reaction.reactionmeddrapt.exact:\"TACHYCARDIA\"+OR+patient.reaction.reactionmeddrapt.exact:\"PALPITATIONS\"+OR+patient.reaction.reactionmeddrapt.exact:\"HEART+RATE+INCREASED\")&limit=1",
+  "title": "FDA side-effect reports: metoprolol and a fast or pounding heartbeat",
+  "lines": [
+   "12,474 reports to FDA list metoprolol (Lopressor, Toprol) together with a fast or pounding heartbeat.",
+   "That is 3.1% of the 401,512 reports FDA holds that list the drug.",
+   "Per year: about 670 a year over 2021 to 2025; about 708 a year over 2016 to 2025.",
+   "Share of the drug's reports: 2.7% in 2016 to 2020, 3.1% in 2021 to 2025 (about the same).",
+   "Terms counted: heart rate increased 5,165; palpitations 5,121; tachycardia 3,265. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-metoprolol-product-substitution-issue",
+  "topics": [
+   "prescriptions/blood-pressure/metoprolol-form-switch"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"METOPROLOL\"+OR+\"LOPRESSOR\"+OR+\"TOPROL\")+AND+(patient.reaction.reactionmeddrapt.exact:\"PRODUCT+SUBSTITUTION+ISSUE\")&limit=1",
+  "title": "FDA side-effect reports: metoprolol and a switch between versions of the product",
+  "lines": [
+   "1,501 reports to FDA list metoprolol (Lopressor, Toprol) together with a switch between versions of the product.",
+   "That is 0.4% of the 401,512 reports FDA holds that list the drug.",
+   "Per year: about 65 a year over 2021 to 2025; about 104 a year over 2016 to 2025.",
+   "Share of the drug's reports: 0.5% in 2016 to 2020, 0.3% in 2021 to 2025 (down).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "cvm-cat-isoxazoline",
+  "topics": [
+   "pets/cats/isoxazoline-cat-reaction"
+  ],
+  "source": "FDA Center for Veterinary Medicine adverse event reports, read from openFDA",
+  "source_url": "https://api.fda.gov/animalandveterinary/event.json?search=animal.species:%22Cat%22+AND+drug.active_ingredients.name:(sarolaner+fluralaner+lotilaner+esafoxolaner)&limit=1",
+  "title": "FDA reports about cats: isoxazoline flea and tick products",
+  "lines": [
+   "26,433 reports to FDA about cats list a flea and tick ingredient of the isoxazoline family (fluralaner, sarolaner, lotilaner or esafoxolaner, in Bravecto, Revolution Plus, Credelio and NexGard Combo).",
+   "Per year: about 3,287 a year over 2021 to 2025; about 2,458 a year over 2016 to 2025.",
+   "Share of all cat drug reports to FDA: 23.2% in 2016 to 2020, 32.5% in 2021 to 2025 (about the same).",
+   "Most-reported signs: application site hair loss 5,215; lethargy 1,951; vomiting 1,766; application site scab 1,198; drug administered at inappropriate site 1,119.",
+   "Outcome when reported: recovered 4,647; still ongoing 14,514; died 582; euthanized 445; not known 6,200.",
+   "A report means a vet, owner or the maker told FDA about a problem after the drug was given. It doesn't show the drug caused it. FDA doesn't know how many doses were given, so the count can't tell you how common a problem is."
+  ],
+  "period": "all years, FDA data updated 2026-10-05",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "cvm-cat-frunevetmab",
+  "topics": [
+   "pets/cats/solensia-injection-reaction"
+  ],
+  "source": "FDA Center for Veterinary Medicine adverse event reports, read from openFDA",
+  "source_url": "https://api.fda.gov/animalandveterinary/event.json?search=animal.species:%22Cat%22+AND+drug.active_ingredients.name:frunevetmab&limit=1",
+  "title": "FDA reports about cats: frunevetmab",
+  "lines": [
+   "8,036 reports to FDA about cats list frunevetmab, the ingredient in Solensia.",
+   "Per year: about 1,447 a year over 2021 to 2025; reports start in 2022, so there is no 10-year figure.",
+   "Most-reported signs: skin scab 884; vomiting 822; lethargy 725; pruritus 667; weight loss 530.",
+   "Outcome when reported: recovered 1,062; still ongoing 5,130; died 321; euthanized 526; not known 990.",
+   "A report means a vet, owner or the maker told FDA about a problem after the drug was given. It doesn't show the drug caused it. FDA doesn't know how many doses were given, so the count can't tell you how common a problem is."
+  ],
+  "period": "all years, FDA data updated 2026-10-05",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "cvm-cat-cefovecin",
+  "topics": [
+   "pets/cats/convenia-injection-reaction"
+  ],
+  "source": "FDA Center for Veterinary Medicine adverse event reports, read from openFDA",
+  "source_url": "https://api.fda.gov/animalandveterinary/event.json?search=animal.species:%22Cat%22+AND+drug.active_ingredients.name:cefovecin&limit=1",
+  "title": "FDA reports about cats: cefovecin",
+  "lines": [
+   "8,686 reports to FDA about cats list cefovecin, the ingredient in Convenia.",
+   "Per year: about 539 a year over 2021 to 2025; about 495 a year over 2016 to 2025.",
+   "Share of all cat drug reports to FDA: 6.4% in 2016 to 2020, 5.3% in 2021 to 2025 (about the same).",
+   "Most-reported signs: anorexia 1,371; lethargy 1,276; vomiting 1,154; death 1,024; death by euthanasia 811.",
+   "Outcome when reported: recovered 1,025; still ongoing 3,159; died 1,294; euthanized 647; not known 1,351.",
+   "A report means a vet, owner or the maker told FDA about a problem after the drug was given. It doesn't show the drug caused it. FDA doesn't know how many doses were given, so the count can't tell you how common a problem is."
+  ],
+  "period": "all years, FDA data updated 2026-10-05",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": "1 of these reports has no date."
+ },
+ {
+  "id": "cvm-cat-carprofen",
+  "topics": [
+   "pets/cats/carprofen-dog-pain-pill"
+  ],
+  "source": "FDA Center for Veterinary Medicine adverse event reports, read from openFDA",
+  "source_url": "https://api.fda.gov/animalandveterinary/event.json?search=animal.species:%22Cat%22+AND+drug.active_ingredients.name:carprofen&limit=1",
+  "title": "FDA reports about cats: carprofen",
+  "lines": [
+   "1,711 reports to FDA about cats list carprofen, a dog pain medicine (Rimadyl and generics).",
+   "Per year: about 7 a year over 2021 to 2025; about 8 a year over 2016 to 2025.",
+   "Most-reported signs: accidental exposure 1,242; no sign 707; vomiting 387; depression 245; anorexia 232.",
+   "Outcome when reported: recovered 33; still ongoing 75; died 153; euthanized 11; not known 24.",
+   "A report means a vet, owner or the maker told FDA about a problem after the drug was given. It doesn't show the drug caused it. FDA doesn't know how many doses were given, so the count can't tell you how common a problem is."
+  ],
+  "period": "all years, FDA data updated 2026-10-05",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "cvm-dog-isox-lethargy",
+  "topics": [
+   "pets/dogs/off-for-days-after-flea-med"
+  ],
+  "source": "FDA Center for Veterinary Medicine adverse event reports, read from openFDA",
+  "source_url": "https://api.fda.gov/animalandveterinary/event.json?search=animal.species:%22Dog%22+AND+drug.active_ingredients.name:(sarolaner+fluralaner+afoxolaner+lotilaner)+AND+reaction.veddra_term_name:(lethargy+anorexia)&limit=1",
+  "title": "FDA reports about dogs: flea and tick chews with tiredness or not eating",
+  "lines": [
+   "22,358 reports to FDA about dogs list a flea and tick chew ingredient (sarolaner, fluralaner, afoxolaner or lotilaner) together with tiredness or not eating.",
+   "That is 10.3% of the 216,877 dog reports FDA holds for those four ingredients.",
+   "Per year: about 1,823 a year over 2021 to 2025; about 1,916 a year over 2016 to 2025.",
+   "Share of those ingredients' reports: 12.9% in 2016 to 2020, 8.3% in 2021 to 2025 (down).",
+   "Outcome when reported: recovered 7,278; still ongoing 6,509; died 754; euthanized 984; not known 6,711.",
+   "A report means a vet, owner or the maker told FDA about a problem after the drug was given. It doesn't show the drug caused it. FDA doesn't know how many doses were given, so the count can't tell you how common a problem is."
+  ],
+  "period": "all years, FDA data updated 2026-10-05",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "cvm-dog-isox-vomiting",
+  "topics": [
+   "pets/dogs/vomited-flea-pill-redose"
+  ],
+  "source": "FDA Center for Veterinary Medicine adverse event reports, read from openFDA",
+  "source_url": "https://api.fda.gov/animalandveterinary/event.json?search=animal.species:%22Dog%22+AND+drug.active_ingredients.name:(sarolaner+fluralaner+afoxolaner+lotilaner)+AND+reaction.veddra_term_name:(vomiting+emesis)&limit=1",
+  "title": "FDA reports about dogs: flea and tick chews with vomiting",
+  "lines": [
+   "62,359 reports to FDA about dogs list a flea and tick chew ingredient (sarolaner, fluralaner, afoxolaner or lotilaner) together with vomiting.",
+   "That is 28.8% of the 216,877 dog reports FDA holds for those four ingredients.",
+   "Per year: about 5,105 a year over 2021 to 2025; about 5,412 a year over 2016 to 2025.",
+   "Share of those ingredients' reports: 36.6% in 2016 to 2020, 23.2% in 2021 to 2025 (down).",
+   "Outcome when reported: recovered 41,036; still ongoing 7,977; died 717; euthanized 784; not known 11,741.",
+   "A report means a vet, owner or the maker told FDA about a problem after the drug was given. It doesn't show the drug caused it. FDA doesn't know how many doses were given, so the count can't tell you how common a problem is."
+  ],
+  "period": "all years, FDA data updated 2026-10-05",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": "1 of these reports has no date."
  }
 ]
