@@ -8,6 +8,12 @@ const ONSET: Q = { id: "onset", q: "How soon after did the first signs show?", o
 const ROUTE: Q = { id: "route", q: "How did it get in?", opts: [["swallowed", "Swallowed it"], ["skin", "On the skin or fur"], ["breathed", "Breathed it in"], ["eyes", "In the eyes"], ["several", "More than one way"], ["unsure", "Not sure"]] };
 const DECHALLENGE: Q = { id: "dechal", q: "What happened when you stopped taking it?", help: "This is the standard check on whether a product caused a reaction.", opts: [["went-away", "It went away"], ["went-away-came-back", "It went away, then came back when I took it again"], ["stayed", "It didn't go away"], ["not-stopped", "I haven't stopped"], ["once", "I only took it once"]] };
 const RX_FORM: Q = { id: "form", q: "What kind was it?", opts: [["brand", "Brand name"], ["generic", "Generic"], ["compounded", "Made by a compounding pharmacy"], ["otc", "Over the counter"], ["switched", "Recently switched to a different maker"], ["unsure", "Not sure"]] };
+// Medicine outcomes (Jordan, 19 Dec): how sick people were, whether it worked, how long until better, and the
+// side effects they actually had, so people can compare with the maker's label list.
+const RX_SICK: Q = { id: "sick", key: 2, q: "How sick were you before you took it?", opts: [["mild", "Mild: annoying but managing"], ["moderate", "Moderate: hard to get through the day"], ["severe", "Severe: couldn't function"], ["prevent", "Not sick, it was to prevent something"]] };
+const RX_WORKED: Q = { id: "worked", q: "Did it do what it was meant to?", opts: [["yes", "Yes"], ["partly", "Partly"], ["no", "No"], ["worse", "I got worse"], ["early", "Too early to tell"]] };
+const RX_BETTER: Q = { id: "better", q: "How long until you felt better?", opts: [["hours", "Within hours"], ["1-2d", "1 to 2 days"], ["3-7d", "3 to 7 days"], ["1-4w", "1 to 4 weeks"], ["longer", "Longer than a month"], ["not-yet", "Not better yet"], ["never", "Never got better on it"]] };
+const RX_SIDE: Q = { id: "side", q: "What side effects did you have?", help: "Pick the closest, or write your own.", opts: [["none", "None"], ["stomach", "Stomach upset, nausea or diarrhea"], ["sleep", "Sleep problems or drowsiness"], ["head", "Headache or dizziness"], ["mood", "Mood changes or anxiety"], ["skin", "Rash, itching or swelling"], ["heart", "Racing or pounding heart"]] };
 export type QSet = { id: string; who: string; whoLike: (a: Record<string, string>, label: (id: string) => string) => string; qs: Q[]; mismatch?: (a: Record<string, string>) => string | null };
 
 const AGO: Q = { id: "ago", q: "When did it happen?", opts: [["lt2h", "Less than 2 hours ago"], ["2-12h", "2 to 12 hours ago"], ["12-48h", "12 hours to 2 days ago"], ["2-7d", "2 to 7 days ago"], ["gt7d", "More than a week ago"]] };
@@ -65,7 +71,7 @@ const HEALTH = (who: string, id: string): QSet => ({
     { id: "dose", key: 1, q: "How much did you take?", opts: [["label", "What the label or doctor says"], ["more", "A bit more than that"], ["double", "Double or more"], ["unsure", "Not sure"]] },
     { id: "how-long", q: "How long had you been taking it?", opts: [["once", "Just once"], ["days", "A few days"], ["weeks", "A few weeks"], ["months", "Months or longer"]] },
     { id: "with", q: "Anything else in your system at the time?", opts: [["none", "Nothing else"], ["alcohol", "Alcohol"], ["caffeine", "Lots of caffeine"], ["meds", "Other medicines"], ["unsure", "Not sure"]] },
-    AGE_ADULT, BODY, AGO, ONSET, DECHALLENGE, ...(id.startsWith("prescriptions") ? [RX_FORM] : []),
+    AGE_ADULT, BODY, AGO, ONSET, DECHALLENGE, ...(id.startsWith("prescriptions") ? [RX_FORM, RX_SICK, RX_WORKED, RX_BETTER, RX_SIDE] : []),
   ],
 });
 
@@ -138,7 +144,7 @@ export function questionsFor(topic: string, lane: string): QSet {
 
 // Questions where our options aren't the only answers (Jordan, 19 Dec): they get "Something else" with a box to type in.
 // Ranges (size, age, time, amounts) stay closed, because every answer already fits one of them.
-export const WRITE_IN = new Set(["breed", "species", "sock", "signs", "route", "with", "form", "dechal", "event", "hazard", "parts", "air", "gear", "others", "upkeep"]);
+export const WRITE_IN = new Set(["breed", "species", "sock", "signs", "route", "with", "form", "dechal", "event", "hazard", "parts", "air", "gear", "others", "upkeep", "side"]);
 export const OTHER_LABEL = "Something else";
 export function labelOf(set: QSet, a: Record<string, string>) {
   return (id: string) => a[id] === "other" && WRITE_IN.has(id) ? (a[`${id}_other`] || OTHER_LABEL) : set.qs.find((q) => q.id === id)?.opts.find(([v]) => v === a[id])?.[1]?.replace(/:.*$/, "") ?? "";
