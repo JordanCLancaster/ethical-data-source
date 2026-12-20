@@ -374,7 +374,8 @@ footer{padding-bottom:110px}
 .ednote{font-size:0.8125rem;color:#64748B;padding:0 12px 10px;margin:0;max-width:none}.ednote a{color:#475569}
 .edtyping{align-self:flex-start;color:#64748B;font-size:0.9375rem}
 .verif{display:inline-block;vertical-align:baseline;margin-right:4px}.verif summary{list-style:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-weight:700;font-size:0.875rem;cursor:pointer;border:1.5px solid}.verif summary::-webkit-details-marker{display:none}
-.verif.vok summary{background:#DCFCE7;color:#166534;border-color:#166534}.verif.vpart summary{background:#FEF3C7;color:#92400E;border-color:#92400E}.verif.vbad summary{background:#FEE2E2;color:#991B1B;border-color:#991B1B}.verif.vpend summary{background:#F1F5F9;color:#475569;border-color:#94A3B8}
+.verif.vok summary{background:#DCFCE7;color:#166534;border-color:#166534}.verif.vpart summary{background:#FEF3C7;color:#92400E;border-color:#92400E}.verif.vbad summary{background:#FEE2E2;color:#991B1B;border-color:#991B1B}.verif.vpend summary{background:#F1F5F9;color:#64748B;border-color:#94A3B8}
+.vkey{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:8px 0 16px}.vkey li{display:flex;align-items:center;gap:6px}.vd{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;font-weight:700;font-size:0.875rem;font-style:normal;border:1.5px solid}.vd.vok{background:#DCFCE7;color:#166534;border-color:#166534}.vd.vpart{background:#FEF3C7;color:#92400E;border-color:#92400E}.vd.vbad{background:#FEE2E2;color:#991B1B;border-color:#991B1B}.vd.vpend{background:#F1F5F9;color:#64748B;border-color:#94A3B8}
 .verif[open]{display:block;margin:4px 0}.verif[open] .small{display:block;background:#FFFEFA;border:1px solid #D9CCB2;border-radius:8px;padding:6px 10px;margin-top:4px}
 .edtopic{display:flex;flex-direction:column;gap:4px}.edfill{align-self:flex-start;font:inherit;font-size:0.9375rem;font-weight:700;color:#0C4A6E;background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:2px 4px;cursor:pointer}
 .edq{display:flex;flex-direction:column;gap:8px}.edopts{display:flex;flex-direction:column;gap:6px}
@@ -885,7 +886,14 @@ function methodsLine(raw: string | null | undefined): string {
 function howWeCheck() {
   return page("How we check sources", `<h1>How we check sources and public records</h1>
 <p>Before a study or public record shows a check mark here, we run fraud and error checks on it and a person confirms the result. The check mark tells you the date and which checks ran. When we add a new check, we go back and run it on everything checked before.</p>
-<p class="small">A check mark means these checks found nothing disqualifying on that date. It doesn't prove the study is right.</p>
+<h2 style="font-size:20px">What the check colors mean</h2>
+<ul class="vkey">
+<li><i class="vd vok" aria-hidden="true">✓</i> <span><strong>Green:</strong> checked, no problems found, and a person confirmed it.</span></li>
+<li><i class="vd vpart" aria-hidden="true">✓</i> <span><strong>Yellow:</strong> checked, some problems found. Open the check to read them.</span></li>
+<li><i class="vd vbad" aria-hidden="true">✓</i> <span><strong>Red:</strong> checked, and the source didn't hold up. Under review.</span></li>
+<li><i class="vd vpend" aria-hidden="true">✓</i> <span><strong>Grey:</strong> not checked yet, or counted from the source and waiting for a person to confirm.</span></li>
+</ul>
+<p class="small">Tap any check to see the date, which checks ran and any notes. A green check means these checks found nothing disqualifying on that date. It doesn't prove the study is right.</p>
 <ul class="trows">${METHODS.map(([id, name, what]) => `<li id="${id}"><div class="trow"><span class="tt"><span class="ttl">${id}: ${esc(name)}</span><span class="tq" style="display:block;-webkit-line-clamp:unset">${esc(what)}</span></span></div></li>`).join("")}</ul>`, "The fraud and error checks we run on studies and public records before they get a check mark.");
 }
 
@@ -965,12 +973,12 @@ async function verifBadge(env: Env, url: string, claim: string): Promise<string>
   const v = await env.CORE.prepare("SELECT * FROM verifications WHERE k=?").bind(await verifKey(url, claim)).first<Verif>();
   const when = v ? new Date(v.checked_at).toISOString().slice(0, 10) : "";
   const model = v?.model ? `${v.model}${v.verdict !== "unreachable" ? ", confirmed by our team" : ""}` : "";
-  const [mark, cls, label] = !v ? ["○", "vpend", "Not checked yet"]
-    : v.verdict === "supported" ? ["✓", "vok", "AI-checked: the source supports this"]
-    : v.verdict === "partly" ? ["◐", "vpart", "AI-checked: the source supports part of this"]
-    : v.verdict === "not_supported" ? ["!", "vbad", "AI-checked: the source didn't support this; under review"]
-    : ["○", "vpend", "Couldn't be checked automatically"];
-  return `<details class="verif ${cls}"><summary aria-label="${esc(label)}">${mark}</summary><span class="small">${when ? `<strong>Checked ${esc(when)}.</strong> ` : ""}${esc(label)}.${model ? ` By ${esc(model)}.` : ""}${methodsLine((v as any)?.methods)}${v?.note ? ` ${esc(v.note)}` : ""} <a href="/how-we-check">How we check</a>. Checks can miss things; open the source to read it yourself.</span></details>`;
+  const [mark, cls, label] = !v ? ["✓", "vpend", "Grey check: not checked yet"]
+    : v.verdict === "supported" ? ["✓", "vok", "Green check: AI-checked, the source supports this"]
+    : v.verdict === "partly" ? ["✓", "vpart", "Yellow check: AI-checked, the source supports part of this"]
+    : v.verdict === "not_supported" ? ["✓", "vbad", "Red check: AI-checked, the source didn't support this; under review"]
+    : ["✓", "vpend", "Grey check: couldn't be checked automatically"];
+  return `<details class="verif ${cls}"><summary aria-label="${esc(label)}" title="${esc(label)}">${mark}</summary><span class="small">${when ? `<strong>Checked ${esc(when)}.</strong> ` : ""}${esc(label)}.${model ? ` By ${esc(model)}.` : ""}${methodsLine((v as any)?.methods)}${v?.note ? ` ${esc(v.note)}` : ""} <a href="/how-we-check">How we check</a>. Checks can miss things; open the source to read it yourself.</span></details>`;
 }
 
 // ---------------- admin dashboard (/admin) ----------------
@@ -1064,8 +1072,8 @@ async function adminApi(req: Request, env: Env, who: string, which: string): Pro
 }
 // Public records on a topic page, clearly apart from people's own reports. Two kinds:
 // 1. rows saved through /admin after a source check (check mark, confirmed by a person);
-// 2. counts we read straight from a public database (src/public-records.json). These show a plain "counted" mark,
-//    not the check mark, until a person confirms them.
+// 2. counts we read straight from a public database (src/public-records.json). These show a grey check
+//    (grey check), until a person confirms them.
 type SeedRecord = { id: string; topics: string[]; source: string; source_url: string; title: string; lines: string[]; period?: string; counted: string; methods?: string; note?: string };
 const SEED_BY_TOPIC = new Map<string, SeedRecord[]>();
 for (const r of PUBLIC_RECORDS as SeedRecord[]) for (const t of r.topics) { const a = SEED_BY_TOPIC.get(t); if (a) a.push(r); else SEED_BY_TOPIC.set(t, [r]); }
@@ -1079,11 +1087,11 @@ async function refRecordsBox(env: Env, topic: string): Promise<string> {
     let sum: any = {}; try { sum = JSON.parse(r.summary_json); } catch {}
     const lines: string[] = Array.isArray(sum.lines) ? sum.lines.map(String) : [];
     const when = r.checked_at ? new Date(r.checked_at).toISOString().slice(0, 10) : "";
-    const mark = `<details class="verif ${r.verdict === "supported" ? "vok" : "vpart"}"><summary aria-label="Checked">${r.verdict === "supported" ? "✓" : "◐"}</summary><span class="small">${when ? `<strong>Checked ${esc(when)}.</strong> ` : ""}${r.verdict === "supported" ? "No problems found" : "Some problems found; see the note"}${r.model ? `, by ${esc(r.model)}, confirmed by our team` : ""}.${methodsLine(r.methods)}${r.note ? ` ${esc(r.note)}` : ""} <a href="/how-we-check">How we check</a>.</span></details>`;
+    const mark = `<details class="verif ${r.verdict === "supported" ? "vok" : "vpart"}"><summary aria-label="${r.verdict === "supported" ? "Green check: checked, no problems found" : "Yellow check: checked, some problems found"}" title="${r.verdict === "supported" ? "Green check: checked, no problems found" : "Yellow check: checked, some problems found"}">✓</summary><span class="small">${when ? `<strong>Checked ${esc(when)}.</strong> ` : ""}${r.verdict === "supported" ? "No problems found" : "Some problems found; see the note"}${r.model ? `, by ${esc(r.model)}, confirmed by our team` : ""}.${methodsLine(r.methods)}${r.note ? ` ${esc(r.note)}` : ""} <a href="/how-we-check">How we check</a>.</span></details>`;
     return `<li>${mark} ${body(r.title, r.period, lines, r.source_url, r.source)}</li>`;
   };
   const seedItem = (s: SeedRecord) => {
-    const mark = `<details class="verif vpend"><summary aria-label="Counted from the source">#</summary><span class="small"><strong>Counted ${esc(s.counted)}.</strong> We read these counts straight from the source database, not from an article, and checked that the yearly counts add up to the total.${methodsLine(s.methods)}${s.note ? ` ${esc(s.note)}` : ""} A person hasn't confirmed this entry yet, so it has no check mark. The source link opens the exact search we ran. <a href="/how-we-check">How we check</a>.</span></details>`;
+    const mark = `<details class="verif vpend"><summary aria-label="Grey check: counted from the source, not yet confirmed by a person" title="Grey check: counted from the source, not yet confirmed by a person">✓</summary><span class="small"><strong>Counted ${esc(s.counted)}.</strong> We read these counts straight from the source database, not from an article, and checked that the yearly counts add up to the total.${methodsLine(s.methods)}${s.note ? ` ${esc(s.note)}` : ""} A person hasn't confirmed this entry yet, so the check is grey. The source link opens the exact search we ran. <a href="/how-we-check">How we check</a>.</span></details>`;
     return `<li>${mark} ${body(s.title, s.period, s.lines, s.source_url, s.source)}</li>`;
   };
   return `<section class="card" data-nosnippet><h2 style="margin-top:0;font-size:20px">Public records</h2><p class="small">From government and published sources, not from our reporters. They count different things in different ways, so they're shown apart from our numbers.</p><ul class="list">${rows.map(item).join("")}${seeds.slice(0, Math.max(0, 5 - rows.length)).map(seedItem).join("")}</ul></section>`;
