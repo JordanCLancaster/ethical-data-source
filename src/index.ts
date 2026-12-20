@@ -7,7 +7,9 @@ import "./email-adapters/resend";
 const SHOW_ED = true; // approved by Jordan 19 Dec as a start
 import TOPICS from "./topics.json";
 import REGISTRY from "./registry.json";
-import REGISTRY_META from "./registry-meta.json"; // checked-research registry, written by the private repo's tools/forensics/scan_papers.py
+import REGISTRY_META from "./registry-meta.json";
+// Checked research is parked (Jordan, 2026-12-19): hidden from the site until there is something substantial to show. Flip to true to bring back the pages, the home section, the footer link and the sitemap entries.
+const RESEARCH_PUBLIC = false; // checked-research registry, written by the private repo's tools/forensics/scan_papers.py
 import MOVES from "./topic-moves.json"; // 19 Dec topic review: merged ids -> target, dropped ids -> lane
 const REDIRECTS = (MOVES as any).redirects as Record<string, string>;
 const DROPPED = (MOVES as any).dropped as Record<string, string>;
@@ -446,7 +448,7 @@ function page(title: string, body: string, desc = "Real outcomes from people it 
 <p class="small" style="color:#B6C2CF">Reports from people it already happened to. We never ask anyone to test anything. This is not medical, veterinary or legal advice. In an emergency, call 911.</p>
 <p class="small" style="color:#FDF3DC">We're new and growing fast, so we may get things wrong. Spot a problem or have an idea? <a href="/feedback">Tell us</a>.</p>
 <p class="small" style="color:#B6C2CF">Reading font: <button type="button" class="fontopt" data-font="std" aria-pressed="true">Standard</button> <button type="button" class="fontopt" data-font="lx" aria-pressed="false">Easier reading</button></p>
-<p><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/support">Support us</a><a href="/guides">Guides</a><a href="/licenses">Licenses</a><a href="/anonymous#tips">How to stay anonymous</a><a href="/witness">Willing Witness</a><a href="/research">Checked research</a><a href="/my">Update or delete a report</a></p>
+<p><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/support">Support us</a><a href="/guides">Guides</a><a href="/licenses">Licenses</a><a href="/anonymous#tips">How to stay anonymous</a><a href="/witness">Willing Witness</a>${RESEARCH_PUBLIC ? `<a href="/research">Checked research</a>` : ""}<a href="/my">Update or delete a report</a></p>
 <p class="small" style="color:#B6C2CF">Run by Global Panopticon LLC. Contact: <a href="mailto:hello@ethicaldatasource.com">hello@ethicaldatasource.com</a>.</p></div></footer></body></html>`;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
 }
@@ -545,8 +547,8 @@ ${laneTiles()}
 <p class="small" style="margin-top:12px">Can't find what happened to you? <a href="/report?new=1">Start a new topic</a> and we'll check it against everything we already have.</p>
 <div class="sechead"><h2>Guides</h2><a href="/guides">${icon("file-text")} All guides</a></div>
 <ul class="trows">${ARTICLES.slice(0, 3).map((a) => { const m = LANE_META[a.lane] ?? LANE_META.other; return `<li><a class="trow" href="/guides/${a.slug}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon("file-text", "ic")}</span><span class="tt"><span class="ttl">${esc(a.title)}</span></span>${icon("chevron-right", "ic chev")}</a></li>`; }).join("")}</ul>
-<div class="sechead"><h2>Checked research</h2><a href="/research">${icon("shield-check")} See what we found</a></div>
-<p>We check published studies behind our topics for numbers that don't add up, signs of made-up data, reused images and undisclosed money ties, and show every finding with its evidence. <strong>${(REGISTRY_META as any).scanned}</strong> papers checked so far, <strong>${(REGISTRY as any[]).filter((r) => r.findings.length).length}</strong> with confirmed findings worth a closer look. <a href="/research">Checked research</a>.</p>
+${RESEARCH_PUBLIC ? `<div class="sechead"><h2>Checked research</h2><a href="/research">${icon("shield-check")} See what we found</a></div>
+<p>We check published studies behind our topics for numbers that don't add up, signs of made-up data, reused images and undisclosed money ties, and show every finding with its evidence. <strong>${(REGISTRY_META as any).scanned}</strong> papers checked so far, <strong>${(REGISTRY as any[]).filter((r) => r.findings.length).length}</strong> with confirmed findings worth a closer look. <a href="/research">Checked research</a>.</p>` : ""}
 <div class="sechead"><h2>How it works</h2></div>
 <ol class="howto"><li><strong>Look it up.</strong> Find what happened to you, your pet, your car or your home.</li><li><strong>See what happened to others.</strong> Real counts of how it turned out, not stories picked to scare you.</li><li><strong>Add yours.</strong> Anonymous by default; every report makes the next answer surer.</li></ol>
 <div class="stat" data-nosnippet>${icon("users")}<p>Across the whole site: <strong>${tot.reports}</strong> reports on <strong>${tot.topics}</strong> topics. <a href="/report">Add your report</a>.</p></div>
@@ -1785,7 +1787,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/donate") return Response.redirect(`${ORIGIN}/support`, 301);
   if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /my\nDisallow: /account\nDisallow: /search\nDisallow: /admin\n\nSitemap: ${ORIGIN}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
   if (p === "/sitemap.xml") {
-    const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/how-we-check", "/research", ...(REGISTRY as any[]).map((r) => `/research/${r.id}`), "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/terms", "/privacy", "/consent", ...Object.keys(LANES).map((l) => `/${l}`), ...(TOPICS as any[]).map((t) => `/t/${t.t}`)];
+    const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/how-we-check", ...(RESEARCH_PUBLIC ? ["/research", ...(REGISTRY as any[]).map((r) => `/research/${r.id}`)] : []), "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/terms", "/privacy", "/consent", ...Object.keys(LANES).map((l) => `/${l}`), ...(TOPICS as any[]).map((t) => `/t/${t.t}`)];
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${ORIGIN}${u.split("/").map(encodeURIComponent).join("/")}</loc><lastmod>${SITE_UPDATED}</lastmod></url>`).join("")}</urlset>`;
     return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8" } });
   }
@@ -1806,6 +1808,7 @@ async function route(req: Request, env: Env): Promise<Response> {
     return notFound();
   }
   if (p === "/how-we-check") return howWeCheck();
+  if (!RESEARCH_PUBLIC && (p === "/research" || p.startsWith("/research/"))) return Response.redirect(`${ORIGIN}/`, 302);
   if (p === "/research") return researchList(url);
   if (p.startsWith("/research/")) { const r = researchPaper(decodeURIComponent(p.slice(10))); if (r) return r; }
   if (p === "/witness") return req.method === "POST" ? witnessSubmit(req, env) : witnessPage(env, url);
