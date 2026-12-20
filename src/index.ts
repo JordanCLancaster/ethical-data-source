@@ -197,6 +197,7 @@ async function ensure(env: Env) {
     try { await env.CORE.prepare(`ALTER TABLE topics ADD COLUMN ${col}`).run(); } catch { /* already there */ }
   }
   try { await env.CORE.prepare("ALTER TABLE reports ADD COLUMN created_at INTEGER").run(); } catch { /* already there */ }
+  for (const t of ["verifications", "ref_records"]) { try { await env.CORE.prepare(`ALTER TABLE ${t} ADD COLUMN methods TEXT`).run(); } catch { /* already there */ } } // check-mark card: which methods ran
   await migrateTopics(env);
   const c = await env.CORE.prepare("SELECT COUNT(*) AS n FROM topics").first<{ n: number }>();
   if (!c || c.n === 0) {
@@ -846,6 +847,35 @@ const verifKey = (url: string, claim: string) => sha(`v1|${url}|${claim}`);
 function allSourceClaims(): { url: string; claim: string }[] {
   return ARTICLES.flatMap((a) => a.sources.map((s) => ({ url: s.url, claim: s.note })));
 }
+// Verification method library (ids match the dated methods log). A check mark names the pass date and the methods run,
+// so anything checked before a newer method existed can be found and re-checked (Jordan, 19 Dec).
+const METHODS: [string, string, string][] = [
+  ["M1", "GRIM", "A reported average that can't come from whole-number data with that sample size."],
+  ["M2", "GRIMMER / SPRITE", "A reported spread that's impossible for that average and sample size."],
+  ["M3", "Statistic recalculation", "A p-value that doesn't match its own test statistic."],
+  ["M4", "Table arithmetic", "Counts, percentages, totals and ranges that don't add up."],
+  ["M5", "Denominator check", "A rate worked out on the wrong group of people or animals."],
+  ["M6", "Random-number match", "\"Measured\" values that are really output of a random number generator."],
+  ["M7", "Image reuse", "The same image used for different things, even flipped, cropped or resized."],
+  ["M8", "Citation existence", "References that don't exist."],
+  ["M9", "Retraction status", "Retracted, corrected or publicly questioned papers."],
+  ["M10", "Paper-mill wording", "Garbled, machine-paraphrased text typical of paper mills."],
+  ["M11", "Duplicated data", "Copied rows or blocks in data tables."],
+  ["M12", "Public-record sanity", "Totals that don't match, impossible dates and duplicate records in government data."],
+  ["M13", "Source spot-check", "The data source says what we say it does."],
+];
+const METHOD_MAP = new Map(METHODS.map((m) => [m[0], m]));
+function methodsLine(raw: string | null | undefined): string {
+  const ids = String(raw ?? "").split(/[\s,]+/).filter((x) => METHOD_MAP.has(x));
+  return ids.length ? ` Methods: ${ids.map((id) => `<a href="/how-we-check#${id}">${esc(id)} ${esc(METHOD_MAP.get(id)![1])}</a>`).join(", ")}.` : "";
+}
+function howWeCheck() {
+  return page("How we check sources", `<h1>How we check sources and public records</h1>
+<p>Before a study or public record shows a check mark here, we run fraud and error checks on it and a person confirms the result. The check mark tells you the date and which checks ran. When we add a new check, we go back and run it on everything checked before.</p>
+<p class="small">A check mark means these checks found nothing disqualifying on that date. It doesn't prove the study is right.</p>
+<ul class="trows">${METHODS.map(([id, name, what]) => `<li id="${id}"><div class="trow"><span class="tt"><span class="ttl">${id}: ${esc(name)}</span><span class="tq" style="display:block;-webkit-line-clamp:unset">${esc(what)}</span></span></div></li>`).join("")}</ul>`, "The fraud and error checks we run on studies and public records before they get a check mark.");
+}
+
 async function verifBadge(env: Env, url: string, claim: string): Promise<string> {
   const v = await env.CORE.prepare("SELECT * FROM verifications WHERE k=?").bind(await verifKey(url, claim)).first<Verif>();
   const when = v ? new Date(v.checked_at).toISOString().slice(0, 10) : "";
@@ -855,7 +885,7 @@ async function verifBadge(env: Env, url: string, claim: string): Promise<string>
     : v.verdict === "partly" ? ["◐", "vpart", "AI-checked: the source supports part of this"]
     : v.verdict === "not_supported" ? ["!", "vbad", "AI-checked: the source didn't support this; under review"]
     : ["○", "vpend", "Couldn't be checked automatically"];
-  return `<details class="verif ${cls}"><summary aria-label="${esc(label)}">${mark}</summary><span class="small">${esc(label)}.${model ? ` Checked by ${esc(model)}, ${esc(when)}.` : when ? ` Last tried ${esc(when)}.` : ""}${v?.note ? ` ${esc(v.note)}` : ""} AI checks can be wrong; open the source to read it yourself.</span></details>`;
+  return `<details class="verif ${cls}"><summary aria-label="${esc(label)}">${mark}</summary><span class="small">${when ? `<strong>Checked ${esc(when)}.</strong> ` : ""}${esc(label)}.${model ? ` By ${esc(model)}.` : ""}${methodsLine((v as any)?.methods)}${v?.note ? ` ${esc(v.note)}` : ""} <a href="/how-we-check">How we check</a>. Checks can miss things; open the source to read it yourself.</span></details>`;
 }
 
 // ---------------- admin dashboard (/admin) ----------------
@@ -888,7 +918,7 @@ ${heldRows.length ? `<ul class="trows">${heldRows.map((r: any) => `<li><div clas
 <h2>New topic requests</h2>${candRows.length ? `<ul class="trows">${candRows.map((c: any) => { let t = ""; try { t = JSON.parse(c.draft_json ?? "{}").title ?? ""; } catch {} return `<li><div class="trow" style="display:block"><strong>${esc(t || c.proposed_topic)}</strong> <span class="small">${esc(LANES[c.lane] ?? c.lane)} · asked ${esc(c.demand)}×</span><p class="small" style="margin:6px 0">${esc(c.proposed_topic)}</p>${btn("cand_approve", c.candidate_id, "Approve topic", "")} ${btn("cand_reject", c.candidate_id, "Reject")}</div></li>`; }).join("")}</ul>` : `<p>No requests waiting.</p>`}
 <h2>Searches with no topic</h2>${misses.length ? `<ul class="list">${misses.map((m: any) => `<li>${esc(m.phrase_norm)} <span class="small">(${esc(m.hits)})</span></li>`).join("")}</ul>` : `<p>None yet.</p>`}
 <h2>Source checks</h2><p class="small">Set here, or load in bulk from the back-end checker through <code>POST /admin/api/verifications</code>.</p>
-<div style="overflow-x:auto"><table class="list" style="width:100%;border-collapse:collapse;font-size:15px"><tr><th align="left">Guide</th><th align="left">Source</th><th align="left">Result</th><th align="left">Set</th></tr>${claimRows.map((c) => `<tr style="border-top:1px solid #E2E8F0"><td>${esc(c.guide)}</td><td><a href="${esc(c.url)}" rel="noopener">${esc(c.name)}</a></td><td>${c.v ? `${esc(c.v.verdict)}${c.v.model ? ` · ${esc(c.v.model)}` : ""}` : "not checked"}</td><td><form method="post" action="/admin" style="display:flex;gap:4px;flex-wrap:wrap"><input type="hidden" name="action" value="verify"><input type="hidden" name="url" value="${esc(c.url)}"><input type="hidden" name="claim" value="${esc(c.claim)}"><select name="verdict">${VERDICTS.map((v) => `<option${c.v?.verdict === v ? " selected" : ""}>${v}</option>`).join("")}</select><input name="model" placeholder="AI model used" value="${esc(c.v?.model ?? "")}" style="width:140px"><button class="btn out" style="padding:4px 10px;font-size:14px">Save</button></form></td></tr>`).join("")}</table></div>
+<div style="overflow-x:auto"><table class="list" style="width:100%;border-collapse:collapse;font-size:15px"><tr><th align="left">Guide</th><th align="left">Source</th><th align="left">Result</th><th align="left">Set</th></tr>${claimRows.map((c) => `<tr style="border-top:1px solid #E2E8F0"><td>${esc(c.guide)}</td><td><a href="${esc(c.url)}" rel="noopener">${esc(c.name)}</a></td><td>${c.v ? `${esc(c.v.verdict)}${c.v.model ? ` · ${esc(c.v.model)}` : ""}` : "not checked"}</td><td><form method="post" action="/admin" style="display:flex;gap:4px;flex-wrap:wrap"><input type="hidden" name="action" value="verify"><input type="hidden" name="url" value="${esc(c.url)}"><input type="hidden" name="claim" value="${esc(c.claim)}"><select name="verdict">${VERDICTS.map((v) => `<option${c.v?.verdict === v ? " selected" : ""}>${v}</option>`).join("")}</select><input name="model" placeholder="AI model used" value="${esc(c.v?.model ?? "")}" style="width:140px"><input name="methods" placeholder="Methods, e.g. M3 M4 M8" style="width:150px"><button class="btn out" style="padding:4px 10px;font-size:14px">Save</button></form></td></tr>`).join("")}</table></div>
 <h2>Public records</h2><p class="small">${refs} records loaded. Load through <code>POST /admin/api/records</code>; only records marked supported or partly show on topic pages.</p>`));
 }
 async function adminAction(req: Request, env: Env, who: string): Promise<Response> {
@@ -918,14 +948,14 @@ async function adminAction(req: Request, env: Env, who: string): Promise<Respons
     }
   } else if (action === "verify") {
     const v = String(f.get("verdict") ?? "");
-    if (VERDICTS.includes(v)) await saveVerification(env, String(f.get("url") ?? ""), String(f.get("claim") ?? ""), v, lim(f.get("model"), 80), lim(f.get("note"), 300));
+    if (VERDICTS.includes(v)) await saveVerification(env, String(f.get("url") ?? ""), String(f.get("claim") ?? ""), v, lim(f.get("model"), 80), lim(f.get("note"), 300), lim(f.get("methods"), 200));
     msg = "Source check saved.";
   } else msg = "Unknown action.";
   await adminAudit(env, who, action, { id });
   return adminPage(env, who, msg);
 }
-async function saveVerification(env: Env, url: string, claim: string, verdict: string, model: string, note: string) {
-  await env.CORE.prepare("INSERT OR REPLACE INTO verifications (k,url,claim,verdict,model,note,checked_at) VALUES (?,?,?,?,?,?,?)").bind(await verifKey(url, claim), url.slice(0, 500), claim.slice(0, 1000), verdict, model || null, note || null, Date.now()).run();
+async function saveVerification(env: Env, url: string, claim: string, verdict: string, model: string, note: string, methods = "") {
+  await env.CORE.prepare("INSERT OR REPLACE INTO verifications (k,url,claim,verdict,model,note,checked_at,methods) VALUES (?,?,?,?,?,?,?,?)").bind(await verifKey(url, claim), url.slice(0, 500), claim.slice(0, 1000), verdict, model || null, note || null, Date.now(), methods.slice(0, 200) || null).run();
 }
 async function adminApi(req: Request, env: Env, who: string, which: string): Promise<Response> {
   const j = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
@@ -935,12 +965,12 @@ async function adminApi(req: Request, env: Env, who: string, which: string): Pro
   for (const [i, x] of items.entries()) {
     if (which === "verifications") {
       if (!x?.url || !x?.claim || !VERDICTS.includes(x.verdict)) { errors.push(`#${i}: needs url, claim, verdict`); continue; }
-      await saveVerification(env, String(x.url), String(x.claim), x.verdict, String(x.model ?? "").slice(0, 80), String(x.note ?? "").slice(0, 300)); saved++;
+      await saveVerification(env, String(x.url), String(x.claim), x.verdict, String(x.model ?? "").slice(0, 80), String(x.note ?? "").slice(0, 300), String(x.methods ?? "")); saved++;
     } else {
       if (!x?.id || !x?.topic || !x?.source || !x?.source_url || !x?.title || typeof x?.summary !== "object") { errors.push(`#${i}: needs id, topic, source, source_url, title, summary`); continue; }
       const verdict = VERDICTS.includes(x.verdict) ? x.verdict : "unchecked";
-      await env.CORE.prepare("INSERT OR REPLACE INTO ref_records (id,topic,source,source_url,title,summary_json,period,verdict,model,note,checked_at,imported_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
-        .bind(String(x.id).slice(0, 120), String(x.topic).slice(0, 160), String(x.source).slice(0, 200), String(x.source_url).slice(0, 1000), String(x.title).slice(0, 300), JSON.stringify(x.summary).slice(0, 20000), x.period ? String(x.period).slice(0, 80) : null, verdict, x.model ? String(x.model).slice(0, 80) : null, x.note ? String(x.note).slice(0, 500) : null, verdict === "unchecked" ? null : Date.now(), Date.now()).run();
+      await env.CORE.prepare("INSERT OR REPLACE INTO ref_records (id,topic,source,source_url,title,summary_json,period,verdict,model,note,checked_at,imported_at,methods) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)")
+        .bind(String(x.id).slice(0, 120), String(x.topic).slice(0, 160), String(x.source).slice(0, 200), String(x.source_url).slice(0, 1000), String(x.title).slice(0, 300), JSON.stringify(x.summary).slice(0, 20000), x.period ? String(x.period).slice(0, 80) : null, verdict, x.model ? String(x.model).slice(0, 80) : null, x.note ? String(x.note).slice(0, 500) : null, verdict === "unchecked" ? null : (Date.parse(String(x.checked_at ?? "")) || Date.now()), Date.now(), x.methods ? String(x.methods).slice(0, 200) : null).run();
       saved++;
     }
   }
@@ -955,7 +985,7 @@ async function refRecordsBox(env: Env, topic: string): Promise<string> {
     let sum: any = {}; try { sum = JSON.parse(r.summary_json); } catch {}
     const lines: string[] = Array.isArray(sum.lines) ? sum.lines.map(String) : [];
     const when = r.checked_at ? new Date(r.checked_at).toISOString().slice(0, 10) : "";
-    const mark = `<details class="verif ${r.verdict === "supported" ? "vok" : "vpart"}"><summary aria-label="Checked">${r.verdict === "supported" ? "✓" : "◐"}</summary><span class="small">${r.verdict === "supported" ? "Checked against the source" : "Partly matches the source"}${r.model ? ` by ${esc(r.model)}, confirmed by our team` : ""}${when ? `, ${esc(when)}` : ""}.${r.note ? ` ${esc(r.note)}` : ""}</span></details>`;
+    const mark = `<details class="verif ${r.verdict === "supported" ? "vok" : "vpart"}"><summary aria-label="Checked">${r.verdict === "supported" ? "✓" : "◐"}</summary><span class="small">${when ? `<strong>Checked ${esc(when)}.</strong> ` : ""}${r.verdict === "supported" ? "No problems found" : "Some problems found; see the note"}${r.model ? `, by ${esc(r.model)}, confirmed by our team` : ""}.${methodsLine(r.methods)}${r.note ? ` ${esc(r.note)}` : ""} <a href="/how-we-check">How we check</a>.</span></details>`;
     return `<li>${mark} <strong>${esc(r.title)}</strong>${r.period ? ` <span class="small">(${esc(r.period)})</span>` : ""}${lines.length ? `<ul class="small">${lines.slice(0, 8).map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}<span class="small">Source: <a href="${esc(r.source_url)}" rel="noopener">${esc(r.source)}</a></span></li>`;
   };
   return `<section class="card" data-nosnippet><h2 style="margin-top:0;font-size:20px">Public records</h2><p class="small">From government and published sources, not from our reporters. They count different things in different ways, so they're shown apart from our numbers.</p><ul class="list">${rows.map(item).join("")}</ul></section>`;
@@ -1673,7 +1703,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/donate") return Response.redirect(`${ORIGIN}/support`, 301);
   if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /my\nDisallow: /account\nDisallow: /search\nDisallow: /admin\n\nSitemap: ${ORIGIN}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
   if (p === "/sitemap.xml") {
-    const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/terms", "/privacy", "/consent", ...Object.keys(LANES).map((l) => `/${l}`), ...(TOPICS as any[]).map((t) => `/t/${t.t}`)];
+    const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/how-we-check", "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/terms", "/privacy", "/consent", ...Object.keys(LANES).map((l) => `/${l}`), ...(TOPICS as any[]).map((t) => `/t/${t.t}`)];
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${ORIGIN}${u.split("/").map(encodeURIComponent).join("/")}</loc><lastmod>${SITE_UPDATED}</lastmod></url>`).join("")}</urlset>`;
     return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8" } });
   }
@@ -1693,6 +1723,7 @@ async function route(req: Request, env: Env): Promise<Response> {
     if (req.method === "POST" && (p === "/admin/api/verifications" || p === "/admin/api/records")) return adminApi(req, env, who, p.endsWith("records") ? "records" : "verifications");
     return notFound();
   }
+  if (p === "/how-we-check") return howWeCheck();
   if (p === "/witness") return req.method === "POST" ? witnessSubmit(req, env) : witnessPage(env, url);
   if (p === "/anonymous") return anonymousPage();
   if (p === "/offline") return page("You're offline", `<div class="card" style="max-width:640px"><h1>You're offline</h1><p>Ed can't reach the internet right now. Check your connection and try again.</p><p>If an animal or person is in danger, call your vet, Poison Control at 1-800-222-1222, or 911. Those don't need this site.</p><p><a class="btn" href="/">Try again</a></p></div>`);
