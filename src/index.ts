@@ -722,7 +722,12 @@ ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`,
 <input type="hidden" name="t0" value="${Date.now()}"><input type="hidden" name="ms" value="">
 <p class="qprog small" aria-live="polite" hidden></p>${steps.join("")}
 <div class="qnav" hidden><button type="button" class="btn out qback">Back</button></div></form>`;
-  return page(topic.ti, `${topicHead(topic)}<div class="grid2"><div>${firstSteps(topic)}${answer}${await refRecordsBox(env, topic.t)}${CAVEAT}</div>${topicAside(topic)}</div>`, topic.q, topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
+  // One rule for search engines (SEO brief, approved by Jordan 2026-12-19): a topic page is indexable, and listed in the
+  // sitemap, only when it shows real data: a public-record entry, or enough reports to publish numbers
+  // (MIN_REPORTS_TO_PUBLISH). Empty topic pages stay live and linked from hubs and search, with "noindex, follow".
+  const pub = await refRecordsBox(env, topic.t);
+  const res = page(topic.ti, `${topicHead(topic)}<div class="grid2"><div>${firstSteps(topic)}${answer}${pub}${CAVEAT}</div>${topicAside(topic)}</div>`, topic.q, topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
+  return pub || sum.n >= min ? res : withRobots(res, "noindex, follow");
 }
 
 async function matchedResult(env: Env, slug: string, set: QSet, a: Record<string, string>, min: number) {
@@ -1809,7 +1814,9 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/donate") return Response.redirect(`${ORIGIN}/support`, 301);
   if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /my\nDisallow: /account\nDisallow: /search\nDisallow: /admin\n\nSitemap: ${ORIGIN}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
   if (p === "/sitemap.xml") {
-    const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/how-we-check", ...(RESEARCH_PUBLIC ? ["/research", ...(REGISTRY as any[]).map((r) => `/research/${r.id}`)] : []), "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/terms", "/privacy", "/consent", ...Object.keys(LANES).map((l) => `/${l}`), ...(TOPICS as any[]).map((t) => `/t/${t.t}`)];
+    const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/how-we-check", ...(RESEARCH_PUBLIC ? ["/research", ...(REGISTRY as any[]).map((r) => `/research/${r.id}`)] : []), "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/terms", "/privacy", "/consent", ...Object.keys(LANES).map((l) => `/${l}`)];
+    const withData = await topicsWithData(env); // empty topic pages are left out (and carry noindex) until they show data
+    for (const t of TOPICS as any[]) if (withData.has(t.t)) urls.push(`/t/${t.t}`);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${ORIGIN}${u.split("/").map(encodeURIComponent).join("/")}</loc><lastmod>${SITE_UPDATED}</lastmod></url>`).join("")}</urlset>`;
     return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8" } });
   }
@@ -1931,6 +1938,20 @@ export default {
 };
 
 // Pages that are private or thin (search results, report codes) stay out of search indexes.
+function withRobots(r: Response, value: string): Response {
+  const h = new Headers(r.headers); h.set("x-robots-tag", value);
+  return new Response(r.body, { status: r.status, headers: h });
+}
+// Topics that show real data right now (same rule as the topic page): a public-record entry, or enough live reports.
+async function topicsWithData(env: Env): Promise<Set<string>> {
+  const out = new Set<string>(SEED_BY_TOPIC.keys());
+  const min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
+  try {
+    for (const r of (await env.CORE.prepare("SELECT DISTINCT topic FROM ref_records WHERE verdict IN ('supported','partly')").all<{ topic: string }>()).results ?? []) out.add(r.topic);
+    for (const r of (await env.CORE.prepare("SELECT topic FROM reports WHERE status='live' GROUP BY topic HAVING COUNT(*) >= ?").bind(min).all<{ topic: string }>()).results ?? []) out.add(r.topic);
+  } catch {}
+  return out;
+}
 function withNoindex(r: Response): Response {
   const h = new Headers(r.headers); h.set("x-robots-tag", "noindex");
   return new Response(r.body, { status: r.status, headers: h });
