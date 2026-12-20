@@ -26,7 +26,9 @@
 "detail": "\"Wilcoxon two-sample test, N1=11, N2=21, Z=0.0092, p=0.9216\": Z = 0.0092 gives p = 0.993, and p = 0.9216 goes with Z of about 0.098. Both are far from significant, so the conclusion doesn't change; one of the two numbers is mistyped. Two other tests in the paper match their p-values only if one-tailed, which the paper doesn't say."
 }
 ],
-"connections": []
+"connections": [],
+"cited": 114,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC12818578",
@@ -59,7 +61,9 @@
 "detail": "Table 1 (161 kratom experience reports): every row fits 161 except three. \"Relaxation\" is 48 reports printed as 23.6% (48 of 161 is 29.8%; 23.6% is what 38 gives). \"Numbness in mouth/throat\" and \"visual alterations\" are 10 reports each printed as 3.8% (10 of 161 is 6.2%, and no whole count of 161 gives 3.8%). The counts or the percentages were typed in wrong."
 }
 ],
-"connections": []
+"connections": [],
+"cited": 166,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC5521765",
@@ -94,7 +98,9 @@
 "detail": "Table 1, monthly income: absence printed as 493/564 (65.4) and presence as 124/564 (22.0). 493 of 564 is 87.4%, not 65.4% (which would be 369), and 493 + 124 = 617, more than the 564 households. The absence count or percentage is wrong."
 }
 ],
-"connections": []
+"connections": [],
+"cited": 48,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC8164968",
@@ -127,7 +133,9 @@
 "detail": "The paper says \"No significant effects were observed with assessments of mouse straightening [F(5, 54) = 3.69, p = 0.77\". F(5, 54) = 3.69 gives p = 0.006, which is significant. Either the F value or the p-value is wrong, and the \"no significant effect\" conclusion for that measure depends on which."
 }
 ],
-"connections": []
+"connections": [],
+"cited": 64,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC8206008",
@@ -157,7 +165,9 @@
 "detail": "The effect of Solution is reported as F(1,12) = 7.698, p < 0.0001. F(1,12) = 7.698 gives p = 0.017. The effect is still significant at 0.05, but the paper overstates how strong the evidence is by more than 100 times."
 }
 ],
-"connections": []
+"connections": [],
+"cited": 11,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC9122455",
@@ -188,7 +198,9 @@
 "detail": "The journal retracted this paper (Retraction in: Vet Med Sci, 2023 Sep 15;9(5):2390)."
 }
 ],
-"connections": []
+"connections": [],
+"cited": 18,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC10927006",
@@ -221,7 +233,9 @@
 "detail": "Table 3 (lifetime substance use, sample of 129): synthetic cathinones are 12 people printed as 7.0%. 12 of 129 is 9.3%, which is what the same table prints for every other count of 12 (methadone, modafinil). 7.0% is what 9 of 129 gives, so either the count or the percentage is wrong."
 }
 ],
-"connections": []
+"connections": [],
+"cited": 76,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC10198882",
@@ -251,7 +265,9 @@
 "detail": "The paper reports \"a light × treatment interaction, F(1, 185) = 2.70, p < 0.05 for distance moved\". F(1, 185) = 2.70 gives p = 0.10, which is not significant. The interaction it reports, and the post hoc tests that follow from it, rest on a result that doesn't meet its own threshold."
 }
 ],
-"connections": []
+"connections": [],
+"cited": 29,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC10578737",
@@ -282,7 +298,9 @@
 {
 "text": "All three authors work for the maker of the extract tested: the paper discloses they are employees of Sami-Sabinsa Group Limited or Sabinsa Corporation."
 }
-]
+],
+"cited": 75,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC12020331",
@@ -311,7 +329,9 @@
 "detail": "Table 3, education (651 women): no education 8 (1.2%), primary 130 (29.0%), secondary 287 (44.1%), college or university 226 (34.7%). The counts add to 651, but the percentages add to 109%. 130 of 651 is 20.0%, so \"29.0%\" is a typo."
 }
 ],
-"connections": []
+"connections": [],
+"cited": 2,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC12695842",
@@ -341,7 +361,9 @@
 "detail": "Table 1: each group has 45 women, but perimenopause is printed as 5 (3.70%) and 4 (2.96%). 5 of 45 is 11.1% and 4 of 45 is 8.9%. The printed figures are percentages of all 135 women across the three groups, not of each group, so the table's percentages use the wrong denominator."
 }
 ],
-"connections": []
+"connections": [],
+"cited": 17,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "pmid-9646335",
@@ -367,7 +389,9 @@
 "detail": "The conclusion singles out German Shepherds, but their result is not statistically significant: adjusted odds ratio 5.67 with p = 0.14, which works back to a 95% interval of about 0.57 to 57 (it includes 1, so no proven effect). The breed result that does hold up runs the other way: Labradors were less likely to get stomach ulcers (aOR 0.22, p = 0.004). If p = 0.14 is a typo for 0.014 the German Shepherd result would hold; only the full paper can settle it. Checked from the abstract; full text not yet read."
 }
 ],
-"connections": []
+"connections": [],
+"cited": 55,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC8355181",
@@ -405,7 +429,9 @@
 "text": "This paper states the authors have no conflicts of interest. In the 2024 paper, Kirsten E. Smith discloses being a paid scientific advisor to The Kratom Coalition and The International Plant and Herbal Alliance. When that role began is not stated.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211595/"
 }
-]
+],
+"cited": 77,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC11211595",
@@ -457,7 +483,9 @@
 {
 "text": "The paper links kratom extracts to addiction and dependence, the position whole-leaf industry groups take against extracts. A fit worth noting, not proof of influence."
 }
-]
+],
+"cited": 19,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC7082414",
@@ -480,7 +508,9 @@
 "detail": "Figure 1 (onset of symptoms by day, captioned a histogram but drawn as a line) spikes at days 7, 14, 21 and 30. That is people saying \"a week\", \"two weeks\" or \"a month\", not a real pattern in when symptoms start, but the chart presents it as one."
 }
 ],
-"connections": []
+"connections": [],
+"cited": 145,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC6196363",
@@ -505,7 +535,9 @@
 "detail": "Figure 2's age 5 to 19 bar reads about 2,080 visits; Table 1 gives 2,563 (697 + 1,866) for the same ages. It fits if unsupervised child ingestions were left out, as Figure 1's caption says, but Figure 2's caption doesn't say so. Every other bar matches the table, and Table 1's groups each add to 3,667 cases and 23,005 visits."
 }
 ],
-"connections": []
+"connections": [],
+"cited": 606,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC5818793",
@@ -523,7 +555,9 @@
 "coi": "",
 "checked": "2026-12-19",
 "findings": [],
-"connections": []
+"connections": [],
+"cited": 67,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "pmid-17716243",
@@ -543,7 +577,9 @@
 "coi": "",
 "checked": "2026-12-19",
 "findings": [],
-"connections": []
+"connections": [],
+"cited": 56,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC9150987",
@@ -569,7 +605,9 @@
 "detail": "The journal retracted this paper (Retraction in: Int J Anal Chem, 2023 Nov 29;2023:9859273)."
 }
 ],
-"connections": []
+"connections": [],
+"cited": 9,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC11133962",
@@ -597,7 +635,9 @@
 "detail": "The journal retracted this randomized trial of topical phenytoin with microneedling for acne scars (Retraction in: Skin Res Technol, 2025 Sep;31(9):e70225)."
 }
 ],
-"connections": []
+"connections": [],
+"cited": 11,
+"cited_asof": "2026-12-19"
 },
 {
 "id": "PMC6954281",
@@ -625,6 +665,40 @@
 "detail": "The paper reports that pro- and anti-vaccine ads focused on different regions with χ2(32) = 11.88, p < 0.001. A chi-square of 11.88 on 32 degrees of freedom gives p = 0.9996, the opposite of significant: the regional difference it reports is not supported by that test as printed. The statistic, the degrees of freedom or the p-value is wrong."
 }
 ],
-"connections": []
+"connections": [],
+"cited": 111,
+"cited_asof": "2026-12-19"
+},
+{
+"id": "PMC2557719",
+"pmid": "10516787",
+"doi": null,
+"title": "Global burden of Shigella infections: implications for vaccine development and implementation of control strategies",
+"journal": "Bulletin of the World Health Organization",
+"year": "1999",
+"authors": [
+"Kotloff KL",
+"Winickoff JP",
+"Ivanoff B",
+"Clemens JD",
+"Swerdlow DL",
+"Sansonetti PJ",
+"Adak GK",
+"Levine MM"
+],
+"topics": [],
+"funding": "",
+"coi": "",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M18",
+"level": "error",
+"detail": "Table 3 (children 1 to 4, outpatient): the China, India, Mexico and Pakistan study is printed as 230/1004 (29.0). 230 of 1,004 is 22.9%, so it should read 23.0; 29.0 is the figure on the row above (379/1310). With 23.0 the column's median is 19.0%, not the printed 22.0%. Table 4 multiplies that median into the burden estimate (74,655,000 outpatient episodes x 22.0% = 16,424,100); with 19.0% it would be 14,184,450, so the paper's total of 113,163,260 yearly cases in under-5s would be about 2.2 million (about 2%) lower. One slip in one table: the paper's overall conclusions still stand. Read from the scanned PDF and checked by eye on the printed page."
+}
+],
+"connections": [],
+"cited": 1422,
+"cited_asof": "2026-12-19"
 }
 ]

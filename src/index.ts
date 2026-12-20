@@ -892,7 +892,7 @@ function howWeCheck() {
 type RegFinding = { method: string; level: string; detail: string };
 type RegPaper = { id: string; pmid?: string; doi?: string; title: string; journal?: string; year?: string; authors?: string[];
   affil?: [string, string][]; topics?: string[]; funding?: string; coi?: string; checked: string; findings: RegFinding[];
-  connections?: { text: string; url?: string }[]; response?: string };
+  connections?: { text: string; url?: string }[]; response?: string; cited?: number; cited_asof?: string };
 const LEVELS: Record<string, [string, string]> = {
   fabrication: ["Possible fabrication", "Signs that data or images may not be real. Needs an expert's look."],
   error: ["Number problem", "Numbers that don't add up or don't match each other."],
@@ -911,6 +911,7 @@ const REG_CSS = `<style>.rbadge{display:inline-block;font-size:.8rem;font-weight
 .rfabrication,.rretracted{color:#8b1d1d;border-color:#e09a9a;background:#fdeeee}
 .rlist{list-style:none;padding:0}.rlist li{border-bottom:1px solid #e4dfd3;padding:.6rem 0}.rlist a.rt{font-weight:700}
 .rfind{margin:.4rem 0;padding:.5rem .7rem;border-left:4px solid #d8c27a;background:#fbfaf6}.rfind.lerror{border-color:#e2a46a}
+.rstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.5rem;margin:1rem 0}.rstat{border:1px solid #e4dfd3;border-radius:10px;padding:.6rem .75rem;background:#fffdf8}.rstat b{display:block;font-size:1.6rem;line-height:1.1}.rstat span{font-size:.85rem;color:#5b5648}
 .rfind.lties{border-color:#b98ccc}.rfind.lfabrication,.rfind.lretracted{border-color:#e09a9a}</style>`;
 function researchList(url: URL): Response {
   const papers = REGISTRY as RegPaper[];
@@ -924,10 +925,13 @@ function researchList(url: URL): Response {
   return page("Checked research", `${REG_CSS}<h1>Checked research</h1>
 <p>Part of ethical data is calling out unethical data. We run fraud and error checks on published studies related to our topics, and list every problem the checks find, with the evidence and the math, so others can look deeper.</p>
 <p class="small">A finding here is a lead, not a verdict: typos and honest mistakes are far more common than fraud. Each paper's authors can send a response, and we print it. <a href="/how-we-check">How we check</a>.</p>
-<p class="small">${(REGISTRY_META as any).scanned} papers tied to our pet, supplement, medicine, food and personal-care topics have been through our automatic checks (as of ${esc((REGISTRY_META as any).as_of)}). Only findings a person has confirmed against the paper are listed here; automatic flags we haven't confirmed yet are not shown.</p>
+${(() => { const withF = papers.filter((p) => p.findings.length); const ret = papers.filter((p) => regLevel(p) === "retracted").length;
+  const cites = withF.reduce((a, p) => a + (p.cited || 0), 0); const fmt = (n: number) => n.toLocaleString("en-US");
+  return `<div class="rstats" data-nosnippet><div class="rstat"><b>${fmt((REGISTRY_META as any).scanned)}</b><span>papers checked in full</span></div><div class="rstat"><b>${withF.length}</b><span>with confirmed findings</span></div><div class="rstat"><b>${ret}</b><span>retracted by their journals</span></div><div class="rstat"><b>${fmt(cites)}</b><span>times those papers have been cited by other research</span></div></div>`; })()}
+<p class="small">Checked in full means every number check ran on the paper's text and tables. Another ${(REGISTRY_META as any).retraction_only.toLocaleString("en-US")} vaccine-research papers, mostly behind paywalls, were checked only for retractions. Only findings a person has confirmed against the paper are listed; automatic flags no one has confirmed yet are not shown. Citation counts are from OpenAlex as of ${esc((REGISTRY_META as any).as_of)}.</p>
 <p><strong>${papers.length}</strong> papers listed · ${LEVEL_ORDER.map((l) => counts[l] ? `${counts[l]} ${esc(LEVELS[l][0].toLowerCase())}${counts[l] > 1 && l === "error" ? "s" : ""}` : "").filter(Boolean).join(" · ") || "no problems found yet"} · ${counts.clean} with no problems found</p>
 <p class="small">${filters}</p>
-<ul class="rlist">${list.map((p) => `<li><a class="rt" href="/research/${esc(p.id)}">${esc(p.title)}</a><br><span class="small">${esc([p.journal, p.year].filter(Boolean).join(", "))} · checked ${esc(p.checked)}</span> ${regBadge(regLevel(p))}${p.findings.length ? ` <span class="small">${p.findings.length} finding${p.findings.length > 1 ? "s" : ""}</span>` : ""}</li>`).join("") || "<li>Nothing to show yet.</li>"}</ul>
+<ul class="rlist">${list.map((p) => `<li><a class="rt" href="/research/${esc(p.id)}">${esc(p.title)}</a><br><span class="small">${esc([p.journal, p.year].filter(Boolean).join(", "))} ${p.cited != null ? ` · cited ${p.cited.toLocaleString("en-US")} times` : ""} · checked ${esc(p.checked)}</span> ${regBadge(regLevel(p))}${p.findings.length ? ` <span class="small">${p.findings.length} finding${p.findings.length > 1 ? "s" : ""}</span>` : ""}</li>`).join("") || "<li>Nothing to show yet.</li>"}</ul>
 <p class="small">Are you an author of a paper listed here? Email <a href="mailto:hello@ethicaldatasource.com">hello@ethicaldatasource.com</a> and we'll print your response next to the findings.</p>`,
     "Published studies we checked for errors, fraud signs and undisclosed ties, with the evidence for each finding.");
 }
@@ -940,6 +944,7 @@ function researchPaper(id: string): Response | null {
   return page(p.title, `${REG_CSS}<p class="small"><a href="/research">Checked research</a></p><h1>${esc(p.title)}</h1>
 <p>${regBadge(regLevel(p))} <span class="small">${esc([p.journal, p.year].filter(Boolean).join(", "))}${src ? ` · <a href="${esc(src)}" rel="nofollow noopener">Read the paper</a>` : ""} · checked ${esc(p.checked)}</span></p>
 ${p.authors?.length ? `<p class="small">Authors: ${esc(p.authors.join(", "))}</p>` : ""}
+<div class="rstats" data-nosnippet>${p.cited != null ? `<div class="rstat"><b>${p.cited.toLocaleString("en-US")}</b><span>times cited by other research (OpenAlex, ${esc(p.cited_asof || p.checked)})</span></div>` : ""}<div class="rstat"><b>${p.findings.length}</b><span>confirmed finding${p.findings.length === 1 ? "" : "s"}</span></div><div class="rstat"><b>${esc(p.year || "")}</b><span>year published</span></div><div class="rstat"><b>${esc(p.checked)}</b><span>date we checked it</span></div></div>
 <h2>What our checks found</h2>
 ${finds.length ? finds.map((f) => `<div class="rfind l${esc(f.level)}"><strong>${esc(LEVELS[f.level]?.[0] || f.level)}</strong> <span class="small">(<a href="/how-we-check#${esc(f.method)}">${esc(f.method)}${METHOD_MAP.get(f.method) ? " " + esc(METHOD_MAP.get(f.method)![1]) : ""}</a>)</span><br>${esc(f.detail)}</div>`).join("") : "<p>Our checks found no problems. That doesn't prove the paper is right.</p>"}
 ${p.connections?.length ? `<h2>Connections</h2><ul>${p.connections.map((c) => `<li>${esc(c.text)}${c.url ? ` <a href="${esc(c.url)}" rel="nofollow noopener">Source</a>` : ""}</li>`).join("")}</ul>` : ""}
