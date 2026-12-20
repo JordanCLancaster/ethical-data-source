@@ -6,6 +6,7 @@ import { sendEmail } from "./email";
 import "./email-adapters/resend";
 const SHOW_ED = true; // approved by Jordan 19 Dec as a start
 import TOPICS from "./topics.json";
+import REGISTRY from "./registry.json"; // checked-research registry, written by the private repo's tools/forensics/scan_papers.py
 import MOVES from "./topic-moves.json"; // 19 Dec topic review: merged ids -> target, dropped ids -> lane
 const REDIRECTS = (MOVES as any).redirects as Record<string, string>;
 const DROPPED = (MOVES as any).dropped as Record<string, string>;
@@ -444,7 +445,7 @@ function page(title: string, body: string, desc = "Real outcomes from people it 
 <p class="small" style="color:#B6C2CF">Reports from people it already happened to. We never ask anyone to test anything. This is not medical, veterinary or legal advice. In an emergency, call 911.</p>
 <p class="small" style="color:#FDF3DC">We're new and growing fast, so we may get things wrong. Spot a problem or have an idea? <a href="/feedback">Tell us</a>.</p>
 <p class="small" style="color:#B6C2CF">Reading font: <button type="button" class="fontopt" data-font="std" aria-pressed="true">Standard</button> <button type="button" class="fontopt" data-font="lx" aria-pressed="false">Easier reading</button></p>
-<p><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/support">Support us</a><a href="/guides">Guides</a><a href="/licenses">Licenses</a><a href="/anonymous#tips">How to stay anonymous</a><a href="/witness">Willing Witness</a><a href="/my">Update or delete a report</a></p>
+<p><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/support">Support us</a><a href="/guides">Guides</a><a href="/licenses">Licenses</a><a href="/anonymous#tips">How to stay anonymous</a><a href="/witness">Willing Witness</a><a href="/research">Checked research</a><a href="/my">Update or delete a report</a></p>
 <p class="small" style="color:#B6C2CF">Run by Global Panopticon LLC. Contact: <a href="mailto:hello@ethicaldatasource.com">hello@ethicaldatasource.com</a>.</p></div></footer></body></html>`;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
 }
@@ -868,6 +869,7 @@ const METHODS: [string, string, string][] = [
   ["M16", "Chart integrity", "Charts drawn to exaggerate, such as bars whose axis doesn't start at zero."],
   ["M17", "Chart against text", "Values in a chart that differ from the same numbers in the text or tables."],
   ["M18", "Typed-in numbers", "Figures a person typed or copied instead of the software working them out."],
+  ["C2", "Ties and disclosures", "Money or roles linked to the authors, from public records and reporting, against what the paper discloses."],
 ];
 const METHOD_MAP = new Map(METHODS.map((m) => [m[0], m]));
 function methodsLine(raw: string | null | undefined): string {
@@ -879,6 +881,72 @@ function howWeCheck() {
 <p>Before a study or public record shows a check mark here, we run fraud and error checks on it and a person confirms the result. The check mark tells you the date and which checks ran. When we add a new check, we go back and run it on everything checked before.</p>
 <p class="small">A check mark means these checks found nothing disqualifying on that date. It doesn't prove the study is right.</p>
 <ul class="trows">${METHODS.map(([id, name, what]) => `<li id="${id}"><div class="trow"><span class="tt"><span class="ttl">${id}: ${esc(name)}</span><span class="tq" style="display:block;-webkit-line-clamp:unset">${esc(what)}</span></span></div></li>`).join("")}</ul>`, "The fraud and error checks we run on studies and public records before they get a check mark.");
+}
+
+// ---------------- checked research (/research) ----------------
+// The back half of the site: every paper we checked, every problem the checks found, and every connection
+// (shared authors, funders, disclosed and reported ties) for others to look into. Findings are leads, not verdicts.
+type RegFinding = { method: string; level: string; detail: string };
+type RegPaper = { id: string; pmid?: string; doi?: string; title: string; journal?: string; year?: string; authors?: string[];
+  affil?: [string, string][]; topics?: string[]; funding?: string; coi?: string; checked: string; findings: RegFinding[];
+  connections?: { text: string; url?: string }[]; response?: string };
+const LEVELS: Record<string, [string, string]> = {
+  fabrication: ["Possible fabrication", "Signs that data or images may not be real. Needs an expert's look."],
+  error: ["Number problem", "Numbers that don't add up or don't match each other."],
+  ties: ["Undisclosed or questioned ties", "Money or roles linked to the authors that the paper didn't disclose, or that others have reported."],
+  retracted: ["Retracted", "The journal has withdrawn the paper."],
+  note: ["Worth a look", "Smaller things: wording, rounding, how a chart is drawn."],
+};
+const LEVEL_ORDER = ["retracted", "fabrication", "ties", "error", "note"];
+function regLevel(p: RegPaper): string { for (const l of LEVEL_ORDER) if (p.findings.some((f) => f.level === l)) return l; return "clean"; }
+function regBadge(l: string): string {
+  return l === "clean" ? `<span class="rbadge rclean">No problems found</span>` : `<span class="rbadge r${l}">${esc(LEVELS[l][0])}</span>`;
+}
+const REG_CSS = `<style>.rbadge{display:inline-block;font-size:.8rem;font-weight:700;padding:.1em .55em;border-radius:6px;border:1px solid}
+.rclean{color:#1d5b37;border-color:#8cc5a2;background:#eef8f1}.rnote{color:#5a4a12;border-color:#d8c27a;background:#fcf7e6}
+.rerror{color:#7a3a05;border-color:#e2a46a;background:#fdf1e6}.rties{color:#5b2a6e;border-color:#b98ccc;background:#f6eefa}
+.rfabrication,.rretracted{color:#8b1d1d;border-color:#e09a9a;background:#fdeeee}
+.rlist{list-style:none;padding:0}.rlist li{border-bottom:1px solid #e4dfd3;padding:.6rem 0}.rlist a.rt{font-weight:700}
+.rfind{margin:.4rem 0;padding:.5rem .7rem;border-left:4px solid #d8c27a;background:#fbfaf6}.rfind.lerror{border-color:#e2a46a}
+.rfind.lties{border-color:#b98ccc}.rfind.lfabrication,.rfind.lretracted{border-color:#e09a9a}</style>`;
+function researchList(url: URL): Response {
+  const papers = REGISTRY as RegPaper[];
+  const show = url.searchParams.get("show") || "problems";
+  const counts: Record<string, number> = { clean: 0 };
+  for (const p of papers) { const l = regLevel(p); counts[l] = (counts[l] || 0) + 1; }
+  const list = papers.filter((p) => show === "all" || regLevel(p) !== "clean")
+    .sort((a, b) => LEVEL_ORDER.indexOf(regLevel(a)) - LEVEL_ORDER.indexOf(regLevel(b)) || b.findings.length - a.findings.length);
+  const filters = [["problems", "Problems found"], ["all", `All ${papers.length} checked`]].map(([k, t]) =>
+    k === show ? `<strong>${t}</strong>` : `<a href="/research?show=${k}">${t}</a>`).join(" · ");
+  return page("Checked research", `${REG_CSS}<h1>Checked research</h1>
+<p>Part of ethical data is calling out unethical data. We run fraud and error checks on published studies related to our topics, and list every problem the checks find, with the evidence and the math, so others can look deeper.</p>
+<p class="small">A finding here is a lead, not a verdict: typos and honest mistakes are far more common than fraud. Each paper's authors can send a response, and we print it. <a href="/how-we-check">How we check</a>.</p>
+<p><strong>${papers.length}</strong> papers checked · ${LEVEL_ORDER.map((l) => counts[l] ? `${counts[l]} ${esc(LEVELS[l][0].toLowerCase())}` : "").filter(Boolean).join(" · ") || "no problems found yet"} · ${counts.clean} with no problems found</p>
+<p class="small">${filters}</p>
+<ul class="rlist">${list.map((p) => `<li><a class="rt" href="/research/${esc(p.id)}">${esc(p.title)}</a><br><span class="small">${esc([p.journal, p.year].filter(Boolean).join(", "))} · checked ${esc(p.checked)}</span> ${regBadge(regLevel(p))}${p.findings.length ? ` <span class="small">${p.findings.length} finding${p.findings.length > 1 ? "s" : ""}</span>` : ""}</li>`).join("") || "<li>Nothing to show yet.</li>"}</ul>
+<p class="small">Are you an author of a paper listed here? Email <a href="mailto:hello@ethicaldatasource.com">hello@ethicaldatasource.com</a> and we'll print your response next to the findings.</p>`,
+    "Published studies we checked for errors, fraud signs and undisclosed ties, with the evidence for each finding.");
+}
+function researchPaper(id: string): Response | null {
+  const p = (REGISTRY as RegPaper[]).find((x) => x.id === id);
+  if (!p) return null;
+  const src = p.doi ? `https://doi.org/${p.doi}` : p.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/` : "";
+  const topicLinks = (p.topics || []).map((t) => { const tt = (TOPICS as any[]).find((x) => x.t === t); return tt ? `<a href="/t/${esc(t)}">${esc(tt.ti)}</a>` : ""; }).filter(Boolean);
+  const finds = [...p.findings].sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));
+  return page(p.title, `${REG_CSS}<p class="small"><a href="/research">Checked research</a></p><h1>${esc(p.title)}</h1>
+<p>${regBadge(regLevel(p))} <span class="small">${esc([p.journal, p.year].filter(Boolean).join(", "))}${src ? ` · <a href="${esc(src)}" rel="nofollow noopener">Read the paper</a>` : ""} · checked ${esc(p.checked)}</span></p>
+${p.authors?.length ? `<p class="small">Authors: ${esc(p.authors.join(", "))}</p>` : ""}
+<h2>What our checks found</h2>
+${finds.length ? finds.map((f) => `<div class="rfind l${esc(f.level)}"><strong>${esc(LEVELS[f.level]?.[0] || f.level)}</strong> <span class="small">(<a href="/how-we-check#${esc(f.method)}">${esc(f.method)}${METHOD_MAP.get(f.method) ? " " + esc(METHOD_MAP.get(f.method)![1]) : ""}</a>)</span><br>${esc(f.detail)}</div>`).join("") : "<p>Our checks found no problems. That doesn't prove the paper is right.</p>"}
+${p.connections?.length ? `<h2>Connections</h2><ul>${p.connections.map((c) => `<li>${esc(c.text)}${c.url ? ` <a href="${esc(c.url)}" rel="nofollow noopener">Source</a>` : ""}</li>`).join("")}</ul>` : ""}
+<h2>Funding and disclosures, as printed in the paper</h2>
+<p class="small"><strong>Funding:</strong> ${esc(p.funding || "Not found on the paper's page.")}</p>
+<p class="small"><strong>Conflicts of interest:</strong> ${esc(p.coi || "Not found on the paper's page.")}</p>
+<h2>Authors' response</h2>
+<p class="small">${p.response ? esc(p.response) : "None yet. Authors can email hello@ethicaldatasource.com and we will print their response here."}</p>
+${topicLinks.length ? `<h2>Related topics on this site</h2><p>${topicLinks.join(" · ")}</p>` : ""}
+<p class="small">A finding is a lead for others to look into, not proof of wrongdoing. <a href="/how-we-check">How we check</a>.</p>`,
+    `What our fraud and error checks found in "${p.title}".`);
 }
 
 async function verifBadge(env: Env, url: string, claim: string): Promise<string> {
@@ -1708,7 +1776,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/donate") return Response.redirect(`${ORIGIN}/support`, 301);
   if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /my\nDisallow: /account\nDisallow: /search\nDisallow: /admin\n\nSitemap: ${ORIGIN}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
   if (p === "/sitemap.xml") {
-    const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/how-we-check", "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/terms", "/privacy", "/consent", ...Object.keys(LANES).map((l) => `/${l}`), ...(TOPICS as any[]).map((t) => `/t/${t.t}`)];
+    const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/how-we-check", "/research", ...(REGISTRY as any[]).map((r) => `/research/${r.id}`), "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/terms", "/privacy", "/consent", ...Object.keys(LANES).map((l) => `/${l}`), ...(TOPICS as any[]).map((t) => `/t/${t.t}`)];
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${ORIGIN}${u.split("/").map(encodeURIComponent).join("/")}</loc><lastmod>${SITE_UPDATED}</lastmod></url>`).join("")}</urlset>`;
     return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8" } });
   }
@@ -1729,6 +1797,8 @@ async function route(req: Request, env: Env): Promise<Response> {
     return notFound();
   }
   if (p === "/how-we-check") return howWeCheck();
+  if (p === "/research") return researchList(url);
+  if (p.startsWith("/research/")) { const r = researchPaper(decodeURIComponent(p.slice(10))); if (r) return r; }
   if (p === "/witness") return req.method === "POST" ? witnessSubmit(req, env) : witnessPage(env, url);
   if (p === "/anonymous") return anonymousPage();
   if (p === "/offline") return page("You're offline", `<div class="card" style="max-width:640px"><h1>You're offline</h1><p>Ed can't reach the internet right now. Check your connection and try again.</p><p>If an animal or person is in danger, call your vet, Poison Control at 1-800-222-1222, or 911. Those don't need this site.</p><p><a class="btn" href="/">Try again</a></p></div>`);

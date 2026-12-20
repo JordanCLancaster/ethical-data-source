@@ -1,0 +1,192 @@
+[
+{
+"id": "pmid-9646335",
+"pmid": "9646335",
+"doi": "10.1016/s0167-5877(98)00051-8",
+"title": "A case-control study of acute ibuprofen toxicity in dogs",
+"journal": "Preventive Veterinary Medicine",
+"year": "1998",
+"authors": [
+"Poortinga EW",
+"Hungerford LL"
+],
+"topics": [
+"pets/dogs/ibuprofen"
+],
+"funding": "Not in the abstract; full text not yet read.",
+"coi": "Not in the abstract; full text not yet read.",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M3",
+"level": "error",
+"detail": "The conclusion singles out German Shepherds, but their result is not statistically significant: adjusted odds ratio 5.67 with p = 0.14, which works back to a 95% interval of about 0.57 to 57 (it includes 1, so no proven effect). The breed result that does hold up runs the other way: Labradors were less likely to get stomach ulcers (aOR 0.22, p = 0.004). If p = 0.14 is a typo for 0.014 the German Shepherd result would hold; only the full paper can settle it. Checked from the abstract; full text not yet read."
+}
+],
+"connections": []
+},
+{
+"id": "PMC8355181",
+"pmid": null,
+"doi": null,
+"title": "",
+"journal": null,
+"year": "",
+"authors": [],
+"topics": [
+"supplements/kratom/extract-vs-leaf-dependence",
+"supplements/kratom/withdrawal-duration"
+],
+"funding": "",
+"coi": "",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M18",
+"level": "error",
+"detail": "Table 3, withdrawal symptoms (24 posts): \"Nausea or vomiting\" is 5 posts but printed as 17%. 5 of 24 is 20.8%, so 21%. 17% is what 4 of 24 gives, the value printed on four nearby rows, so the percentage was typed or copied by hand, not computed. Either the count or the percentage is wrong. Every other row in the column fits 24 posts."
+}
+],
+"connections": [
+{
+"text": "Same core team as \"Growing pains with kratom\" (2024): Kirsten E. Smith, Jeffrey M. Rogers and Oliver Grundmann are authors on both, and both code Reddit posts.",
+"url": "/research/PMC11211595"
+},
+{
+"text": "This paper states the authors have no conflicts of interest. In the 2024 paper, Kirsten E. Smith discloses being a paid scientific advisor to The Kratom Coalition and The International Plant and Herbal Alliance. When that role began is not stated.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211595/"
+}
+]
+},
+{
+"id": "PMC11211595",
+"pmid": null,
+"doi": null,
+"title": "",
+"journal": null,
+"year": "",
+"authors": [],
+"topics": [
+"supplements/kratom/extract-vs-leaf-dependence",
+"supplements/kratom/withdrawal-duration"
+],
+"funding": "",
+"coi": "",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M18",
+"level": "note",
+"detail": "Table 1's \"% agree\" column (94.30, 88.40, 93.50) is right only to one decimal and padded with a zero (349/370 is 94.32%, 327/370 is 88.38%, 346/370 is 93.51%), while the column beside it is computed exactly (17.03, 15.14, 8.92). That column was typed by hand. The values are close to right."
+},
+{
+"method": "C2",
+"level": "ties",
+"detail": "The paper states that every author except Kirsten E. Smith had no commercial or financial relationships. ProPublica (Sept 1, 2026) reports that co-author Christopher R. McCurdy accepted travel reimbursements, donations to the University of Florida's foundation and symposium funding from the American Kratom Association, which his papers did not disclose until a 2025 correction."
+}
+],
+"connections": [
+{
+"text": "Same core team as \"Therapeutic benefit with caveats?\" (2021): Smith, Rogers and Grundmann.",
+"url": "/research/PMC8355181"
+},
+{
+"text": "ProPublica's reporting on co-author Christopher R. McCurdy and the American Kratom Association.",
+"url": "https://www.propublica.org/article/kratom-legalization-christopher-mccurdy-research-conflict-of-interest-aka"
+},
+{
+"text": "The Kratom Coalition's 2024 launch notice names Matthew Lowe as media contact; Matthew Lowe testifies as executive director of the Global Kratom Coalition, an industry group for whole-leaf kratom.",
+"url": "https://ndlegis.gov/assembly/69-2025/testimony/HHUMSER-1566-20250128-31967-A-LOWE_MATTHEW_MM.pdf"
+},
+{
+"text": "The paper links kratom extracts to addiction and dependence, the position whole-leaf industry groups take against extracts. A fit worth noting, not proof of influence."
+}
+]
+},
+{
+"id": "PMC7082414",
+"pmid": null,
+"doi": null,
+"title": "",
+"journal": null,
+"year": "",
+"authors": [],
+"topics": [
+"other/food/keto-flu"
+],
+"funding": "",
+"coi": "",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M16",
+"level": "note",
+"detail": "Figure 1 (onset of symptoms by day, captioned a histogram but drawn as a line) spikes at days 7, 14, 21 and 30. That is people saying \"a week\", \"two weeks\" or \"a month\", not a real pattern in when symptoms start, but the chart presents it as one."
+}
+],
+"connections": []
+},
+{
+"id": "PMC6196363",
+"pmid": null,
+"doi": null,
+"title": "",
+"journal": null,
+"year": "",
+"authors": [],
+"topics": [
+"supplements/energy-drinks/heart-racing",
+"supplements/fat-burners/heart-racing",
+"supplements/pre-workout/heart-racing"
+],
+"funding": "",
+"coi": "",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M17",
+"level": "note",
+"detail": "Figure 2's age 5 to 19 bar reads about 2,080 visits; Table 1 gives 2,563 (697 + 1,866) for the same ages. It fits if unsupervised child ingestions were left out, as Figure 1's caption says, but Figure 2's caption doesn't say so. Every other bar matches the table, and Table 1's groups each add to 3,667 cases and 23,005 visits."
+}
+],
+"connections": []
+},
+{
+"id": "PMC5818793",
+"pmid": null,
+"doi": null,
+"title": "",
+"journal": null,
+"year": "",
+"authors": [],
+"topics": [
+"other/hair-dye/scalp-reaction-permanent-dye",
+"other/hair/dry-shampoo-scalp-itch-flaking"
+],
+"funding": "",
+"coi": "",
+"checked": "2026-12-19",
+"findings": [],
+"connections": []
+},
+{
+"id": "pmid-17716243",
+"pmid": "17716243",
+"doi": "10.1111/j.1473-2165.2006.00269.x",
+"title": "Paradoxical effects of hair removal systems: a review",
+"journal": "Journal of Cosmetic Dermatology",
+"year": "2006",
+"authors": [
+"Lolis MS",
+"Marmur ES"
+],
+"topics": [
+"other/laser/paradoxical-hair-growth"
+],
+"funding": "",
+"coi": "",
+"checked": "2026-12-19",
+"findings": [],
+"connections": []
+}
+]
