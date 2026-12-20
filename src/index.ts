@@ -863,6 +863,11 @@ const METHODS: [string, string, string][] = [
   ["M11", "Duplicated data", "Copied rows or blocks in data tables."],
   ["M12", "Public-record sanity", "Totals that don't match, impossible dates and duplicate records in government data."],
   ["M13", "Source spot-check", "The data source says what we say it does."],
+  ["M14", "Baseline balance", "Randomized groups that differ too much, or are too alike, to be real randomization."],
+  ["M15", "P-value patterns", "Results bunched just under the significance line."],
+  ["M16", "Chart integrity", "Charts drawn to exaggerate, such as bars whose axis doesn't start at zero."],
+  ["M17", "Chart against text", "Values in a chart that differ from the same numbers in the text or tables."],
+  ["M18", "Typed-in numbers", "Figures a person typed or copied instead of the software working them out."],
 ];
 const METHOD_MAP = new Map(METHODS.map((m) => [m[0], m]));
 function methodsLine(raw: string | null | undefined): string {
