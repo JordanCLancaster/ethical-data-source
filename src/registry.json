@@ -1,5 +1,349 @@
 [
 {
+"id": "PMC4414248",
+"pmid": "25029308",
+"doi": "10.2460/javma.245.3.296",
+"title": "Use of trazodone to facilitate postsurgical confinement in dogs",
+"journal": "Journal of the American Veterinary Medical Association",
+"year": "2014",
+"authors": [
+"Gruen ME",
+"Roe SC",
+"Griffith E",
+"Hamilton A",
+"Sherman BL"
+],
+"topics": [
+"pets/dogs/trazodone-sleep-meds"
+],
+"funding": "",
+"coi": "",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M3",
+"level": "note",
+"detail": "\"Wilcoxon two-sample test, N1=11, N2=21, Z=0.0092, p=0.9216\": Z = 0.0092 gives p = 0.993, and p = 0.9216 goes with Z of about 0.098. Both are far from significant, so the conclusion doesn't change; one of the two numbers is mistyped. Two other tests in the paper match their p-values only if one-tailed, which the paper doesn't say."
+}
+],
+"connections": []
+},
+{
+"id": "PMC12818578",
+"pmid": "26595229",
+"doi": "10.1080/02791072.2015.1096434",
+"title": "Experiences of Kratom Users: A Qualitative Analysis",
+"journal": "Journal of psychoactive drugs",
+"year": "2015",
+"authors": [
+"Swogger MT",
+"Hart E",
+"Erowid F",
+"Erowid E",
+"Trabold N",
+"Yee K",
+"Parkhurst KA",
+"Priddy BM",
+"Walsh Z"
+],
+"topics": [
+"supplements/kratom/withdrawal-duration"
+],
+"funding": "",
+"coi": "",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M18",
+"level": "error",
+"detail": "Table 1 (161 kratom experience reports): every row fits 161 except three. \"Relaxation\" is 48 reports printed as 23.6% (48 of 161 is 29.8%; 23.6% is what 38 gives). \"Numbness in mouth/throat\" and \"visual alterations\" are 10 reports each printed as 3.8% (10 of 161 is 6.2%, and no whole count of 161 gives 3.8%). The counts or the percentages were typed in wrong."
+}
+],
+"connections": []
+},
+{
+"id": "PMC5521765",
+"pmid": "28732033",
+"doi": "10.1371/journal.pone.0180906",
+"title": "Spatial and simultaneous representative seroprevalence of anti-Toxoplasma gondii antibodies in owners and their domiciled dogs in a major city of southern Brazil",
+"journal": "PloS one",
+"year": "2017",
+"authors": [
+"Benitez ADN",
+"Martins FDC",
+"Mareze M",
+"Santos NJR",
+"Ferreira FP",
+"Martins CM",
+"Garcia JL",
+"Mitsuka-Breganó R",
+"Freire RL",
+"Biondo AW",
+"Navarro IT"
+],
+"topics": [
+"pets/dogs/yard-insecticide-exposure"
+],
+"funding": "Funding Statement CAPES/CNPq have provided only funding for Dr. Benitez costs, which included fellowship and travel grants for meeting presentations. No funding was granted for publication.",
+"coi": "Competing Interests: The authors have declared that no competing interests exist. ✉* E-mail: italmar@uel.br Roles Aline do Nascimento Benitez: Conceptualization, Data curation, Formal analysis, Funding acquisition, Investigation, Methodology, Project administration, Resources, Software, Validation, Visualization, Writing – original draft, Writing – review & editing Felippe Danyel Cardoso Martins: Methodology, Resources, Software, Validation, Visualization, Writing – original draft, Writing – review & editing Marcelle Mareze: Data curation, Formal analysis, Investigation, Methodology, Resources",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M4",
+"level": "error",
+"detail": "Table 1, monthly income: absence printed as 493/564 (65.4) and presence as 124/564 (22.0). 493 of 564 is 87.4%, not 65.4% (which would be 369), and 493 + 124 = 617, more than the 564 households. The absence count or percentage is wrong."
+}
+],
+"connections": []
+},
+{
+"id": "PMC8164968",
+"pmid": "33433723",
+"doi": "10.1007/s10571-020-01034-7",
+"title": "Kratom Alkaloids, Natural and Semi-Synthetic, Show Less Physical Dependence and Ameliorate Opioid Withdrawal",
+"journal": "Cellular and molecular neurobiology",
+"year": "2021",
+"authors": [
+"Wilson LL",
+"Chakraborty S",
+"Eans SO",
+"Cirino TJ",
+"Stacy HM",
+"Simons CA",
+"Uprety R",
+"Majumdar S",
+"McLaughlin JP"
+],
+"topics": [
+"supplements/kratom/extract-vs-leaf-dependence"
+],
+"funding": "Funding This research was supported by Grants from the National Institute on Drug Abuse RO1DA046487 and R21/R33 DA045884 (to SM), Cancer Center Support Grant P30 CA008748 from the National Cancer Institute (to MSKCC), and funds from the University of Florida (to JPM).",
+"coi": "Conflict of interest The authors have no competing interests.",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M3",
+"level": "error",
+"detail": "The paper says \"No significant effects were observed with assessments of mouse straightening [F(5, 54) = 3.69, p = 0.77\". F(5, 54) = 3.69 gives p = 0.006, which is significant. Either the F value or the p-value is wrong, and the \"no significant effect\" conclusion for that measure depends on which."
+}
+],
+"connections": []
+},
+{
+"id": "PMC8206008",
+"pmid": "33781922",
+"doi": "10.1016/j.alcohol.2021.03.005",
+"title": "Effect of caffeine on alcohol drinking in mice",
+"journal": "Alcohol (Fayetteville, N.Y.)",
+"year": "2021",
+"authors": [
+"Haun HL",
+"Olsen ACK",
+"Koch KE",
+"Luderman LN",
+"May CE",
+"Griffin WC"
+],
+"topics": [
+"supplements/energy-drinks/with-alcohol"
+],
+"funding": "",
+"coi": "",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M3",
+"level": "error",
+"detail": "The effect of Solution is reported as F(1,12) = 7.698, p < 0.0001. F(1,12) = 7.698 gives p = 0.017. The effect is still significant at 0.05, but the paper overstates how strong the evidence is by more than 100 times."
+}
+],
+"connections": []
+},
+{
+"id": "PMC9122455",
+"pmid": "35182464",
+"doi": "10.1002/vms3.754",
+"title": "Novel NAD-independent Avibacterium paragallinarum: Isolation, characterization and molecular identification in Iran",
+"journal": "Veterinary medicine and science",
+"year": "2022",
+"authors": [
+"Beiranvand S",
+"Piri-Gharaghie T",
+"Dehganzad B",
+"Khedmati F",
+"Jalali F",
+"AsadAlizadeh M",
+"Momtaz H"
+],
+"topics": [
+"pets/birds/chocolate"
+],
+"funding": "Funding acquisition; Project administration. Mahya AsadAlizadeh: Writing–original draft; Writing–review & editing.PEER REVIEW The peer review history for this article is available at https://publons.com/publon/10.1002/vms3.754 ACKNOWLEDGEMENTS The authors would like to thank the staff members of Biotechnology Research Center of Islamic Azad University of Shahrekord Branch in Iran for their help and support. Hassan Momtaz received Research grants for Research at Islamic Azad University, Shahrekord Branch, Shahrekord, Iran (Grant number 99/895). The present work was also financially supported by",
+"coi": "",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M9",
+"level": "retracted",
+"detail": "The journal retracted this paper (Retraction in: Vet Med Sci, 2023 Sep 15;9(5):2390)."
+}
+],
+"connections": []
+},
+{
+"id": "PMC10927006",
+"pmid": "35767669",
+"doi": "10.1080/00952990.2022.2083967",
+"title": "Kratom use as more than a \"self-treatment\"",
+"journal": "The American journal of drug and alcohol abuse",
+"year": "2022",
+"authors": [
+"Smith KE",
+"Dunn KE",
+"Rogers JM",
+"Grundmann O",
+"McCurdy CR",
+"Garcia-Romeu A",
+"Schriefer D",
+"Swogger MT",
+"Epstein DH"
+],
+"topics": [
+"supplements/kratom/mixed-with-other-substances"
+],
+"funding": "Funding This work was supported in part by the National Institute on Drug Abuse Intramural Research Program of the NIH. *. Funding Source: Support was provided by the Intramural Research Program of the NIH NIDA.",
+"coi": "Disclosure statement In the past 3 years, KED has served as a consultant for Beckley-Canopy Therapeutics, Canopy Corporation, and Grünenthal, Inc. AGR is a scientific advisor to ETHA Natural Botanicals and Neon Mind Biosciences. All other authors report no financial disclosures. References 1.Boyer EW, Babu KM, Adkins JE, McCurdy CR, Halpern JH.Self-Treatment of opioid withdrawal using kratom (Mitragynia speciosa korth). Addiction. 2008;103:1048–50. [DOI] [PMC free article] [PubMed] [Google Scholar] 2.Boyer EW, Babu KM, Macalino GE.Self-Treatment of opioid withdrawal with a dietary supplement. ",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M18",
+"level": "error",
+"detail": "Table 3 (lifetime substance use, sample of 129): synthetic cathinones are 12 people printed as 7.0%. 12 of 129 is 9.3%, which is what the same table prints for every other count of 12 (methadone, modafinil). 7.0% is what 9 of 129 gives, so either the count or the percentage is wrong."
+}
+],
+"connections": []
+},
+{
+"id": "PMC10198882",
+"pmid": "36801483",
+"doi": "10.1016/j.ntt.2023.107165",
+"title": "Embryonic exposure to PFAS causes long-term, compound-specific behavioral alterations in zebrafish",
+"journal": "Neurotoxicology and teratology",
+"year": "2023",
+"authors": [
+"Hawkey AB",
+"Mead M",
+"Natarajan S",
+"Gondal A",
+"Jarrett O",
+"Levin ED"
+],
+"topics": [
+"pets/fish/no-dechlorinator"
+],
+"funding": "",
+"coi": "Declaration of interests The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper. References Anderko L, & Pennea E (2020). Exposures to per-and polyfluoroalkyl substances (PFAS): Potential risks to reproductive and children’s health. Current Problems in Pediatric and Adolescent Health Care, 50(2), 100760. [DOI] [PubMed] [Google Scholar] Andrews DQ, & Naidenko OV (2020). Population-wide exposure to per-and polyfluoroalkyl substances from drinking water in the United States. Environm",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M3",
+"level": "error",
+"detail": "The paper reports \"a light × treatment interaction, F(1, 185) = 2.70, p < 0.05 for distance moved\". F(1, 185) = 2.70 gives p = 0.10, which is not significant. The interaction it reports, and the post hoc tests that follow from it, rest on a result that doesn't meet its own threshold."
+}
+],
+"connections": []
+},
+{
+"id": "PMC10578737",
+"pmid": "37832082",
+"doi": "10.1097/MD.0000000000035521",
+"title": "A standardized Ashwagandha root extract alleviates stress, anxiety, and improves quality of life in healthy adults by modulating stress hormones: Results from a randomized, double-blind, placebo-controlled study",
+"journal": "Medicine",
+"year": "2023",
+"authors": [
+"Majeed M",
+"Nagabhushanam K",
+"Mundkur L"
+],
+"topics": [
+"supplements/ashwagandha/emotional-numbness"
+],
+"funding": "Funding acquisition: Muhammed Majeed. Investigation: Lakshmi Mundkur, Kalyanam Nagabhushanam. Methodology: Lakshmi Mundkur, Kalyanam Nagabhushanam. Resources: Muhammed Majeed. Supervision: Kalyanam Nagabhushanam. Validation: Lakshmi Mundkur, Kalyanam Nagabhushanam. Writing – original draft: Lakshmi Mundkur. Writing – review & editing: Lakshmi Mundkur, Muhammed Majeed, Kalyanam Nagabhushanam.Supplementary Material medi-102-e35521-s001.docx (19.8KB, docx) Open in a new tab medi-102-e35521-s002.docx (33.5KB, docx) Open in a new tab medi-102-e35521-s003.docx (16.1KB, docx) Open in a new tab medi-1",
+"coi": "",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M18",
+"level": "error",
+"detail": "Table 1: women in the total sample are 11 of 50 printed as 78.0%. 11 of 50 is 22.0%; 78.0% is the figure on the row above (39 of 50 men), so it was copied into the wrong row."
+}
+],
+"connections": [
+{
+"text": "All three authors work for the maker of the extract tested: the paper discloses they are employees of Sami-Sabinsa Group Limited or Sabinsa Corporation."
+}
+]
+},
+{
+"id": "PMC12020331",
+"pmid": "40269762",
+"doi": "10.1186/s12884-025-07536-w",
+"title": "Predictors of maternal hypocalcemia among pregnant women attending at a tertiary referral hospital in Tanzania: a cross-sectional study",
+"journal": "BMC pregnancy and childbirth",
+"year": "2025",
+"authors": [
+"Mlay GH",
+"Shayo PA",
+"Kiritta RF",
+"Matovelo DK",
+"Kidenya BR"
+],
+"topics": [
+"prescriptions/otc/antihistamine-urinary-retention"
+],
+"funding": "Funding This work was funded by GHM and partly by BMC.",
+"coi": "Competing interests The authors declare no competing interests.",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M4",
+"level": "error",
+"detail": "Table 3, education (651 women): no education 8 (1.2%), primary 130 (29.0%), secondary 287 (44.1%), college or university 226 (34.7%). The counts add to 651, but the percentages add to 109%. 130 of 651 is 20.0%, so \"29.0%\" is a typo."
+}
+],
+"connections": []
+},
+{
+"id": "PMC12695842",
+"pmid": "41394012",
+"doi": "10.3389/frph.2025.1654503",
+"title": "Efficacy and safety of Shatavari root extract (Asparagus racemosus) for menopausal symptoms: a randomized, double-blind, three-arm, placebo-controlled study",
+"journal": "Frontiers in reproductive health",
+"year": "2025",
+"authors": [
+"Ademola J",
+"Ajgaonkar A",
+"Debnath T",
+"Debnath K",
+"Langade J"
+],
+"topics": [
+"supplements/ashwagandha/liver-enzymes",
+"supplements/herbal/ashwagandha-thyroid"
+],
+"funding": "Funding Statement The author(s) declare that no financial support was received for the research and/or publication of this article.",
+"coi": "Conflict of interest The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M5",
+"level": "error",
+"detail": "Table 1: each group has 45 women, but perimenopause is printed as 5 (3.70%) and 4 (2.96%). 5 of 45 is 11.1% and 4 of 45 is 8.9%. The printed figures are percentages of all 135 women across the three groups, not of each group, so the table's percentages use the wrong denominator."
+}
+],
+"connections": []
+},
+{
 "id": "pmid-9646335",
 "pmid": "9646335",
 "doi": "10.1016/s0167-5877(98)00051-8",
@@ -27,18 +371,23 @@
 },
 {
 "id": "PMC8355181",
-"pmid": null,
-"doi": null,
-"title": "",
-"journal": null,
-"year": "",
-"authors": [],
+"pmid": "34216869",
+"doi": "10.1016/j.drugalcdep.2021.108879",
+"title": "Therapeutic benefit with caveats?: Analyzing social media data to understand the complexities of kratom use",
+"journal": "Drug and alcohol dependence",
+"year": "2021",
+"authors": [
+"Smith KE",
+"Rogers JM",
+"Schriefer D",
+"Grundmann O"
+],
 "topics": [
 "supplements/kratom/extract-vs-leaf-dependence",
 "supplements/kratom/withdrawal-duration"
 ],
-"funding": "",
-"coi": "",
+"funding": "Support for KS, JR, and DS was provided by NIH NIDA Intramural Research Program.",
+"coi": "The authors have no conflicts of interest to disclose.",
 "checked": "2026-12-19",
 "findings": [
 {
@@ -60,18 +409,25 @@
 },
 {
 "id": "PMC11211595",
-"pmid": null,
-"doi": null,
-"title": "",
-"journal": null,
-"year": "",
-"authors": [],
+"pmid": "38948457",
+"doi": "10.3389/fphar.2024.1412397",
+"title": "Growing pains with kratom: experiences discussed in subreddits contrast with satisfaction expressed in surveys",
+"journal": "Frontiers in pharmacology",
+"year": "2024",
+"authors": [
+"Rogers JM",
+"Colvin K",
+"Epstein DH",
+"Grundmann O",
+"McCurdy CR",
+"Smith KE"
+],
 "topics": [
 "supplements/kratom/extract-vs-leaf-dependence",
 "supplements/kratom/withdrawal-duration"
 ],
-"funding": "",
-"coi": "",
+"funding": "NIDA Intramural Research Program of the NIH (DE); NIDA grants DA055571 (KS) and DA031098 (JR).",
+"coi": "KS has served as a paid scientific advisor to The Kratom Coalition and to The International Plant and Herbal Alliance. The remaining authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.",
 "checked": "2026-12-19",
 "findings": [
 {
@@ -106,10 +462,10 @@
 {
 "id": "PMC7082414",
 "pmid": null,
-"doi": null,
-"title": "",
-"journal": null,
-"year": "",
+"doi": "10.3389/fnut.2020.00020",
+"title": "Consumer Reports of “Keto Flu” Associated With the Ketogenic Diet",
+"journal": "Frontiers in nutrition",
+"year": "2020",
 "authors": [],
 "topics": [
 "other/food/keto-flu"
@@ -128,11 +484,11 @@
 },
 {
 "id": "PMC6196363",
-"pmid": null,
-"doi": null,
-"title": "",
-"journal": null,
-"year": "",
+"pmid": "26465986",
+"doi": "10.1056/NEJMsa1504267",
+"title": "Emergency Department Visits for Adverse Events Related to Dietary Supplements",
+"journal": "The New England journal of medicine",
+"year": "2015",
 "authors": [],
 "topics": [
 "supplements/energy-drinks/heart-racing",
@@ -154,10 +510,10 @@
 {
 "id": "PMC5818793",
 "pmid": null,
-"doi": null,
-"title": "",
-"journal": null,
-"year": "",
+"doi": "10.1001/jamainternmed.2017.2762",
+"title": "Adverse Events Reported to the US Food and Drug Administration for Cosmetics and Personal Care Products",
+"journal": "JAMA internal medicine",
+"year": "2017",
 "authors": [],
 "topics": [
 "other/hair-dye/scalp-reaction-permanent-dye",

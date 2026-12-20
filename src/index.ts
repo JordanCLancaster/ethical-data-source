@@ -6,7 +6,8 @@ import { sendEmail } from "./email";
 import "./email-adapters/resend";
 const SHOW_ED = true; // approved by Jordan 19 Dec as a start
 import TOPICS from "./topics.json";
-import REGISTRY from "./registry.json"; // checked-research registry, written by the private repo's tools/forensics/scan_papers.py
+import REGISTRY from "./registry.json";
+import REGISTRY_META from "./registry-meta.json"; // checked-research registry, written by the private repo's tools/forensics/scan_papers.py
 import MOVES from "./topic-moves.json"; // 19 Dec topic review: merged ids -> target, dropped ids -> lane
 const REDIRECTS = (MOVES as any).redirects as Record<string, string>;
 const DROPPED = (MOVES as any).dropped as Record<string, string>;
@@ -544,6 +545,8 @@ ${laneTiles()}
 <p class="small" style="margin-top:12px">Can't find what happened to you? <a href="/report?new=1">Start a new topic</a> and we'll check it against everything we already have.</p>
 <div class="sechead"><h2>Guides</h2><a href="/guides">${icon("file-text")} All guides</a></div>
 <ul class="trows">${ARTICLES.slice(0, 3).map((a) => { const m = LANE_META[a.lane] ?? LANE_META.other; return `<li><a class="trow" href="/guides/${a.slug}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon("file-text", "ic")}</span><span class="tt"><span class="ttl">${esc(a.title)}</span></span>${icon("chevron-right", "ic chev")}</a></li>`; }).join("")}</ul>
+<div class="sechead"><h2>Checked research</h2><a href="/research">${icon("shield-check")} See what we found</a></div>
+<p>We check published studies behind our topics for numbers that don't add up, signs of made-up data, reused images and undisclosed money ties, and show every finding with its evidence. <strong>${(REGISTRY_META as any).scanned}</strong> papers checked so far, <strong>${(REGISTRY as any[]).filter((r) => r.findings.length).length}</strong> with confirmed findings worth a closer look. <a href="/research">Checked research</a>.</p>
 <div class="sechead"><h2>How it works</h2></div>
 <ol class="howto"><li><strong>Look it up.</strong> Find what happened to you, your pet, your car or your home.</li><li><strong>See what happened to others.</strong> Real counts of how it turned out, not stories picked to scare you.</li><li><strong>Add yours.</strong> Anonymous by default; every report makes the next answer surer.</li></ol>
 <div class="stat" data-nosnippet>${icon("users")}<p>Across the whole site: <strong>${tot.reports}</strong> reports on <strong>${tot.topics}</strong> topics. <a href="/report">Add your report</a>.</p></div>
@@ -916,12 +919,13 @@ function researchList(url: URL): Response {
   for (const p of papers) { const l = regLevel(p); counts[l] = (counts[l] || 0) + 1; }
   const list = papers.filter((p) => show === "all" || regLevel(p) !== "clean")
     .sort((a, b) => LEVEL_ORDER.indexOf(regLevel(a)) - LEVEL_ORDER.indexOf(regLevel(b)) || b.findings.length - a.findings.length);
-  const filters = [["problems", "Problems found"], ["all", `All ${papers.length} checked`]].map(([k, t]) =>
+  const filters = [["problems", "Problems found"], ["all", `All ${papers.length} listed`]].map(([k, t]) =>
     k === show ? `<strong>${t}</strong>` : `<a href="/research?show=${k}">${t}</a>`).join(" · ");
   return page("Checked research", `${REG_CSS}<h1>Checked research</h1>
 <p>Part of ethical data is calling out unethical data. We run fraud and error checks on published studies related to our topics, and list every problem the checks find, with the evidence and the math, so others can look deeper.</p>
 <p class="small">A finding here is a lead, not a verdict: typos and honest mistakes are far more common than fraud. Each paper's authors can send a response, and we print it. <a href="/how-we-check">How we check</a>.</p>
-<p><strong>${papers.length}</strong> papers checked · ${LEVEL_ORDER.map((l) => counts[l] ? `${counts[l]} ${esc(LEVELS[l][0].toLowerCase())}` : "").filter(Boolean).join(" · ") || "no problems found yet"} · ${counts.clean} with no problems found</p>
+<p class="small">${(REGISTRY_META as any).scanned} papers tied to our pet, supplement and medicine topics have been through our automatic checks (as of ${esc((REGISTRY_META as any).as_of)}). Only findings a person has confirmed against the paper are listed here; automatic flags we haven't confirmed yet are not shown.</p>
+<p><strong>${papers.length}</strong> papers listed · ${LEVEL_ORDER.map((l) => counts[l] ? `${counts[l]} ${esc(LEVELS[l][0].toLowerCase())}` : "").filter(Boolean).join(" · ") || "no problems found yet"} · ${counts.clean} with no problems found</p>
 <p class="small">${filters}</p>
 <ul class="rlist">${list.map((p) => `<li><a class="rt" href="/research/${esc(p.id)}">${esc(p.title)}</a><br><span class="small">${esc([p.journal, p.year].filter(Boolean).join(", "))} · checked ${esc(p.checked)}</span> ${regBadge(regLevel(p))}${p.findings.length ? ` <span class="small">${p.findings.length} finding${p.findings.length > 1 ? "s" : ""}</span>` : ""}</li>`).join("") || "<li>Nothing to show yet.</li>"}</ul>
 <p class="small">Are you an author of a paper listed here? Email <a href="mailto:hello@ethicaldatasource.com">hello@ethicaldatasource.com</a> and we'll print your response next to the findings.</p>`,
