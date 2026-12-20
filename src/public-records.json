@@ -1,0 +1,1310 @@
+[
+ {
+  "id": "faers-semaglutide-alopecia",
+  "topics": [
+   "prescriptions/glp1/semaglutide-hair-loss"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SEMAGLUTIDE\"+OR+\"OZEMPIC\"+OR+\"WEGOVY\"+OR+\"RYBELSUS\")+AND+(patient.reaction.reactionmeddrapt.exact:\"ALOPECIA\")&limit=1",
+  "title": "FDA side-effect reports: semaglutide and hair loss",
+  "lines": [
+   "1,170 reports to FDA list semaglutide (Ozempic, Wegovy, Rybelsus) together with hair loss.",
+   "That is 1.0% of the 111,489 reports FDA holds that list the drug.",
+   "Per year: about 173 a year over 2021 to 2025; about 92 a year over 2016 to 2025.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-tirzepatide-alopecia",
+  "topics": [
+   "prescriptions/glp1/tirzepatide-hair-loss-regrowth"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"TIRZEPATIDE\"+OR+\"MOUNJARO\"+OR+\"ZEPBOUND\")+AND+(patient.reaction.reactionmeddrapt.exact:\"ALOPECIA\")&limit=1",
+  "title": "FDA side-effect reports: tirzepatide and hair loss",
+  "lines": [
+   "3,072 reports to FDA list tirzepatide (Mounjaro, Zepbound) together with hair loss.",
+   "That is 1.7% of the 181,458 reports FDA holds that list the drug.",
+   "Per year: about 317 a year over 2021 to 2025; reports for the drug start in 2023, so there is no 10-year figure.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-glp1-vision-blurred",
+  "topics": [
+   "prescriptions/glp1/vision-change"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SEMAGLUTIDE\"+OR+\"OZEMPIC\"+OR+\"WEGOVY\"+OR+\"RYBELSUS\"+OR+\"TIRZEPATIDE\"+OR+\"MOUNJARO\"+OR+\"ZEPBOUND\")+AND+(patient.reaction.reactionmeddrapt.exact:\"VISION+BLURRED\"+OR+patient.reaction.reactionmeddrapt.exact:\"VISUAL+IMPAIRMENT\"+OR+patient.reaction.reactionmeddrapt.exact:\"BLINDNESS\"+OR+patient.reaction.reactionmeddrapt.exact:\"OPTIC+ISCHAEMIC+NEUROPATHY\")&limit=1",
+  "title": "FDA side-effect reports: semaglutide or tirzepatide and a vision problem",
+  "lines": [
+   "7,482 reports to FDA list semaglutide or tirzepatide (Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound) together with a vision problem.",
+   "That is 2.6% of the 290,517 reports FDA holds that list one of these drugs.",
+   "Per year: about 903 a year over 2021 to 2025; reports for the drug start in 2018, so there is no 10-year figure.",
+   "Share of these drugs' reports: 3.4% in 2016 to 2020, 2.3% in 2021 to 2025 (about the same).",
+   "Terms counted: visual impairment 3,245; vision blurred 2,591; optic ischemic neuropathy 1,292; blindness 723. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-glp1-vomiting",
+  "topics": [
+   "prescriptions/glp1/severe-vomiting-dehydration"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SEMAGLUTIDE\"+OR+\"OZEMPIC\"+OR+\"WEGOVY\"+OR+\"RYBELSUS\"+OR+\"TIRZEPATIDE\"+OR+\"MOUNJARO\"+OR+\"ZEPBOUND\")+AND+(patient.reaction.reactionmeddrapt.exact:\"VOMITING\"+OR+patient.reaction.reactionmeddrapt.exact:\"DEHYDRATION\")&limit=1",
+  "title": "FDA side-effect reports: semaglutide or tirzepatide and vomiting or dehydration",
+  "lines": [
+   "22,044 reports to FDA list semaglutide or tirzepatide (Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound) together with vomiting or dehydration.",
+   "That is 7.6% of the 290,517 reports FDA holds that list one of these drugs.",
+   "Per year: about 2,848 a year over 2021 to 2025; reports for the drug start in 2018, so there is no 10-year figure.",
+   "Share of these drugs' reports: 13.7% in 2016 to 2020, 7.4% in 2021 to 2025 (down).",
+   "Terms counted: vomiting 19,146; dehydration 4,900. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-glp1-eructation",
+  "topics": [
+   "prescriptions/glp1/sulfur-burps"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SEMAGLUTIDE\"+OR+\"OZEMPIC\"+OR+\"WEGOVY\"+OR+\"RYBELSUS\"+OR+\"TIRZEPATIDE\"+OR+\"MOUNJARO\"+OR+\"ZEPBOUND\")+AND+(patient.reaction.reactionmeddrapt.exact:\"ERUCTATION\")&limit=1",
+  "title": "FDA side-effect reports: semaglutide or tirzepatide and burping",
+  "lines": [
+   "4,713 reports to FDA list semaglutide or tirzepatide (Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound) together with burping.",
+   "That is 1.6% of the 290,517 reports FDA holds that list one of these drugs.",
+   "Per year: about 602 a year over 2021 to 2025; reports for the drug start in 2018, so there is no 10-year figure.",
+   "Share of these drugs' reports: 2.3% in 2016 to 2020, 1.6% in 2021 to 2025 (about the same).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-ssri-electric-shock-sensation",
+  "topics": [
+   "prescriptions/ssri/stopping-brain-zaps-duration"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SERTRALINE\"+OR+\"ZOLOFT\"+OR+\"FLUOXETINE\"+OR+\"PROZAC\"+OR+\"ESCITALOPRAM\"+OR+\"LEXAPRO\"+OR+\"CITALOPRAM\"+OR+\"CELEXA\"+OR+\"PAROXETINE\"+OR+\"PAXIL\")+AND+(patient.reaction.reactionmeddrapt.exact:\"ELECTRIC+SHOCK+SENSATION\"+OR+patient.reaction.reactionmeddrapt.exact:\"DRUG+WITHDRAWAL+SYNDROME\"+OR+patient.reaction.reactionmeddrapt.exact:\"WITHDRAWAL+SYNDROME\")&limit=1",
+  "title": "FDA side-effect reports: SSRI antidepressants and withdrawal or electric-shock feelings (brain zaps)",
+  "lines": [
+   "16,063 reports to FDA list an SSRI antidepressant (sertraline, fluoxetine, escitalopram, citalopram or paroxetine) together with withdrawal or electric-shock feelings (brain zaps).",
+   "That is 2.2% of the 731,606 reports FDA holds that list one of these drugs.",
+   "Per year: about 429 a year over 2021 to 2025; about 566 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 1.5% in 2016 to 2020, 1.2% in 2021 to 2025 (about the same).",
+   "Terms counted: drug withdrawal syndrome 10,378; withdrawal syndrome 5,376; electric shock sensation 522. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-ssri-drug-withdrawal-syndrome",
+  "topics": [
+   "prescriptions/ssri/withdrawal-lasting-months",
+   "prescriptions/ssri/restarted-to-stop-withdrawal"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SERTRALINE\"+OR+\"ZOLOFT\"+OR+\"FLUOXETINE\"+OR+\"PROZAC\"+OR+\"ESCITALOPRAM\"+OR+\"LEXAPRO\"+OR+\"CITALOPRAM\"+OR+\"CELEXA\"+OR+\"PAROXETINE\"+OR+\"PAXIL\")+AND+(patient.reaction.reactionmeddrapt.exact:\"DRUG+WITHDRAWAL+SYNDROME\"+OR+patient.reaction.reactionmeddrapt.exact:\"WITHDRAWAL+SYNDROME\")&limit=1",
+  "title": "FDA side-effect reports: SSRI antidepressants and withdrawal",
+  "lines": [
+   "15,688 reports to FDA list an SSRI antidepressant (sertraline, fluoxetine, escitalopram, citalopram or paroxetine) together with withdrawal.",
+   "That is 2.1% of the 731,606 reports FDA holds that list one of these drugs.",
+   "Per year: about 370 a year over 2021 to 2025; about 535 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 1.5% in 2016 to 2020, 1.0% in 2021 to 2025 (down).",
+   "Terms counted: drug withdrawal syndrome 10,378; withdrawal syndrome 5,376. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-ssri-sexual-dysfunction",
+  "topics": [
+   "prescriptions/ssri/sexual-side-effects-after-stopping"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SERTRALINE\"+OR+\"ZOLOFT\"+OR+\"FLUOXETINE\"+OR+\"PROZAC\"+OR+\"ESCITALOPRAM\"+OR+\"LEXAPRO\"+OR+\"CITALOPRAM\"+OR+\"CELEXA\"+OR+\"PAROXETINE\"+OR+\"PAXIL\")+AND+(patient.reaction.reactionmeddrapt.exact:\"SEXUAL+DYSFUNCTION\"+OR+patient.reaction.reactionmeddrapt.exact:\"LIBIDO+DECREASED\"+OR+patient.reaction.reactionmeddrapt.exact:\"LOSS+OF+LIBIDO\"+OR+patient.reaction.reactionmeddrapt.exact:\"ERECTILE+DYSFUNCTION\"+OR+patient.reaction.reactionmeddrapt.exact:\"ANORGASMIA\")&limit=1",
+  "title": "FDA side-effect reports: SSRI antidepressants and a sexual side effect",
+  "lines": [
+   "7,631 reports to FDA list an SSRI antidepressant (sertraline, fluoxetine, escitalopram, citalopram or paroxetine) together with a sexual side effect.",
+   "That is 1.0% of the 731,606 reports FDA holds that list one of these drugs.",
+   "Per year: about 482 a year over 2021 to 2025; about 438 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 0.8% in 2016 to 2020, 1.3% in 2021 to 2025 (up).",
+   "Terms counted: sexual dysfunction 2,761; erectile dysfunction 2,625; libido decreased 1,817; loss of libido 1,720; anorgasmia 1,136. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-sertraline-weight-increased",
+  "topics": [
+   "prescriptions/ssri/sertraline-weight-change"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SERTRALINE\"+OR+\"ZOLOFT\")+AND+(patient.reaction.reactionmeddrapt.exact:\"WEIGHT+INCREASED\"+OR+patient.reaction.reactionmeddrapt.exact:\"WEIGHT+DECREASED\")&limit=1",
+  "title": "FDA side-effect reports: sertraline and a weight change",
+  "lines": [
+   "9,443 reports to FDA list sertraline (Zoloft) together with a weight change.",
+   "That is 4.2% of the 227,048 reports FDA holds that list the drug.",
+   "Per year: about 473 a year over 2021 to 2025; about 530 a year over 2016 to 2025.",
+   "Share of the drug's reports: 3.8% in 2016 to 2020, 3.6% in 2021 to 2025 (about the same).",
+   "Terms counted: weight increased 4,990; weight decreased 4,829. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-sertraline-tinnitus",
+  "topics": [
+   "prescriptions/ssri/sertraline-stopping-tinnitus"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SERTRALINE\"+OR+\"ZOLOFT\")+AND+(patient.reaction.reactionmeddrapt.exact:\"TINNITUS\")&limit=1",
+  "title": "FDA side-effect reports: sertraline and ringing in the ears",
+  "lines": [
+   "1,388 reports to FDA list sertraline (Zoloft) together with ringing in the ears.",
+   "That is 0.6% of the 227,048 reports FDA holds that list the drug.",
+   "Per year: about 100 a year over 2021 to 2025; about 92 a year over 2016 to 2025.",
+   "Share of the drug's reports: 0.6% in 2016 to 2020, 0.8% in 2021 to 2025 (about the same).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-venlafaxine-drug-withdrawal-syndrome",
+  "topics": [
+   "prescriptions/snri/venlafaxine-missed-dose",
+   "prescriptions/snri/venlafaxine-after-final-taper-dose"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"VENLAFAXINE\"+OR+\"EFFEXOR\")+AND+(patient.reaction.reactionmeddrapt.exact:\"DRUG+WITHDRAWAL+SYNDROME\"+OR+patient.reaction.reactionmeddrapt.exact:\"WITHDRAWAL+SYNDROME\")&limit=1",
+  "title": "FDA side-effect reports: venlafaxine and withdrawal",
+  "lines": [
+   "6,347 reports to FDA list venlafaxine (Effexor) together with withdrawal.",
+   "That is 4.1% of the 154,470 reports FDA holds that list the drug.",
+   "Per year: about 167 a year over 2021 to 2025; about 240 a year over 2016 to 2025.",
+   "Share of the drug's reports: 3.1% in 2016 to 2020, 2.1% in 2021 to 2025 (about the same).",
+   "Terms counted: drug withdrawal syndrome 3,823; withdrawal syndrome 2,541. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-bupropion-anxiety",
+  "topics": [
+   "prescriptions/ndri/bupropion-anxiety"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"BUPROPION\"+OR+\"WELLBUTRIN\"+OR+\"ZYBAN\")+AND+(patient.reaction.reactionmeddrapt.exact:\"ANXIETY\")&limit=1",
+  "title": "FDA side-effect reports: bupropion and anxiety",
+  "lines": [
+   "8,194 reports to FDA list bupropion (Wellbutrin, Zyban) together with anxiety.",
+   "That is 5.1% of the 160,504 reports FDA holds that list the drug.",
+   "Per year: about 432 a year over 2021 to 2025; about 461 a year over 2016 to 2025.",
+   "Share of the drug's reports: 5.0% in 2016 to 2020, 4.8% in 2021 to 2025 (about the same).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-bupropion-drug-withdrawal-syndrome",
+  "topics": [
+   "prescriptions/ndri/bupropion-stopping"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"BUPROPION\"+OR+\"WELLBUTRIN\"+OR+\"ZYBAN\")+AND+(patient.reaction.reactionmeddrapt.exact:\"DRUG+WITHDRAWAL+SYNDROME\"+OR+patient.reaction.reactionmeddrapt.exact:\"WITHDRAWAL+SYNDROME\")&limit=1",
+  "title": "FDA side-effect reports: bupropion and withdrawal",
+  "lines": [
+   "2,009 reports to FDA list bupropion (Wellbutrin, Zyban) together with withdrawal.",
+   "That is 1.3% of the 160,504 reports FDA holds that list the drug.",
+   "Per year: about 69 a year over 2021 to 2025; about 96 a year over 2016 to 2025.",
+   "Share of the drug's reports: 1.3% in 2016 to 2020, 0.8% in 2021 to 2025 (down).",
+   "Terms counted: drug withdrawal syndrome 1,127; withdrawal syndrome 884. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-statins-myalgia",
+  "topics": [
+   "prescriptions/statins/muscle-pain-after-stopping",
+   "prescriptions/statins/symptoms-persist-or-return"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ATORVASTATIN\"+OR+\"LIPITOR\"+OR+\"ROSUVASTATIN\"+OR+\"CRESTOR\"+OR+\"SIMVASTATIN\"+OR+\"ZOCOR\"+OR+\"PRAVASTATIN\"+OR+\"PRAVACHOL\"+OR+\"LOVASTATIN\"+OR+\"PITAVASTATIN\"+OR+\"LIVALO\")+AND+(patient.reaction.reactionmeddrapt.exact:\"MYALGIA\"+OR+patient.reaction.reactionmeddrapt.exact:\"RHABDOMYOLYSIS\"+OR+patient.reaction.reactionmeddrapt.exact:\"MUSCLE+SPASMS\"+OR+patient.reaction.reactionmeddrapt.exact:\"MUSCULAR+WEAKNESS\")&limit=1",
+  "title": "FDA side-effect reports: statins and a muscle problem",
+  "lines": [
+   "79,909 reports to FDA list a statin (atorvastatin, rosuvastatin, simvastatin, pravastatin, lovastatin or pitavastatin) together with a muscle problem.",
+   "That is 7.1% of the 1,123,103 reports FDA holds that list one of these drugs.",
+   "Per year: about 3,812 a year over 2021 to 2025; about 3,991 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 5.9% in 2016 to 2020, 6.1% in 2021 to 2025 (about the same).",
+   "Terms counted: myalgia 35,209; muscle spasms 21,341; muscular weakness 16,619; rhabdomyolysis 16,410. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-statins-memory-impairment",
+  "topics": [
+   "prescriptions/statins/brain-fog-memory"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ATORVASTATIN\"+OR+\"LIPITOR\"+OR+\"ROSUVASTATIN\"+OR+\"CRESTOR\"+OR+\"SIMVASTATIN\"+OR+\"ZOCOR\"+OR+\"PRAVASTATIN\"+OR+\"PRAVACHOL\"+OR+\"LOVASTATIN\"+OR+\"PITAVASTATIN\"+OR+\"LIVALO\")+AND+(patient.reaction.reactionmeddrapt.exact:\"MEMORY+IMPAIRMENT\"+OR+patient.reaction.reactionmeddrapt.exact:\"AMNESIA\"+OR+patient.reaction.reactionmeddrapt.exact:\"CONFUSIONAL+STATE\"+OR+patient.reaction.reactionmeddrapt.exact:\"COGNITIVE+DISORDER\")&limit=1",
+  "title": "FDA side-effect reports: statins and a memory or thinking problem",
+  "lines": [
+   "34,637 reports to FDA list a statin (atorvastatin, rosuvastatin, simvastatin, pravastatin, lovastatin or pitavastatin) together with a memory or thinking problem.",
+   "That is 3.1% of the 1,123,103 reports FDA holds that list one of these drugs.",
+   "Per year: about 1,865 a year over 2021 to 2025; about 2,027 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 3.1% in 2016 to 2020, 3.0% in 2021 to 2025 (about the same).",
+   "Terms counted: confusional state 16,321; memory impairment 11,503; amnesia 7,081; cognitive disorder 4,498. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-statins-blood-glucose-increased",
+  "topics": [
+   "prescriptions/statins/blood-sugar-rise"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ATORVASTATIN\"+OR+\"LIPITOR\"+OR+\"ROSUVASTATIN\"+OR+\"CRESTOR\"+OR+\"SIMVASTATIN\"+OR+\"ZOCOR\"+OR+\"PRAVASTATIN\"+OR+\"PRAVACHOL\"+OR+\"LOVASTATIN\"+OR+\"PITAVASTATIN\"+OR+\"LIVALO\")+AND+(patient.reaction.reactionmeddrapt.exact:\"BLOOD+GLUCOSE+INCREASED\"+OR+patient.reaction.reactionmeddrapt.exact:\"DIABETES+MELLITUS\"+OR+patient.reaction.reactionmeddrapt.exact:\"TYPE+2+DIABETES+MELLITUS\"+OR+patient.reaction.reactionmeddrapt.exact:\"GLYCOSYLATED+HAEMOGLOBIN+INCREASED\")&limit=1",
+  "title": "FDA side-effect reports: statins and raised blood sugar or diabetes",
+  "lines": [
+   "42,031 reports to FDA list a statin (atorvastatin, rosuvastatin, simvastatin, pravastatin, lovastatin or pitavastatin) together with raised blood sugar or diabetes.",
+   "That is 3.7% of the 1,123,103 reports FDA holds that list one of these drugs.",
+   "Per year: about 1,395 a year over 2021 to 2025; about 1,736 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 2.9% in 2016 to 2020, 2.2% in 2021 to 2025 (about the same).",
+   "Terms counted: blood glucose increased 16,796; type 2 diabetes mellitus 14,770; diabetes mellitus 9,921; glycosylated hemoglobin increased 3,109. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-finasteride-cognitive-disorder",
+  "topics": [
+   "prescriptions/finasteride/brain-fog"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"FINASTERIDE\"+OR+\"PROPECIA\"+OR+\"PROSCAR\")+AND+(patient.reaction.reactionmeddrapt.exact:\"COGNITIVE+DISORDER\"+OR+patient.reaction.reactionmeddrapt.exact:\"MEMORY+IMPAIRMENT\"+OR+patient.reaction.reactionmeddrapt.exact:\"DISTURBANCE+IN+ATTENTION\")&limit=1",
+  "title": "FDA side-effect reports: finasteride and a memory, thinking or attention problem",
+  "lines": [
+   "2,663 reports to FDA list finasteride (Propecia, Proscar) together with a memory, thinking or attention problem.",
+   "That is 4.2% of the 62,930 reports FDA holds that list the drug.",
+   "Per year: about 137 a year over 2021 to 2025; about 118 a year over 2016 to 2025.",
+   "Share of the drug's reports: 2.6% in 2016 to 2020, 3.0% in 2021 to 2025 (about the same).",
+   "Terms counted: cognitive disorder 1,609; memory impairment 801; disturbance in attention 654. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-isotretinoin-arthralgia",
+  "topics": [
+   "prescriptions/isotretinoin/joint-back-pain"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ISOTRETINOIN\"+OR+\"ACCUTANE\"+OR+\"ABSORICA\"+OR+\"CLARAVIS\"+OR+\"AMNESTEEM\"+OR+\"MYORISAN\"+OR+\"ZENATANE\")+AND+(patient.reaction.reactionmeddrapt.exact:\"ARTHRALGIA\"+OR+patient.reaction.reactionmeddrapt.exact:\"BACK+PAIN\")&limit=1",
+  "title": "FDA side-effect reports: isotretinoin and joint or back pain",
+  "lines": [
+   "3,493 reports to FDA list isotretinoin (Accutane and generics) together with joint or back pain.",
+   "That is 5.9% of the 58,714 reports FDA holds that list the drug.",
+   "Per year: about 208 a year over 2021 to 2025; about 205 a year over 2016 to 2025.",
+   "Share of the drug's reports: 7.2% in 2016 to 2020, 5.5% in 2021 to 2025 (about the same).",
+   "Terms counted: arthralgia 2,578; back pain 1,205. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-isotretinoin-alopecia",
+  "topics": [
+   "prescriptions/isotretinoin/hair-thinning"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ISOTRETINOIN\"+OR+\"ACCUTANE\"+OR+\"ABSORICA\"+OR+\"CLARAVIS\"+OR+\"AMNESTEEM\"+OR+\"MYORISAN\"+OR+\"ZENATANE\")+AND+(patient.reaction.reactionmeddrapt.exact:\"ALOPECIA\")&limit=1",
+  "title": "FDA side-effect reports: isotretinoin and hair loss",
+  "lines": [
+   "764 reports to FDA list isotretinoin (Accutane and generics) together with hair loss.",
+   "That is 1.3% of the 58,714 reports FDA holds that list the drug.",
+   "Per year: about 41 a year over 2021 to 2025; about 43 a year over 2016 to 2025.",
+   "Share of the drug's reports: 1.6% in 2016 to 2020, 1.1% in 2021 to 2025 (down).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-isotretinoin-dry-skin",
+  "topics": [
+   "prescriptions/isotretinoin/dryness-duration"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ISOTRETINOIN\"+OR+\"ACCUTANE\"+OR+\"ABSORICA\"+OR+\"CLARAVIS\"+OR+\"AMNESTEEM\"+OR+\"MYORISAN\"+OR+\"ZENATANE\")+AND+(patient.reaction.reactionmeddrapt.exact:\"DRY+SKIN\"+OR+patient.reaction.reactionmeddrapt.exact:\"LIP+DRY\"+OR+patient.reaction.reactionmeddrapt.exact:\"DRY+EYE\"+OR+patient.reaction.reactionmeddrapt.exact:\"CHAPPED+LIPS\")&limit=1",
+  "title": "FDA side-effect reports: isotretinoin and dryness (skin, lips or eyes)",
+  "lines": [
+   "4,801 reports to FDA list isotretinoin (Accutane and generics) together with dryness (skin, lips or eyes).",
+   "That is 8.2% of the 58,714 reports FDA holds that list the drug.",
+   "Per year: about 234 a year over 2021 to 2025; about 239 a year over 2016 to 2025.",
+   "Share of the drug's reports: 8.6% in 2016 to 2020, 6.1% in 2021 to 2025 (about the same).",
+   "Terms counted: dry skin 3,028; lip dry 1,961; dry eye 865; chapped lips 624. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-amlodipine-oedema-peripheral",
+  "topics": [
+   "prescriptions/blood-pressure/amlodipine-ankle-swelling"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"AMLODIPINE\"+OR+\"NORVASC\")+AND+(patient.reaction.reactionmeddrapt.exact:\"OEDEMA+PERIPHERAL\"+OR+patient.reaction.reactionmeddrapt.exact:\"PERIPHERAL+SWELLING\"+OR+patient.reaction.reactionmeddrapt.exact:\"JOINT+SWELLING\")&limit=1",
+  "title": "FDA side-effect reports: amlodipine and swelling in the legs, ankles or joints",
+  "lines": [
+   "21,038 reports to FDA list amlodipine (Norvasc) together with swelling in the legs, ankles or joints.",
+   "That is 4.6% of the 455,407 reports FDA holds that list the drug.",
+   "Per year: about 1,365 a year over 2021 to 2025; about 1,430 a year over 2016 to 2025.",
+   "Share of the drug's reports: 4.7% in 2016 to 2020, 4.7% in 2021 to 2025 (about the same).",
+   "Terms counted: edema peripheral 8,645; peripheral swelling 8,562; joint swelling 6,701. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-lisinopril-cough",
+  "topics": [
+   "prescriptions/blood-pressure/ace-cough-after-stopping",
+   "prescriptions/blood-pressure/cough-after-switch-to-arb"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"LISINOPRIL\"+OR+\"ZESTRIL\"+OR+\"PRINIVIL\")+AND+(patient.reaction.reactionmeddrapt.exact:\"COUGH\")&limit=1",
+  "title": "FDA side-effect reports: lisinopril and cough",
+  "lines": [
+   "9,882 reports to FDA list lisinopril (Zestril, Prinivil) together with cough.",
+   "That is 2.9% of the 345,842 reports FDA holds that list the drug.",
+   "Per year: about 433 a year over 2021 to 2025; about 544 a year over 2016 to 2025.",
+   "Share of the drug's reports: 2.6% in 2016 to 2020, 2.8% in 2021 to 2025 (about the same).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-lisinopril-myalgia",
+  "topics": [
+   "prescriptions/blood-pressure/lisinopril-muscle-joint-pain"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"LISINOPRIL\"+OR+\"ZESTRIL\"+OR+\"PRINIVIL\")+AND+(patient.reaction.reactionmeddrapt.exact:\"MYALGIA\"+OR+patient.reaction.reactionmeddrapt.exact:\"ARTHRALGIA\")&limit=1",
+  "title": "FDA side-effect reports: lisinopril and muscle or joint pain",
+  "lines": [
+   "14,061 reports to FDA list lisinopril (Zestril, Prinivil) together with muscle or joint pain.",
+   "That is 4.1% of the 345,842 reports FDA holds that list the drug.",
+   "Per year: about 817 a year over 2021 to 2025; about 811 a year over 2016 to 2025.",
+   "Share of the drug's reports: 3.2% in 2016 to 2020, 5.3% in 2021 to 2025 (up).",
+   "Terms counted: arthralgia 10,831; myalgia 4,573. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-metoprolol-fatigue",
+  "topics": [
+   "prescriptions/blood-pressure/metoprolol-fatigue"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"METOPROLOL\"+OR+\"LOPRESSOR\"+OR+\"TOPROL\")+AND+(patient.reaction.reactionmeddrapt.exact:\"FATIGUE\")&limit=1",
+  "title": "FDA side-effect reports: metoprolol and tiredness",
+  "lines": [
+   "26,300 reports to FDA list metoprolol (Lopressor, Toprol) together with tiredness.",
+   "That is 6.6% of the 401,512 reports FDA holds that list the drug.",
+   "Per year: about 1,711 a year over 2021 to 2025; about 1,766 a year over 2016 to 2025.",
+   "Share of the drug's reports: 6.6% in 2016 to 2020, 8.0% in 2021 to 2025 (about the same).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-medroxyprogesterone-weight-increased",
+  "topics": [
+   "prescriptions/birth-control/depo-weight-gain"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"MEDROXYPROGESTERONE\"+OR+\"DEPO-PROVERA\"+OR+\"DEPO+PROVERA\"+OR+\"DEPO-SUBQ+PROVERA\")+AND+(patient.reaction.reactionmeddrapt.exact:\"WEIGHT+INCREASED\")&limit=1",
+  "title": "FDA side-effect reports: medroxyprogesterone and weight gain",
+  "lines": [
+   "922 reports to FDA list medroxyprogesterone (Depo-Provera, Provera) together with weight gain.",
+   "That is 2.2% of the 41,327 reports FDA holds that list the drug.",
+   "Per year: about 24 a year over 2021 to 2025; about 30 a year over 2016 to 2025.",
+   "Share of the drug's reports: 4.0% in 2016 to 2020, 1.6% in 2021 to 2025 (down).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers-medroxyprogesterone-heavy-menstrual-bleeding",
+  "topics": [
+   "prescriptions/birth-control/depo-prolonged-bleeding"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"MEDROXYPROGESTERONE\"+OR+\"DEPO-PROVERA\"+OR+\"DEPO+PROVERA\"+OR+\"DEPO-SUBQ+PROVERA\")+AND+(patient.reaction.reactionmeddrapt.exact:\"HEAVY+MENSTRUAL+BLEEDING\"+OR+patient.reaction.reactionmeddrapt.exact:\"MENORRHAGIA\"+OR+patient.reaction.reactionmeddrapt.exact:\"METRORRHAGIA\"+OR+patient.reaction.reactionmeddrapt.exact:\"VAGINAL+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"INTERMENSTRUAL+BLEEDING\"+OR+patient.reaction.reactionmeddrapt.exact:\"MENSTRUATION+IRREGULAR\")&limit=1",
+  "title": "FDA side-effect reports: medroxyprogesterone and bleeding problems",
+  "lines": [
+   "1,598 reports to FDA list medroxyprogesterone (Depo-Provera, Provera) together with bleeding problems.",
+   "That is 3.9% of the 41,327 reports FDA holds that list the drug.",
+   "Per year: about 45 a year over 2021 to 2025; about 54 a year over 2016 to 2025.",
+   "Share of the drug's reports: 6.9% in 2016 to 2020, 3.0% in 2021 to 2025 (down).",
+   "Terms counted: menorrhagia 507; metrorrhagia 495; vaginal hemorrhage 408; menstruation irregular 205; heavy menstrual bleeding 96; intermenstrual bleeding 41. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "cvm-dog-sarolaner",
+  "topics": [
+   "pets/dogs/simparica-trio-reaction"
+  ],
+  "source": "FDA Center for Veterinary Medicine adverse event reports, read from openFDA",
+  "source_url": "https://api.fda.gov/animalandveterinary/event.json?search=animal.species:%22Dog%22+AND+drug.active_ingredients.name:sarolaner&limit=1",
+  "title": "FDA reports about dogs: sarolaner",
+  "lines": [
+   "70,962 reports to FDA about dogs list sarolaner, the flea and tick ingredient in Simparica and Simparica Trio.",
+   "Per year: about 10,613 a year over 2021 to 2025; about 6,550 a year over 2016 to 2025.",
+   "Share of all dog drug reports to FDA: 4.6% in 2016 to 2020, 21.4% in 2021 to 2025 (up).",
+   "Most-reported signs: vomiting 13,289; seizure 7,181; diarrhea 5,422; lethargy 3,558. 6 of the 10 most-reported terms were that the product didn't work.",
+   "Outcome when reported: recovered 14,387; still ongoing 39,400; died 814; euthanized 697; not known 15,663.",
+   "A report means a vet, owner or the maker told FDA about a problem after the drug was given. It doesn't show the drug caused it. FDA doesn't know how many doses were given, so the count can't tell you how common a problem is."
+  ],
+  "period": "all years, FDA data updated 2026-10-05",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "cvm-dog-fluralaner",
+  "topics": [
+   "pets/dogs/bravecto-reaction"
+  ],
+  "source": "FDA Center for Veterinary Medicine adverse event reports, read from openFDA",
+  "source_url": "https://api.fda.gov/animalandveterinary/event.json?search=animal.species:%22Dog%22+AND+drug.active_ingredients.name:fluralaner&limit=1",
+  "title": "FDA reports about dogs: fluralaner",
+  "lines": [
+   "68,773 reports to FDA about dogs list fluralaner, the ingredient in Bravecto.",
+   "Per year: about 5,077 a year over 2021 to 2025; about 5,872 a year over 2016 to 2025.",
+   "Share of all dog drug reports to FDA: 12.3% in 2016 to 2020, 10.2% in 2021 to 2025 (about the same).",
+   "Most-reported signs: vomiting 20,194; emesis 5,700; lethargy 4,881; diarrhea 4,488; seizure 3,199. 4 of the 10 most-reported terms were that the product didn't work.",
+   "Outcome when reported: recovered 26,487; still ongoing 32,188; died 1,061; euthanized 1,147; not known 7,368.",
+   "A report means a vet, owner or the maker told FDA about a problem after the drug was given. It doesn't show the drug caused it. FDA doesn't know how many doses were given, so the count can't tell you how common a problem is."
+  ],
+  "period": "all years, FDA data updated 2026-10-05",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": "1 of these reports has no date, so the yearly counts add up to 68,772."
+ },
+ {
+  "id": "cvm-dog-afoxolaner",
+  "topics": [
+   "pets/dogs/nexgard-reaction"
+  ],
+  "source": "FDA Center for Veterinary Medicine adverse event reports, read from openFDA",
+  "source_url": "https://api.fda.gov/animalandveterinary/event.json?search=animal.species:%22Dog%22+AND+drug.active_ingredients.name:afoxolaner&limit=1",
+  "title": "FDA reports about dogs: afoxolaner",
+  "lines": [
+   "65,969 reports to FDA about dogs list afoxolaner, the ingredient in NexGard.",
+   "Per year: about 5,043 a year over 2021 to 2025; about 5,438 a year over 2016 to 2025.",
+   "Share of all dog drug reports to FDA: 10.7% in 2016 to 2020, 10.2% in 2021 to 2025 (about the same).",
+   "Most-reported signs: vomiting 16,236; diarrhea 6,252; lethargy 5,703; seizure 4,511; skin disorders 2,625. 5 of the 10 most-reported terms were that the product didn't work.",
+   "Outcome when reported: recovered 19,905; still ongoing 6,367; died 1,220; euthanized 814; not known 37,477.",
+   "A report means a vet, owner or the maker told FDA about a problem after the drug was given. It doesn't show the drug caused it. FDA doesn't know how many doses were given, so the count can't tell you how common a problem is."
+  ],
+  "period": "all years, FDA data updated 2026-10-05",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "cvm-dog-lotilaner",
+  "topics": [
+   "pets/dogs/credelio-reaction"
+  ],
+  "source": "FDA Center for Veterinary Medicine adverse event reports, read from openFDA",
+  "source_url": "https://api.fda.gov/animalandveterinary/event.json?search=animal.species:%22Dog%22+AND+drug.active_ingredients.name:lotilaner&limit=1",
+  "title": "FDA reports about dogs: lotilaner",
+  "lines": [
+   "12,797 reports to FDA about dogs list lotilaner, the ingredient in Credelio.",
+   "Per year: about 1,491 a year over 2021 to 2025; reports start in 2018, so there is no 10-year figure.",
+   "Share of all dog drug reports to FDA: 1.3% in 2016 to 2020, 3.0% in 2021 to 2025 (up).",
+   "Most-reported signs: vomiting 3,508; diarrhea 1,736; other abnormal test result 929; seizure 765; lethargy 747. 3 of the 10 most-reported terms were that the product didn't work.",
+   "Outcome when reported: recovered 4,410; still ongoing 2,445; died 200; euthanized 145; not known 5,598.",
+   "A report means a vet, owner or the maker told FDA about a problem after the drug was given. It doesn't show the drug caused it. FDA doesn't know how many doses were given, so the count can't tell you how common a problem is."
+  ],
+  "period": "all years, FDA data updated 2026-10-05",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "cvm-dog-spinosad",
+  "topics": [
+   "pets/dogs/comfortis-spinosad-vomiting"
+  ],
+  "source": "FDA Center for Veterinary Medicine adverse event reports, read from openFDA",
+  "source_url": "https://api.fda.gov/animalandveterinary/event.json?search=animal.species:%22Dog%22+AND+drug.active_ingredients.name:spinosad&limit=1",
+  "title": "FDA reports about dogs: spinosad",
+  "lines": [
+   "185,702 reports to FDA about dogs list spinosad, the ingredient in Comfortis (also in Trifexis).",
+   "Per year: about 1,552 a year over 2021 to 2025; about 5,188 a year over 2016 to 2025.",
+   "Share of all dog drug reports to FDA: 16.2% in 2016 to 2020, 3.1% in 2021 to 2025 (down).",
+   "Most-reported signs: emesis 55,390; vomiting 47,722; lethargy 22,310; diarrhea 8,676; ineffective, heartworm larvae 5,668. 3 of the 10 most-reported terms were that the product didn't work.",
+   "Outcome when reported: recovered 96,593; still ongoing 8,870; died 3,363; euthanized 1,583; not known 44,036.",
+   "A report means a vet, owner or the maker told FDA about a problem after the drug was given. It doesn't show the drug caused it. FDA doesn't know how many doses were given, so the count can't tell you how common a problem is."
+  ],
+  "period": "all years, FDA data updated 2026-10-05",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "cvm-dog-spinosad-milbemycin",
+  "topics": [
+   "pets/dogs/trifexis-vomiting"
+  ],
+  "source": "FDA Center for Veterinary Medicine adverse event reports, read from openFDA",
+  "source_url": "https://api.fda.gov/animalandveterinary/event.json?search=animal.species:%22Dog%22+AND+drug.active_ingredients.name:spinosad+AND+drug.active_ingredients.name:milbemycin&limit=1",
+  "title": "FDA reports about dogs: spinosad with milbemycin",
+  "lines": [
+   "130,746 reports to FDA about dogs list spinosad with milbemycin, the ingredients in Trifexis.",
+   "Per year: about 1,450 a year over 2021 to 2025; about 4,547 a year over 2016 to 2025.",
+   "Share of all dog drug reports to FDA: 14.1% in 2016 to 2020, 2.9% in 2021 to 2025 (down).",
+   "Most-reported signs: emesis 41,848; vomiting 32,033; lethargy 18,475; diarrhea 6,619; ineffective, heartworm larvae 5,648. 3 of the 10 most-reported terms were that the product didn't work.",
+   "Outcome when reported: recovered 75,974; still ongoing 7,675; died 2,262; euthanized 1,248; not known 33,509.",
+   "A report means a vet, owner or the maker told FDA about a problem after the drug was given. It doesn't show the drug caused it. FDA doesn't know how many doses were given, so the count can't tell you how common a problem is."
+  ],
+  "period": "all years, FDA data updated 2026-10-05",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "cvm-dog-oclacitinib",
+  "topics": [
+   "pets/dogs/apoquel-side-effects"
+  ],
+  "source": "FDA Center for Veterinary Medicine adverse event reports, read from openFDA",
+  "source_url": "https://api.fda.gov/animalandveterinary/event.json?search=animal.species:%22Dog%22+AND+drug.active_ingredients.name:oclacitinib&limit=1",
+  "title": "FDA reports about dogs: oclacitinib",
+  "lines": [
+   "28,973 reports to FDA about dogs list oclacitinib, the ingredient in Apoquel.",
+   "Per year: about 1,886 a year over 2021 to 2025; about 2,330 a year over 2016 to 2025.",
+   "Share of all dog drug reports to FDA: 5.1% in 2016 to 2020, 3.8% in 2021 to 2025 (about the same).",
+   "Most-reported signs: vomiting 3,401; ineffective, atopy control 2,681; diarrhea 2,324; lethargy 2,145; ineffective, loss of effect 1,798. 1 of the 10 most-reported terms were that the product didn't work.",
+   "Outcome when reported: recovered 4,638; still ongoing 17,085; died 648; euthanized 802; not known 5,764.",
+   "A report means a vet, owner or the maker told FDA about a problem after the drug was given. It doesn't show the drug caused it. FDA doesn't know how many doses were given, so the count can't tell you how common a problem is."
+  ],
+  "period": "all years, FDA data updated 2026-10-05",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "cvm-dog-bedinvetmab",
+  "topics": [
+   "pets/dogs/librela-injection-reaction"
+  ],
+  "source": "FDA Center for Veterinary Medicine adverse event reports, read from openFDA",
+  "source_url": "https://api.fda.gov/animalandveterinary/event.json?search=animal.species:%22Dog%22+AND+drug.active_ingredients.name:bedinvetmab&limit=1",
+  "title": "FDA reports about dogs: bedinvetmab",
+  "lines": [
+   "19,619 reports to FDA about dogs list bedinvetmab, the ingredient in Librela.",
+   "Per year: about 3,553 a year over 2021 to 2025; reports start in 2023, so there is no 10-year figure.",
+   "Most-reported signs: death by euthanasia 2,511; lethargy 2,357; ataxia 1,689; polydipsia 1,687; vomiting 1,608.",
+   "Outcome when reported: recovered 2,297; still ongoing 10,600; died 1,351; euthanized 2,514; not known 2,824.",
+   "A report means a vet, owner or the maker told FDA about a problem after the drug was given. It doesn't show the drug caused it. FDA doesn't know how many doses were given, so the count can't tell you how common a problem is."
+  ],
+  "period": "all years, FDA data updated 2026-10-05",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "cvm-dog-ivermectin",
+  "topics": [
+   "pets/dogs/ivermectin-heartworm-herding-breed"
+  ],
+  "source": "FDA Center for Veterinary Medicine adverse event reports, read from openFDA",
+  "source_url": "https://api.fda.gov/animalandveterinary/event.json?search=animal.species:%22Dog%22+AND+drug.active_ingredients.name:ivermectin&limit=1",
+  "title": "FDA reports about dogs: ivermectin",
+  "lines": [
+   "168,964 reports to FDA about dogs list ivermectin, used in many heartworm preventives.",
+   "Per year: about 6,587 a year over 2021 to 2025; about 8,557 a year over 2016 to 2025.",
+   "Share of all dog drug reports to FDA: 19.4% in 2016 to 2020, 13.3% in 2021 to 2025 (about the same).",
+   "Most-reported signs: ineffective, heartworm larvae 37,145; vomiting 22,906; digestive tract disorder 16,658; ineffective, ascarids 11,819; cardiac disorder 10,095. 3 of the 10 most-reported terms were that the product didn't work.",
+   "Outcome when reported: recovered 26,203; still ongoing 17,484; died 2,781; euthanized 1,137; not known 65,887.",
+   "A report means a vet, owner or the maker told FDA about a problem after the drug was given. It doesn't show the drug caused it. FDA doesn't know how many doses were given, so the count can't tell you how common a problem is."
+  ],
+  "period": "all years, FDA data updated 2026-10-05",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": "2 of these reports have no date, so the yearly counts add up to 168,962."
+ },
+ {
+  "id": "cvm-dog-isoxazoline-neuro",
+  "topics": [
+   "pets/dogs/flea-tick-chew-tremors-seizure"
+  ],
+  "source": "FDA Center for Veterinary Medicine adverse event reports, read from openFDA",
+  "source_url": "https://api.fda.gov/animalandveterinary/event.json?search=animal.species:%22Dog%22+AND+drug.active_ingredients.name:(sarolaner+fluralaner+afoxolaner+lotilaner)+AND+reaction.veddra_term_name:(%22Seizure+NOS%22+%22Tremor%22+%22Ataxia%22+%22Muscle+tremor%22+%22Convulsion%22)&limit=1",
+  "title": "FDA reports about dogs: flea and tick chews with seizures, tremors or loss of balance",
+  "lines": [
+   "23,716 reports to FDA about dogs list a flea and tick chew ingredient (sarolaner, fluralaner, afoxolaner or lotilaner) together with a seizure, tremor or loss of balance.",
+   "That is 10.9% of the 216,877 dog reports FDA holds for those four ingredients.",
+   "Per year: about 2,449 a year over 2021 to 2025; about 2,150 a year over 2016 to 2025.",
+   "Share of those ingredients' reports: 11.9% in 2016 to 2020, 11.1% in 2021 to 2025 (about the same).",
+   "Outcome when reported: recovered 7,841; still ongoing 7,388; died 904; euthanized 1,096; not known 6,343.",
+   "A report means a vet, owner or the maker told FDA about a problem after the drug was given. It doesn't show the drug caused it. FDA doesn't know how many doses were given, so the count can't tell you how common a problem is."
+  ],
+  "period": "all years, FDA data updated 2026-10-05",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-kratom",
+  "topics": [
+   "supplements/kratom/7-oh-products",
+   "supplements/kratom/liver",
+   "supplements/kratom/mixed-with-other-substances",
+   "supplements/kratom/pregnancy-newborn",
+   "supplements/kratom/withdrawal-duration",
+   "supplements/kratom/restless-legs-insomnia-quitting",
+   "supplements/kratom/extract-vs-leaf-dependence",
+   "supplements/kratom/sexual-side-effects",
+   "supplements/kratom/nausea-vomiting",
+   "supplements/kratom/constipation",
+   "supplements/kratom/contaminated-product"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22kratom%22&limit=1",
+  "title": "FDA reports: products named \"kratom\"",
+  "lines": [
+   "903 reports to FDA name a product with \"kratom\" in its name.",
+   "Per year: about 94 a year over 2021 to 2025; about 83 a year over 2016 to 2025.",
+   "Share of all food and supplement reports to FDA: 0.7% in 2016 to 2020, 1.0% in 2021 to 2025 (about the same).",
+   "Outcomes listed (a report can list several): hospital stay 250; emergency room visit 99; life threatening 139; death 282.",
+   "Most-reported problems: death 282; dependence 272; toxicity to various agents 135; withdrawal syndrome 102; vomiting 84.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-ashwagandha",
+  "topics": [
+   "supplements/ashwagandha/liver-enzymes",
+   "supplements/herbal/ashwagandha-thyroid",
+   "supplements/ashwagandha/emotional-numbness",
+   "supplements/herbal/ashwagandha-emotional-blunting",
+   "supplements/ashwagandha/after-stopping",
+   "supplements/ashwagandha/how-long-to-work",
+   "supplements/ashwagandha/drowsiness-vivid-dreams",
+   "supplements/ashwagandha/stomach-upset",
+   "supplements/herbal/ashwagandha-stomach-drowsy"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22ashwagandha%22&limit=1",
+  "title": "FDA reports: products named \"ashwagandha\"",
+  "lines": [
+   "179 reports to FDA name a product with \"ashwagandha\" in its name.",
+   "Per year: about 19 a year over 2021 to 2025; about 15 a year over 2016 to 2025.",
+   "Outcomes listed (a report can list several): hospital stay 52; emergency room visit 35; life threatening 8; death 1.",
+   "Most-reported problems: diarrhea 36; nausea 27; vomiting 22; pruritus 17; headache 14.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-melatonin",
+  "topics": [
+   "supplements/melatonin/actual-dose-vs-label",
+   "supplements/melatonin/nightmares-vivid-dreams",
+   "supplements/melatonin/stopping-after-long-term-use",
+   "supplements/melatonin/next-day-grogginess",
+   "supplements/melatonin/headache"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22melatonin%22&limit=1",
+  "title": "FDA reports: products named \"melatonin\"",
+  "lines": [
+   "670 reports to FDA name a product with \"melatonin\" in its name.",
+   "Per year: about 50 a year over 2021 to 2025; about 49 a year over 2016 to 2025.",
+   "Share of all food and supplement reports to FDA: 0.5% in 2016 to 2020, 0.5% in 2021 to 2025 (about the same).",
+   "Outcomes listed (a report can list several): hospital stay 162; emergency room visit 118; life threatening 46; death 13.",
+   "Most-reported problems: nausea 76; diarrhea 70; vomiting 63; dizziness 58; dyspnoea 44.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-energy-drink",
+  "topics": [
+   "supplements/energy-drinks/heart-racing",
+   "supplements/energy-drinks/multiple-cans-one-day",
+   "supplements/energy-drinks/nausea-shaking-sweating",
+   "supplements/energy-drinks/panic-anxiety",
+   "supplements/energy-drinks/with-alcohol",
+   "supplements/energy-drinks/cant-sleep",
+   "supplements/energy-drinks/quitting-withdrawal",
+   "supplements/energy-drinks/crash"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22energy+drink%22&limit=1",
+  "title": "FDA reports: products named \"energy drink\"",
+  "lines": [
+   "337 reports to FDA name a product with \"energy drink\" in its name.",
+   "Per year: about 9 a year over 2021 to 2025; about 12 a year over 2016 to 2025.",
+   "Outcomes listed (a report can list several): hospital stay 111; emergency room visit 123; life threatening 35; death 14.",
+   "Most-reported problems: nausea 60; vomiting 54; dizziness 36; heart rate increased 35; diarrhea 29.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-pre-workout",
+  "topics": [
+   "supplements/pre-workout/heart-racing",
+   "supplements/pre-workout/dry-scooping",
+   "supplements/pre-workout/stacked-with-coffee",
+   "supplements/pre-workout/unlabeled-stimulant",
+   "supplements/pre-workout/tingling-itch",
+   "supplements/pre-workout/cant-sleep",
+   "supplements/pre-workout/stomach-diarrhea"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22pre+workout%22&limit=1",
+  "title": "FDA reports: products named \"pre workout\"",
+  "lines": [
+   "94 reports to FDA name a product with \"pre workout\" in its name.",
+   "Per year: about 5 a year over 2021 to 2025; about 7 a year over 2016 to 2025.",
+   "Outcomes listed (a report can list several): hospital stay 31; emergency room visit 20; life threatening 17; death 2.",
+   "Most-reported problems: nausea 11; dizziness 10; palpitations 10; blood pressure increased 9; headache 9.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-creatine",
+  "topics": [
+   "supplements/creatine/water-weight-first-weeks",
+   "supplements/creatine/bloating-loading-phase",
+   "supplements/creatine/hair-loss",
+   "supplements/creatine/after-stopping",
+   "supplements/creatine/kidney-blood-test",
+   "supplements/creatine/women-weight",
+   "supplements/creatine/stomach-cramps"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22creatine%22&limit=1",
+  "title": "FDA reports: products named \"creatine\"",
+  "lines": [
+   "217 reports to FDA name a product with \"creatine\" in its name.",
+   "Per year: about 8 a year over 2021 to 2025; about 9 a year over 2016 to 2025.",
+   "Outcomes listed (a report can list several): hospital stay 78; emergency room visit 57; life threatening 19; death 10.",
+   "Most-reported problems: nausea 28; vomiting 21; headache 19; dizziness 16; abdominal pain upper 15.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-turmeric",
+  "topics": [
+   "supplements/turmeric/liver-symptoms",
+   "supplements/turmeric/with-black-pepper",
+   "supplements/turmeric/stomach-reflux"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22turmeric%22&limit=1",
+  "title": "FDA reports: products named \"turmeric\"",
+  "lines": [
+   "586 reports to FDA name a product with \"turmeric\" in its name.",
+   "Per year: about 45 a year over 2021 to 2025; about 50 a year over 2016 to 2025.",
+   "Share of all food and supplement reports to FDA: 0.5% in 2016 to 2020, 0.5% in 2021 to 2025 (about the same).",
+   "Outcomes listed (a report can list several): hospital stay 152; emergency room visit 118; life threatening 58; death 3.",
+   "Most-reported problems: nausea 64; diarrhea 60; dizziness 44; pain 44; vomiting 43.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-kava",
+  "topics": [
+   "supplements/herbal/kava-liver"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22kava%22&limit=1",
+  "title": "FDA reports: products named \"kava\"",
+  "lines": [
+   "67 reports to FDA name a product with \"kava\" in its name.",
+   "Per year: about 7 a year over 2021 to 2025; about 4 a year over 2016 to 2025.",
+   "Outcomes listed (a report can list several): hospital stay 27; emergency room visit 9; life threatening 8; death 6.",
+   "Most-reported problems: nausea 19; dependence 11; fatigue 11; vomiting 10; diarrhea 9.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-berberine",
+  "topics": [
+   "supplements/berberine/stomach-first-weeks",
+   "supplements/berberine/weight-loss-results",
+   "supplements/berberine/cycling"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22berberine%22&limit=1",
+  "title": "FDA reports: products named \"berberine\"",
+  "lines": [
+   "71 reports to FDA name a product with \"berberine\" in its name.",
+   "Per year: about 7 a year over 2021 to 2025; about 6 a year over 2016 to 2025.",
+   "Outcomes listed (a report can list several): hospital stay 30; emergency room visit 25; life threatening 8; death 0.",
+   "Most-reported problems: vomiting 15; diarrhea 9; malaise 9; nausea 9; hypersensitivity 8.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-collagen",
+  "topics": [
+   "supplements/collagen/hair-skin-nails-how-long",
+   "supplements/collagen/digestive-upset"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22collagen%22&limit=1",
+  "title": "FDA reports: products named \"collagen\"",
+  "lines": [
+   "483 reports to FDA name a product with \"collagen\" in its name.",
+   "Per year: about 53 a year over 2021 to 2025; about 41 a year over 2016 to 2025.",
+   "Share of all food and supplement reports to FDA: 0.3% in 2016 to 2020, 0.5% in 2021 to 2025 (up).",
+   "Outcomes listed (a report can list several): hospital stay 112; emergency room visit 83; life threatening 40; death 0.",
+   "Most-reported problems: alopecia 58; hypersensitivity 47; pruritus 46; nausea 45; diarrhea 43.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-probiotic",
+  "topics": [
+   "supplements/probiotics/gas-bloating-first-weeks",
+   "supplements/probiotics/ibs-how-long"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22probiotic%22&limit=1",
+  "title": "FDA reports: products named \"probiotic\"",
+  "lines": [
+   "1,226 reports to FDA name a product with \"probiotic\" in its name.",
+   "Per year: about 100 a year over 2021 to 2025; about 95 a year over 2016 to 2025.",
+   "Share of all food and supplement reports to FDA: 0.9% in 2016 to 2020, 1.0% in 2021 to 2025 (about the same).",
+   "Outcomes listed (a report can list several): hospital stay 331; emergency room visit 238; life threatening 95; death 9.",
+   "Most-reported problems: diarrhea 192; nausea 134; vomiting 124; abdominal pain 93; abdominal pain upper 87.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-fish-oil",
+  "topics": [
+   "supplements/fish-oil/irregular-heartbeat",
+   "supplements/fish-oil/fishy-burps",
+   "supplements/fish-oil/smelly-sweat-breath"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22fish+oil%22&limit=1",
+  "title": "FDA reports: products named \"fish oil\"",
+  "lines": [
+   "2,099 reports to FDA name a product with \"fish oil\" in its name.",
+   "Per year: about 75 a year over 2021 to 2025; about 114 a year over 2016 to 2025.",
+   "Share of all food and supplement reports to FDA: 1.5% in 2016 to 2020, 0.8% in 2021 to 2025 (down).",
+   "Outcomes listed (a report can list several): hospital stay 424; emergency room visit 320; life threatening 176; death 14.",
+   "Most-reported problems: diarrhea 224; choking 216; dyspnoea 199; nausea 187; vomiting 153.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-vitamin-d",
+  "topics": [
+   "supplements/vitamin-d/heart-palpitations",
+   "supplements/vitamin-d/high-calcium-toxicity",
+   "supplements/vitamin-d/anxiety-after-starting",
+   "supplements/vitamin-d/insomnia",
+   "supplements/vitamin-d/mood-did-it-help",
+   "supplements/vitamin-d/with-k2",
+   "supplements/vitamin-d/how-long-to-feel-different"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22vitamin+d%22&limit=1",
+  "title": "FDA reports: products named \"vitamin d\"",
+  "lines": [
+   "3,550 reports to FDA name a product with \"vitamin d\" in its name.",
+   "Per year: about 171 a year over 2021 to 2025; about 212 a year over 2016 to 2025.",
+   "Share of all food and supplement reports to FDA: 2.5% in 2016 to 2020, 1.7% in 2021 to 2025 (about the same).",
+   "Outcomes listed (a report can list several): hospital stay 588; emergency room visit 362; life threatening 222; death 23.",
+   "Most-reported problems: choking 469; diarrhea 397; nausea 322; vomiting 305; dyspnoea 263.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-zinc",
+  "topics": [
+   "supplements/zinc/nausea-empty-stomach",
+   "supplements/zinc/long-term-copper-low",
+   "supplements/zinc/with-iron"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22zinc%22&limit=1",
+  "title": "FDA reports: products named \"zinc\"",
+  "lines": [
+   "970 reports to FDA name a product with \"zinc\" in its name.",
+   "Per year: about 50 a year over 2021 to 2025; about 55 a year over 2016 to 2025.",
+   "Share of all food and supplement reports to FDA: 0.6% in 2016 to 2020, 0.5% in 2021 to 2025 (about the same).",
+   "Outcomes listed (a report can list several): hospital stay 178; emergency room visit 139; life threatening 84; death 9.",
+   "Most-reported problems: choking 101; diarrhea 78; nausea 78; vomiting 78; dyspnoea 68.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-magnesium",
+  "topics": [
+   "supplements/magnesium/kidney-disease",
+   "supplements/magnesium/form-and-diarrhea",
+   "supplements/magnesium/glycinate-for-sleep",
+   "supplements/magnesium/constipation-relief",
+   "supplements/magnesium/cramps-restless-legs",
+   "supplements/magnesium/vivid-dreams"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22magnesium%22&limit=1",
+  "title": "FDA reports: products named \"magnesium\"",
+  "lines": [
+   "1,832 reports to FDA name a product with \"magnesium\" in its name.",
+   "Per year: about 112 a year over 2021 to 2025; about 125 a year over 2016 to 2025.",
+   "Share of all food and supplement reports to FDA: 1.4% in 2016 to 2020, 1.1% in 2021 to 2025 (about the same).",
+   "Outcomes listed (a report can list several): hospital stay 380; emergency room visit 267; life threatening 134; death 34.",
+   "Most-reported problems: diarrhea 173; choking 159; nausea 158; dyspnoea 154; vomiting 122.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-green-tea-extract",
+  "topics": [
+   "supplements/fat-burners/green-tea-extract-liver"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22green+tea+extract%22&limit=1",
+  "title": "FDA reports: products named \"green tea extract\"",
+  "lines": [
+   "79 reports to FDA name a product with \"green tea extract\" in its name.",
+   "Per year: about 2 a year over 2021 to 2025; about 5 a year over 2016 to 2025.",
+   "Outcomes listed (a report can list several): hospital stay 34; emergency room visit 16; life threatening 11; death 1.",
+   "Most-reported problems: nausea 11; vomiting 11; dizziness 8; abdominal pain upper 7; alanine aminotransferase increased 7.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-yohimbe",
+  "topics": [
+   "supplements/fat-burners/yohimbine-anxiety-bp"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22yohimbe%22&limit=1",
+  "title": "FDA reports: products named \"yohimbe\"",
+  "lines": [
+   "64 reports to FDA name a product with \"yohimbe\" in its name.",
+   "Per year: about 1 a year over 2021 to 2025; about 2 a year over 2016 to 2025.",
+   "Outcomes listed (a report can list several): hospital stay 17; emergency room visit 22; life threatening 11; death 0.",
+   "Most-reported problems: heart rate increased 22; blood pressure increased 17; tremor 17; nausea 15; hyperhidrosis 14.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-tianeptine",
+  "topics": [
+   "supplements/nootropics/tianeptine-reaction",
+   "supplements/nootropics/tianeptine-withdrawal"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22tianeptine%22&limit=1",
+  "title": "FDA reports: products named \"tianeptine\"",
+  "lines": [
+   "52 reports to FDA name a product with \"tianeptine\" in its name.",
+   "Per year: about 9 a year over 2021 to 2025; about 5 a year over 2016 to 2025.",
+   "Outcomes listed (a report can list several): hospital stay 27; emergency room visit 11; life threatening 15; death 9.",
+   "Most-reported problems: dependence 17; death 9; withdrawal syndrome 7; anxiety 6; loss of consciousness 6.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-phenibut",
+  "topics": [
+   "supplements/nootropics/phenibut-withdrawal"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22phenibut%22&limit=1",
+  "title": "FDA reports: products named \"phenibut\"",
+  "lines": [
+   "32 reports to FDA name a product with \"phenibut\" in its name.",
+   "Per year: about 1 a year over 2021 to 2025; about 2 a year over 2016 to 2025.",
+   "Outcomes listed (a report can list several): hospital stay 20; emergency room visit 10; life threatening 9; death 3.",
+   "Most-reported problems: anxiety 9; insomnia 6; vomiting 6; nausea 5; agitation 4.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-delta-8",
+  "topics": [
+   "supplements/legal-highs/delta-8-bad-reaction",
+   "supplements/legal-highs/delta-8-child-ate"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22delta+8%22&limit=1",
+  "title": "FDA reports: products named \"delta 8\"",
+  "lines": [
+   "306 reports to FDA name a product with \"delta 8\" in its name.",
+   "Per year: about 61 a year over 2021 to 2025; reports start in 2021, so there is no 10-year figure.",
+   "Outcomes listed (a report can list several): hospital stay 117; emergency room visit 87; life threatening 21; death 3.",
+   "Most-reported problems: hallucination 60; anxiety 56; dizziness 55; tremor 43; vomiting 40.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-vitamin-b6",
+  "topics": [
+   "supplements/b6/tingling-numbness"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22vitamin+b6%22&limit=1",
+  "title": "FDA reports: products named \"vitamin b6\"",
+  "lines": [
+   "177 reports to FDA name a product with \"vitamin b6\" in its name.",
+   "Per year: about 13 a year over 2021 to 2025; about 12 a year over 2016 to 2025.",
+   "Outcomes listed (a report can list several): hospital stay 44; emergency room visit 20; life threatening 11; death 3.",
+   "Most-reported problems: neuropathy peripheral 35; nausea 21; paraesthesia 20; hypoaesthesia 19; dizziness 15.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-b12",
+  "topics": [
+   "supplements/b12/acne-breakout",
+   "supplements/b12/energy-how-long"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22b12%22&limit=1",
+  "title": "FDA reports: products named \"b12\"",
+  "lines": [
+   "1,049 reports to FDA name a product with \"b12\" in its name.",
+   "Per year: about 63 a year over 2021 to 2025; about 74 a year over 2016 to 2025.",
+   "Share of all food and supplement reports to FDA: 0.8% in 2016 to 2020, 0.6% in 2021 to 2025 (about the same).",
+   "Outcomes listed (a report can list several): hospital stay 191; emergency room visit 137; life threatening 64; death 8.",
+   "Most-reported problems: diarrhea 111; nausea 109; alopecia 93; choking 91; dyspnoea 89.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-detox-tea",
+  "topics": [
+   "supplements/detox-tea/dizzy-weak-cramping",
+   "supplements/detox-tea/with-medication",
+   "supplements/detox-tea/diarrhea-cramps",
+   "supplements/detox-tea/weight-came-back",
+   "supplements/detox-tea/long-term-laxative-use"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22detox+tea%22&limit=1",
+  "title": "FDA reports: products named \"detox tea\"",
+  "lines": [
+   "89 reports to FDA name a product with \"detox tea\" in its name.",
+   "Per year: about 5 a year over 2021 to 2025; about 8 a year over 2016 to 2025.",
+   "Outcomes listed (a report can list several): hospital stay 31; emergency room visit 24; life threatening 3; death 0.",
+   "Most-reported problems: hypersensitivity 20; dyspnoea 15; vomiting 15; nausea 14; diarrhea 11.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "caers-protein-powder",
+  "topics": [
+   "supplements/protein-powder/bloating-gas",
+   "supplements/protein-powder/acne"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/food/event.json?search=products.name_brand:%22protein+powder%22&limit=1",
+  "title": "FDA reports: products named \"protein powder\"",
+  "lines": [
+   "247 reports to FDA name a product with \"protein powder\" in its name.",
+   "Per year: about 13 a year over 2021 to 2025; about 13 a year over 2016 to 2025.",
+   "Outcomes listed (a report can list several): hospital stay 68; emergency room visit 51; life threatening 15; death 3.",
+   "Most-reported problems: nausea 59; diarrhea 50; vomiting 48; hypersensitivity 26; fatigue 25.",
+   "A report means someone told FDA about a problem after using the product. It doesn't show the product caused it, product names are as the reporter typed them, and the count can't tell you how common a problem is."
+  ],
+  "period": "2004 onward, FDA data updated 2026-11-06",
+  "counted": "2026-12-19",
+  "methods": "M4",
+  "note": ""
+ }
+]

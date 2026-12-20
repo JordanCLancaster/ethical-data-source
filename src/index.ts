@@ -8,6 +8,7 @@ const SHOW_ED = true; // approved by Jordan 19 Dec as a start
 import TOPICS from "./topics.json";
 import REGISTRY from "./registry.json";
 import REGISTRY_META from "./registry-meta.json";
+import PUBLIC_RECORDS from "./public-records.json"; // counts read straight from public databases (FDA), built by tools in the private repo; shown on topic pages apart from people's reports
 // Checked research is parked (Jordan, 2026-12-19): hidden from the site until there is something substantial to show. Flip to true to bring back the pages, the home section, the footer link and the sitemap entries.
 const RESEARCH_PUBLIC = false; // checked-research registry, written by the private repo's tools/forensics/scan_papers.py
 import MOVES from "./topic-moves.json"; // 19 Dec topic review: merged ids -> target, dropped ids -> lane
@@ -1061,18 +1062,31 @@ async function adminApi(req: Request, env: Env, who: string, which: string): Pro
   await adminAudit(env, who, `api_${which}`, { saved, errors: errors.length });
   return j({ saved, errors });
 }
-// Public records on a topic page: only checked ones, clearly apart from people's own reports.
+// Public records on a topic page, clearly apart from people's own reports. Two kinds:
+// 1. rows saved through /admin after a source check (check mark, confirmed by a person);
+// 2. counts we read straight from a public database (src/public-records.json). These show a plain "counted" mark,
+//    not the check mark, until a person confirms them.
+type SeedRecord = { id: string; topics: string[]; source: string; source_url: string; title: string; lines: string[]; period?: string; counted: string; methods?: string; note?: string };
+const SEED_BY_TOPIC = new Map<string, SeedRecord[]>();
+for (const r of PUBLIC_RECORDS as SeedRecord[]) for (const t of r.topics) { const a = SEED_BY_TOPIC.get(t); if (a) a.push(r); else SEED_BY_TOPIC.set(t, [r]); }
 async function refRecordsBox(env: Env, topic: string): Promise<string> {
   const rows = (await env.CORE.prepare("SELECT * FROM ref_records WHERE topic=? AND verdict IN ('supported','partly') ORDER BY imported_at DESC LIMIT 5").bind(topic).all<any>()).results ?? [];
-  if (!rows.length) return "";
+  const seeds = (SEED_BY_TOPIC.get(topic) ?? []).filter((s) => !rows.some((r: any) => r.id === s.id));
+  if (!rows.length && !seeds.length) return "";
+  const body = (title: string, period: string | null | undefined, lines: string[], url: string, source: string) =>
+    `<strong>${esc(title)}</strong>${period ? ` <span class="small">(${esc(period)})</span>` : ""}${lines.length ? `<ul class="small">${lines.slice(0, 8).map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}<span class="small">Source: <a href="${esc(url)}" rel="noopener nofollow">${esc(source)}</a></span>`;
   const item = (r: any) => {
     let sum: any = {}; try { sum = JSON.parse(r.summary_json); } catch {}
     const lines: string[] = Array.isArray(sum.lines) ? sum.lines.map(String) : [];
     const when = r.checked_at ? new Date(r.checked_at).toISOString().slice(0, 10) : "";
     const mark = `<details class="verif ${r.verdict === "supported" ? "vok" : "vpart"}"><summary aria-label="Checked">${r.verdict === "supported" ? "✓" : "◐"}</summary><span class="small">${when ? `<strong>Checked ${esc(when)}.</strong> ` : ""}${r.verdict === "supported" ? "No problems found" : "Some problems found; see the note"}${r.model ? `, by ${esc(r.model)}, confirmed by our team` : ""}.${methodsLine(r.methods)}${r.note ? ` ${esc(r.note)}` : ""} <a href="/how-we-check">How we check</a>.</span></details>`;
-    return `<li>${mark} <strong>${esc(r.title)}</strong>${r.period ? ` <span class="small">(${esc(r.period)})</span>` : ""}${lines.length ? `<ul class="small">${lines.slice(0, 8).map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}<span class="small">Source: <a href="${esc(r.source_url)}" rel="noopener">${esc(r.source)}</a></span></li>`;
+    return `<li>${mark} ${body(r.title, r.period, lines, r.source_url, r.source)}</li>`;
   };
-  return `<section class="card" data-nosnippet><h2 style="margin-top:0;font-size:20px">Public records</h2><p class="small">From government and published sources, not from our reporters. They count different things in different ways, so they're shown apart from our numbers.</p><ul class="list">${rows.map(item).join("")}</ul></section>`;
+  const seedItem = (s: SeedRecord) => {
+    const mark = `<details class="verif vpend"><summary aria-label="Counted from the source">#</summary><span class="small"><strong>Counted ${esc(s.counted)}.</strong> We read these counts straight from the source database, not from an article, and checked that the yearly counts add up to the total.${methodsLine(s.methods)}${s.note ? ` ${esc(s.note)}` : ""} A person hasn't confirmed this entry yet, so it has no check mark. The source link opens the exact search we ran. <a href="/how-we-check">How we check</a>.</span></details>`;
+    return `<li>${mark} ${body(s.title, s.period, s.lines, s.source_url, s.source)}</li>`;
+  };
+  return `<section class="card" data-nosnippet><h2 style="margin-top:0;font-size:20px">Public records</h2><p class="small">From government and published sources, not from our reporters. They count different things in different ways, so they're shown apart from our numbers.</p><ul class="list">${rows.map(item).join("")}${seeds.slice(0, Math.max(0, 5 - rows.length)).map(seedItem).join("")}</ul></section>`;
 }
 
 async function guidePage(env: Env, slug: string) {
