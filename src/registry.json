@@ -544,5 +544,87 @@
 "checked": "2026-12-19",
 "findings": [],
 "connections": []
+},
+{
+"id": "PMC9150987",
+"pmid": "35651502",
+"doi": "10.1155/2022/4565260",
+"title": "Application of Cross-Linked and Non-Cross-Linked Hyaluronic Acid Nano-Needles in Cosmetic Surgery",
+"journal": "International journal of analytical chemistry",
+"year": "2022",
+"authors": [
+"Huang Y",
+"Yang P"
+],
+"topics": [
+"other/injectables/after-dissolving-swelling"
+],
+"funding": "",
+"coi": "The authors declare that they have no conflicts of interest.",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M9",
+"level": "retracted",
+"detail": "The journal retracted this paper (Retraction in: Int J Anal Chem, 2023 Nov 29;2023:9859273)."
+}
+],
+"connections": []
+},
+{
+"id": "PMC11133962",
+"pmid": "38807440",
+"doi": "10.1111/srt.13766",
+"title": "Evaluation and comparison of the efficacy and safety of the combination of topical phenytoin and microneedling with microneedling alone in the treatment of atrophic acne scars: A controlled blinded randomized clinical trial",
+"journal": "Skin research and technology : official journal of International Society for Bioengineering and the Skin (ISBS) [and] International Society for Digital Imaging of Skin (ISDIS) [and] International Society for Skin Imaging (ISSI)",
+"year": "2024",
+"authors": [
+"Sadeghzadeh-Bazargan A",
+"Pashaei A",
+"Ghassemi M",
+"Dehghani A",
+"Shafiei M",
+"Goodarzi A"
+],
+"topics": [],
+"funding": "",
+"coi": "",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M9",
+"level": "retracted",
+"detail": "The journal retracted this randomized trial of topical phenytoin with microneedling for acne scars (Retraction in: Skin Res Technol, 2025 Sep;31(9):e70225)."
+}
+],
+"connections": []
+},
+{
+"id": "PMC6954281",
+"pmid": "31732327",
+"doi": "10.1016/j.vaccine.2019.10.066",
+"title": "Vaccine-related advertising in the Facebook Ad Archive",
+"journal": "Vaccine",
+"year": "2020",
+"authors": [
+"Jamison AM",
+"Broniatowski DA",
+"Dredze M",
+"Wood-Doughty Z",
+"Khan D",
+"Quinn SC"
+],
+"topics": [],
+"funding": "",
+"coi": "The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.",
+"checked": "2026-12-19",
+"findings": [
+{
+"method": "M3",
+"level": "error",
+"detail": "The paper reports that pro- and anti-vaccine ads focused on different regions with χ2(32) = 11.88, p < 0.001. A chi-square of 11.88 on 32 degrees of freedom gives p = 0.9996, the opposite of significant: the regional difference it reports is not supported by that test as printed. The statistic, the degrees of freedom or the p-value is wrong."
+}
+],
+"connections": []
 }
 ]
