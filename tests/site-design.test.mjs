@@ -69,6 +69,9 @@ test("functional icons keep accessible text and distinguish checking states by s
   const home=await (await request("/")).text();
   assert.match(home,/href="\/report"><svg data-ui-icon="pen-line"[^>]*aria-hidden="true"/);
   assert.match(home,/data-ui-icon="search"/);
+  assert.match(home,/class="start-topic-link"/);
+  assert.match(home,/--topic-ink:#493452;--topic-bg:#f5eef7/);
+  assert.doesNotMatch(home,/start-topic-notice\{border-left:3px solid var\(--slate\)/);
   const topic=await (await request("/t/pets/dogs/single-grape")).text();
   for(const name of ["phone","locate","map-pin","link","bar-chart-3","pen-line"]) {
     assert.ok(topic.includes('data-ui-icon="'+name+'"'),name);
