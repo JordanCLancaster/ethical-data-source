@@ -108,7 +108,7 @@ function privateResponse(response) {
 }
 
 test("both contribution pages default signed-in profiles on and omit saving while signed out", async () => {
-  for (const path of ["/report", topicUrl]) {
+  for (const path of ["/report?new=1", topicUrl]) {
     const fake = fixture();
     for (const cookie of [undefined, "eds_s=InvalidSession", sessionCookie]) {
       const response = await fake.fetch(path, null, cookie);
@@ -220,7 +220,7 @@ test("profile preference is persistent, scoped to the account, and does not chan
   assert.equal(fake.preferences.get("fixture-account"), 0);
   assert.equal(fake.preferences.has("fixture-second"), false);
   assert.equal(fake.links().length, 1);
-  for (const path of ["/report", topicUrl]) {
+  for (const path of ["/report?new=1", topicUrl]) {
     const first = checkbox(await (await fake.fetch(path, null, sessionCookie)).text(), field);
     const second = checkbox(await (await fake.fetch(path, null, secondCookie)).text(), field);
     assert.ok(first && second);
@@ -234,7 +234,7 @@ test("profile preference is persistent, scoped to the account, and does not chan
   const on = new URLSearchParams({ action: "report_preference", save_by_default: "1" });
   await fake.fetch("/account", on, sessionCookie);
   assert.equal(fake.preferences.get("fixture-account"), 1);
-  const defaultReport = checkbox(await (await fake.fetch("/report", null, sessionCookie)).text(), field);
+  const defaultReport = checkbox(await (await fake.fetch("/report?new=1", null, sessionCookie)).text(), field);
   const unlinkedReport = checkbox(await (await fake.fetch("/report?anonymous=1", null, sessionCookie)).text(), field);
   assert.match(defaultReport, /\bchecked\b/);
   assert.doesNotMatch(unlinkedReport, /\bchecked\b/);
@@ -290,4 +290,27 @@ test("suggested-topic switch restores the draft and waits for a separately verif
   assert.equal(fake.raw[0].story, "A private draft.");
   assert.equal(fake.raw[0].research_ok, true);
   assert.equal(fake.links().length, 0);
+});
+
+test("public homepage GET and HEAD render without touching storage or exposing session data", async () => {
+  const accessed = [];
+  const env = new Proxy({}, {
+    get(_target, prop) {
+      accessed.push(String(prop));
+      throw new Error("Unexpected homepage binding: " + String(prop));
+    },
+  });
+  const anonymous = await worker.fetch(new Request(origin + "/"), env);
+  const withSession = await worker.fetch(new Request(origin + "/?from=fixture", { headers: { cookie: sessionCookie } }), env);
+  const head = await worker.fetch(new Request(origin + "/", { method: "HEAD" }), env);
+  for (const res of [anonymous, withSession, head]) {
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get("content-security-policy") ?? "", /default-src 'self'/);
+    assert.equal(res.headers.get("set-cookie"), null);
+  }
+  const html = await anonymous.text();
+  assert.match(html, /Find out what happened to others/);
+  assert.equal(await withSession.text(), html);
+  assert.equal(await head.text(), "");
+  assert.deepEqual(accessed, []);
 });
