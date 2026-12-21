@@ -7934,29 +7934,6 @@
   "read": "abstract"
  },
  {
-  "id": "study-pubmed-38093676",
-  "topics": [
-   "other/nails/gel-fingertip-itch-rash",
-   "other/nails/acrylate-allergy-eyelids-face",
-   "other/nails/nail-technician-hand-reaction",
-   "other/nails/hema-free-gel-still-reacted"
-  ],
-  "source": "Contact Dermatitis, 2024, PubMed 38093676",
-  "source_url": "https://doi.org/10.1111/cod.14475",
-  "title": "Study: 67 women allergic to gel or acrylic nail products",
-  "lines": [
-   "80% of the 67 women cleared up completely once they stayed away from products with acrylates.",
-   "The rash was on the fingers in 79% and the hands in 40%. Some had it on the head or neck.",
-   "97% reacted to HEMA, one of the acrylates. 49 were customers and 18 did nails for a living.",
-   "All of them had come to a hospital skin clinic. The study can't say how many people who wear gel nails become allergic."
-  ],
-  "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
-  "kind": "study",
-  "read": "abstract"
- },
- {
   "id": "study-pubmed-28504363",
   "topics": [
    "other/nails/nail-technician-hand-reaction",
@@ -12878,5 +12855,791 @@
   ],
   "period": "2020",
   "note": "Based on 11,511 homes with a central furnace and 2,218 with a central heat pump."
+ },
+ {
+  "id": "study-pubmed-10863592",
+  "topics": [
+   "pets/dogs/calming-chews-overdose"
+  ],
+  "source": "J Am Vet Med Assoc, 2000, PubMed 10863592",
+  "source_url": "https://doi.org/10.2460/javma.2000.216.1937",
+  "title": "Poison line study: 21 dogs that ate the supplement 5-HTP",
+  "lines": [
+   "19 of the 21 dogs got sick, some within 10 minutes and all within 4 hours.",
+   "9 had seizures and 12 had vomiting or diarrhea.",
+   "Three dogs died. Of 17 sick dogs that got treatment, 16 recovered.",
+   "5-HTP is sold as a mood and sleep supplement for people, and some calming products contain it. Other calming chews have different ingredients."
+  ],
+  "period": "2000",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-7898892",
+  "topics": [
+   "pets/dogs/avocado-flesh-skin"
+  ],
+  "source": "Onderstepoort J Vet Res, 1994, PubMed 7898892",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/7898892/",
+  "title": "Case report: two dogs thought to be poisoned by avocado",
+  "lines": [
+   "Two dogs in Kenya that often ate avocados had trouble breathing and fluid in the belly and around the heart.",
+   "Their hearts looked like those of goats and sheep poisoned by avocado.",
+   "This is only two dogs that ate avocados often, and the authors couldn't prove the cause."
+  ],
+  "period": "1994",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36122667",
+  "topics": [
+   "pets/horses/avocado"
+  ],
+  "source": "Toxicon, 2022, PubMed 36122667",
+  "source_url": "https://doi.org/10.1016/j.toxicon.2022.09.007",
+  "title": "Case report: six horses that grazed under avocado trees",
+  "lines": [
+   "Two of the six horses died. The one examined had severe scarring of the heart.",
+   "Avocado leaves were found in its gut.",
+   "The poison was in the leaves, the flesh and the seed.",
+   "This is one farm in Brazil, studied over two years. The authors say longer studies are needed to prove the link."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2914792",
+  "topics": [
+   "pets/birds/avocado-leaves",
+   "pets/chickens/avocado"
+  ],
+  "source": "J Am Vet Med Assoc, 1989, PubMed 2914792",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/2914792/",
+  "title": "Lab study: avocado given to 16 small birds",
+  "lines": [
+   "6 of 8 parakeets and 1 of 8 canaries died within one to two days.",
+   "Birds that got more avocado were more likely to die.",
+   "Two parakeets given only water were fine.",
+   "The birds were fed mashed avocado by tube. No chickens were tested, and bigger birds may react differently."
+  ],
+  "period": "1989",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-15487655",
+  "topics": [
+   "pets/horses/yew-clippings"
+  ],
+  "source": "Vet Hum Toxicol, 2004, PubMed 15487655",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/15487655/",
+  "title": "Case report: two horses that ate yew clippings",
+  "lines": [
+   "Both horses died suddenly, with no sign of a struggle.",
+   "Yew leaves were in their stomachs, and yew clippings were found in the pasture.",
+   "The horses had been healthy adults.",
+   "This is only two horses, both in Oregon. A horse that eats yew and lives might never be reported."
+  ],
+  "period": "2004",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23363288",
+  "topics": [
+   "pets/horses/oleander"
+  ],
+  "source": "J Am Vet Med Assoc, 2013, PubMed 23363288",
+  "source_url": "https://doi.org/10.2460/javma.242.4.540",
+  "title": "Study: 30 horses and their relatives poisoned by oleander",
+  "lines": [
+   "Half of them died.",
+   "Of the 27 that lived long enough to be treated in the hospital, 85% had gut trouble and 67% had an uneven heartbeat.",
+   "Those with an uneven heartbeat were less likely to live.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20151871",
+  "topics": [
+   "pets/horses/rodenticide"
+  ],
+  "source": "J Am Vet Med Assoc, 2010, PubMed 20151871",
+  "source_url": "https://doi.org/10.2460/javma.236.4.446",
+  "title": "Case report: 66 horses fed grain treated with a gas-releasing pesticide",
+  "lines": [
+   "28 of the 66 horses got sick, with sweating, shaking and seizures.",
+   "27 died within 2 days.",
+   "The poison was aluminum phosphide, used to kill insects in stored grain and also burrowing rodents. Most barn rat baits and fly sprays are different chemicals."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-19719447",
+  "topics": [
+   "pets/horses/vet-med-dosing-error"
+  ],
+  "source": "J Am Vet Med Assoc, 2009, PubMed 19719447",
+  "source_url": "https://doi.org/10.2460/javma.235.5.558",
+  "title": "Case report: three horses sick after ivermectin wormer",
+  "lines": [
+   "All three became wobbly and weak within 18 hours of one dose, and got worse for 36 hours.",
+   "Two recovered fully with care. One was put to sleep.",
+   "Tests found the paste was the strength printed on the label.",
+   "The authors call this uncommon. This is only three horses."
+  ],
+  "period": "2009",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10088018",
+  "topics": [
+   "pets/horses/vet-med-dosing-error"
+  ],
+  "source": "J Am Vet Med Assoc, 1999, PubMed 10088018",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/10088018/",
+  "title": "Case report: three foals given moxidectin wormer",
+  "lines": [
+   "Two foals fell into a coma and lived. One died.",
+   "All were under 4 months old, too young for this wormer.",
+   "The authors say overdoses happen when the lock on the syringe isn't set.",
+   "This is only three foals, so it can't show how often it happens."
+  ],
+  "period": "1999",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-21908304",
+  "topics": [
+   "pets/horses/supplement-overdose"
+  ],
+  "source": "J Vet Diagn Invest, 2011, PubMed 21908304",
+  "source_url": "https://doi.org/10.1177/1040638711404142",
+  "title": "Case report: polo horses killed by a badly mixed supplement",
+  "lines": [
+   "21 horses on one polo team got sick just before a match, and tests on 6 that died found poisonous levels of selenium.",
+   "They had been given a vitamin and mineral shot that was mixed with far too much selenium.",
+   "This was an injection. Eating too much of a supplement may play out more slowly."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17422638",
+  "topics": [
+   "pets/birds/lead-item"
+  ],
+  "source": "Can Vet J, 1986, PubMed 17422638",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/17422638/",
+  "title": "Case report: a parrot thought to have lead poisoning",
+  "lines": [
+   "An Amazon parrot stopped eating and had diarrhea and nerve signs. X-rays and blood tests pointed to lead.",
+   "It recovered fully after a drug that removes lead.",
+   "This is one bird. Lead poisoning can also kill."
+  ],
+  "period": "1986",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33347554",
+  "topics": [
+   "pets/birds/zinc-metal-item"
+  ],
+  "source": "Avian Dis, 2020, PubMed 33347554",
+  "source_url": "https://doi.org/10.1637/0005-2086-64.4.478",
+  "title": "Case report: a parrot with zinc poisoning",
+  "lines": [
+   "An Amazon parrot was wobbly and lost weight for 6 weeks. Its first blood tests and X-rays looked normal.",
+   "It got worse and was put to sleep. Its liver held five times the normal limit of zinc.",
+   "Nobody found where the zinc came from.",
+   "This is one bird."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17534419",
+  "topics": [
+   "pets/birds/chocolate"
+  ],
+  "source": "N Z Vet J, 2007, PubMed 17534419",
+  "source_url": "https://doi.org/10.1080/00480169.2007.36759",
+  "title": "Case report: a wild parrot killed by chocolate",
+  "lines": [
+   "A healthy wild parrot (a kea) in New Zealand was found dead with about 20 grams of dark chocolate in its crop.",
+   "Its liver, kidneys and brain showed damage from the caffeine-like chemicals in chocolate.",
+   "This is one bird that ate a lot for its size."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2369387",
+  "topics": [
+   "pets/birds/alcohol"
+  ],
+  "source": "Avian Dis, 1990, PubMed 2369387",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/2369387/",
+  "title": "Case report: wild birds drunk on old berries",
+  "lines": [
+   "Several wild waxwings fell off a roof after eating berries that had fermented over the winter.",
+   "Tests found alcohol in the berries inside them and in two livers. The fall is what killed them.",
+   "These were wild birds eating berries. The report doesn't cover pet birds that sip a drink."
+  ],
+  "period": "1990",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10800514",
+  "topics": [
+   "pets/ferrets/human-medication"
+  ],
+  "source": "J Am Vet Med Assoc, 2000, PubMed 10800514",
+  "source_url": "https://doi.org/10.2460/javma.2000.216.1426",
+  "title": "Case report: a ferret that ate ibuprofen",
+  "lines": [
+   "A ferret was brought in vomiting and struggling to breathe, and stopped responding within 5 minutes.",
+   "It died even with intensive care.",
+   "This is one ferret. Other medicines act differently."
+  ],
+  "period": "2000",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20636566",
+  "topics": [
+   "pets/dogs/not-the-same-weeks-after-dental"
+  ],
+  "source": "Vet Anaesth Analg, 2010, PubMed 20636566",
+  "source_url": "https://doi.org/10.1111/j.1467-2995.2010.00543.x",
+  "title": "Study: 67 pets that went deaf after anesthesia",
+  "lines": [
+   "43 of the 62 cases collected first came after dental work, and 16 after ear cleaning.",
+   "The hearing loss seemed to be permanent.",
+   "Older pets seemed more at risk. The drug used and the size of the dog made no difference.",
+   "The author collected these cases from vets, dogs and cats together. The study says it is rare but can't give a rate."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37380165",
+  "topics": [
+   "pets/dogs/proheart-injection-reaction"
+  ],
+  "source": "J Am Vet Med Assoc, 2023, PubMed 37380165",
+  "source_url": "https://doi.org/10.2460/javma.23.04.0217",
+  "title": "Study: reactions after 1.4 million heartworm shots",
+  "lines": [
+   "About 14 in every 10,000 doses were followed by a reaction within 3 days.",
+   "Younger dogs and 7 breeds had more reactions.",
+   "The records covered 694,030 dogs from 2016 to 2020.",
+   "This is a long-acting moxidectin shot, the drug in ProHeart. Visits where the dog also got vaccines were left out. Later problems weren't counted."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39143659",
+  "topics": [
+   "pets/dogs/cytopoint-injection-reaction"
+  ],
+  "source": "Vet Dermatol, 2024, PubMed 39143659",
+  "source_url": "https://doi.org/10.1111/vde.13286",
+  "title": "Study: 150 itchy dogs on long-term Cytopoint",
+  "lines": [
+   "12 of the 150 dogs (8%) had side effects, such as stomach trouble or low energy.",
+   "It worked for 53 of the 69 dogs with enough itch scores to judge (77%).",
+   "All of the dogs had at least three shots, so dogs that stopped sooner are missing. There was no comparison group."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36315866",
+  "topics": [
+   "pets/dogs/injured-at-groomer"
+  ],
+  "source": "J Am Anim Hosp Assoc, 2022, PubMed 36315866",
+  "source_url": "https://doi.org/10.5326/JAAHA-MS-7279",
+  "title": "Study: 161 eye injuries after a grooming visit",
+  "lines": [
+   "71% were scratches or sores on the eye. 7% were cuts to the eyelid.",
+   "14% needed surgery, and 4 dogs lost an eye.",
+   "A third were shih tzus, and 71% were small dogs.",
+   "The eye trouble was noticed within a day of grooming, which doesn't prove the groomer caused it. Dogs with other kinds of injury aren't in this study."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32053619",
+  "topics": [
+   "pets/dogs/broke-tooth-on-chew"
+  ],
+  "source": "PLoS One, 2020, PubMed 32053619",
+  "source_url": "https://doi.org/10.1371/journal.pone.0228146",
+  "title": "Study: 12 dogs that chewed cooked beef bones for two weeks",
+  "lines": [
+   "No teeth broke, and no bone got stuck.",
+   "Four dogs had sore gums, and two had bits of bone between their teeth.",
+   "The bones cleaned off nearly 90% of the tartar.",
+   "Only 12 beagles were tested, for 13 days. The bones were pressure-cooked in a lab."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30761310",
+  "topics": [
+   "pets/dogs/broke-tooth-on-chew"
+  ],
+  "source": "Front Vet Sci, 2018, PubMed 30761310",
+  "source_url": "https://doi.org/10.3389/fvets.2018.00339",
+  "title": "Lab study: how hard a dog has to bite to break a tooth",
+  "lines": [
+   "It took about 1,281 newtons on average, or 288 pounds of force, to break the big upper chewing tooth.",
+   "The authors say an average dog can bite that hard.",
+   "In 17 of the 24 breaks, the nerve inside the tooth was exposed.",
+   "The test used teeth from dogs that had died. It didn't test any brand of chew."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10691585",
+  "topics": [
+   "prescriptions/otc/nyquil-in-the-daytime",
+   "prescriptions/otc/benadryl-and-alcohol"
+  ],
+  "source": "Ann Intern Med, 2000, PubMed 10691585",
+  "source_url": "https://doi.org/10.7326/0003-4819-132-5-200003070-00004",
+  "title": "Study: driving after Benadryl or alcohol",
+  "lines": [
+   "40 people drove a simulator after one 50 mg dose of diphenhydramine (Benadryl), alcohol to about 0.1%, Allegra or a fake pill.",
+   "They drove worst on Benadryl, worse than on alcohol.",
+   "How sleepy they felt didn't show how badly they drove. Allegra was no different from the fake pill.",
+   "Benadryl and alcohol were tested on separate days, not together. NyQuil has a different drug of the same type."
+  ],
+  "period": "2000",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-6995128",
+  "topics": [
+   "prescriptions/otc/benadryl-and-alcohol",
+   "prescriptions/otc/nyquil-and-alcohol"
+  ],
+  "source": "Eur J Clin Pharmacol, 1980, PubMed 6995128",
+  "source_url": "https://doi.org/10.1007/BF00625799",
+  "title": "Study: Benadryl and alcohol together in 12 men",
+  "lines": [
+   "Benadryl alone and alcohol alone each made people worse at tasks like tracking and splitting attention.",
+   "Taking both was worse than either one.",
+   "The study had only 12 men and is from 1980. NyQuil has a different sleepy drug, plus acetaminophen, which can hurt the liver when mixed with alcohol."
+  ],
+  "period": "1980",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16087815",
+  "topics": [
+   "prescriptions/otc/cold-or-allergy-med-with-adhd-stimulant",
+   "prescriptions/otc/benadryl-plus-sudafed",
+   "prescriptions/otc/sudafed-plus-nyquil"
+  ],
+  "source": "Arch Intern Med, 2005, PubMed 16087815",
+  "source_url": "https://doi.org/10.1001/archinte.165.15.1686",
+  "title": "Review: Sudafed, blood pressure and heart rate in 1,285 people",
+  "lines": [
+   "Pseudoephedrine (Sudafed) raised the top blood pressure number by about 1 point and the heart rate by about 3 beats a minute on average.",
+   "In people whose high blood pressure was under control, the rise was about the same.",
+   "Higher doses and fast-acting pills raised it more.",
+   "The trials tested Sudafed by itself. Nobody was given it with an ADHD medicine or a nighttime cold medicine."
+  ],
+  "period": "2005",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-7540314",
+  "topics": [
+   "prescriptions/otc/oral-decongestant-rebound"
+  ],
+  "source": "Rhinology, 1995, PubMed 7540314",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/7540314/",
+  "title": "Study: 30 days of decongestant nose spray in 9 people",
+  "lines": [
+   "After 10 days, nobody had rebound swelling. After 30 days, 8 of the 9 did.",
+   "By then the spray also wore off sooner.",
+   "This tested a nose spray at double the normal dose, not decongestant pills."
+  ],
+  "period": "1995",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-11978146",
+  "topics": [
+   "prescriptions/otc/grapefruit-with-allergy-pill"
+  ],
+  "source": "Clin Pharmacokinet, 2002, PubMed 11978146",
+  "source_url": "https://doi.org/10.2165/00003088-200241040-00004",
+  "title": "Study: grapefruit juice with allergy pills in 24 people",
+  "lines": [
+   "Grapefruit juice cut the amount of Allegra (fexofenadine) that got into the blood by 30%.",
+   "It made no difference to Clarinex (desloratadine).",
+   "People drank strong grapefruit juice three times a day for two days first. The study measured drug levels and not allergy relief."
+  ],
+  "period": "2002",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-15735611",
+  "topics": [
+   "prescriptions/otc/grapefruit-with-allergy-pill"
+  ],
+  "source": "Clin Pharmacol Ther, 2005, PubMed 15735611",
+  "source_url": "https://doi.org/10.1016/j.clpt.2004.10.005",
+  "title": "Study: how much grapefruit juice weakens Allegra",
+  "lines": [
+   "About 10 ounces of grapefruit juice cut the Allegra in the blood to a little over half of what it was with water.",
+   "About 40 ounces cut it to roughly a third.",
+   "The study measured drug levels and not allergy relief. The effect varied from person to person."
+  ],
+  "period": "2005",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-12095536",
+  "topics": [
+   "prescriptions/otc/grapefruit-with-cough-medicine"
+  ],
+  "source": "Life Sci, 2002, PubMed 12095536",
+  "source_url": "https://doi.org/10.1016/s0024-3205(02)01799-x",
+  "title": "Study: grapefruit juice with cough medicine in 11 people",
+  "lines": [
+   "One glass of grapefruit juice raised the amount of dextromethorphan, a common cough drug, that got into the body.",
+   "Three days later, the effect was only half gone.",
+   "Sour (Seville) orange juice did the same.",
+   "The study measured drug levels in urine and not side effects."
+  ],
+  "period": "2002",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-11716045",
+  "topics": [
+   "prescriptions/otc/antacid-near-other-medicine"
+  ],
+  "source": "Thyroid, 2001, PubMed 11716045",
+  "source_url": "https://doi.org/10.1089/105072501753211046",
+  "title": "Study: calcium antacid with thyroid medicine in 7 people",
+  "lines": [
+   "Taking calcium carbonate, the drug in Tums, at the same time cut how much thyroid medicine (levothyroxine) the body took in.",
+   "Blood levels of the thyroid hormone rose less over the next day.",
+   "Only 7 healthy people were tested, with one medicine. Other pills can act differently, so a pharmacist is the one to ask."
+  ],
+  "period": "2001",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39461916",
+  "topics": [
+   "prescriptions/otc/nyquil-dayquil-with-paxlovid"
+  ],
+  "source": "Infect Dis Ther, 2024, PubMed 39461916",
+  "source_url": "https://doi.org/10.1007/s40121-024-01050-w",
+  "title": "Study: drug mix problems reported with Paxlovid",
+  "lines": [
+   "Out of about 19.6 million people given Paxlovid worldwide, the maker received 966 reports of a possible drug mix problem.",
+   "In the U.S., 77% of those reports weren't serious.",
+   "A cholesterol drug (simvastatin) and a transplant drug (tacrolimus) came up most.",
+   "The study was done by Pfizer, which makes Paxlovid. Most problems are never reported, and the summary doesn't mention cold medicines."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-1926887",
+  "topics": [
+   "prescriptions/otc/benadryl-cream-plus-tablets"
+  ],
+  "source": "Wis Med J, 1991, PubMed 1926887",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/1926887/",
+  "title": "Case report: a boy confused after Benadryl spray and lotion",
+  "lines": [
+   "An 8-year-old with chickenpox became confused and saw things that weren't there after a lot of Benadryl spray and Caladryl lotion on his skin.",
+   "The authors found three earlier reports like it.",
+   "This is one child with broken skin, treated heavily. The drug can soak in through the skin and add to any taken by mouth."
+  ],
+  "period": "1991",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34519136",
+  "topics": [
+   "prescriptions/otc/allegra-plus-excedrin"
+  ],
+  "source": "Eur J Neurol, 2022, PubMed 34519136",
+  "source_url": "https://doi.org/10.1111/ene.15103",
+  "title": "Review: side effects of the drugs in Excedrin, 3,306 people",
+  "lines": [
+   "10.9% of people who took aspirin, acetaminophen and caffeine together had side effects, against 7.8% on a fake pill.",
+   "Two hours later, 54% had relief from their migraine, against 31% on the fake pill.",
+   "The trials didn't test it with Allegra. One author worked for the drug maker Sanofi."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9033246",
+  "topics": [
+   "prescriptions/birth-control/vomiting-diarrhea-on-pill"
+  ],
+  "source": "Acta Obstet Gynecol Scand, 1997, PubMed 9033246",
+  "source_url": "https://doi.org/10.3109/00016349709047786",
+  "title": "Study: 70 women who got pregnant while taking the pill correctly",
+  "lines": [
+   "16 of the 70 had been sick with a stomach bug around the time they got pregnant.",
+   "49 had no known reason.",
+   "The authors say it is rare for the pill to fail when it is taken as directed.",
+   "The study only looked at women who got pregnant, so it can't say how risky a stomach bug is. It is from Denmark, in 1997."
+  ],
+  "period": "1997",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16380562",
+  "topics": [
+   "other/food/food-after-power-outage"
+  ],
+  "source": "Am J Public Health, 2006, PubMed 16380562",
+  "source_url": "https://doi.org/10.2105/AJPH.2004.061358",
+  "title": "Study: stomach illness after the 2003 New York blackout",
+  "lines": [
+   "Diarrhea cases rose across the city after the power went out.",
+   "Teens and adults who ate meat after the outage were 2.7 times as likely to be sick, and those who ate seafood 4.8 times.",
+   "The study compared people by phone afterward, so they may not have remembered exactly. It didn't test the food."
+  ],
+  "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23350817",
+  "topics": [
+   "other/tattoo/sun-swelling"
+  ],
+  "source": "J Eur Acad Dermatol Venereol, 2014, PubMed 23350817",
+  "source_url": "https://doi.org/10.1111/jdv.12093",
+  "title": "Survey: tattoo trouble in 144 people at the beach",
+  "lines": [
+   "42% said a tattoo had bothered them. In about half of those, the sun set it off.",
+   "Of the people with sun trouble, 58% had swelling, 52% had itching, stinging or pain, and 26% had redness.",
+   "Black, red and blue ink were the most common causes. It could come and go within seconds.",
+   "The people were sunbathing in Denmark in 2011 and reported on themselves."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16917829",
+  "topics": [
+   "diy/exposure/new-asphalt-driveway-fumes"
+  ],
+  "source": "Am J Ind Med, 2006, PubMed 16917829",
+  "source_url": "https://doi.org/10.1002/ajim.20346",
+  "title": "Government study: road pavers breathing asphalt fumes",
+  "lines": [
+   "13% of the pavers had a sore throat during the shift, against 4% of workers not near asphalt.",
+   "More fumes in the air meant more eye and throat irritation.",
+   "These were workers next to hot asphalt all day at seven sites. Someone near a new driveway breathes far less for a much shorter time."
+  ],
+  "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38164086",
+  "topics": [
+   "other/nails/acrylate-allergy-dental-surgery"
+  ],
+  "source": "Contact Dermatitis, 2024, PubMed 38164086",
+  "source_url": "https://doi.org/10.1111/cod.14485",
+  "title": "Study: 30 women allergic to the acrylates in nail products",
+  "lines": [
+   "15 were customers and 15 did nails for a living. All 30 reacted to HEMA, a common ingredient in gel polish.",
+   "20 of the 30 had also had dental work that used acrylates before the allergy started.",
+   "3 of the 15 nail workers had to quit.",
+   "This is a small first study at one hospital in Greece. It doesn't show what happened at later dental visits or surgery."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38093676",
+  "topics": [
+   "other/nails/acrylate-allergy-dental-surgery"
+  ],
+  "source": "Contact Dermatitis, 2024, PubMed 38093676",
+  "source_url": "https://doi.org/10.1111/cod.14475",
+  "title": "Study: 67 women with an allergy to nail acrylates",
+  "lines": [
+   "49 were customers and 18 did nails for a living.",
+   "The rash was on the fingers in 79% and the hands in 40%.",
+   "It cleared up completely in 80% once they stayed away from acrylates.",
+   "Everyone had gone to a skin allergy clinic in Amsterdam. The study doesn't cover dental fillings, glues or implants, which can hold similar chemicals."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23680325",
+  "topics": [
+   "other/tattoo/lymph-node-swelling"
+  ],
+  "source": "Am J Emerg Med, 2013, PubMed 23680325",
+  "source_url": "https://doi.org/10.1016/j.ajem.2013.02.011",
+  "title": "Case report: a painful lymph node caused by a tattoo",
+  "lines": [
+   "A 22-year-old man with a tattoo on his right leg had a sore, swollen lymph node in his right groin.",
+   "It didn't go away, so surgeons took it out. It was full of black tattoo ink, and the pain stopped.",
+   "This is one person. Swollen lymph nodes have many other causes, and a doctor should check one that doesn't go down."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28697552",
+  "topics": [
+   "other/tattoo/lymph-node-swelling"
+  ],
+  "source": "Breast Dis, 2017, PubMed 28697552",
+  "source_url": "https://doi.org/10.3233/BD-170282",
+  "title": "Study: tattoo ink in the lymph nodes of 15 people",
+  "lines": [
+   "Surgeons took out 52 lymph nodes from people with a tattoo on the same side. 29 of the 52 had tattoo ink in them.",
+   "Ink travels to the lymph nodes and can stay there.",
+   "All 15 people were having surgery for breast cancer. The study wasn't about swelling or pain."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
  }
 ]
