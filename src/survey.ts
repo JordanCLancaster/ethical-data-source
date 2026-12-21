@@ -156,6 +156,29 @@ const BY_LANE: Record<string, QSet> = {
 };
 
 export const CARE: [string, string][] = [["none", "None, it passed on its own"], ["home", "Home care or first aid"], ["called", "Called a vet, doctor or poison line"], ["visit", "Clinic or vet visit"], ["er", "Emergency room or emergency vet"], ["admitted", "Kept overnight or admitted"]];
+// The stored answer keys are the same everywhere; only the words change, so a car page doesn't ask about a vet.
+// Pets keep the original wording.
+const HEALTH_CARE: [string, string][] = [["none", "None, it passed on its own"], ["home", "Home care or first aid"], ["called", "Called a doctor or poison line"], ["visit", "Clinic or doctor visit"], ["er", "Emergency room"], ["admitted", "Kept overnight or admitted"]];
+const HURT_CARE: [string, string][] = [["none", "None, nobody was hurt"], ["home", "Home care or first aid"], ["called", "Called a doctor or poison line"], ["visit", "Clinic or doctor visit"], ["er", "Emergency room"], ["admitted", "Kept overnight or admitted"]];
+// Topics about a thing or a deal (a car, a dishwasher, a lost package), where the answer isn't mainly about someone's health.
+const THING_GROUPS = new Set(["delivery", "housing", "insurance", "moving", "payments", "returns", "subscriptions", "telecom", "warranty"]);
+export function aboutThing(topic: string): boolean {
+  const [lane, group] = topic.split("/");
+  return lane === "cars" || lane === "appliances" || (lane === "other" && THING_GROUPS.has(group)) || (lane === "diy" && group !== "exposure");
+}
+export function careFor(topic: string): [string, string][] {
+  return topic.startsWith("pets/") ? CARE : aboutThing(topic) ? HURT_CARE : HEALTH_CARE;
+}
+export function careQuestion(topic: string): string {
+  return aboutThing(topic) ? "Was anyone hurt? If so, what was the most care needed?" : "What was the most care needed?";
+}
+export function lastingQuestion(topic: string): string {
+  return aboutThing(topic) ? "Did anyone have lasting harm from it?" : "Did it leave any lasting harm?";
+}
+export function storyHint(topic: string): string {
+  return topic.startsWith("pets/") ? "What you did, what the vet or doctor said, how long it took"
+    : aboutThing(topic) ? "What you did, what the company or repair shop said, what it cost, how long it took" : "What you did, what the doctor said, how long it took";
+}
 export const LASTING: [string, string][] = [["no", "No lasting harm"], ["yes", "Yes, some lasting harm"], ["early", "Too early to tell"]];
 
 export function questionsFor(topic: string, lane: string): QSet {

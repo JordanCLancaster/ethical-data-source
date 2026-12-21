@@ -11,6 +11,7 @@ export type McpDeps = {
   minReports: number;
   lanes: Record<string, string>;
   outcomes: [string, string][];
+  outcomesFor?: (topic: string) => [string, string][]; // the same keys, worded for the topic
   edSvg: string;
 };
 
@@ -116,7 +117,7 @@ async function callTool(name: string, args: any, d: McpDeps) {
     const enough = sum.n >= d.minReports;
     let teaser: string | null = null;
     if (enough) {
-      const top = d.outcomes.map(([k, v]) => ({ v, n: sum.o[k] ?? 0 })).sort((a, b) => b.n - a.n)[0];
+      const top = (d.outcomesFor?.(slug) ?? d.outcomes).map(([k, v]) => ({ v, n: sum.o[k] ?? 0 })).sort((a, b) => b.n - a.n)[0];
       teaser = `Most people who reported this said: ${top.v}.`;
     }
     const em = emergency(t, t.l);

@@ -30,7 +30,7 @@ import { edChat, ED_MODELS, edNeedsUrgentHelp, edSearchWords } from "./edchat";
 import { adminIdentity } from "./admin";
 import { ARTICLES } from "./articles";
 import { SUPPORT_OPTIONS, isSupportOption, createSupportCheckout } from "./support";
-import { PORCH_THEFT_TOPIC, questionsFor, labelOf, CARE, LASTING, WRITE_IN, OTHER_LABEL, type QSet } from "./survey";
+import { PORCH_THEFT_TOPIC, questionsFor, labelOf, CARE, aboutThing, careFor, careQuestion, lastingQuestion, storyHint, LASTING, WRITE_IN, OTHER_LABEL, type QSet } from "./survey";
 
 export interface Env {
   CORE: D1Database;
@@ -801,7 +801,14 @@ function topicShare(topic: Topic) {
 const PORCH_OUTCOMES: [string, string][] = [
   ["porch-recovered", "Package recovered"], ["porch-not_recovered", "Package not recovered at the time of reporting"], ["porch-unsure", "Recovery unknown"],
 ];
-const outcomeChoices = (topic: string) => topic === PORCH_THEFT_TOPIC ? PORCH_OUTCOMES : OUTCOMES;
+// Same stored keys as OUTCOMES, worded for what the page is about.
+const PERSON_OUTCOMES: [string, string][] = [
+  ["fine", "Fine, no problems"], ["sick", "Got sick, got better"], ["vet", "Needed a doctor"], ["died", "Died"], ["ongoing", "Still going on or not sure yet"],
+];
+const THING_OUTCOMES: [string, string][] = [
+  ["fine", "Sorted out, nobody hurt"], ["sick", "Someone was hurt or sick, got better"], ["vet", "Someone needed a doctor"], ["died", "Someone died"], ["ongoing", "Not sorted out yet"],
+];
+const outcomeChoices = (topic: string) => topic === PORCH_THEFT_TOPIC ? PORCH_OUTCOMES : topic.startsWith("pets/") ? OUTCOMES : aboutThing(topic) ? THING_OUTCOMES : PERSON_OUTCOMES;
 function outcomePanel(sum: Sum, min: number, topic: string) {
   if (topic === PORCH_THEFT_TOPIC) {
     const filtered = Object.fromEntries(PORCH_OUTCOMES.map(([key]) => [key, sum.o[key] ?? 0]));
@@ -827,7 +834,7 @@ async function topicPage(req: Request, env: Env, slug: string, url: URL) {
   if (url.searchParams.get("view") === "teaser") {
     let tease = "Not enough reports yet to show even a short version. Your answers would help the next person.";
     if (sum.n >= min) {
-      const top = OUTCOMES.map(([k, v]) => ({ v, n: sum.o[k] ?? 0 })).sort((a, b) => b.n - a.n)[0];
+      const top = outcomeChoices(topic.t).map(([k, v]) => ({ v, n: sum.o[k] ?? 0 })).sort((a, b) => b.n - a.n)[0];
       tease = `Most people who reported this said: ${top.v}.`;
     }
     return withNoindex(page(`${topic.ti}: short version`, `${topicHead(topic)}
@@ -842,10 +849,10 @@ async function topicPage(req: Request, env: Env, slug: string, url: URL) {
   const steps = [
     step(`<legend>First, where are you with this?</legend>${radio("mode", [["now", "It's happening now, or just happened"], ["done", "It already happened, and I know how it turned out"], ["curious", "I'm just curious"]])}`),
     ...set.qs.map((q) => step(`<legend>${esc(q.q)}</legend>${q.help ? `<p class="small">${esc(q.help)}</p>` : ""}${radio(`a_${q.id}`, q.opts)}${WRITE_IN.has(q.id) ? `<div class="opts tap"><label class="other"><input type="radio" name="a_${q.id}" value="other"> ${OTHER_LABEL}: <input type="text" name="ao_${q.id}" maxlength="80" placeholder="type it" aria-label="${esc(q.q)}: something else"></label></div>` : ""}`)),
-    step(`<legend>How did it turn out?</legend>${radio("outcome", OUTCOMES)}`, "", "done"),
-    step(`<legend>What was the most care needed?</legend>${radio("care", CARE)}`, "", "done"),
-    step(`<legend>Did it leave any lasting harm?</legend>${radio("lasting", LASTING)}`, "", "done"),
-    step(`<legend>Anything else about what happened? <span class="small">(optional)</span></legend><textarea name="story" maxlength="4000" placeholder="What you did, what the vet or doctor said, how long it took"></textarea><p class="small">Please leave out names, phone numbers and addresses. We remove any we spot.</p><button type="button" class="btn out qnext">Next</button>`, "", "done"),
+    step(`<legend>How did it turn out?</legend>${radio("outcome", outcomeChoices(topic.t))}`, "", "done"),
+    step(`<legend>${esc(careQuestion(topic.t))}</legend>${radio("care", careFor(topic.t))}`, "", "done"),
+    step(`<legend>${esc(lastingQuestion(topic.t))}</legend>${radio("lasting", LASTING)}`, "", "done"),
+    step(`<legend>Anything else about what happened? <span class="small">(optional)</span></legend><textarea name="story" maxlength="4000" placeholder="${esc(storyHint(topic.t))}"></textarea><p class="small">Please leave out names, phone numbers and addresses. We remove any we spot.</p><button type="button" class="btn out qnext">Next</button>`, "", "done"),
     step(`<legend>Last step: see your result</legend>
 <div id="consent-box" tabindex="0" role="region" aria-label="Consent statement">${consentStatement(env)}</div>
 <p id="consent-hint" class="small" aria-live="polite">Please read to the end of the statement to unlock the boxes.</p>
@@ -998,7 +1005,7 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   let result: string;
   if (res.enough) {
     const tw = res.rows.reduce((s, x) => s + x.w, 0) || 1;
-    const bars = OUTCOMES.map(([k, v]) => {
+    const bars = outcomeChoices(topic.t).map(([k, v]) => {
       const row = res.rows.find((x) => x.outcome === k);
       return `<div class="barrow"><span>${esc(v)}</span><div><div class="bar" style="width:${Math.round((100 * (row?.w ?? 0)) / tw)}%"></div></div><span>${row?.n ?? 0}</span></div>`;
     }).join("");
@@ -1435,7 +1442,7 @@ async function followupPage(req: Request, env: Env, tok: string): Promise<Respon
   }
   return page(`Follow-up: ${title}`, `<div class="card" style="max-width:720px"><h1>${esc(title)}</h1>
 <form method="post" action="/f/${tok}"><input type="hidden" name="action" value="outcome">
-<fieldset class="opts" style="border:0;padding:0"><legend><strong>How did it turn out${rec.mode === "done" ? ", or how are things now" : ""}?</strong></legend>${OUTCOMES.map(([k, v]) => `<label><input type="radio" name="outcome" value="${k}" required> ${esc(v)}</label>`).join("")}</fieldset>
+<fieldset class="opts" style="border:0;padding:0"><legend><strong>How did it turn out${rec.mode === "done" ? ", or how are things now" : ""}?</strong></legend>${(rec.topic === PORCH_THEFT_TOPIC ? OUTCOMES : outcomeChoices(rec.topic)).map(([k, v]) => `<label><input type="radio" name="outcome" value="${k}" required> ${esc(v)}</label>`).join("")}</fieldset>
 <label><strong>Anything that changed or that you learned?</strong> <span class="small">(optional)</span><textarea name="note" maxlength="2000"></textarea></label>
 <p><button class="btn">Send</button></p></form>
 ${q ? `<form method="post" action="/f/${tok}"><input type="hidden" name="action" value="stop"><button class="btn out">Stop follow-up emails</button></form>` : ""}</div>`);
@@ -1565,7 +1572,7 @@ async function reportForm(req: Request, env: Env, url: URL, review?: { draft: Fo
   const lane = t?.l ?? (draft ? lim(draft.get("lane"), 20) : url.searchParams.get("lane") ?? "");
   const checked = (name: string) => draft?.get(name) === "1" ? " checked" : "";
   const laneOpts = `<option value="" disabled${!lane ? " selected" : ""}>Choose a category</option>` + Object.entries(LANES).map(([k, v]) => `<option value="${k}"${k === lane ? " selected" : ""}>${esc(v)}</option>`).join("");
-  const outcomes = OUTCOMES.map(([k, v], i) => `<label><input type="radio" name="outcome" value="${k}"${i === 0 ? " required" : ""}${draft?.get("outcome") === k ? " checked" : ""}> ${esc(k === "fine" ? "No problems noticed at the time" : v)}</label>`).join("");
+  const outcomes = (t ? outcomeChoices(t.t) : OUTCOMES).map(([k, v], i) => `<label><input type="radio" name="outcome" value="${k}"${i === 0 ? " required" : ""}${draft?.get("outcome") === k ? " checked" : ""}> ${esc(k === "fine" && !(t && aboutThing(t.t)) ? "No problems noticed at the time" : v)}</label>`).join("");
   const found = FOUND.map(([k, v]) => `<option value="${k}"${draft?.get("found") === k ? " selected" : ""}>${esc(v)}</option>`).join("");
   const accountChoice = reportAccountChoice(await reportAccountDefault(req, env), draft ? choseReportAccount(draft) : url.searchParams.get("anonymous") === "1" ? false : undefined);
   return page("Add your report", `${banner(t, lane || "pets")}
@@ -2350,7 +2357,7 @@ async function route(req: Request, env: Env): Promise<Response> {
       },
       topicSummary: async (slug) => ((await env.VAULT.get(`sum:t:${slug}`, "json")) as Sum | null) ?? { n: 0, o: {} },
       minReports: Number(env.MIN_REPORTS_TO_PUBLISH ?? "10"),
-      lanes: LANES, outcomes: OUTCOMES, edSvg: ED_SVG,
+      lanes: LANES, outcomes: OUTCOMES, outcomesFor: outcomeChoices, edSvg: ED_SVG,
     });
   }
   if (req.method === "POST") {
@@ -2375,9 +2382,9 @@ async function route(req: Request, env: Env): Promise<Response> {
     const steps = [
       { name: "mode", q: "First, where are you with this?", opts: [["now", "It's happening now, or just happened"], ["done", "It already happened, and I know how it turned out"]] },
       ...set.qs.map((q) => ({ name: `a_${q.id}`, q: q.q, help: q.help ?? "", opts: WRITE_IN.has(q.id) ? [...q.opts, ["other", OTHER_LABEL]] : q.opts, other: WRITE_IN.has(q.id) ? `ao_${q.id}` : "", only: "" })),
-      { name: "outcome", q: "How did it turn out?", opts: OUTCOMES, only: "done" },
-      { name: "care", q: "What was the most care needed?", opts: CARE, only: "done" },
-      { name: "lasting", q: "Did it leave any lasting harm?", opts: LASTING, only: "done" },
+      { name: "outcome", q: "How did it turn out?", opts: outcomeChoices(topic.t), only: "done" },
+      { name: "care", q: careQuestion(topic.t), opts: careFor(topic.t), only: "done" },
+      { name: "lasting", q: lastingQuestion(topic.t), opts: LASTING, only: "done" },
     ];
     return new Response(JSON.stringify({ topic: topic.t, title: topic.ti, who: set.who, steps, t0: Date.now() }), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
   }
