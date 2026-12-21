@@ -52,7 +52,7 @@ function fixture({ duplicate = false, human = false } = {}) {
           },
           async all() {
             return { results: duplicate && sql.startsWith("SELECT topic,title FROM topics_fts")
-              ? [{ topic, title: "Fixture topic" }] : [] };
+              ? [{ topic, title: "Fixture duplicate" }] : [] };
           },
         };
       },
@@ -246,7 +246,7 @@ test("suggested-topic switch restores the draft and waits for a separately verif
     assert.equal(url, "https://challenges.cloudflare.com/turnstile/v0/siteverify");
     return Response.json({ success: true });
   });
-  const form = generic({ lane: "appliances", new_title: "Fixture-only title", story: "A private draft.", difference: "A private note.", found: "friend", research_ok: "1", "cf-turnstile-response": "mock-initial-token" });
+  const form = generic({ lane: "appliances", new_title: "Fixture duplicate", story: "A private draft.", difference: "A private note.", found: "friend", research_ok: "1", "cf-turnstile-response": "mock-initial-token" });
   form.delete("topic");
   const preview = await fake.fetch("/report", form, sessionCookie);
   const previewHtml = await preview.text();

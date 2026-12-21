@@ -1,3 +1,4 @@
+import { isCloseTopic } from "./topic-match";
 // Ethical Data Source - v1 Worker (19 Dec 2026)
 // Pages, report intake, code-based delete with a grace period, batch summaries via cron.
 import { icon } from "./icons";
@@ -1470,10 +1471,11 @@ async function submitReport(req: Request, env: Env) {
   if (!t && f.get("confirm_new") !== "1") {
     // Quick check against every existing topic so people don't start a duplicate by mistake.
     const STOP = new Set(["the","and","after","with","for","that","this","was","were","have","had","my","our","his","her","their","ate","got","from","into","then","when","what","about","it's","its","not","but","just","very","some","took","did","does"]);
-    const text = `${lim(f.get("new_title"), 160)} ${lim(f.get("story"), 600)}`.toLowerCase().replace(/[^a-z0-9 ]/g, " ");
+    const text = `${lim(f.get("new_title"), 160)}`.toLowerCase().replace(/[^a-z0-9 ]/g, " ");
     const terms = [...new Set(text.split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)))].slice(0, 12);
     let hits: { topic: string; title: string }[] = [];
     if (terms.length) hits = (await env.CORE.prepare("SELECT topic,title FROM topics_fts WHERE topics_fts MATCH ? ORDER BY rank LIMIT 6").bind(terms.map((w) => `"${w}"*`).join(" OR ")).all<{ topic: string; title: string }>()).results ?? [];
+    hits = hits.filter((h) => !DROPPED[h.topic] && isCloseTopic(lim(f.get("new_title"), 160), h, true));
     if (hits.length) {
       const keep = ["lane", "new_title", "outcome", "story", "difference", "found", "research_ok", "age_ok", "consent_ok"].map((k) => `<input type="hidden" name="${k}" value="${esc(String(f.get(k) ?? ""))}">`).join("") + keepReportAccountChoice(f) + (typeof hv === "string" ? `<input type="hidden" name="hv" value="${esc(hv)}">` : "");
       return page("Is it one of these?", `<div class="card" style="max-width:760px"><h1>Before we add a new topic</h1>
