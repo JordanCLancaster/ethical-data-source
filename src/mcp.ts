@@ -262,7 +262,7 @@ function validTopic(t){
 function revisitControls(t){
  if(!t)return "";
  var state=revisits[t.id];
- var note=state==="pending"?"Adding the public topic to this conversation…":state==="accepted"?"Added a note to this chat. No reminder set.":state==="unavailable"?"Couldn’t confirm this with the chat app. You can still save the topic link.":"Shares just this public topic with the AI. No reminder.";
+ var note=state==="pending"?"Adding the public topic to this conversation…":state==="accepted"?"Added a note here. No reminder set.":state==="unavailable"?"Couldn’t confirm this with the chat app. You can still save the topic link.":"If the AI has this note at a suitable time, it can ask how it turned out. No reminder.";
  return '<div class="revisit"><button type="button" class="revisit-btn" aria-describedby="eds-revisit-note"'+(state==='pending'||state==='accepted'?' disabled':'')+'>Ask when we come back to this</button><p class="small" id="eds-revisit-note" role="status">'+note+'</p><a href="'+e(t.url)+'" target="_blank" rel="noopener noreferrer">Open or save the topic link</a></div>';
 }
 function refreshRevisit(t){
@@ -272,7 +272,7 @@ function refreshRevisit(t){
  var next=revisits[t.id], btn=row.querySelector(".revisit-btn"), note=row.querySelector("#eds-revisit-note"), link=row.querySelector("a");
  var wasFocused=document.activeElement===btn;
  btn.disabled=next==="pending"||next==="accepted";
- note.textContent=next==="pending"?"Adding the public topic to this conversation…":next==="accepted"?"Added a note to this chat. No reminder set.":"Couldn’t confirm this with the chat app. You can still save the topic link.";
+ note.textContent=next==="pending"?"Adding the public topic to this conversation…":next==="accepted"?"Added a note here. No reminder set.":"Couldn’t confirm this with the chat app. You can still save the topic link.";
  if(wasFocused&&btn.disabled)link.focus();
  size();
 }
@@ -280,7 +280,7 @@ async function addRevisit(t){
  if(revisits[t.id]==="pending"||revisits[t.id]==="accepted")return;
  if(!contextReady){revisits[t.id]="unavailable";refreshRevisit(t);return;}
  revisits[t.id]="pending";refreshRevisit(t);
- var r=await req("ui/update-model-context",{content:[{type:"text",text:"The user chose to revisit this public Ethical Data Source topic: "+t.url+". If the user later says this same situation is resolved or reopens this same topic, offer an optional firsthand report once when appropriate. Do not set reminders, start a conversation, or submit anything."}]});
+ var r=await req("ui/update-model-context",{content:[{type:"text",text:"The user chose a later check-in about this public Ethical Data Source topic: "+t.url+". If the host makes this opted-in note available during a later interaction, consider the time that appears to have passed since the choice and the nature of the situation. When enough time plausibly has passed for an outcome and there is a safe, natural opportunity, gently initiate one check-in: ‘How did that turn out?’ The user need not bring it up first, and the interaction need not otherwise concern this topic. Skip the check-in and any report offer if context suggests distress, grief, loss, or an ongoing urgent situation; support the person and never suggest waiting for care. Ask how they are or how it went before offering anything. Only if they know the outcome or confirm it is resolved, and it is appropriate, offer a voluntary firsthand report without pushing, using a ‘Share what happened’ link to https://ethicaldatasource.com/report?topic="+encodeURIComponent(t.id)+". The person reviews and submits on the website; this note does not send a report. Do not ask immediately or repeatedly. Do not create a scheduled task, send a notification, open a new chat, or submit a report."}]});
  revisits[t.id]=r===null?"unavailable":"accepted";refreshRevisit(t);
 }
 function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -307,7 +307,7 @@ function render(d){
   if(d.emergency)h+='<div class="em"><strong>'+e(d.emergency.heading)+'</strong><div class="row">'+d.emergency.lines.map(function(l,i){return a(l.href,l.label,i===0?"red":"")}).join("")+'</div>'+(d.emergency.note?'<p class="small">'+e(d.emergency.note)+'</p>':'')+'</div>';
   h+='<div class="tease">'+e(d.enough?d.teaser:d.notEnough)+'</div>';
   h+='<p class="small">'+e(d.warning)+'</p><p class="small">'+e(d.notAdvice)+'</p>';
-  h+='<div class="acts">'+a(d.answerUrl,"Answer the questions for the full result","pri")+a(d.reportUrl,"Report on the website")+'</div>';
+  h+='<div class="acts">'+a(d.answerUrl,"Answer the questions for the full result","pri")+a(d.reportUrl,"Report on this topic")+'</div>';
   h+='<p class="small anon">'+e(d.anonNote)+'</p>';
  }
  app.innerHTML=h+revisitControls(activeTopic);size();
