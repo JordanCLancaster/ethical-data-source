@@ -449,7 +449,7 @@ const SITE_UPDATED = "2026-12-19"; // bump when page content changes (sitemap la
 function page(title: string, body: string, desc = "Real outcomes from people it already happened to.", head = ""): Response {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} | Ed's Ethical Data Source</title><link rel="icon" type="image/svg+xml" href="/brand/ed.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0C4A6E"><meta name="apple-mobile-web-app-title" content="Ed's EDS"><meta name="theme-color" content="#0C4A6E"><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ed's Ethical Data Source"><meta property="og:type" content="website"><meta property="og:image" content="${ORIGIN}/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">${head}<style>${CSS}${SITE_DESIGN}</style><script src="/app.js" defer></script></head><body class="site-design"><a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap"><a class="logo" href="/"><span class="logoed">${ED_SVG}</span>Ed's Ethical Data Source</a><nav class="nav" aria-label="Main"><a href="/explore">${icon("search")}<span>Search</span></a><a href="/report">${icon("plus")}<span class="lg">Add a report</span><span class="sm">Add report</span></a><a href="/anonymous">${icon("hat-glasses")}<span>Anonymous</span></a><a href="/account">${icon("circle-user")}<span>Account</span></a></nav></div></header>
+<header><div class="wrap"><a class="logo" href="/"><span class="logoed">${ED_SVG}</span>Ed's Ethical Data Source</a><nav class="nav" aria-label="Main"><a href="/explore">${icon("search")}<span>Search</span></a><a href="/report">${icon("pen-line")}<span class="lg">Add a report</span><span class="sm">Add report</span></a><a href="/anonymous">${icon("hat-glasses")}<span>Anonymous</span></a><a href="/account">${icon("circle-user")}<span>Account</span></a></nav></div></header>
 <main class="wrap" id="main" tabindex="-1">${body}</main>
 <footer><div class="wrap"><div style="display:flex;align-items:center;gap:14px;margin-bottom:10px"><span style="font-weight:700;color:#FFFEFA;font-size:20px">Ed's Ethical Data Source</span></div>
 <p class="small" style="color:#B6C2CF">Reports from people it already happened to. We never ask anyone to test anything. This is not medical, veterinary or legal advice. In an emergency, call 911.</p>
@@ -548,9 +548,8 @@ function questionUrgentHelp(): string {
   return `<details class="question-help"><summary><strong>Get urgent help</strong> without waiting for a result.</summary>
 <div class="question-help-links"><a href="tel:911">U.S. emergency: Call 911</a><a href="tel:+18002221222">Poison Control for people</a><a href="tel:+18884264435">ASPCA Poison Control for pets</a></div></details>`;
 }
-function startTopicNotice(missing = false): string {
-  if (!missing) return `<a class="start-topic-link" href="/report?new=1"><span><strong>Start a new topic</strong><span>Don’t see yours?</span></span>${icon("arrow-right")}</a>`;
-  return `<section class="start-topic-notice" aria-labelledby="missing-topic-title"><div><h2 id="missing-topic-title">No close match</h2><p>Tell us what happened. We’ll review it before adding a topic.</p></div><a href="/report?new=1">Start a new topic ${icon("arrow-right")}</a></section>`;
+function startTopicNotice(description = "Suggest a topic for review. Nothing is posted automatically."): string {
+  return `<section class="start-topic-notice" aria-labelledby="missing-topic-title"><div><h2 id="missing-topic-title">Don’t see yours?</h2><p>${esc(description)}</p></div><a href="/report?new=1">${icon("plus")} Start a new topic</a></section>`;
 }
 function evidenceUrgency(question: string): string {
   const category = questionKind(question);
@@ -604,12 +603,10 @@ async function findEvidence(req: Request, env: Env): Promise<Response> {
     return `<article class="evidence-match"><span class="kicker">${esc(LANES[topic?.l ?? match.topic.split("/")[0]] ?? "Topic")}</span><h3><a href="${href}">${esc(match.title)}</a></h3>${source}</article>`;
   }));
   const actions = `<button class="find-refine" type="button" data-ed-refine>Refine with Ed</button>`;
-  const unmatched = !immediate && !close.length;
-  const body = `<div class="evidence-finder-page" data-home-results><h1>Find out what happened to others.</h1>
-${unmatched ? `${questionUrgentHelp()}${startTopicNotice(true)}${questionFinder(q)}<div class="find-follow">${actions}</div>` :
-`<p class="lede">Ask in your own words. See matching topics and where the information comes from.</p>${questionFinder(q)}
+  const body = `<div class="evidence-finder-page" data-home-results><h1>Find out what happened to others.</h1><p class="lede">Ask in your own words. See matching topics and where the information comes from.</p>${questionFinder(q)}
 ${immediate ? evidenceUrgency(q) : urgentTopic ? topicHelp(urgentTopic) : questionUrgentHelp()}
-${immediate ? "" : `<section class="question-results"><h2>${close.length} close match${close.length===1?"":"es"}</h2>${evidence.join("")}<div class="find-follow">${actions}<a href="/report?new=1">Still not yours? Start a new topic</a></div></section>`}`}</div>`;
+${immediate ? "" : close.length ? `<section class="question-results"><h2>${close.length} close match${close.length===1?"":"es"}</h2>${evidence.join("")}<div class="find-follow">${actions}<a href="/report?new=1">Still not yours? Start a new topic</a></div></section>` :
+`<section class="question-results"><h2>No close match</h2><p>We didn’t find a topic for that. We won’t send you to an unrelated one.</p>${startTopicNotice()}<div class="find-follow"><a href="#what-happened">Edit your question</a>${actions}</div></section>`}</div>`;
   return privateContribution(page(immediate ? "Get urgent help" : "Evidence matches",body));
 }
 
@@ -619,13 +616,12 @@ async function home(_env: Env) {
 <section class="hero"><div class="herogrid"><div><h1>Find out what happened to others.</h1>
 <p class="lede">Explore official records and firsthand reports. See what each source can tell you.</p>
 ${questionFinder()}
-${startTopicNotice()}
 ${chips ? `<p class="small" style="margin:14px 0 0">Example topics</p><ul class="chips">${chips}</ul>` : ""}</div></div></section>
 ${questionUrgentHelp()}
 ${publicEvidenceIntro()}
 <div class="sechead"><h2>Pick a topic</h2><a href="/explore">${icon("compass")} Explore everything</a></div>
 ${laneTiles()}
-
+${startTopicNotice("Search first. If there’s no match, suggest a new topic for review.")}
 <div class="sechead"><h2>Guides</h2><a href="/guides">${icon("file-text")} All guides</a></div>
 <ul class="trows">${ARTICLES.slice(0, 3).map((a) => { const m = LANE_META[a.lane] ?? LANE_META.other; return `<li><a class="trow" href="/guides/${a.slug}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon("file-text", "ic")}</span><span class="tt"><span class="ttl">${esc(a.title)}</span></span>${icon("chevron-right", "ic chev")}</a></li>`; }).join("")}</ul>
 ${RESEARCH_PUBLIC ? `<div class="sechead"><h2>Checked research</h2><a href="/research">${icon("shield-check")} See what we found</a></div>
@@ -658,7 +654,7 @@ function explore() {
   return page("Explore all topics", `<div class="pagehead" style="--bg:#E0F2FE;--fg:#075985"><span class="lic">${icon("compass", "ic ic-lg")}</span><h1>Explore all topics</h1></div>
 ${findBox("q", "Search all topics", "For example: dryer caught fire")}
 ${laneTiles()}
-${startTopicNotice()}`);
+${startTopicNotice("Search first. If there’s no match, suggest a new topic for review.")}`);
 }
 
 async function search(env: Env, q: string) {
@@ -677,7 +673,8 @@ async function search(env: Env, q: string) {
   const counts = await reportCounts(env), min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
   const list = results.length ? topicRows(results.map((r) => ({ ...r, question: TOPIC_MAP.get(r.topic)?.q })), counts, min, true) : "";
   return page(`Search: ${qq}`, `<h1>Results for "${esc(qq)}"</h1>
-${list}${startTopicNotice(!results.length)}`);
+${list || `<div class="card"><p>We don't have a topic for that yet.</p></div>`}
+${startTopicNotice("Suggest a topic for review. Nothing is posted automatically.")}`);
 }
 
 // Shared topic ranking (Ed, the find-as-you-type box): topics with more of the typed words rank first.
@@ -770,7 +767,7 @@ function topicHelp(topic: Topic): string {
 <a class="btn red" href="${pet ? "tel:+18884264435" : "tel:911"}"${pet ? ' aria-label="Call ASPCA Poison Control at 888 426 4435"' : ""}>${icon("phone")} ${pet ? "Call (888) 426-4435" : "Call 911"}</a></div>
 <p class="care-alternative">${pet ? 'Alternative: <a href="tel:+18557647661">Pet Poison Helpline</a>' : 'For a suspected poisoning: <a href="tel:+18002221222">Poison Control (800) 222-1222</a>'}</p>
 <div class="paths-map"><a class="map-link" href="${mapLink(map + " near me")}" rel="noopener">${icon("locate")} Use my location</a>
-<details data-eds-map="${esc(map)}"><summary class="map-link">${icon("map-pin")} Enter ZIP</summary><div class="zip-input"><label>U.S. ZIP code<input type="text" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="U.S. ZIP code"></label><button class="btn" type="button">Open Maps</button><p class="small" role="status">Opens Google Maps.</p></div><noscript><p><a href="${mapLink(map)}" rel="noopener">Open Maps and enter your area there</a></p></noscript></details>
+<details data-eds-map="${esc(map)}"><summary class="map-link">${icon("map-pin")} Enter ZIP</summary><div class="zip-input"><label>U.S. ZIP code<input type="text" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="U.S. ZIP code"></label><button class="btn" type="button">${icon("map-pin")} Open Maps</button><p class="small" role="status">Opens Google Maps.</p></div><noscript><p><a href="${mapLink(map)}" rel="noopener">Open Maps and enter your area there</a></p></noscript></details>
 <span class="small">Call local ${pet ? "clinics" : "hospitals"} to confirm availability.</span></div></section>`;
 }
 function topicAnswer(topic: Topic): string {
@@ -792,13 +789,13 @@ function outcomePanel(sum: Sum, min: number, topic: string) {
     sum = { n: Object.values(filtered).reduce((a,b)=>a+b,0), o: filtered };
   }
   const rows = sum.n >= min ? outcomeChoices(topic).filter(([key]) => (sum.o[key] ?? 0) > 0).map(([key,label]) => `<tr><th scope="row">${esc(label)}</th><td>${sum.o[key]}</td></tr>`).join("") : "";
-  return `<section id="reported-outcomes" aria-labelledby="reported-title"><h2 id="reported-title">What happened to others?</h2>
+  return `<section id="reported-outcomes" aria-labelledby="reported-title"><h2 id="reported-title" class="icon-heading">${icon("bar-chart-3")} What happened to others?</h2>
 ${sum.n < min ? "<p>Not enough firsthand reports to show outcomes yet.</p>" : `<p>${sum.n} published reports.</p>
 <table class="outcome-table"><thead><tr><th scope="col">Outcome</th><th scope="col">Reports</th></tr></thead><tbody>${rows}</tbody></table><p>These reports can’t predict what will happen in your case.</p>`}
 <p><a href="/how-we-count">How we count reports</a></p></section>`;
 }
 function topicEditorial(sum: Sum, min: number, topic: string) {
-  return `<div class="editorial-flow">${outcomePanel(sum, min, topic)}<section class="editorial-contribution"><h2>Share what happened</h2>
+  return `<div class="editorial-flow">${outcomePanel(sum, min, topic)}<section class="editorial-contribution"><h2 class="icon-heading">${icon("pen-line")} Share what happened</h2>
 <p>Start now or after it’s over. No account needed.</p><p><a href="#survey"><strong>Start a report</strong></a></p></section></div>`;
 }
 
@@ -1055,15 +1052,15 @@ function methodsLine(raw: string | null | undefined): string {
 }
 function howWeCheck() {
   return page("How we check sources", `<h1>How we check sources and public records</h1>
-<p>Before a study or public record shows a check mark here, we run fraud and error checks on it and a person confirms the result. The check mark tells you the date and which checks ran. When we add a new check, we go back and run it on everything checked before.</p>
-<h2 style="font-size:20px">What the check colors mean</h2>
+<p>We record the status of our fraud and error checks next to each study or public record. Open the status to see the date and which checks ran. When we add a new check, we go back and run it on everything checked before.</p>
+<h2 style="font-size:20px">What the source statuses mean</h2>
 <ul class="vkey">
-<li><i class="vd vok" aria-hidden="true">✓</i> <span><strong>Green:</strong> checked, no problems found, and a person confirmed it.</span></li>
-<li><i class="vd vpart" aria-hidden="true">✓</i> <span><strong>Yellow:</strong> checked, some problems found. Open the check to read them.</span></li>
-<li><i class="vd vbad" aria-hidden="true">✓</i> <span><strong>Red:</strong> checked, and the source didn't hold up. Under review.</span></li>
-<li><i class="vd vpend" aria-hidden="true">✓</i> <span><strong>Grey:</strong> not checked yet, or counted from the source and waiting for a person to confirm.</span></li>
+<li><span class="vd vok" aria-hidden="true">${icon("check")}</span> <span><strong>Confirmed:</strong> checked, no problems found, and a person confirmed it.</span></li>
+<li><span class="vd vpart" aria-hidden="true">${icon("attention")}</span> <span><strong>Partial support:</strong> checked, some problems found. Open the check to read them.</span></li>
+<li><span class="vd vbad" aria-hidden="true">${icon("x")}</span> <span><strong>Not supported:</strong> checked, and the source didn't hold up. Under review.</span></li>
+<li><span class="vd vpend" aria-hidden="true">${icon("clock")}</span> <span><strong>Pending:</strong> not checked yet, or counted from the source and waiting for a person to confirm.</span></li>
 </ul>
-<p class="small">Tap any check to see the date, which checks ran and any notes. A green check means these checks found nothing disqualifying on that date. It doesn't prove the study is right.</p>
+<p class="small">Tap a status to see the date, which checks ran and any notes. A confirmed status means these checks found nothing disqualifying on that date. It doesn't prove the study is right.</p>
 <ul class="trows">${METHODS.map(([id, name, what]) => `<li id="${id}"><div class="trow"><span class="tt"><span class="ttl">${id}: ${esc(name)}</span><span class="tq" style="display:block;-webkit-line-clamp:unset">${esc(what)}</span></span></div></li>`).join("")}</ul>`, "The fraud and error checks we run on studies and public records before they get a check mark.");
 }
 
@@ -1143,12 +1140,12 @@ async function verifBadge(env: Env, url: string, claim: string): Promise<string>
   const v = await env.CORE.prepare("SELECT * FROM verifications WHERE k=?").bind(await verifKey(url, claim)).first<Verif>();
   const when = v ? new Date(v.checked_at).toISOString().slice(0, 10) : "";
   const model = v?.model ? `${v.model}${v.verdict !== "unreachable" ? ", confirmed by our team" : ""}` : "";
-  const [mark, cls, label] = !v ? ["✓", "vpend", "Grey check: not checked yet"]
-    : v.verdict === "supported" ? ["✓", "vok", "Green check: AI-checked, the source supports this"]
-    : v.verdict === "partly" ? ["✓", "vpart", "Yellow check: AI-checked, the source supports part of this"]
-    : v.verdict === "not_supported" ? ["✓", "vbad", "Red check: AI-checked, the source didn't support this; under review"]
-    : ["✓", "vpend", "Grey check: couldn't be checked automatically"];
-  return `<details class="verif ${cls}"><summary aria-label="${esc(label)}" title="${esc(label)}">${mark}</summary><span class="small">${when ? `<strong>Checked ${esc(when)}.</strong> ` : ""}${esc(label)}.${model ? ` By ${esc(model)}.` : ""}${methodsLine((v as any)?.methods)}${v?.note ? ` ${esc(v.note)}` : ""} <a href="/how-we-check">How we check</a>. Checks can miss things; open the source to read it yourself.</span></details>`;
+  const [mark, cls, label] = !v ? ["clock", "vpend", "Pending: not checked yet"]
+    : v.verdict === "supported" ? ["check", "vok", "Confirmed: the source supports this"]
+    : v.verdict === "partly" ? ["attention", "vpart", "Partial support: the source supports part of this"]
+    : v.verdict === "not_supported" ? ["x", "vbad", "Not supported: under review"]
+    : ["clock", "vpend", "Pending: could not be checked automatically"];
+  return `<details class="verif ${cls}"><summary aria-label="${esc(label)}" title="${esc(label)}">${icon(mark)}</summary><span class="small">${when ? `<strong>Checked ${esc(when)}.</strong> ` : ""}${esc(label)}.${model ? ` By ${esc(model)}.` : ""}${methodsLine((v as any)?.methods)}${v?.note ? ` ${esc(v.note)}` : ""} <a href="/how-we-check">How we check</a>. Checks can miss things; open the source to read it yourself.</span></details>`;
 }
 
 // ---------------- admin dashboard (/admin) ----------------
@@ -1189,7 +1186,7 @@ ${heldRows.length ? `<ul class="trows">${heldRows.map((r: any) => `<li><div clas
 <h2>Searches with no topic</h2>${misses.length ? `<ul class="list">${misses.map((m: any) => `<li>${esc(m.phrase_norm)} <span class="small">(${esc(m.hits)})</span></li>`).join("")}</ul>` : `<p>None yet.</p>`}
 <h2>Source checks</h2><p class="small">Set here, or load in bulk from the back-end checker through <code>POST /admin/api/verifications</code>.</p>
 <div style="overflow-x:auto"><table class="list" style="width:100%;border-collapse:collapse;font-size:15px"><tr><th align="left">Guide</th><th align="left">Source</th><th align="left">Result</th><th align="left">Set</th></tr>${claimRows.map((c) => `<tr style="border-top:1px solid #E2E8F0"><td>${esc(c.guide)}</td><td><a href="${esc(c.url)}" rel="noopener">${esc(c.name)}</a></td><td>${c.v ? `${esc(c.v.verdict)}${c.v.model ? ` · ${esc(c.v.model)}` : ""}` : "not checked"}</td><td><form method="post" action="/admin" style="display:flex;gap:4px;flex-wrap:wrap"><input type="hidden" name="action" value="verify"><input type="hidden" name="url" value="${esc(c.url)}"><input type="hidden" name="claim" value="${esc(c.claim)}"><select name="verdict">${VERDICTS.map((v) => `<option${c.v?.verdict === v ? " selected" : ""}>${v}</option>`).join("")}</select><input name="model" placeholder="AI model used" value="${esc(c.v?.model ?? "")}" style="width:140px"><input name="methods" placeholder="Methods, e.g. M3 M4 M8" style="width:150px"><button class="btn out" style="padding:4px 10px;font-size:14px">Save</button></form></td></tr>`).join("")}</table></div>
-<h2>Public records</h2><p class="small">${refs} records loaded. Load through <code>POST /admin/api/records</code>; only records marked supported or partly show on topic pages.</p>`));
+<h2 class="icon-heading">${icon("files")} Public records</h2><p class="small">${refs} records loaded. Load through <code>POST /admin/api/records</code>; only records marked supported or partly show on topic pages.</p>`));
 }
 async function adminAction(req: Request, env: Env, who: string): Promise<Response> {
   const f = await req.formData();
@@ -1264,15 +1261,15 @@ async function refRecordsBox(env: Env, topic: string): Promise<string> {
     let sum: any = {}; try { sum = JSON.parse(r.summary_json); } catch {}
     const lines: string[] = Array.isArray(sum.lines) ? sum.lines.map(String) : [];
     const when = r.checked_at ? new Date(r.checked_at).toISOString().slice(0, 10) : "";
-    const mark = `<details class="verif ${r.verdict === "supported" ? "vok" : "vpart"}"><summary aria-label="${r.verdict === "supported" ? "Green check: checked, no problems found" : "Yellow check: checked, some problems found"}" title="${r.verdict === "supported" ? "Green check: checked, no problems found" : "Yellow check: checked, some problems found"}">✓</summary><span class="small">${when ? `<strong>Checked ${esc(when)}.</strong> ` : ""}${r.verdict === "supported" ? "No problems found" : "Some problems found; see the note"}${r.model ? `, by ${esc(r.model)}, confirmed by our team` : ""}.${methodsLine(r.methods)}${r.note ? ` ${esc(r.note)}` : ""} <a href="/how-we-check">How we check</a>.</span></details>`;
+    const mark = `<details class="verif ${r.verdict === "supported" ? "vok" : "vpart"}"><summary aria-label="${r.verdict === "supported" ? "Confirmed: checked, no problems found" : "Partial support: some problems found"}" title="${r.verdict === "supported" ? "Confirmed: checked, no problems found" : "Partial support: some problems found"}">${icon(r.verdict === "supported" ? "check" : "attention")}</summary><span class="small">${when ? `<strong>Checked ${esc(when)}.</strong> ` : ""}${r.verdict === "supported" ? "No problems found" : "Some problems found; see the note"}${r.model ? `, by ${esc(r.model)}, confirmed by our team` : ""}.${methodsLine(r.methods)}${r.note ? ` ${esc(r.note)}` : ""} <a href="/how-we-check">How we check</a>.</span></details>`;
     return `<li>${mark} ${body(r.title, r.period, lines, r.source_url, r.source)}</li>`;
   };
   const seedItem = (s: SeedRecord) => {
     if (s.kind === "agency-notice") return `<li><span class="small"><strong>Official recall notice</strong></span> · ${body(s.title, s.period, s.lines, s.source_url, s.source)}</li>`;
-    const mark = `<details class="verif vpend"><summary aria-label="Grey check: counted from the source, not yet confirmed by a person" title="Grey check: counted from the source, not yet confirmed by a person">✓</summary><span class="small"><strong>Counted ${esc(s.counted)}.</strong> We read these counts straight from the source database, not from an article, and checked that the yearly counts add up to the total.${methodsLine(s.methods)}${s.note ? ` ${esc(s.note)}` : ""} A person hasn't confirmed this entry yet, so the check is grey. The source link opens the exact search we ran. <a href="/how-we-check">How we check</a>.</span></details>`;
+    const mark = `<details class="verif vpend"><summary aria-label="Pending: counted from the source, not yet confirmed by a person" title="Pending: counted from the source, not yet confirmed by a person">${icon("clock")}</summary><span class="small"><strong>Counted ${esc(s.counted)}.</strong> We read these counts straight from the source database, not from an article, and checked that the yearly counts add up to the total.${methodsLine(s.methods)}${s.note ? ` ${esc(s.note)}` : ""} A person hasn't confirmed this entry yet, so this record is marked pending. The source link opens the exact search we ran. <a href="/how-we-check">How we check</a>.</span></details>`;
     return `<li>${mark} ${body(s.title, s.period, s.lines, s.source_url, s.source)}</li>`;
   };
-  return `<section class="card" id="public-records" data-nosnippet><h2 style="margin-top:0;font-size:20px">Public records</h2><p class="small">From government and published sources, not from our reporters. They count different things in different ways, so they're shown apart from our numbers.</p><ul class="list">${rows.map(item).join("")}${seeds.slice(0, Math.max(0, 5 - rows.length)).map(seedItem).join("")}</ul></section>`;
+  return `<section class="card" id="public-records" data-nosnippet><h2 class="icon-heading" style="margin-top:0;font-size:20px">${icon("files")} Public records</h2><p class="small">From government and published sources, not from our reporters. They count different things in different ways, so they're shown apart from our numbers.</p><ul class="list">${rows.map(item).join("")}${seeds.slice(0, Math.max(0, 5 - rows.length)).map(seedItem).join("")}</ul></section>`;
 }
 
 function publicEvidenceTopics(): Topic[] {

@@ -64,3 +64,17 @@ test("display controls are available without putting unexplained font switches i
   assert.match(html,/data-font="lx"/);
   assert.match(html,/Your preference is saved in this browser/);
 });
+
+test("functional icons keep accessible text and distinguish checking states by shape", async()=>{
+  const home=await (await request("/")).text();
+  assert.match(home,/href="\/report"><svg data-ui-icon="pen-line"[^>]*aria-hidden="true"/);
+  assert.match(home,/data-ui-icon="search"/);
+  const topic=await (await request("/t/pets/dogs/single-grape")).text();
+  for(const name of ["phone","locate","map-pin","link","bar-chart-3","pen-line"]) {
+    assert.ok(topic.includes('data-ui-icon="'+name+'"'),name);
+  }
+  const legend=await (await request("/how-we-check")).text();
+  for(const [cls,name,label] of [["vok","check","Confirmed"],["vpart","attention","Partial support"],["vbad","x","Not supported"],["vpend","clock","Pending"]]){
+    assert.match(legend,new RegExp('class="vd '+cls+'"[^>]*><svg data-ui-icon="'+name+'"[^>]*aria-hidden="true"[^>]*>[\\s\\S]*?<strong>'+label+':'));
+  }
+});

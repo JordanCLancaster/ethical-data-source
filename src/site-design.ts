@@ -1,3 +1,5 @@
+import { iconMask } from "./icons";
+
 // Shared public design layered on the original application controls and responsive forms.
 export const SITE_DESIGN = `
 .site-design{--paper:#f0efea;--surface:#fff;--ink:#142723;--muted:#435753;--line:#b6c3bb;--slate:#304b61;--slate-paper:#e2eaf1;--urgent:#8f261b;--urgent-paper:#faede7;background:var(--paper);color:var(--ink);letter-spacing:normal;word-spacing:normal;line-height:1.5}
@@ -20,7 +22,19 @@ export const SITE_DESIGN = `
 .site-design .lcard:hover{box-shadow:none;transform:none}
 .site-design .tile,.site-design .trow{background:var(--surface);border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);box-shadow:none}
 .site-design .tile:hover,.site-design .trow:hover{background:#eaf0eb}
-.site-design .lic,.site-design .tiles .lic,.site-design .trows .lic{background:#e5ece7;color:#244c42;border:1px solid #bdcbc1;border-radius:7px;box-shadow:none}
+.site-design .lic,.site-design .tiles .lic,.site-design .trows .lic{background:transparent;color:#244c42;border:0;box-shadow:none}
+.site-design .ic:not(.ic-sm):not(.ic-lg){width:1.12em;height:1.12em;flex-shrink:0}
+.site-design .icon-heading{display:flex;gap:.42em;align-items:center}
+.site-design .verif summary .ic,.site-design .vd .ic{width:15px;height:15px;margin:0}
+.site-design .start-topic-notice a,.site-design .zip-input .btn{gap:.45em}
+.site-design .edpanel .edx{font-size:0;display:grid;place-items:center}
+.site-design .edpanel .edx::before,.site-design .edpanel .edform .btn::before{content:"";display:inline-block;width:18px;height:18px;background:currentColor;flex:none}
+.site-design .edpanel .edx::before{mask:${iconMask("x")} center/contain no-repeat}
+.site-design .edpanel .edform .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.site-design .edpanel .edform .btn::before{mask:${iconMask("send")} center/contain no-repeat}
+.site-design .report-accordion>summary::before{width:.45em;height:.45em;border-right:2px solid;border-bottom:2px solid;transform:rotate(-45deg);vertical-align:.08em}
+.site-design .report-accordion[open]>summary::before{transform:rotate(45deg)}
+
 .site-design .tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 18px}
 .site-design .btn{color:#fff;background:var(--slate);border:1px solid var(--slate);border-radius:6px;box-shadow:none;min-height:44px}
 .site-design .btn.out{color:#243f52;background:#fff;border-color:#728691}
@@ -75,8 +89,7 @@ html.lx .site-design h1,html.lx .site-design h2,html.lx .site-design h3{font-fam
 .site-design .topic-tools .share-status{font-size:.85rem;color:var(--muted)}
 .site-design .report-accordion{border-top:1px solid var(--line);margin:12px 0 0}
 .site-design .report-accordion>summary{color:var(--slate);cursor:pointer;padding:11px 0;font-weight:800;min-height:44px}
-.site-design .report-accordion>summary::before{content:'›';display:inline-block;margin-right:8px}
-.site-design .report-accordion[open]>summary::before{transform:rotate(90deg)}
+.site-design .report-accordion>summary::before{content:"";display:inline-block;margin-right:10px}
 .site-design #survey,.site-design #reported-outcomes{scroll-margin-top:12px}
 .site-design .outcome-table{border-collapse:collapse;width:100%;margin-bottom:9px}
 .site-design .outcome-table th,.site-design .outcome-table td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
@@ -130,20 +143,10 @@ html.lx .site-design h1,html.lx .site-design h2,html.lx .site-design h3{font-fam
 .site-design .question-help summary strong{color:var(--urgent);text-decoration:underline;text-underline-offset:3px}
 .site-design .question-help-links{display:flex;gap:2px 12px;align-items:center;flex-wrap:wrap}
 .site-design .question-help-links a{display:inline-flex;min-height:44px;align-items:center}
-/* Plum denotes contributing, not an urgency or outcome state. */
-.site-design .start-topic-link,.site-design .start-topic-notice{--topic-ink:#493452;--topic-bg:#f5eef7;--topic-line:#a88eb0;border:1px solid var(--topic-line);border-left:4px solid var(--topic-ink);border-radius:5px;background:var(--topic-bg);color:var(--topic-ink);max-width:680px}
-.site-design .start-topic-link{margin:8px 0 12px;padding:8px 12px;display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:8px;text-decoration:none}
-.site-design .start-topic-link>span{display:flex;flex-wrap:wrap;column-gap:12px;align-items:baseline}
-.site-design .start-topic-link strong{font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.site-design .start-topic-link>span span{font-size:.88rem}
-.site-design .start-topic-link:hover{background:#ebe0ef}
-.site-design .start-topic-notice{padding:12px;margin:8px 0 14px;display:flex;gap:8px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.site-design .start-topic-notice h2{font-size:1.34rem;margin:0 0 4px;color:inherit}
-.site-design .start-topic-notice p{margin:0;color:inherit}
-.site-design .start-topic-notice a{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 11px;border-radius:4px;background:var(--topic-ink);color:#fff;font-weight:800;text-decoration:none}
-.site-design .start-topic-notice a:hover{background:#36243d;text-decoration:underline;text-underline-offset:3px}
-.site-design .start-topic-link:focus-visible,.site-design .start-topic-notice a:focus-visible{outline:2px solid var(--topic-ink);outline-offset:3px}
-@media(max-width:520px){.site-design .start-topic-notice a{width:100%}}
+.site-design .start-topic-notice{border-left:3px solid var(--slate);background:#eef2f5;padding:10px 13px;margin:10px 0 14px;display:flex;gap:3px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.site-design .start-topic-notice h2{font-size:1.34rem;margin:0 0 4px}
+.site-design .start-topic-notice p{margin:0;color:var(--muted)}
+.site-design .start-topic-notice a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:800}
 .site-design .evidence-finder-page{max-width:800px;margin-inline:auto;padding:12px 0 62px}
 .site-design .evidence-finder-page h1{font-size:clamp(2.1rem,4.2vw,3.1rem);max-width:22ch}
 .site-design .question-results{border-top:1px solid var(--line);padding-top:10px}
