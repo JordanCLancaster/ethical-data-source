@@ -29,7 +29,6 @@ export interface Env {
   RAW: R2Bucket;
   AUDIT: R2Bucket;
   PHOTO_TMP?: R2Bucket;
-  RESEARCH?: R2Bucket;
   MIN_REPORTS_TO_PUBLISH?: string;
   DELETE_GRACE_DAYS?: string;
   EMAIL_PROVIDER: string;

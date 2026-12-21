@@ -68,9 +68,6 @@ bucket_name = "eds-raw"
 binding = "PHOTO_TMP"    # store D - deleted after check; bucket rule deletes anything >1 day
 bucket_name = "eds-photo-tmp"
 [[r2_buckets]]
-binding = "RESEARCH"     # store H - paid researcher exports
-bucket_name = "eds-research"
-[[r2_buckets]]
 binding = "AUDIT"        # store L - append-only audit log
 bucket_name = "eds-audit"
 
