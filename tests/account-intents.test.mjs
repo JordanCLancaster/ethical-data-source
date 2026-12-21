@@ -13,7 +13,7 @@ function fixture(passwords = false) {
   const kv = new Map([["acct:e:" + hash("eds-acct-v1:" + existing), "ExistingAccount"]]);
   const writes = [], mail = [], credentials = new Map(), challenges = new Map(), budgets = new Map();
   const env = {
-    ...(passwords ? { PASSWORD_AUTH: "1" } : {}),
+    PASSWORD_AUTH: passwords ? "1" : "0",
     ACCOUNT_OTP_KEY: "test key not used in production fixture 12345",
     CORE: { batch: async () => [], prepare(sql) { return {
       bind(...args) { this.args = args; return this; },
@@ -33,7 +33,7 @@ function fixture(passwords = false) {
           c.attempts=c.window===window ? c.attempts+1 : 1; c.window=window;
           return {...c};
         }
-        if (sql.startsWith("SELECT changed_at FROM account_credentials")) return credentials.get(this.args[0]) ?? null;
+        if (sql.includes("SELECT changed_at FROM account_credentials")) return credentials.get(this.args[0]) ?? null;
         return null;
       },
       all: async () => ({ results: [] }),
@@ -140,4 +140,10 @@ test("each focused account page has a visible home link and contact and legal fo
     for (const part of ['href="/terms"', 'href="/privacy"', 'href="/consent"', 'Contact us', 'Global Panopticon LLC', 'mailto:hello@ethicaldatasource.com']) assert.ok(footer.includes(part),part);
     assert.match(h,/cursor:pointer/); assert.match(h,/a:focus-visible/);
   }
+});
+
+test("password sign-in stays enabled when deployment omits the redundant UI flag", async()=> {
+  const x=fixture(true);
+  delete x.env.PASSWORD_AUTH;
+  assert.match(await (await x.req("/account")).text(), /autocomplete="current-password"/);
 });
