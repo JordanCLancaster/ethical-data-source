@@ -999,7 +999,7 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
 <label><strong>Your email</strong><input type="email" name="email" required maxlength="254" autocomplete="email"></label>
 <div class="chk"><input type="checkbox" id="fu_ok" name="fu_ok" value="1" required><label for="fu_ok">Email me these follow-up questions. My email is kept apart from my answers, used only for these follow-ups, and deleted when they end or when I stop them.</label></div>
 <input type="hidden" name="action" value="optin"><button class="btn">Send me the follow-ups</button>
-<p class="small">Rather not give an email? <a href="/f/${tok}">Bookmark this link</a> and come back to it, keep your code below, or <a href="/account">make a free account</a>.</p></form>`;
+<p class="small">Rather not give an email? <a href="/f/${tok}">Bookmark this link</a> and come back to it, keep your code below, or <a href="/account/create">create a free account</a>.</p></form>`;
   return page(`Your result: ${topic.ti}`, `${banner(topic, topic.l)}<h1>${esc(topic.ti)}</h1>
 <section class="card">${result}${yours}<p class="warn">${esc(riskWarning(topic.l))}</p>${CAVEAT}</section>
 ${optin}
@@ -1787,21 +1787,20 @@ function redirect(to: string, setCookie?: string): Response {
   const h = new Headers({ location: to }); if (setCookie) h.append("set-cookie", setCookie);
   return new Response(null, { status: 303, headers: h });
 }
-async function sendCode(env: Env, email: string, eh: string, purpose: "signin" | "delete"): Promise<"ok" | "limit" | "fail"> {
+async function sendCode(env: Env, email: string, eh: string, purpose: "signin" | "create" | "delete"): Promise<"ok" | "limit" | "fail"> {
   const rk = `otprate:${eh}:${new Date().toISOString().slice(0, 13)}`;
   const n = Number((await env.VAULT.get(rk)) ?? "0") + 1;
   if (n > OTP_SENDS_PER_HOUR) return "limit";
   await env.VAULT.put(rk, String(n), { expirationTtl: 7200 });
   const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0");
   await env.VAULT.put(`otp:${purpose}:${eh}`, JSON.stringify({ h: await sha(code), tries: 0 }), { expirationTtl: OTP_MIN * 60 });
-  const subject = purpose === "signin" ? `Your sign-in code: ${code}` : `Code to confirm deleting your account: ${code}`;
-  const text = purpose === "signin"
-    ? `Your Ed's Ethical Data Source sign-in code is ${code}\n\nIt works for ${OTP_MIN} minutes. If you didn't ask for it, you can ignore this email.`
-    : `Someone asked to delete your Ed's Ethical Data Source account and all its reports. The code is ${code}\n\nIt works for ${OTP_MIN} minutes. If this wasn't you, don't use the code, and sign in to check your account.`;
+  const subject = purpose === "delete" ? "Confirm account deletion" : purpose === "create" ? "Verify your email to create an account" : "Your Ed’s sign-in code";
+  const description = purpose === "delete" ? "confirm account deletion" : purpose === "create" ? "verify your email and create an account" : "sign in";
+  const text = `Use this Ed's Ethical Data Source code to ${description}: ${code}\n\nIt works for ${OTP_MIN} minutes. If you didn't ask for it, ignore this email.`;
   try { await sendEmail({ to: email, kind: "account_link", subject, text }, env as any); return "ok"; }
   catch (e) { console.error("email send failed", String(e).slice(0, 80)); return "fail"; }
 }
-async function checkCode(env: Env, eh: string, purpose: "signin" | "delete", code: string): Promise<"ok" | "bad" | "expired"> {
+async function checkCode(env: Env, eh: string, purpose: "signin" | "create" | "delete", code: string): Promise<"ok" | "bad" | "expired"> {
   const key = `otp:${purpose}:${eh}`;
   const v = (await env.VAULT.get(key, "json")) as any;
   if (!v) return "expired";
@@ -1816,28 +1815,32 @@ async function startSession(env: Env, acct: string): Promise<string> {
   return `eds_s=${t}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}`;
 }
 const acctPage = (title: string, body: string) => page(title, `<div class="card" style="max-width:640px">${body}</div>`);
-function signInForm(msg = "", email = "") {
-  return acctPage("Sign in", `<h1>Sign in or make an account</h1>
-<p>No password. We email you a six-digit code. Accounts are free and optional. Public summaries never show your identity or individual report.</p>
-${msg ? `<p class="small" role="alert" style="color:#991B1B"><strong>${msg}</strong></p>` : ""}
-<form method="post" action="/account"><input type="hidden" name="action" value="send">
-<label><strong>Email</strong><input style="margin-top:6px" type="email" name="email" value="${esc(email)}" autocomplete="email" required maxlength="254"></label>
-<p class="small">Your email is kept apart from your reports and is never shown, sold or shared.</p>
-<p class="small">Have a private report code? <a href="/my">Check, update or delete a report with your private code</a>.</p>
-<button class="btn">Email me a code</button></form>
-<p class="small" style="margin-top:16px">An account lets you find and manage reports you save to it. It doesn’t import or access chat history.</p>`);
+type AccountIntent = "signin" | "create";
+function signInForm(msg = "", email = "", intent: AccountIntent = "signin") {
+  const create = intent === "create";
+  const title = create ? "Create account" : "Sign in";
+  return acctPage(title, `<h1>${title}</h1>
+<p>${create ? "Save reports and find them again. Your email isn’t shown with a report." : "Open your account to find and manage the reports you’ve saved."}</p>
+<p>${create ? 'Already have an account? <a href="/account">Sign in</a>.' : 'New here? <a href="/account/create">Create account</a>.'}</p>
+${msg ? `<p class="small" role="alert" style="color:#991B1B"><strong>${esc(msg)}</strong></p>` : ""}
+<form method="post" action="${create ? "/account/create" : "/account"}"><input type="hidden" name="action" value="send">
+<label><strong>Email address</strong><input style="margin-top:6px" type="email" name="email" value="${esc(email)}" autocomplete="email" required maxlength="254"></label>
+<p class="small">${create ? "Verify your email to finish creating your account." : "We’ll send a one-time code to sign in. This won’t create an account."}</p>
+<button class="btn">${create ? "Send verification code" : "Email me a sign-in code"}</button></form>
+<p class="small" style="margin-top:16px">No account needed to read or <a href="/report">submit a report</a>. Have a private report code? <a href="/my">Manage that report</a>.</p>`);
 }
-function codeForm(email: string, isNew: boolean, msg = "") {
-  return acctPage("Enter your code", `<h1>Check your email</h1>
-<p>We sent a six-digit code to <strong>${esc(email)}</strong>. It works for ${OTP_MIN} minutes. Check spam if it isn't there.</p>
-${msg ? `<p class="small" role="alert" style="color:#991B1B"><strong>${msg}</strong></p>` : ""}
-<form method="post" action="/account"><input type="hidden" name="action" value="verify"><input type="hidden" name="email" value="${esc(email)}">
+function codeForm(email: string, create: boolean, msg = "") {
+  const actionUrl = create ? "/account/create" : "/account";
+  return acctPage("Check your email", `<h1>Check your email</h1>
+<p>If this address can be used to ${create ? "create an account" : "sign in"}, we sent a six-digit code to <strong>${esc(email)}</strong>. It works for ${OTP_MIN} minutes.</p>
+<p class="small">Check spam or <a href="${actionUrl}">use a different email</a>.</p>
+${msg ? `<p class="small" role="alert" style="color:#991B1B"><strong>${esc(msg)}</strong></p>` : ""}
+<form method="post" action="${actionUrl}"><input type="hidden" name="action" value="verify"><input type="hidden" name="email" value="${esc(email)}">
 <label><strong>Code</strong><input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required></label>
-${isNew ? `<p style="margin-top:14px"><strong>New account</strong></p>
-<div class="chk"><input type="checkbox" id="a_age" name="age_ok" value="1" required><label for="a_age">I'm 18 or older.</label></div>
+${create ? `<div class="chk"><input type="checkbox" id="a_age" name="age_ok" value="1" required><label for="a_age">I'm 18 or older.</label></div>
 <div class="chk"><input type="checkbox" id="a_ok" name="consent_ok" value="1" required><label for="a_ok">I agree to the <a href="/terms">Terms</a>, the <a href="/privacy">Privacy Policy</a> and how <a href="/consent">consent and my data</a> work.</label></div>` : ""}
-<button class="btn">${isNew ? "Make my account" : "Sign in"}</button></form>
-<form method="post" action="/account" style="margin-top:10px"><input type="hidden" name="action" value="send"><input type="hidden" name="email" value="${esc(email)}"><button class="btn out">Send a new code</button></form>`);
+<button class="btn">${create ? "Create account" : "Sign in"}</button></form>
+<form method="post" action="${actionUrl}" style="margin-top:10px"><input type="hidden" name="action" value="send"><input type="hidden" name="email" value="${esc(email)}"><button class="btn out">Send a new code</button></form>`);
 }
 async function dashboard(env: Env, s: { acct: string; at: number }, msg = "") {
   const v = (await env.VAULT.get(`acct:${s.acct}`, "json")) as any;
@@ -1864,38 +1867,41 @@ ${list ? `<ul class="list">${list}</ul>` : `<p>No reports in your account yet. <
 <div class="btns"><form method="post" action="/account"><input type="hidden" name="action" value="signout"><button class="btn out">Sign out</button></form>
 ${del ? "" : `<form method="post" action="/account"><input type="hidden" name="action" value="delete_start"><button class="btn red">Delete my account and saved reports</button></form>`}</div>`);
 }
-async function accountPage(req: Request, env: Env): Promise<Response> {
+async function accountPage(req: Request, env: Env, intent: AccountIntent = "signin"): Promise<Response> {
+  const create = intent === "create";
   const s = await getSession(req, env);
-  if (req.method === "GET") return s ? dashboard(env, s) : signInForm();
+  if (req.method === "GET" || req.method === "HEAD") return s ? (create ? redirect("/account") : dashboard(env, s)) : signInForm("", "", intent);
   const f = await req.formData();
   const action = String(f.get("action") ?? "");
-  if (action === "send") {
+  if (create && action !== "send" && action !== "verify") return new Response("Unknown account action", { status: 400 });
+  if (action === "send" || action === "verify") {
+    if (req.headers.get("origin") !== new URL(req.url).origin) return new Response("Bad origin", { status: 403 });
+    if (s) return redirect("/account");
     const email = String(f.get("email") ?? "").trim().slice(0, 254);
-    if (!validEmail(email)) return signInForm("That email doesn't look right. Please check it.", email);
-    const eh = await emailHash(email);
-    const isNew = !(await env.VAULT.get(`acct:e:${eh}`));
-    const r = await sendCode(env, email, eh, "signin");
-    if (r === "limit") return signInForm("Too many codes sent to this email. Please wait an hour and try again.", email);
-    if (r === "fail") return signInForm("We couldn't send the email just now. Please try again in a few minutes.", email);
-    return codeForm(email, isNew);
-  }
-  if (action === "verify") {
-    const email = String(f.get("email") ?? "").trim().slice(0, 254);
-    if (!validEmail(email)) return signInForm();
+    if (!validEmail(email)) return signInForm("That email doesn’t look right. Please check it.", email, intent);
     const eh = await emailHash(email);
     let acct = await env.VAULT.get(`acct:e:${eh}`);
-    const isNew = !acct;
-    if (isNew && (f.get("age_ok") !== "1" || f.get("consent_ok") !== "1")) return codeForm(email, true, "Please tick both boxes to make an account.");
-    const ok = await checkCode(env, eh, "signin", String(f.get("code") ?? ""));
-    if (ok === "expired") return signInForm("That code has expired or was used too many times. Send a new one.", email);
-    if (ok === "bad") return codeForm(email, isNew, "That code didn't match. Try again.");
-    if (!acct) {
+    if (action === "send") {
+      if (create ? !acct : !!acct) {
+        // Keep eligibility out of the response; don't send accounts down the wrong path.
+        const r = await sendCode(env, email, eh, intent);
+        if (r === "fail") console.warn("Account email could not be sent");
+      }
+      return codeForm(email, create);
+    }
+    if (create && (f.get("age_ok") !== "1" || f.get("consent_ok") !== "1")) return codeForm(email, true, "Please tick both boxes to create an account.");
+    if (create ? !!acct : !acct) return codeForm(email, create, "That code didn’t match or has expired. Check the address and request a new code.");
+    const ok = await checkCode(env, eh, intent, String(f.get("code") ?? ""));
+    if (ok !== "ok") return codeForm(email, create, "That code didn’t match or has expired. Check the address and request a new code.");
+    if (!acct && create) {
       acct = "A" + rand(20);
-      await env.CORE.prepare("INSERT INTO accounts (account_id,email_hash,created_month) VALUES (?,?,?)").bind(acct, eh, month()).run();
+      const added = await env.CORE.prepare("INSERT OR IGNORE INTO accounts (account_id,email_hash,created_month) VALUES (?,?,?)").bind(acct, eh, month()).run();
+      if (added.meta.changes !== 1) return signInForm("Couldn’t create an account. If you already have one, sign in instead.", "", intent);
       await env.VAULT.put(`acct:${acct}`, JSON.stringify({ email, eh }));
       await env.VAULT.put(`acct:e:${eh}`, acct);
       await env.AUDIT.put(`consents/${month()}/acct-${await sha(acct)}.json`, JSON.stringify({ account: await sha(acct), month: month(), consent_text_version: CONSENT_VERSION, age_ok: true, consent_ok: true }));
     }
+    if (!acct) return signInForm("Please sign in first.");
     return redirect("/account", await startSession(env, acct));
   }
   if (!s) return signInForm("Please sign in first.");
@@ -2124,7 +2130,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/search") { const rl = await overLimit(env.RL_READ, req, "search"); if (rl) return rl; return withNoindex(await search(env, url.searchParams.get("q") ?? "")); }
   if (p === "/report") return privateContribution(req.method === "POST" ? withNoindex(await submitReport(req, env)) : await reportForm(req, env, url));
   if (p === "/my") return withNoindex(await myPage(req, env));
-  if (p === "/account") return privateContribution(withNoindex(await accountPage(req, env)));
+  if (p === "/account" || p === "/account/create") return privateContribution(withNoindex(await accountPage(req, env, p === "/account/create" ? "create" : "signin")));
   if (p === "/admin" || p.startsWith("/admin/")) {
     const who = await adminIdentity(req, env);
     if (!who) return notFound();
