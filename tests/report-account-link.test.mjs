@@ -291,3 +291,26 @@ test("suggested-topic switch restores the draft and waits for a separately verif
   assert.equal(fake.raw[0].research_ok, true);
   assert.equal(fake.links().length, 0);
 });
+
+test("public homepage GET and HEAD render without touching storage or exposing session data", async () => {
+  const accessed = [];
+  const env = new Proxy({}, {
+    get(_target, prop) {
+      accessed.push(String(prop));
+      throw new Error("Unexpected homepage binding: " + String(prop));
+    },
+  });
+  const anonymous = await worker.fetch(new Request(origin + "/"), env);
+  const withSession = await worker.fetch(new Request(origin + "/?from=fixture", { headers: { cookie: sessionCookie } }), env);
+  const head = await worker.fetch(new Request(origin + "/", { method: "HEAD" }), env);
+  for (const res of [anonymous, withSession, head]) {
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get("content-security-policy") ?? "", /default-src 'self'/);
+    assert.equal(res.headers.get("set-cookie"), null);
+  }
+  const html = await anonymous.text();
+  assert.match(html, /Find out what happened to others/);
+  assert.equal(await withSession.text(), html);
+  assert.equal(await head.text(), "");
+  assert.deepEqual(accessed, []);
+});
