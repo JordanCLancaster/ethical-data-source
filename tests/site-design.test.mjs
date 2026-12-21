@@ -96,3 +96,18 @@ test("records open the source on the topic and offer a category return without o
   assert.match(topic,/href="\/public-records\?lane=appliances">Back to public records in Appliances and electronics/);
   assert.match(topic,/<details class="report-accordion" id="survey">/);
 });
+test("a guide gives the short answer and sources without requiring a report",async()=>{
+  const h=await (await request("/guides/dog-ate-chocolate")).text();
+  assert.match(h,/id="short-answer">The short answer/);
+  assert.ok(h.indexOf("id=\"short-answer\"")<h.indexOf("<h2>Sources</h2>"));
+  assert.match(h,/#reported-outcomes">See reported outcomes/);
+  assert.match(h,/#survey">Start a report/);
+  assert.doesNotMatch(h,/Your answers decide which result you see/);
+});
+test("privacy instructions reflect the report modes and preserve the guest entry",async()=>{
+  const h=await (await request("/anonymous")).text();
+  assert.match(h,/href="\/report\?anonymous=1">Start an anonymous report/);
+  assert.match(h,/Stay anonymous with follow-up/);
+  assert.match(h,/doesn’t hide your activity from every service/);
+  assert.doesNotMatch(h,/uncheck|hides your internet address from any site/);
+});

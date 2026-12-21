@@ -1026,9 +1026,7 @@ ${optin}
 // ---------------- guides (articles) ----------------
 const PUBLISHER_LINE = `Published by Ed's Ethical Data Source, run by Global Panopticon LLC. We gather ethical data from individual people's own reports to answer questions that haven't been investigated enough, and we never publish anyone's individual report.`;
 function guidesIndex() {
-  const rows = ARTICLES.map((a) => ({ topic: a.topic, title: a.title, question: a.description, lane: a.lane }));
-  const list = `<ul class="trows">${ARTICLES.map((a) => { const m = LANE_META[a.lane] ?? LANE_META.other; return `<li><a class="trow" href="/guides/${a.slug}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon("file-text", "ic")}</span><span class="tt"><span class="ttl">${esc(a.title)}</span><span class="tq">${esc(a.description)}</span></span>${icon("chevron-right", "ic chev")}</a></li>`; }).join("")}</ul>`;
-  void rows;
+  const list = `<ul class="trows">${ARTICLES.map(a => `<li><a class="trow" href="/guides/${a.slug}"><span class="tt"><span class="ttl">${esc(a.title)}</span><span class="tq">${esc(a.description)}</span></span>${icon("chevron-right","ic chev")}</a></li>`).join("")}</ul>`;
   return page("Guides", `<div class="pagehead" style="--bg:#FEF3C7;--fg:#92400E"><span class="lic">${icon("file-text", "ic ic-lg")}</span><h1>Guides</h1></div>
 <p>Plain-language guides to things people look up after something happens, checked against vet and medical sources and linked to what other people reported.</p>${list}
 <p class="small">${esc(PUBLISHER_LINE)}</p>`, "Plain-language guides, checked against vet and medical sources, linked to real reported outcomes.", `<link rel="canonical" href="${ORIGIN}/guides">`);
@@ -1327,7 +1325,7 @@ async function publicEvidencePage(env: Env, url: URL): Promise<Response> {
   const html = page("Public records", `<article class="evidence-page"><h1>Public records</h1><p class="lede">See where the information came from and what it measures. These are not community submissions.</p>
   <h2>Browse ${all.length} topics with public records</h2>
   <form class="evidence-find browse-filter" action="/public-records" method="get" role="search"><label for="evidence-query">Find a topic with public records</label><div class="question-entry"><input id="evidence-query" name="q" type="search" maxlength="100" value="${esc(q)}" placeholder="e.g. Power bank"><button class="btn">Search records</button></div>
-  <label class="evidence-category">Category <select name="lane"><option value="">All categories</option>${options}</select></label></form>
+  <div class="evidence-category"><label for="evidence-lane">Category</label><select id="evidence-lane" name="lane"><option value="">All categories</option>${options}</select></div></form>
   ${q || lane ? `<p class="browse-context">${list.length} matching topic${list.length === 1 ? "" : "s"}${lane ? ` in ${esc(LANES[lane])}` : ""} · <a href="/public-records">Clear filters</a></p>` : ""}
   ${detail || "<p>No public records match these filters. Try fewer words or choose another category.</p>"}
   <p class="browse-context"><a href="/explore">Browse all topics, including those without public records</a></p>
@@ -1355,13 +1353,13 @@ async function guidePage(env: Env, slug: string) {
   const html = `${banner(t, a.lane)}
 <p class="small"><a href="/guides">Guides</a> · <a href="/${a.lane}">${esc(LANES[a.lane] ?? a.lane)}</a></p>
 <article class="guide"><h1>${esc(a.title)}</h1>
-<p class="pub">${icon("shield-check", "ic ic-sm")} ${esc(PUBLISHER_LINE)}</p>
-<div class="quick"><strong>The short answer</strong><p>${esc(a.short)}</p></div>
+<section class="guide-short" aria-labelledby="short-answer"><h2 id="short-answer">The short answer</h2><p>${esc(a.short)}</p></section>
 ${md(a.body).replace('<div class="md card">', '<div class="md">')}
-<div class="card cta"><h2 style="margin-top:0">See what happened to dogs like yours</h2><p>Answer a few quick questions. Your answers decide which result you see, and they help the next person.</p><a class="btn" href="/t/${a.topic}#survey">Answer the questions</a></div>
-${rel.length ? `<h2>Related topics</h2>${topicRows(rel, counts, min)}` : ""}
 <h2>Sources</h2><ul class="list">${(await Promise.all(a.sources.map(async (s) => `<li>${await verifBadge(env, s.url, s.note)} <a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>. <span class="small">${esc(s.note)}</span></li>`))).join("")}</ul>
-<p class="small">Written by the Ed's Ethical Data Source team and checked against the sources above. Not yet reviewed by a veterinarian. Published ${esc(a.published)}, updated ${esc(a.updated)}. This is general information, not veterinary, medical or legal advice.</p></article>${CAVEAT}`;
+<p class="small">Written by the Ed's Ethical Data Source team and checked against the sources above. Not yet reviewed by a veterinarian. Published ${esc(a.published)}, updated ${esc(a.updated)}. This is general information, not veterinary, medical or legal advice.</p><section class="guide-next"><h2>Go to the topic</h2><p>Read published outcomes if enough reports are available. You can share your experience separately.</p>
+<ul><li><a href="/t/${a.topic}#reported-outcomes">See reported outcomes</a></li><li><a href="/t/${a.topic}#survey">Start a report</a></li></ul></section>
+${rel.length > 1 ? `<h2>Related topics</h2>${topicRows(rel.slice(1), counts, min)}` : ""}
+</article>${CAVEAT}`;
   return page(a.title, html, a.description, `<link rel="canonical" href="${ORIGIN}/guides/${a.slug}"><script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.description, datePublished: a.published, dateModified: a.updated,
     author: { "@type": "Organization", name: "Ed's Ethical Data Source", url: ORIGIN }, publisher: { "@type": "Organization", name: "Global Panopticon LLC", logo: { "@type": "ImageObject", url: `${ORIGIN}/brand/icon-512.png` } },
@@ -2087,23 +2085,19 @@ async function accountPage(req: Request, env: Env): Promise<Response> {
 
 
 function anonymousPage() {
-  return page("Anonymous report", `<div class="card" style="max-width:720px"><h1>${icon("hat-glasses")} Anonymous report</h1>
-<p>You can send a report without linking it to a profile. The form doesn’t ask for your name or email. Keep your private code to change or delete an unlinked report.</p>
-<div class="cards" style="margin-top:14px">
-<a class="lcard" href="/report?anonymous=1" style="--bg:#DCFCE7;--fg:#166534;text-decoration:none;color:inherit"><span class="lhead"><span class="lic">${icon("plus", "ic ic-lg")}</span><span><span class="ltitle">New unlinked report</span><span class="lcount">Tell us what happened</span></span></span></a>
-<a class="lcard" href="/witness" style="--bg:#FEF3C7;--fg:#92400E;text-decoration:none;color:inherit"><span class="lhead"><span class="lic">${icon("eye", "ic ic-lg")}</span><span><span class="ltitle">Saw something? Willing Witness</span><span class="lcount">Tell us what, not who you are</span></span></span></a>
-<a class="lcard" href="/my" style="--bg:#E0F2FE;--fg:#075985;text-decoration:none;color:inherit"><span class="lhead"><span class="lic">${icon("file-text", "ic ic-lg")}</span><span><span class="ltitle">Continue with my code</span><span class="lcount">Check, update or delete a report</span></span></span></a>
-</div></div>
-<div class="card" style="max-width:720px" id="tips"><h2 style="margin-top:0">How to stay anonymous</h2>
-<p>We don't ask for your name or email, and summaries never show single reports. You can make it harder still to connect a report to you:</p>
+  return page("Anonymous report", `<article class="privacy-guide"><h1>Report without an account</h1>
+<p>Choose <strong>Stay anonymous</strong> before you send. We won’t ask for your name or email, and your report won’t be linked to a profile.</p>
+<p>Need to check back? Choose <strong>Stay anonymous with follow-up</strong> for a private link, also without email.</p>
+<p><a class="btn" href="/report?anonymous=1">Start an anonymous report</a></p>
+<p class="browse-context"><a href="/my">Use a private report code</a> · <a href="/witness">Share a firsthand account with Willing Witness</a></p>
+<section id="tips"><h2>Protect your privacy</h2>
 <ul class="list">
-<li><strong>Use a private or incognito window</strong>, and close it when you're done.</li>
-<li><strong>Clear your cookies</strong> for this site afterwards, or use the private window so there's nothing to clear.</li>
-<li><strong>Leave your report unlinked.</strong> Stay signed out, or uncheck “Save this report to my account” if you're signed in.</li>
-<li><strong>Keep names, places and exact dates out</strong> of what you write. We remove any we spot, but it's safest not to type them.</li>
-<li><strong>A VPN or the Tor Browser</strong> hides your internet address from any site you visit, if you want that extra step.</li>
+<li>Leave out names, contact details, addresses, and exact dates. We remove personal details we spot, but it’s best not to enter them.</li>
+<li>Keep your private report code and follow-up link to yourself. Your code lets you manage the report without an account.</li>
+<li>A private browsing window can limit what is saved in your browser’s history. It doesn’t hide your activity from every service.</li>
+<li>If you start from an outside AI assistant, what you type there is handled under that company’s privacy rules. To avoid sharing it there, open this site directly.</li>
 </ul>
-<p><strong>Reporting through an AI app is not anonymous.</strong> What you type into external assistants goes through those companies under their own privacy rules. We do not import or have access to your chat history. For the most anonymous report, use this website directly.</p></div>`);
+<p class="browse-context"><a href="/privacy">Read the privacy policy</a> · <a href="/consent">See how consent works</a></p></section></article>`);
 }
 
 async function feedback(req: Request, env: Env) {
