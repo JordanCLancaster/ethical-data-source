@@ -93,6 +93,11 @@ const warning = (lane: string) => lane === "pets"
 const slugOf = (s: unknown) => String(s ?? "").trim().toLowerCase().slice(0, 120);
 const topicUrl = (slug: string) => `${ORIGIN}/t/${slug.split("/").map(encodeURIComponent).join("/")}`;
 
+// Offer context only for a known, published topic ID, not a user-written query or a new-topic draft.
+const revisitTopic = (t?: McpTopic) => t && t.t.length <= 120 && /^[a-z0-9-]+(?:\/[a-z0-9-]+)+$/.test(t.t)
+  ? { id: t.t, url: topicUrl(t.t) }
+  : undefined;
+
 async function callTool(name: string, args: any, d: McpDeps) {
   if (name === "search_topics") {
     const q = String(args?.query ?? "").trim().slice(0, 120);
@@ -124,7 +129,7 @@ async function callTool(name: string, args: any, d: McpDeps) {
       kind: "topic", id: t.t, title: t.ti, question: t.q, area: d.lanes[t.l] ?? "", url: topicUrl(t.t),
       enough, teaser, notEnough: enough ? null : "Not enough reports yet to show a result.",
       warning: warning(t.l), notAdvice: NOT_ADVICE, emergency: em,
-      answerUrl: topicUrl(t.t), reportUrl: `${ORIGIN}/report?topic=${encodeURIComponent(t.t)}`, anonNote: ANON_NOTE,
+      answerUrl: topicUrl(t.t), reportUrl: `${ORIGIN}/report?topic=${encodeURIComponent(t.t)}`, anonNote: ANON_NOTE, revisitTopic: revisitTopic(t),
     };
     const lines = [
       em ? `${em.heading} ${em.lines.map((l) => l.label).join(" · ")}` : "",
@@ -143,7 +148,7 @@ async function callTool(name: string, args: any, d: McpDeps) {
     const title = t ? `Report on “${t.ti}”` : "Start a new report";
     return {
       content: [{ type: "text", text: `${title}: ${reportUrl}\nNo account needed. Nothing has been submitted. ${ANON_NOTE}` }],
-      structuredContent: { kind: "report", title, reportUrl, anonNote: ANON_NOTE },
+      structuredContent: { kind: "report", title, reportUrl, anonNote: ANON_NOTE, revisitTopic: revisitTopic(t) },
     };
   }
   return null;
@@ -240,19 +245,54 @@ a.b.red{background:var(--red);border-color:var(--red);color:#fff}a.b.pri{backgro
 ul{list-style:none;padding:0;margin:10px 0}li{border-top:1px dashed var(--line)}li:first-child{border-top:0}
 li a{display:block;padding:9px 2px;color:var(--navy);font-weight:600;text-decoration:none}li span{display:block;font-size:12px;color:var(--mut);font-weight:400}
 .anon{border-top:2px dotted var(--line);margin-top:10px;padding-top:8px}
+.revisit{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.revisit-btn{min-height:44px;padding:6px 12px;background:var(--card);color:var(--ink);border:1px solid var(--ink);border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+.revisit-btn:disabled{cursor:default;opacity:.8}.revisit-btn:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.revisit a{color:var(--navy)}
 </style></head><body><div id="app" class="wrap" aria-live="polite"><div class="top"><span class="ed">${edSvg.replace(/id="/g, 'id="w').replace(/url\(#/g, "url(#w").replace(/href="#/g, 'href="#w')}</span><div><div class="brand">Ed's Ethical Data Source</div><h1>Checking the reports…</h1></div></div></div>
 <script>
 (function(){
-var app=document.getElementById("app"),ed=app.querySelector(".ed").outerHTML,nextId=1,pending={};
+var app=document.getElementById("app"),ed=app.querySelector(".ed").outerHTML,nextId=1,pending=Object.create(null);
+var contextReady=false,activeTopic=null,revisits=Object.create(null);
+function validTopic(t){
+ if(!t||typeof t.id!=="string"||t.id.length>120||!/^([a-z0-9-]+\\/)+[a-z0-9-]+$/.test(t.id))return null;
+ var url="https://ethicaldatasource.com/t/"+t.id;
+ return t.url===url?{id:t.id,url:url}:null;
+}
+function revisitControls(t){
+ if(!t)return "";
+ var state=revisits[t.id];
+ var note=state==="pending"?"Adding the public topic to this conversation…":state==="accepted"?"Added a note to this chat. No reminder set.":state==="unavailable"?"Couldn’t confirm this with the chat app. You can still save the topic link.":"Shares just this public topic with the AI. No reminder.";
+ return '<div class="revisit"><button type="button" class="revisit-btn" aria-describedby="eds-revisit-note"'+(state==='pending'||state==='accepted'?' disabled':'')+'>Ask when we come back to this</button><p class="small" id="eds-revisit-note" role="status">'+note+'</p><a href="'+e(t.url)+'" target="_blank" rel="noopener noreferrer">Open or save the topic link</a></div>';
+}
+function refreshRevisit(t){
+ if(!activeTopic||activeTopic.id!==t.id)return;
+ var row=app.querySelector(".revisit");
+ if(!row)return;
+ var next=revisits[t.id], btn=row.querySelector(".revisit-btn"), note=row.querySelector("#eds-revisit-note"), link=row.querySelector("a");
+ var wasFocused=document.activeElement===btn;
+ btn.disabled=next==="pending"||next==="accepted";
+ note.textContent=next==="pending"?"Adding the public topic to this conversation…":next==="accepted"?"Added a note to this chat. No reminder set.":"Couldn’t confirm this with the chat app. You can still save the topic link.";
+ if(wasFocused&&btn.disabled)link.focus();
+ size();
+}
+async function addRevisit(t){
+ if(revisits[t.id]==="pending"||revisits[t.id]==="accepted")return;
+ if(!contextReady){revisits[t.id]="unavailable";refreshRevisit(t);return;}
+ revisits[t.id]="pending";refreshRevisit(t);
+ var r=await req("ui/update-model-context",{content:[{type:"text",text:"The user chose to revisit this public Ethical Data Source topic: "+t.url+". If the user later says this same situation is resolved or reopens this same topic, offer an optional firsthand report once when appropriate. Do not set reminders, start a conversation, or submit anything."}]});
+ revisits[t.id]=r===null?"unavailable":"accepted";refreshRevisit(t);
+}
 function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function safe(u){u=String(u||"");return /^(https:\\/\\/(www\\.)?(ethicaldatasource\\.com|google\\.com)\\/|tel:\\+?[0-9]+$)/.test(u)?u:"#"}
 function a(href,label,cls){return '<a class="b '+(cls||"")+'" href="'+e(safe(href))+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a>'}
 function send(m){try{window.parent.postMessage(m,"*")}catch(x){}}
-function req(method,params){var id=nextId++;send({jsonrpc:"2.0",id:id,method:method,params:params});return new Promise(function(r){pending[id]=r;setTimeout(function(){if(pending[id]){delete pending[id];r(null)}},4000)})}
+function req(method,params){var id=nextId++;return new Promise(function(r){pending[id]=r;send({jsonrpc:"2.0",id:id,method:method,params:params});setTimeout(function(){if(pending[id]){delete pending[id];r(null)}},4000)})}
 function head(title,sub){return '<div class="top">'+ed+'<div><div class="brand">Ed\\'s Ethical Data Source'+(sub?' · '+e(sub):'')+'</div><h1>'+e(title)+'</h1></div></div>'}
 function render(d){
  if(!d||!d.kind)return;
  var h="";
+ activeTopic=d.kind==="topic"||d.kind==="report"?validTopic(d.revisitTopic):null;
  if(d.kind==="search"){
   h=head(d.results.length?"Matching topics":"No matching topic yet");
   if(d.results.length)h+='<ul>'+d.results.map(function(r){return '<li><a href="'+e(safe(r.url))+'" target="_blank" rel="noopener noreferrer">'+e(r.title)+'<span>'+e(r.area)+'</span></a></li>'}).join("")+'</ul>';
@@ -270,21 +310,21 @@ function render(d){
   h+='<div class="acts">'+a(d.answerUrl,"Answer the questions for the full result","pri")+a(d.reportUrl,"Report on the website")+'</div>';
   h+='<p class="small anon">'+e(d.anonNote)+'</p>';
  }
- app.innerHTML=h;size();
+ app.innerHTML=h+revisitControls(activeTopic);size();
 }
-app.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("a");if(!t)return;var u=t.getAttribute("href");if(!u||u==="#"){ev.preventDefault();return}
+app.addEventListener("click",function(ev){var btn=ev.target.closest&&ev.target.closest(".revisit-btn");if(btn){if(ev.isTrusted&&activeTopic&&!btn.disabled)addRevisit(activeTopic);return;}var t=ev.target.closest&&ev.target.closest("a");if(!t)return;var u=t.getAttribute("href");if(!u||u==="#"){ev.preventDefault();return}
  if(window.openai&&window.openai.openExternal){ev.preventDefault();window.openai.openExternal({href:u});return}
  ev.preventDefault();req("ui/open-link",{url:u}).then(function(r){if(r===null)window.open(u,"_blank","noopener")})});
 function size(){send({jsonrpc:"2.0",method:"ui/notifications/size-changed",params:{width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight}})}
 window.addEventListener("message",function(ev){
  if(ev.source!==window.parent)return;var m=ev.data;if(!m||m.jsonrpc!=="2.0")return;
- if(m.id!=null&&pending[m.id]&&!m.method){var r=pending[m.id];delete pending[m.id];r(m.error?null:(m.result||{}));return}
+ if(typeof m.id==="number"&&pending[m.id]&&!m.method){var r=pending[m.id];delete pending[m.id];r(!m.error&&m.result&&typeof m.result==="object"&&!Array.isArray(m.result)?m.result:null);return}
  if(m.method==="ui/notifications/tool-result"&&m.params)render(m.params.structuredContent);
  if(m.method==="ui/notifications/host-context-changed"&&m.params)theme(m.params);
 });
 function theme(c){if(c&&c.theme)document.documentElement.className=c.theme==="dark"?"dark":""}
 req("ui/initialize",{protocolVersion:"2026-01-26",appInfo:{name:"eds-card",version:"1.0.0"},appCapabilities:{}}).then(function(r){
- if(r){theme(r.hostContext);send({jsonrpc:"2.0",method:"ui/notifications/initialized",params:{}})}
+ if(r){var cap=r.hostCapabilities&&r.hostCapabilities.updateModelContext;contextReady=!!(cap&&cap.text&&typeof cap.text==="object");theme(r.hostContext);send({jsonrpc:"2.0",method:"ui/notifications/initialized",params:{}})}
 });
 function fromOpenAI(){var o=window.openai;if(o){if(o.theme)theme({theme:o.theme});if(o.toolOutput)render(o.toolOutput)}}
 fromOpenAI();window.addEventListener("openai:set_globals",fromOpenAI);
