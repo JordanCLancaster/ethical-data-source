@@ -548,8 +548,9 @@ function questionUrgentHelp(): string {
   return `<details class="question-help"><summary><strong>Get urgent help</strong> without waiting for a result.</summary>
 <div class="question-help-links"><a href="tel:911">U.S. emergency: Call 911</a><a href="tel:+18002221222">Poison Control for people</a><a href="tel:+18884264435">ASPCA Poison Control for pets</a></div></details>`;
 }
-function startTopicNotice(description = "Suggest a topic for review. Nothing is posted automatically."): string {
-  return `<section class="start-topic-notice" aria-labelledby="missing-topic-title"><div><h2 id="missing-topic-title">Don’t see yours?</h2><p>${esc(description)}</p></div><a href="/report?new=1">Start a new topic ${icon("arrow-right")}</a></section>`;
+function startTopicNotice(missing = false): string {
+  if (!missing) return `<a class="start-topic-link" href="/report?new=1"><span><strong>Start a new topic</strong><span>Don’t see yours?</span></span>${icon("arrow-right")}</a>`;
+  return `<section class="start-topic-notice" aria-labelledby="missing-topic-title"><div><h2 id="missing-topic-title">No close match</h2><p>Tell us what happened. We’ll review it before adding a topic.</p></div><a href="/report?new=1">Start a new topic ${icon("arrow-right")}</a></section>`;
 }
 function evidenceUrgency(question: string): string {
   const category = questionKind(question);
@@ -603,10 +604,12 @@ async function findEvidence(req: Request, env: Env): Promise<Response> {
     return `<article class="evidence-match"><span class="kicker">${esc(LANES[topic?.l ?? match.topic.split("/")[0]] ?? "Topic")}</span><h3><a href="${href}">${esc(match.title)}</a></h3>${source}</article>`;
   }));
   const actions = `<button class="find-refine" type="button" data-ed-refine>Refine with Ed</button>`;
-  const body = `<div class="evidence-finder-page" data-home-results><h1>Find out what happened to others.</h1><p class="lede">Ask in your own words. See matching topics and where the information comes from.</p>${questionFinder(q)}
+  const unmatched = !immediate && !close.length;
+  const body = `<div class="evidence-finder-page" data-home-results><h1>Find out what happened to others.</h1>
+${unmatched ? `${questionUrgentHelp()}${startTopicNotice(true)}${questionFinder(q)}<div class="find-follow">${actions}</div>` :
+`<p class="lede">Ask in your own words. See matching topics and where the information comes from.</p>${questionFinder(q)}
 ${immediate ? evidenceUrgency(q) : urgentTopic ? topicHelp(urgentTopic) : questionUrgentHelp()}
-${immediate ? "" : close.length ? `<section class="question-results"><h2>${close.length} close match${close.length===1?"":"es"}</h2>${evidence.join("")}<div class="find-follow">${actions}<a href="/report?new=1">Still not yours? Start a new topic</a></div></section>` :
-`<section class="question-results"><h2>No close match</h2><p>We didn’t find a topic for that. We won’t send you to an unrelated one.</p>${startTopicNotice()}<div class="find-follow"><a href="#what-happened">Edit your question</a>${actions}</div></section>`}</div>`;
+${immediate ? "" : `<section class="question-results"><h2>${close.length} close match${close.length===1?"":"es"}</h2>${evidence.join("")}<div class="find-follow">${actions}<a href="/report?new=1">Still not yours? Start a new topic</a></div></section>`}`}</div>`;
   return privateContribution(page(immediate ? "Get urgent help" : "Evidence matches",body));
 }
 
@@ -616,12 +619,13 @@ async function home(_env: Env) {
 <section class="hero"><div class="herogrid"><div><h1>Find out what happened to others.</h1>
 <p class="lede">Explore official records and firsthand reports. See what each source can tell you.</p>
 ${questionFinder()}
+${startTopicNotice()}
 ${chips ? `<p class="small" style="margin:14px 0 0">Example topics</p><ul class="chips">${chips}</ul>` : ""}</div></div></section>
 ${questionUrgentHelp()}
 ${publicEvidenceIntro()}
 <div class="sechead"><h2>Pick a topic</h2><a href="/explore">${icon("compass")} Explore everything</a></div>
 ${laneTiles()}
-${startTopicNotice("Search first. If there’s no match, suggest a new topic for review.")}
+
 <div class="sechead"><h2>Guides</h2><a href="/guides">${icon("file-text")} All guides</a></div>
 <ul class="trows">${ARTICLES.slice(0, 3).map((a) => { const m = LANE_META[a.lane] ?? LANE_META.other; return `<li><a class="trow" href="/guides/${a.slug}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon("file-text", "ic")}</span><span class="tt"><span class="ttl">${esc(a.title)}</span></span>${icon("chevron-right", "ic chev")}</a></li>`; }).join("")}</ul>
 ${RESEARCH_PUBLIC ? `<div class="sechead"><h2>Checked research</h2><a href="/research">${icon("shield-check")} See what we found</a></div>
@@ -654,7 +658,7 @@ function explore() {
   return page("Explore all topics", `<div class="pagehead" style="--bg:#E0F2FE;--fg:#075985"><span class="lic">${icon("compass", "ic ic-lg")}</span><h1>Explore all topics</h1></div>
 ${findBox("q", "Search all topics", "For example: dryer caught fire")}
 ${laneTiles()}
-${startTopicNotice("Search first. If there’s no match, suggest a new topic for review.")}`);
+${startTopicNotice()}`);
 }
 
 async function search(env: Env, q: string) {
@@ -673,8 +677,7 @@ async function search(env: Env, q: string) {
   const counts = await reportCounts(env), min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
   const list = results.length ? topicRows(results.map((r) => ({ ...r, question: TOPIC_MAP.get(r.topic)?.q })), counts, min, true) : "";
   return page(`Search: ${qq}`, `<h1>Results for "${esc(qq)}"</h1>
-${list || `<div class="card"><p>We don't have a topic for that yet.</p></div>`}
-${startTopicNotice("Suggest a topic for review. Nothing is posted automatically.")}`);
+${list}${startTopicNotice(!results.length)}`);
 }
 
 // Shared topic ranking (Ed, the find-as-you-type box): topics with more of the typed words rank first.

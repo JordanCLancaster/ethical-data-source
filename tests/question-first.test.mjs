@@ -11,7 +11,7 @@ const grape={topic:"pets/dogs/single-grape",title:"Dog ate one or two grapes"};
 const fixture=(rows=[],model)=>{let reads=0,calls=0;const env={CORE:{batch:async()=>[],prepare(sql){return {bind(){return this},first:async()=>null,all:async()=>{if(sql.includes("topics_fts")){reads++;return {results:[...rows]}}return {results:[]}},run:async()=>({success:true})}}},VAULT:{get:async()=>null,put:async()=>{}},AI:{run:async()=>{calls++;return {response:model}}}};return {get:(p)=>worker.fetch(new Request(origin+p),env),find:q=>worker.fetch(new Request(origin+"/find",{method:"POST",headers:{origin},body:new URLSearchParams({q})}),env),counts:()=>[reads,calls]}};
 test("home has one question field, a no-JavaScript search alternative, and a visible new-topic option",async()=>{
  const html=await (await fixture().get("/")).text();assert.match(html,/method="post" action="\/find"/);assert.match(html,/for="what-happened">What happened\?/);assert.equal((html.match(/name="q"/g)||[]).length,1);
- assert.match(html,/formmethod="get" formaction="\/search"/);assert.match(html,/Don’t see yours\?/);assert.match(html,/href="tel:911"/);assert.match(html,/href="tel:\+18884264435"/);
+ assert.match(html,/formmethod="get" formaction="\/search"/);assert.match(html,/Don’t see yours\?/);assert.ok(html.indexOf('class="start-topic-link"') < html.indexOf("Example topics"));assert.match(html,/href="tel:911"/);assert.match(html,/href="tel:\+18884264435"/);
 });
 test("a relevant result displays original public evidence without opening chat or redirecting to a weak candidate",async()=>{
  const x=fixture([sock,bank]),r=await x.find("My power bank overheated");const h=await r.text();
@@ -20,7 +20,7 @@ test("a relevant result displays original public evidence without opening chat o
 });
 test("no match offers starting a topic but never attaches the question to the link",async()=>{
  const x=fixture([sock,ice]),h=await (await x.find("Label maker keeps freezing")).text();
- assert.match(h,/No close match/);assert.match(h,/href="\/report\?new=1"/);assert.doesNotMatch(h,/Dog swallowed a sock|French-door ice maker|new=1&amp;q=/);assert.deepEqual(x.counts(),[1,0]);
+ assert.match(h,/No close match/);assert.ok(h.indexOf('href="/report?new=1"') < h.indexOf('id="what-happened"'));assert.match(h,/href="\/report\?new=1"/);assert.doesNotMatch(h,/Dog swallowed a sock|French-door ice maker|new=1&amp;q=/);assert.deepEqual(x.counts(),[1,0]);
 });
 test("immediate danger bypasses retrieval and AI, and matched grape exposure shows urgent help before evidence",async()=>{
  const a=fixture([sock]);const h=await (await a.find("My dog can’t breathe")).text();

@@ -130,10 +130,20 @@ html.lx .site-design h1,html.lx .site-design h2,html.lx .site-design h3{font-fam
 .site-design .question-help summary strong{color:var(--urgent);text-decoration:underline;text-underline-offset:3px}
 .site-design .question-help-links{display:flex;gap:2px 12px;align-items:center;flex-wrap:wrap}
 .site-design .question-help-links a{display:inline-flex;min-height:44px;align-items:center}
-.site-design .start-topic-notice{border-left:3px solid var(--slate);background:#eef2f5;padding:10px 13px;margin:10px 0 14px;display:flex;gap:3px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.site-design .start-topic-notice h2{font-size:1.34rem;margin:0 0 4px}
-.site-design .start-topic-notice p{margin:0;color:var(--muted)}
-.site-design .start-topic-notice a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:800}
+/* Plum denotes contributing, not an urgency or outcome state. */
+.site-design .start-topic-link,.site-design .start-topic-notice{--topic-ink:#493452;--topic-bg:#f5eef7;--topic-line:#a88eb0;border:1px solid var(--topic-line);border-left:4px solid var(--topic-ink);border-radius:5px;background:var(--topic-bg);color:var(--topic-ink);max-width:680px}
+.site-design .start-topic-link{margin:8px 0 12px;padding:8px 12px;display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:8px;text-decoration:none}
+.site-design .start-topic-link>span{display:flex;flex-wrap:wrap;column-gap:12px;align-items:baseline}
+.site-design .start-topic-link strong{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.site-design .start-topic-link>span span{font-size:.88rem}
+.site-design .start-topic-link:hover{background:#ebe0ef}
+.site-design .start-topic-notice{padding:12px;margin:8px 0 14px;display:flex;gap:8px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.site-design .start-topic-notice h2{font-size:1.34rem;margin:0 0 4px;color:inherit}
+.site-design .start-topic-notice p{margin:0;color:inherit}
+.site-design .start-topic-notice a{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 11px;border-radius:4px;background:var(--topic-ink);color:#fff;font-weight:800;text-decoration:none}
+.site-design .start-topic-notice a:hover{background:#36243d;text-decoration:underline;text-underline-offset:3px}
+.site-design .start-topic-link:focus-visible,.site-design .start-topic-notice a:focus-visible{outline:2px solid var(--topic-ink);outline-offset:3px}
+@media(max-width:520px){.site-design .start-topic-notice a{width:100%}}
 .site-design .evidence-finder-page{max-width:800px;margin-inline:auto;padding:12px 0 62px}
 .site-design .evidence-finder-page h1{font-size:clamp(2.1rem,4.2vw,3.1rem);max-width:22ch}
 .site-design .question-results{border-top:1px solid var(--line);padding-top:10px}
