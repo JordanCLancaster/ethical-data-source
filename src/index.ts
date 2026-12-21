@@ -613,7 +613,7 @@ async function findEvidence(req: Request, env: Env): Promise<Response> {
     const topic = TOPIC_MAP.get(match.topic);
     const official = (SEED_BY_TOPIC.get(match.topic) ?? [])[0];
     const href = "/t/" + match.topic.split("/").map(encodeURIComponent).join("/");
-    const source = official ? `<div class="match-source"><span class="kicker">Official source · ${esc(agencyName(official))}</span>
+    const source = official ? `<div class="match-source"><span class="kicker">${official.kind === "study" ? "" : "Official source · "}${esc(agencyName(official))}</span>
 <p>${esc(official.kind === "agency-notice" ? "Official recall notice. Check the original notice to see which models it covers." : official.title)}</p>
 <a href="${href}#public-records">See public records and source</a></div>` :
       `<p class="small">${esc(topic?.q ?? "Open this topic to see what’s available.")}</p>`;
@@ -1274,10 +1274,14 @@ async function adminApi(req: Request, env: Env, who: string, which: string): Pro
 // 1. rows saved through /admin after a source check (check mark, confirmed by a person);
 // 2. counts we read straight from a public database (src/public-records.json). These show a grey check
 //    (grey check), until a person confirms them.
-type SeedRecord = { id: string; kind?: "agency-notice" | "export"; topics: readonly string[]; source: string; source_url: string; title: string; lines: readonly string[]; period?: string; counted: string; methods?: string; note?: string };
+type SeedRecord = { id: string; kind?: "agency-notice" | "export" | "study"; by?: string; read?: "abstract" | "paper"; topics: readonly string[]; source: string; source_url: string; title: string; lines: readonly string[]; period?: string; counted: string; methods?: string; note?: string };
 // "export" records were counted from an agency's downloadable file, so the link opens the database, not one search.
+// "study" records quote outcomes from one published paper; "read" says whether we had its abstract or the whole paper.
+// "by" names the publisher when the source line doesn't start with an agency listed below.
 function agencyName(s: SeedRecord): string {
-  if (s.kind === "agency-notice" || s.source.startsWith("CPSC")) return "U.S. CPSC";
+  if (s.by) return s.by;
+  if (s.kind === "study") return "Published study";
+  if (s.source.startsWith("CPSC") || s.source.startsWith("U.S. Consumer Product")) return "U.S. CPSC";
   if (s.source.startsWith("NHTSA")) return "U.S. NHTSA";
   if (s.source.startsWith("CFPB")) return "U.S. CFPB";
   return "FDA";
@@ -1299,7 +1303,13 @@ async function refRecordsBox(env: Env, topic: string): Promise<string> {
   };
   const seedItem = (s: SeedRecord) => {
     if (s.kind === "agency-notice") return `<li><span class="small"><strong>Official recall notice</strong></span> · ${body(s.title, s.period, s.lines, s.source_url, s.source)}</li>`;
-    const mark = `<details class="verif vpend"><summary aria-label="Pending: counted from the source, not yet confirmed by a person" title="Pending: counted from the source, not yet confirmed by a person">${icon("clock")}</summary><span class="small"><strong>Counted ${esc(s.counted)}.</strong> We read these counts straight from the source database, not from an article, and checked that the yearly counts add up to the total.${methodsLine(s.methods)}${s.note ? ` ${esc(s.note)}` : ""} A person hasn't confirmed this entry yet, so this record is marked pending. ${s.kind === "export" ? "The source link opens the agency's public database, where anyone can download the same file." : "The source link opens the exact search we ran."} <a href="/how-we-check">How we check</a>.</span></details>`;
+const study = s.kind === "study";
+    const pending = study ? "Pending: taken from the paper, not yet confirmed by a person" : "Pending: counted from the source, not yet confirmed by a person";
+    const how = study
+      ? `<strong>Read ${esc(s.counted)}.</strong> These numbers come from the paper's ${s.read === "paper" ? "full text" : "abstract, its published summary"}. We checked that the link opens this paper, that it isn't marked as retracted, and that the numbers we use add up. We haven't run our full fraud checks on it yet.`
+      : `<strong>Counted ${esc(s.counted)}.</strong> We read these counts straight from the source database, not from an article, and checked that the yearly counts add up to the total.`;
+    const link = study ? "The source link opens the paper's own page." : s.kind === "export" ? "The source link opens the agency's public database, where anyone can download the same file." : "The source link opens the exact search we ran.";
+    const mark = `<details class="verif vpend"><summary aria-label="${pending}" title="${pending}">${icon("clock")}</summary><span class="small">${how}${methodsLine(s.methods)}${s.note ? ` ${esc(s.note)}` : ""} A person hasn't confirmed this entry yet, so this record is marked pending. ${link} <a href="/how-we-check">How we check</a>.</span></details>`;
     return `<li>${mark} ${body(s.title, s.period, s.lines, s.source_url, s.source)}</li>`;
   };
   return `<section class="card" id="public-records" data-nosnippet><h2 class="icon-heading" style="margin-top:0;font-size:20px">${icon("files")} Public records</h2><p class="small">From government and published sources, not from our reporters. They count different things in different ways, so they're shown apart from our numbers.</p><ul class="list">${rows.map(item).join("")}${seeds.slice(0, Math.max(0, 5 - rows.length)).map(seedItem).join("")}</ul></section>`;
@@ -1311,8 +1321,8 @@ function publicEvidenceTopics(): Topic[] {
 }
 function publicEvidenceIntro(): string {
   const total = publicEvidenceTopics().length;
-  return `<section class="evidence-intro" aria-label="Official sources"><div><h2>Start with public records</h2>
-  <p>Browse ${total} topics with summaries from government sources. These are separate from reports people submit here.</p></div>
+  return `<section class="evidence-intro" aria-label="Public records"><div><h2>Start with public records</h2>
+  <p>Browse ${total} topics with summaries from government sources and published studies. These are separate from reports people submit here.</p></div>
   <a href="/public-records">Explore published data ${icon("arrow-right")}</a></section>`;
 }
 function publicEvidencePage(url: URL): Response {
@@ -1327,7 +1337,7 @@ function publicEvidencePage(url: URL): Response {
     <ul class="trows">${rows.map(t => `<li><a class="trow" href="/t/${esc(t.t)}#public-records"><span class="tt">${esc(t.ti)}</span>${icon("chevron-right")}</a></li>`).join("")}</ul></details>`;
   }).join("");
   const models = ANKER_RECALL.models.join(", ");
-  return page("Public records", `<article class="evidence-page"><h1>Public records</h1><p class="lede">Government data, with the source and what it measures. These are not community submissions.</p>
+  return page("Public records", `<article class="evidence-page"><h1>Public records</h1><p class="lede">Government data and published studies, with the source and what each one measures. These are not community submissions.</p>
   ${!q ? `<section class="evidence-example" aria-labelledby="example-recall"><p class="topic-tag">U.S. Consumer Product Safety Commission · September 18, 2025</p>
   <h2 id="example-recall">Anker power bank recall</h2><dl class="evidence-metrics"><div><dt>Units covered by the recall</dt><dd>About ${ANKER_RECALL.units.toLocaleString("en-US")}</dd></div><div><dt>Fire or explosion reports received by Anker</dt><dd>${ANKER_RECALL.incidentReports}</dd></div></dl>
   <p>Five models: ${esc(models)}. Units recalled are not units that failed; these figures do not give a failure rate.</p><p><a href="${ANKER_RECALL.source_url}" rel="noopener">See the original recall notice</a> · <a href="/t/appliances/charger/power-bank-overheated#public-records">See the related topic</a></p></section>` : ""}
@@ -1335,8 +1345,8 @@ function publicEvidencePage(url: URL): Response {
   <form class="evidence-find" action="/public-records" method="get" role="search"><label for="evidence-query">Find a topic with public records</label><div class="searchbox"><input id="evidence-query" name="q" type="search" maxlength="100" value="${esc(q)}"><button class="btn">Search records</button></div></form>
   ${q ? `<p>${list.length} matching topic${list.length === 1 ? "" : "s"} for “${esc(q)}”. <a href="/public-records">Clear search</a></p>` : ""}
   ${detail || "<p>No matching public records in this directory.</p>"}
-  <p class="small">Reports sent to FDA, the Consumer Product Safety Commission and the National Highway Traffic Safety Administration are records people submitted to those agencies. They don’t establish what caused an event or how common it is. Recall notices measure something different from adverse-event reports. We do not combine those counts.</p>
-  </article>`, "Browse source-linked government records and notices, separate from community reports.", `<link rel="canonical" href="${ORIGIN}/public-records">`);
+  <p class="small">Reports sent to FDA, the Consumer Product Safety Commission, the National Highway Traffic Safety Administration, the Consumer Financial Protection Bureau and other agencies are records people submitted to them. They don’t establish what caused an event or how common it is. Recall notices measure something different from adverse-event reports. Studies mostly describe cases serious enough to reach a clinic. We do not combine those counts.</p>
+  </article>`, "Browse source-linked government records, recall notices and published studies, separate from community reports.", `<link rel="canonical" href="${ORIGIN}/public-records">`);
 }
 function accessibilityPage(): Response {
   return page("Accessibility", `<article class="evidence-page"><h1>Accessibility</h1><p class="lede">Make the site easier for you to read.</p>

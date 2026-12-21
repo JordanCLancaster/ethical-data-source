@@ -3179,5 +3179,1822 @@
   "methods": "M4",
   "note": "Age is the report date minus the purchase date the person gave; many of those dates are estimates.",
   "kind": "export"
+ },
+ {
+  "id": "nhtsa-nissan-cvt",
+  "topics": [
+   "cars/cvt/nissan-cvt-failure-mileage"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Nissan CVT and transmission trouble",
+  "lines": [
+   "5,211 complaints to NHTSA since 2005 are about the transmission of a 2007 or newer Nissan model that was sold with a CVT. That is 15% of the 34,712 complaints about those Nissan models.",
+   "Per year: about 320 a year over 2021 to 2025; about 395 a year over 2016 to 2025. The busiest year was 2019, with 617.",
+   "Where the mileage was given (3,485 complaints), it was typically 81,000; the middle half were between 58,000 and 108,000.",
+   "Where an owner gave a dollar figure for the transmission (524 complaints), it was typically about $4,200; the middle half were $3,600 to $5,000. Some are quotes, not bills.",
+   "60 list a crash, 15 list a fire and 22 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-nissan-warranty",
+  "topics": [
+   "cars/cvt/nissan-cvt-past-warranty-goodwill"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Nissan transmissions and expired warranties",
+  "lines": [
+   "791 complaints to NHTSA since 2005 are about the transmission of a 2007 or newer Nissan and mention an expired or extended warranty.",
+   "Per year: about 39 a year over 2021 to 2025; about 60 a year over 2016 to 2025. The busiest year was 2018, with 115.",
+   "Where the mileage was given (549 complaints), it was typically 89,000; the middle half were between 70,000 and 112,000.",
+   "Where an owner gave a dollar figure for the transmission (166 complaints), it was typically about $4,000; the middle half were $3,590 to $5,000. Some are quotes, not bills.",
+   "6 list a crash, 1 lists a fire and 1 lists an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 6 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-nissan-versa",
+  "topics": [
+   "cars/cvt/nissan-versa-settlement-extension"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Nissan Versa transmission trouble",
+  "lines": [
+   "458 complaints to NHTSA since 2005 are about the transmission of a 2007 or newer Nissan Versa or Versa Note. That is 13% of the 3,604 complaints about the Versa of those years.",
+   "Per year: about 30 a year over 2021 to 2025; about 36 a year over 2016 to 2025. The busiest year was 2019, with 53.",
+   "Where the mileage was given (270 complaints), it was typically 76,000; the middle half were between 52,000 and 100,000.",
+   "4 list a crash, 1 lists a fire and 2 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-nissan-sentra",
+  "topics": [
+   "cars/cvt/nissan-sentra-cvt-failure"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Nissan Sentra transmission trouble",
+  "lines": [
+   "882 complaints to NHTSA since 2005 are about the transmission of a 2007 or newer Nissan Sentra. That is 24% of the 3,687 complaints about the Sentra of those years.",
+   "Per year: about 73 a year over 2021 to 2025; about 80 a year over 2016 to 2025. The busiest year was 2019, with 139.",
+   "Where the mileage was given (543 complaints), it was typically 80,000; the middle half were between 61,000 and 100,000.",
+   "14 list a crash, 4 list a fire and 5 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-nissan-altima",
+  "topics": [
+   "cars/cvt/nissan-altima-cvt-shudder"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Nissan Altima shudder and hesitation",
+  "lines": [
+   "453 complaints to NHTSA since 2005 are about a 2007 or newer Nissan Altima and mention the transmission along with shuddering, shaking or hesitation. That is 4% of the 10,411 complaints about the Altima of those years.",
+   "Per year: about 26 a year over 2021 to 2025; about 37 a year over 2016 to 2025. The busiest year was 2019, with 74.",
+   "Where the mileage was given (318 complaints), it was typically 69,000; the middle half were between 45,000 and 92,000.",
+   "3 list a crash and 1 lists a fire.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 6 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-nissan-rogue",
+  "topics": [
+   "cars/cvt/nissan-rogue-cvt-failure"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Nissan Rogue transmission trouble",
+  "lines": [
+   "1,231 complaints to NHTSA since 2005 are about the transmission of a Nissan Rogue. That is 15% of the 7,993 complaints about the Rogue.",
+   "Per year: about 88 a year over 2021 to 2025; about 94 a year over 2016 to 2025. The busiest year was 2018, with 139.",
+   "Where the mileage was given (768 complaints), it was typically 81,000; the middle half were between 60,000 and 108,000.",
+   "11 list a crash, 3 list a fire and 4 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 6 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-nissan-pathfinder",
+  "topics": [
+   "cars/cvt/nissan-pathfinder-cvt"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Nissan Pathfinder transmission trouble",
+  "lines": [
+   "520 complaints to NHTSA since 2005 are about the transmission of a 2013 or newer Nissan Pathfinder. That is 19% of the 2,729 complaints about the Pathfinder of those years.",
+   "Per year: about 34 a year over 2021 to 2025; about 30 a year over 2016 to 2025. The busiest year was 2013, with 83.",
+   "Where the mileage was given (312 complaints), it was typically 18,000; the middle half were between 3,000 and 79,000.",
+   "6 list a crash, 1 lists a fire and 2 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-subaru-cvt",
+  "topics": [
+   "cars/cvt/subaru-cvt-failure-under-100k",
+   "cars/cvt/subaru-cvt-failure-over-100k",
+   "cars/cvt/subaru-cvt-reimbursement"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Subaru CVT and transmission trouble",
+  "lines": [
+   "974 complaints to NHTSA since 2005 are about the transmission of a 2010 or newer Subaru. That is 5% of the 19,023 complaints about Subarus of those years.",
+   "Per year: about 69 a year over 2021 to 2025; about 79 a year over 2016 to 2025. The busiest year was 2019, with 138.",
+   "Where the mileage was given (541 complaints), it was typically 80,000; the middle half were between 30,000 and 119,000. 59% were under 100,000 miles.",
+   "15 list a crash, 1 lists a fire and 7 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-subaru-valve-body",
+  "topics": [
+   "cars/cvt/subaru-cvt-valve-body"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Subaru transmission valve bodies",
+  "lines": [
+   "89 complaints to NHTSA since 2005 are about a 2010 or newer Subaru and mention the transmission valve body.",
+   "Per year: about 7.6 a year over 2021 to 2025; about 7.5 a year over 2016 to 2025. The busiest year was 2019, with 15.",
+   "Where the mileage was given (44 complaints), it was typically 118,000; the middle half were between 94,000 and 135,000.",
+   "1 lists a crash.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-cvt-shudder",
+  "topics": [
+   "cars/cvt/cvt-shudder-what-fixed-it"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: CVT shudder and hesitation, any make",
+  "lines": [
+   "769 complaints to NHTSA since 2005 are about a car of any make and mention a CVT along with shuddering, vibration or hesitation.",
+   "Per year: about 54 a year over 2021 to 2025; about 54 a year over 2016 to 2025. The busiest year was 2018, with 66.",
+   "Trend: 0.08% of all complaints in 2016 to 2020, 0.09% in 2021 to 2025 (about the same).",
+   "Where the mileage was given (429 complaints), it was typically 70,000; the middle half were between 38,000 and 99,000.",
+   "3 list a crash and 3 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-cvt-fluid",
+  "topics": [
+   "cars/cvt/cvt-fluid-change-and-failure"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: CVT fluid, any make",
+  "lines": [
+   "391 complaints to NHTSA since 2005 are about a car of any make and mention both a CVT and its fluid.",
+   "Per year: about 25 a year over 2021 to 2025; about 25 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 57.",
+   "Where the mileage was given (201 complaints), it was typically 85,000; the middle half were between 68,000 and 110,000.",
+   "2 list a crash, 4 list a fire and 1 lists an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-ford-powershift",
+  "topics": [
+   "cars/transmission/ford-powershift-dps6"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Ford Focus and Fiesta transmission trouble",
+  "lines": [
+   "6,060 complaints to NHTSA since 2005 are about the transmission or clutch of a 2011 or newer Ford Focus or Fiesta. That is 38% of the 15,937 complaints about those cars.",
+   "Per year: about 403 a year over 2021 to 2025; about 462 a year over 2016 to 2025. The busiest year was 2019, with 959.",
+   "Where the mileage was given (4,369 complaints), it was typically 54,000; the middle half were between 22,000 and 86,000.",
+   "Where an owner gave a dollar figure for the transmission or clutch (171 complaints), it was typically about $2,500; the middle half were $1,780 to $3,950. Some are quotes, not bills.",
+   "85 list a crash, 6 list a fire and 40 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-ford-powershift-tcm",
+  "topics": [
+   "cars/transmission/ford-powershift-tcm-neutral"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Ford Focus and Fiesta control module and neutral",
+  "lines": [
+   "1,554 complaints to NHTSA since 2005 are about a 2011 or newer Ford Focus or Fiesta and mention the transmission control module or slipping into neutral. That is 10% of the 15,937 complaints about those cars.",
+   "Per year: about 143 a year over 2021 to 2025; about 129 a year over 2016 to 2025. The busiest year was 2023, with 220.",
+   "Where the mileage was given (1,051 complaints), it was typically 68,000; the middle half were between 40,000 and 100,000.",
+   "16 list a crash and 7 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-vw-dsg",
+  "topics": [
+   "cars/transmission/dual-clutch-mechatronic-failure"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: VW and Audi DSG and mechatronic trouble",
+  "lines": [
+   "773 complaints to NHTSA since 2005 are about a Volkswagen or Audi and mention the DSG, dual-clutch or mechatronic unit.",
+   "Per year: about 16 a year over 2021 to 2025; about 26 a year over 2016 to 2025. The busiest year was 2009, with 198.",
+   "Where the mileage was given (616 complaints), it was typically 47,000; the middle half were between 15,000 and 80,000.",
+   "7 list a crash, 2 list a fire and 5 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-hyundai-kia-engine",
+  "topics": [
+   "cars/engine/hyundai-kia-theta2-replacement",
+   "cars/engine/hyundai-kia-engine-wait-time"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Hyundai and Kia engine failure",
+  "lines": [
+   "9,660 complaints to NHTSA since 2005 are about engine failure, stalling or knocking in a 2011 to 2020 Hyundai Sonata, Santa Fe or Tucson, or Kia Optima, Sorento or Sportage. That is 25% of the 38,216 complaints about those six models.",
+   "Per year: about 1,075 a year over 2021 to 2025; about 842 a year over 2016 to 2025. The busiest year was 2023, with 1,238.",
+   "Where the mileage was given (4,681 complaints), it was typically 95,000; the middle half were between 68,000 and 121,000.",
+   "Where an owner gave a dollar figure for the engine (556 complaints), it was typically about $7,000; the middle half were $5,000 to $10,000. Some are quotes, not bills.",
+   "85 list a crash, 386 list a fire, 60 list an injury and 1 lists a death.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-hyundai-kia-ksds",
+  "topics": [
+   "cars/engine/hyundai-ksds-knock-code",
+   "cars/engine/kia-sc147-knock-test"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Hyundai and Kia knock sensor and code P1326",
+  "lines": [
+   "1,402 complaints to NHTSA since 2005 are about a Hyundai or Kia and mention the knock sensor, the KSDS software or code P1326.",
+   "Per year: about 199 a year over 2021 to 2025; about 112 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 278.",
+   "Where the mileage was given (365 complaints), it was typically 97,000; the middle half were between 67,000 and 123,000.",
+   "5 list a crash, 22 list a fire, 4 list an injury and 1 lists a death.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-hyundai-kia-oil",
+  "topics": [
+   "cars/engine/hyundai-oil-consumption-test"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Hyundai and Kia oil consumption",
+  "lines": [
+   "4,755 complaints to NHTSA since 2005 are about a Hyundai or Kia that burned or used up oil.",
+   "Per year: about 674 a year over 2021 to 2025; about 387 a year over 2016 to 2025. The busiest year was 2025, with 1,002.",
+   "Where the mileage was given (1,033 complaints), it was typically 92,000; the middle half were between 68,000 and 117,000.",
+   "19 list a crash, 62 list a fire and 9 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-hyundai-kia-high-mileage",
+  "topics": [
+   "cars/engine/hyundai-high-mileage-goodwill"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Hyundai and Kia engine failure past 100,000 miles",
+  "lines": [
+   "2,167 complaints to NHTSA since 2005 are about engine failure, stalling or knocking in one of those 2011 to 2020 Hyundai and Kia models with 100,000 miles or more.",
+   "Per year: about 178 a year over 2021 to 2025; about 206 a year over 2016 to 2025. The busiest year was 2019, with 395.",
+   "Where the mileage was given (2,167 complaints), it was typically 124,000; the middle half were between 110,000 and 142,000.",
+   "19 list a crash, 122 list a fire, 16 list an injury and 1 lists a death.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-hyundai-kia-settlement",
+  "topics": [
+   "cars/engine/hyundai-kia-class-action-reimbursement"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Hyundai and Kia engines and the class action",
+  "lines": [
+   "847 complaints to NHTSA since 2005 are about a Hyundai or Kia engine and mention the settlement or class action.",
+   "Per year: about 103 a year over 2021 to 2025; about 62 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 188.",
+   "Where the mileage was given (170 complaints), it was typically 97,000; the middle half were between 66,000 and 120,000.",
+   "9 list a crash, 37 list a fire, 7 list an injury and 1 lists a death.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-engine-claim-denied",
+  "topics": [
+   "cars/engine/engine-claim-denied-maintenance"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: engine claims, sludge and maintenance records",
+  "lines": [
+   "683 complaints to NHTSA since 2005 are about an engine of any make and mention a refusal along with sludge or maintenance records.",
+   "Per year: about 46 a year over 2021 to 2025; about 33 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 123.",
+   "Trend: 0.03% of all complaints in 2016 to 2020, 0.07% in 2021 to 2025 (up).",
+   "Where the mileage was given (334 complaints), it was typically 64,000; the middle half were between 45,000 and 90,000.",
+   "10 list a crash, 8 list a fire and 5 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-ford-10-belt",
+  "topics": [
+   "cars/engine/ford-1-0-ecoboost-wet-belt-failure",
+   "cars/engine/ford-1-0-ecoboost-belt-preventive"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Ford 1.0L oil pump belt and oil pressure",
+  "lines": [
+   "1,081 complaints to NHTSA since 2005 are about a 2013 or newer Ford EcoSport, Focus or Fiesta and mention the oil pump, its belt or low oil pressure.",
+   "Per year: about 195 a year over 2021 to 2025; about 99 a year over 2016 to 2025. The busiest year was 2024, with 486.",
+   "Where the mileage was given (453 complaints), it was typically 71,000; the middle half were between 60,000 and 85,000.",
+   "4 list a crash, 8 list a fire and 3 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-ford-35-chain",
+  "topics": [
+   "cars/engine/ford-3-5-ecoboost-timing-chain"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Ford F-150 and Expedition timing chains",
+  "lines": [
+   "258 complaints to NHTSA since 2005 are about a 2010 or newer Ford F-150 or Expedition or Lincoln Navigator and mention the timing chain.",
+   "Per year: about 24 a year over 2021 to 2025; about 23 a year over 2016 to 2025. The busiest year was 2025, with 39.",
+   "Where the mileage was given (163 complaints), it was typically 84,000; the middle half were between 60,000 and 110,000.",
+   "1 lists a crash, 1 lists a fire and 2 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-ford-phaser",
+  "topics": [
+   "cars/engine/ford-ecoboost-cam-phaser"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Ford cam phaser rattle",
+  "lines": [
+   "883 complaints to NHTSA since 2005 are about a 2011 or newer Ford or Lincoln and mention the cam phasers.",
+   "Per year: about 152 a year over 2021 to 2025; about 80 a year over 2016 to 2025. The busiest year was 2024, with 264.",
+   "Where the mileage was given (478 complaints), it was typically 74,000; the middle half were between 58,000 and 100,000.",
+   "2 list a crash, 1 lists a fire, 1 lists an injury and 1 lists a death.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-ford-explorer-chain",
+  "topics": [
+   "cars/engine/ford-explorer-3-5-timing-chain"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Ford Explorer timing chains",
+  "lines": [
+   "57 complaints to NHTSA since 2005 are about a 2011 or newer Ford Explorer and mention the timing chain or codes P0016 or P0017.",
+   "Per year: about 7.6 a year over 2021 to 2025; about 4.9 a year over 2016 to 2025. The busiest year was 2025, with 11.",
+   "Where the mileage was given (26 complaints), it was typically 87,000; the middle half were between 63,000 and 112,000.",
+   "None lists a crash, fire, injury or death.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-ford-water-pump",
+  "topics": [
+   "cars/engine/ford-3-5-internal-water-pump"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Ford and Lincoln water pump failure",
+  "lines": [
+   "802 complaints to NHTSA since 2005 are about a 2007 or newer Ford Edge, Explorer, Taurus, Flex or Fusion, or the Lincoln or Mercury version, and mention the water pump.",
+   "Per year: about 114 a year over 2021 to 2025; about 74 a year over 2016 to 2025. The busiest year was 2023, with 188.",
+   "Where the mileage was given (414 complaints), it was typically 100,000; the middle half were between 78,000 and 127,000.",
+   "2 list a crash, 9 list a fire and 4 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-gm-lifter",
+  "topics": [
+   "cars/engine/gm-5-3-lifter-failure"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: GM truck lifters and cylinder deactivation",
+  "lines": [
+   "1,898 complaints to NHTSA since 2005 are about a 2007 or newer GM truck or big SUV and mention lifters or cylinder deactivation.",
+   "Per year: about 219 a year over 2021 to 2025; about 125 a year over 2016 to 2025. The busiest year was 2025, with 705.",
+   "Where the mileage was given (443 complaints), it was typically 90,000; the middle half were between 60,000 and 121,000.",
+   "9 list a crash, 5 list a fire and 1 lists an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-gm-lifter-repeat",
+  "topics": [
+   "cars/engine/gm-lifter-repeat-afm-delete"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: GM lifters and repeat problems",
+  "lines": [
+   "391 complaints to NHTSA since 2005 are about a 2007 or newer GM truck or big SUV and mention lifters along with a repeat problem.",
+   "Per year: about 52 a year over 2021 to 2025; about 29 a year over 2016 to 2025. The busiest year was 2025, with 159.",
+   "Where the mileage was given (69 complaints), it was typically 75,000; the middle half were between 40,000 and 119,000.",
+   "1 lists a crash and 1 lists an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 7 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-bmw-chain",
+  "topics": [
+   "cars/engine/bmw-n20-timing-chain"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: BMW timing chain failure",
+  "lines": [
+   "275 complaints to NHTSA since 2005 are about a 2012 to 2015 BMW X1, X3, X5, Z4 or 3, 4 or 5 Series and mention the timing chain or its guides.",
+   "Per year: about 23 a year over 2021 to 2025; about 26 a year over 2016 to 2025. The busiest year was 2020, with 70.",
+   "Where the mileage was given (160 complaints), it was typically 86,000; the middle half were between 74,000 and 100,000.",
+   "2 list a crash and 2 list a fire.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-toyota-v35a",
+  "topics": [
+   "cars/engine/toyota-v35a-engine-recall"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Toyota Tundra and Lexus engine trouble",
+  "lines": [
+   "462 complaints to NHTSA since 2005 are about the engine of a 2022 or newer Toyota Tundra or Lexus LX or GX. That is 30% of the 1,539 complaints about those models.",
+   "Per year: about 47 a year over 2021 to 2025; about 24 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 226.",
+   "Where the mileage was given (93 complaints), it was typically 35,000; the middle half were between 20,000 and 48,000.",
+   "1 lists a crash and 2 list a fire.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 7 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-honda-dilution",
+  "topics": [
+   "cars/engine/honda-1-5t-oil-dilution",
+   "cars/engine/honda-1-5t-extension-claim"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Honda fuel in the oil",
+  "lines": [
+   "883 complaints to NHTSA since 2005 are about a 2016 or newer Honda Civic, CR-V or Accord and mention gasoline in the oil or a rising oil level.",
+   "Per year: about 26 a year over 2021 to 2025; about 86 a year over 2016 to 2025. The busiest year was 2018, with 388.",
+   "Where the mileage was given (616 complaints), it was typically 9,000; the middle half were between 4,000 and 18,000.",
+   "2 list a crash, 3 list a fire and 7 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-cpo",
+  "topics": [
+   "cars/engine/cpo-powertrain-claim",
+   "cars/used/cpo-problems"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: certified pre-owned cars, engines and transmissions",
+  "lines": [
+   "545 complaints to NHTSA since 2005 are about a car of any make and mention both a certified pre-owned purchase and the engine or transmission.",
+   "Per year: about 36 a year over 2021 to 2025; about 31 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 98.",
+   "Trend: 0.04% of all complaints in 2016 to 2020, 0.06% in 2021 to 2025 (about the same).",
+   "Where the mileage was given (259 complaints), it was typically 60,000; the middle half were between 38,000 and 82,000.",
+   "13 list a crash, 13 list a fire and 6 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-after-warranty",
+  "topics": [
+   "cars/engine/failure-just-after-warranty"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: engine trouble right after the warranty ended",
+  "lines": [
+   "977 complaints to NHTSA since 2005 are about a car of any make and mention the engine and a warranty that had just run out.",
+   "Per year: about 63 a year over 2021 to 2025; about 52 a year over 2016 to 2025. The busiest year was 2025, with 91.",
+   "Trend: 0.06% of all complaints in 2016 to 2020, 0.1% in 2021 to 2025 (up).",
+   "Where the mileage was given (556 complaints), it was typically 62,000; the middle half were between 42,000 and 85,000.",
+   "3 list a crash, 7 list a fire and 4 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-goodwill",
+  "topics": [
+   "cars/engine/goodwill-request-outcome"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: goodwill repairs",
+  "lines": [
+   "2,865 complaints to NHTSA since 2005 are about a car of any make and mention goodwill help from the maker or dealer.",
+   "Per year: about 151 a year over 2021 to 2025; about 104 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 1,045.",
+   "Trend: 0.08% of all complaints in 2016 to 2020, 0.2% in 2021 to 2025 (up).",
+   "Where the mileage was given (1,030 complaints), it was typically 67,000; the middle half were between 40,000 and 97,000.",
+   "17 list a crash, 20 list a fire and 18 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 7 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-cruze-pcv",
+  "topics": [
+   "cars/engine/chevy-cruze-1-4t-valve-cover-pcv"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Chevy Cruze valve cover and PCV",
+  "lines": [
+   "126 complaints to NHTSA since 2005 are about a Chevrolet Cruze, Sonic or Trax and mention the valve cover or PCV valve.",
+   "Per year: about 8.2 a year over 2021 to 2025; about 11 a year over 2016 to 2025. The busiest year was 2020, with 24.",
+   "Where the mileage was given (75 complaints), it was typically 83,000; the middle half were between 59,000 and 114,000.",
+   "1 lists a crash.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-cruze-coolant",
+  "topics": [
+   "cars/engine/chevy-cruze-sonic-1-4t-coolant-leak"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Chevy Cruze and Sonic coolant leaks",
+  "lines": [
+   "545 complaints to NHTSA since 2005 are about a Chevrolet Cruze or Sonic and mention coolant, the water pump or the thermostat. That is 12% of the 4,686 complaints about those two models.",
+   "Per year: about 36 a year over 2021 to 2025; about 42 a year over 2016 to 2025. The busiest year was 2019, with 64.",
+   "Where the mileage was given (321 complaints), it was typically 66,000; the middle half were between 40,000 and 95,000.",
+   "8 list a crash, 11 list a fire and 8 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-subaru-gasket-oil",
+  "topics": [
+   "cars/engine/subaru-head-gasket-oil-consumption"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Subaru head gaskets and oil use",
+  "lines": [
+   "615 complaints to NHTSA since 2005 are about a Subaru and mention the head gasket or oil use.",
+   "Per year: about 21 a year over 2021 to 2025; about 32 a year over 2016 to 2025. The busiest year was 2019, with 54.",
+   "Where the mileage was given (445 complaints), it was typically 80,000; the middle half were between 45,000 and 107,000.",
+   "4 list a crash, 6 list a fire, 1 lists an injury and 1 lists a death.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-ecoboost-stumble",
+  "topics": [
+   "cars/turbo/ecoboost-stumble-power-loss"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Ford EcoBoost and 3.5L power loss",
+  "lines": [
+   "314 complaints to NHTSA since 2005 are about a 2010 to 2017 Ford F-150, Explorer, Expedition, Flex or Taurus with the 3.5L or EcoBoost engine that lost power, shuddered or stumbled.",
+   "Per year: about 4.2 a year over 2021 to 2025; about 12 a year over 2016 to 2025. The busiest year was 2013, with 100.",
+   "Where the mileage was given (273 complaints), it was typically 33,000; the middle half were between 10,000 and 62,000.",
+   "1 lists an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 7 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-hyundai-kia-abs",
+  "topics": [
+   "cars/brakes/abs-brake-fluid-fire-recall-hyundai-kia",
+   "cars/electrical/hyundai-kia-abs-fire-recall-wait"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Hyundai and Kia ABS modules, fire and recalls",
+  "lines": [
+   "1,055 complaints to NHTSA since 2005 are about a Hyundai or Kia and mention the ABS or brake control unit along with a fire or a recall.",
+   "Per year: about 124 a year over 2021 to 2025; about 80 a year over 2016 to 2025. The busiest year was 2024, with 231.",
+   "Where the mileage was given (429 complaints), it was typically 85,000; the middle half were between 56,000 and 120,000.",
+   "26 list a crash, 122 list a fire and 13 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 7 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-iccu",
+  "topics": [
+   "cars/electrical/hyundai-ioniq5-iccu-failure"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Hyundai and Kia EV charging unit failure",
+  "lines": [
+   "1,374 complaints to NHTSA since 2005 are about a Hyundai, Kia or Genesis electric car and mention the ICCU, the 12-volt battery or limited power. That is 48% of the 2,867 complaints about those electric models.",
+   "Per year: about 113 a year over 2021 to 2025; about 56 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 811.",
+   "Where the mileage was given (28 complaints), it was typically 24,000; the middle half were between 11,000 and 56,000.",
+   "4 list a crash, 2 list a fire and 2 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-tipm",
+  "topics": [
+   "cars/electrical/jeep-tipm-failure"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Jeep, Dodge and Chrysler TIPM failure",
+  "lines": [
+   "3,011 complaints to NHTSA since 2005 are about a Jeep, Dodge, Chrysler or Ram and mention the TIPM, its main power module.",
+   "Per year: about 69 a year over 2021 to 2025; about 173 a year over 2016 to 2025. The busiest year was 2014, with 472.",
+   "Where the mileage was given (2,468 complaints), it was typically 77,000; the middle half were between 51,000 and 105,000.",
+   "26 list a crash, 46 list a fire and 12 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-gm-24-oil",
+  "topics": [
+   "cars/engine/gm-2-4-oil-consumption"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: GM Equinox and Terrain oil consumption",
+  "lines": [
+   "1,435 complaints to NHTSA since 2005 are about oil use in a 2010 to 2017 Chevrolet Equinox or Malibu, GMC Terrain, or Buick car.",
+   "Per year: about 121 a year over 2021 to 2025; about 133 a year over 2016 to 2025. The busiest year was 2019, with 242.",
+   "Where the mileage was given (787 complaints), it was typically 94,000; the middle half were between 70,000 and 115,000.",
+   "7 list a crash, 11 list a fire and 8 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-toyota-oil",
+  "topics": [
+   "cars/engine/toyota-2az-oil-consumption"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Toyota and Scion oil consumption",
+  "lines": [
+   "1,143 complaints to NHTSA since 2005 are about oil use in a 2002 to 2011 Toyota Camry, RAV4, Corolla or similar model, or a Scion.",
+   "Per year: about 18 a year over 2021 to 2025; about 75 a year over 2016 to 2025. The busiest year was 2017, with 198.",
+   "Where the mileage was given (761 complaints), it was typically 98,000; the middle half were between 73,000 and 134,000.",
+   "2 list a crash, 9 list a fire and 2 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-ev-battery-replaced",
+  "topics": [
+   "cars/electrical/ev-hybrid-battery-replacement",
+   "cars/ev/battery-replacement-cost-out-of-warranty"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: electric and hybrid battery replacement",
+  "lines": [
+   "1,128 complaints to NHTSA since 2005 are about an electric or hybrid car and mention replacing the main battery or its parts.",
+   "Per year: about 95 a year over 2021 to 2025; about 59 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 435.",
+   "Trend: 0.03% of all complaints in 2016 to 2020, 0.2% in 2021 to 2025 (up).",
+   "Where the mileage was given (275 complaints), it was typically 72,000; the middle half were between 38,000 and 108,000.",
+   "Where an owner gave a dollar figure for the battery (68 complaints), it was typically about $10,000; the middle half were $2,870 to $16,060. Some are quotes, not bills.",
+   "10 list a crash, 13 list a fire and 4 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-ev-battery-fault",
+  "topics": [
+   "cars/ev/battery-fault-rate-by-age",
+   "cars/hybrid/battery-lifespan-miles"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: electric and hybrid battery faults",
+  "lines": [
+   "1,809 complaints to NHTSA since 2005 are about an electric or hybrid car and mention the main battery along with a failure, warning or shutdown.",
+   "Per year: about 162 a year over 2021 to 2025; about 97 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 697.",
+   "Trend: 0.05% of all complaints in 2016 to 2020, 0.3% in 2021 to 2025 (up).",
+   "Where the mileage was given (426 complaints), it was typically 57,000; the middle half were between 26,000 and 102,000.",
+   "19 list a crash, 36 list a fire and 9 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-tesla-range",
+  "topics": [
+   "cars/ev/tesla-range-loss-high-mileage"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Tesla range and battery capacity",
+  "lines": [
+   "120 complaints to NHTSA since 2005 are about a Tesla and mention lost battery range or capacity. That is 1% of the 14,382 complaints about Teslas.",
+   "Per year: about 8 a year over 2021 to 2025; about 9.8 a year over 2016 to 2025. The busiest year was 2019, with 42.",
+   "Where the mileage was given (49 complaints), it was typically 64,000; the middle half were between 44,000 and 92,000.",
+   "4 list a crash.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 7 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-leaf-battery",
+  "topics": [
+   "cars/ev/nissan-leaf-battery-degradation"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Nissan Leaf battery capacity and range",
+  "lines": [
+   "71 complaints to NHTSA since 2005 are about a Nissan Leaf and mention its battery capacity, range or capacity bars. That is 6% of the 1,137 complaints about the Leaf.",
+   "Per year: about 4.6 a year over 2021 to 2025; about 3.2 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 23.",
+   "Where the mileage was given (22 complaints), it was typically 21,000; the middle half were between 10,000 and 38,000.",
+   "1 lists a crash, 2 list a fire and 1 lists an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 6 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-bolt-recall",
+  "topics": [
+   "cars/ev/chevy-bolt-battery-recall-replacement"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: Chevy Bolt battery recall",
+  "lines": [
+   "210 complaints to NHTSA since 2005 are about a Chevrolet Bolt and mention the battery recall. That is 18% of the 1,153 complaints about the Bolt.",
+   "Per year: about 39 a year over 2021 to 2025; about 20 a year over 2016 to 2025. The busiest year was 2021, with 119.",
+   "2 list a crash and 5 list a fire.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-ev-sudden-range",
+  "topics": [
+   "cars/ev/sudden-range-drop"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: sudden loss of electric range",
+  "lines": [
+   "26 complaints to NHTSA since 2005 are about an electric or plug-in car whose driving range dropped.",
+   "Per year: about 2.4 a year over 2021 to 2025; about 1.8 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 8.",
+   "1 lists a fire.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 7 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-hybrid-12v",
+  "topics": [
+   "cars/hybrid/12v-battery-vs-hybrid-battery"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: 12-volt batteries in hybrids",
+  "lines": [
+   "245 complaints to NHTSA since 2005 are about a hybrid and mention a dead, drained or replaced 12-volt battery.",
+   "Per year: about 20 a year over 2021 to 2025; about 12 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 103.",
+   "Where the mileage was given (47 complaints), it was typically 60,000; the middle half were between 30,000 and 126,000.",
+   "3 list a crash, 2 list a fire and 3 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-ev-charging",
+  "topics": [
+   "cars/ev/charging-port-or-onboard-charger-failure"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: electric car charge ports and onboard chargers",
+  "lines": [
+   "115 complaints to NHTSA since 2005 are about an electric or plug-in car and mention the charge port or onboard charger.",
+   "Per year: about 13 a year over 2021 to 2025; about 7.4 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 40.",
+   "4 list a crash and 6 list a fire.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 6 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-turbo",
+  "topics": [
+   "cars/turbo/turbo-failure-cost"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: turbocharger failure, any make",
+  "lines": [
+   "2,601 complaints to NHTSA since 2005 are about a turbocharger that failed, leaked or was replaced, in any make.",
+   "Per year: about 203 a year over 2021 to 2025; about 154 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 414.",
+   "Trend: 0.2% of all complaints in 2016 to 2020, 0.3% in 2021 to 2025 (up).",
+   "Where the mileage was given (1,469 complaints), it was typically 66,000; the middle half were between 40,000 and 90,000.",
+   "Where an owner gave a dollar figure for the turbo (211 complaints), it was typically about $4,000; the middle half were $2,640 to $6,430. Some are quotes, not bills.",
+   "18 list a crash, 57 list a fire and 13 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-timing-chain",
+  "topics": [
+   "cars/engine/timing-chain-stretch-cost"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: timing chains, any make",
+  "lines": [
+   "5,984 complaints to NHTSA since 2005 are about a car of any make and mention the timing chain.",
+   "Per year: about 238 a year over 2021 to 2025; about 336 a year over 2016 to 2025. The busiest year was 2019, with 489.",
+   "Trend: 0.6% of all complaints in 2016 to 2020, 0.4% in 2021 to 2025 (down).",
+   "Where the mileage was given (4,467 complaints), it was typically 85,000; the middle half were between 65,000 and 110,000.",
+   "Where an owner gave a dollar figure for the timing chain (638 complaints), it was typically about $2,800; the middle half were $2,000 to $4,500. Some are quotes, not bills.",
+   "27 list a crash, 31 list a fire and 18 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-transmission-again",
+  "topics": [
+   "cars/transmission/replacement-failed-again"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: replacement transmissions that had trouble",
+  "lines": [
+   "3,762 complaints to NHTSA since 2005 are about a second, third, new or rebuilt transmission along with a repeat problem.",
+   "Per year: about 152 a year over 2021 to 2025; about 137 a year over 2016 to 2025. The busiest year was 2010, with 342.",
+   "Trend: 0.2% of all complaints in 2016 to 2020, 0.2% in 2021 to 2025 (about the same).",
+   "Where the mileage was given (2,487 complaints), it was typically 82,000; the middle half were between 56,000 and 109,000.",
+   "31 list a crash, 22 list a fire and 24 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-transmission-rebuilt",
+  "topics": [
+   "cars/transmission/replacement-type-new-reman-used"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: rebuilt and used transmissions",
+  "lines": [
+   "1,015 complaints to NHTSA since 2005 are about a car of any make and mention a rebuilt, remanufactured or used transmission.",
+   "Per year: about 28 a year over 2021 to 2025; about 29 a year over 2016 to 2025. The busiest year was 2010, with 97.",
+   "Trend: 0.04% of all complaints in 2016 to 2020, 0.05% in 2021 to 2025 (about the same).",
+   "Where the mileage was given (777 complaints), it was typically 90,000; the middle half were between 65,000 and 113,000.",
+   "8 list a crash, 8 list a fire and 5 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-transmission-cost",
+  "topics": [
+   "cars/transmission/repair-or-replace-car"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: transmission trouble and what it cost",
+  "lines": [
+   "11,306 complaints to NHTSA since 2005 are about a transmission in any make and give a dollar figure of $1,000 or more.",
+   "Per year: about 384 a year over 2021 to 2025; about 384 a year over 2016 to 2025. The busiest year was 2010, with 940.",
+   "Trend: 0.6% of all complaints in 2016 to 2020, 0.6% in 2021 to 2025 (about the same).",
+   "Where the mileage was given (7,856 complaints), it was typically 86,000; the middle half were between 65,000 and 110,000.",
+   "Where an owner gave a dollar figure for the transmission (6,635 complaints), it was typically about $4,000; the middle half were $2,800 to $5,800. Some are quotes, not bills.",
+   "162 list a crash, 51 list a fire and 71 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-engine-after-replacement",
+  "topics": [
+   "cars/engine/replacement-engine-problems-after"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: trouble after an engine replacement",
+  "lines": [
+   "925 complaints to NHTSA since 2005 are about a replacement engine that had trouble, or a car on its second or third engine.",
+   "Per year: about 70 a year over 2021 to 2025; about 51 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 206.",
+   "Trend: 0.05% of all complaints in 2016 to 2020, 0.1% in 2021 to 2025 (up).",
+   "Where the mileage was given (364 complaints), it was typically 77,000; the middle half were between 48,000 and 106,000.",
+   "9 list a crash, 29 list a fire, 7 list an injury and 1 lists a death.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 7 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-buyback",
+  "topics": [
+   "cars/engine/engine-buyback-after-failure"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: engine trouble, buybacks and lemon law",
+  "lines": [
+   "1,707 complaints to NHTSA since 2005 are about a car of any make and mention the engine along with a buyback or lemon law.",
+   "Per year: about 108 a year over 2021 to 2025; about 87 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 305.",
+   "Trend: 0.10% of all complaints in 2016 to 2020, 0.2% in 2021 to 2025 (up).",
+   "Where the mileage was given (768 complaints), it was typically 20,000; the middle half were between 6,000 and 58,000.",
+   "41 list a crash, 37 list a fire and 35 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-tire-blowout",
+  "topics": [
+   "cars/tires/blowout-highway-what-happened"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: highway tire blowouts and tread separation",
+  "lines": [
+   "4,354 complaints to NHTSA since 2005 are about a tire that blew out or lost its tread, with highway speed or a highway mentioned.",
+   "Per year: about 131 a year over 2021 to 2025; about 152 a year over 2016 to 2025. The busiest year was 2007, with 303.",
+   "Trend: 0.3% of all complaints in 2016 to 2020, 0.2% in 2021 to 2025 (about the same).",
+   "Where the mileage was given (2,665 complaints), it was typically 41,000; the middle half were between 13,000 and 90,000.",
+   "381 list a crash, 43 list a fire, 222 list an injury and 12 list a death.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-tire-old",
+  "topics": [
+   "cars/tires/old-tires-good-tread-failure"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: older tires that failed with tread left",
+  "lines": [
+   "308 complaints to NHTSA since 2005 are about a tire that blew out or separated and mention its age, dry rot or good tread.",
+   "Per year: about 6.8 a year over 2021 to 2025; about 8.9 a year over 2016 to 2025. The busiest year was 2014, with 26.",
+   "14 list a crash and 8 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 7 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-tire-wear",
+  "topics": [
+   "cars/tires/tread-life-vs-warranty-mileage"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: tires that wore out early",
+  "lines": [
+   "682 complaints to NHTSA since 2005 are about a tire that wore out early.",
+   "Per year: about 18 a year over 2021 to 2025; about 13 a year over 2016 to 2025. The busiest year was 2005, with 98.",
+   "15 list a crash, 2 list a fire and 3 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-ev-tires",
+  "topics": [
+   "cars/tires/ev-tires-wear-fast"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: tire wear on electric cars",
+  "lines": [
+   "168 complaints to NHTSA since 2005 are about an electric car and mention tire wear.",
+   "Per year: about 16 a year over 2021 to 2025; about 11 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 53.",
+   "Where the mileage was given (41 complaints), it was typically 10,000; the middle half were between 5,000 and 20,000.",
+   "19 list a crash, 1 lists a fire, 8 list an injury and 3 list a death.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 7 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-tpms",
+  "topics": [
+   "cars/tires/tpms-warning-no-leak"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: tire pressure lights and false warnings",
+  "lines": [
+   "525 complaints to NHTSA since 2005 are about a tire pressure light or sensor that stayed on, gave a false warning or was wrong.",
+   "Per year: about 25 a year over 2021 to 2025; about 28 a year over 2016 to 2025. The busiest year was 2015, with 46.",
+   "Trend: 0.04% of all complaints in 2016 to 2020, 0.04% in 2021 to 2025 (about the same).",
+   "Where the mileage was given (317 complaints), it was typically 41,000; the middle half were between 14,000 and 86,000.",
+   "9 list a crash, 3 list a fire and 5 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-rotors",
+  "topics": [
+   "cars/brakes/pads-rotors-how-long-lasted",
+   "cars/brakes/shop-upsell-rotors"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: brake rotor wear and replacement",
+  "lines": [
+   "6,158 complaints to NHTSA since 2005 are about brake rotors that warped, wore or were replaced, with a mileage mentioned.",
+   "Per year: about 127 a year over 2021 to 2025; about 138 a year over 2016 to 2025. The busiest year was 2010, with 736.",
+   "Trend: 0.2% of all complaints in 2016 to 2020, 0.2% in 2021 to 2025 (about the same).",
+   "Where the mileage was given (4,942 complaints), it was typically 27,000; the middle half were between 15,000 and 49,000.",
+   "118 list a crash, 84 list a fire, 36 list an injury and 1 lists a death.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 7 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-recall-parts",
+  "topics": [
+   "cars/recalls/parts-not-available-wait",
+   "cars/recall/recall-remedy-wait"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: recalls with no parts available",
+  "lines": [
+   "68,164 complaints to NHTSA since 2005 are about a recall whose repair parts were not available.",
+   "Per year: about 3,757 a year over 2021 to 2025; about 4,674 a year over 2016 to 2025. The busiest year was 2015, with 11,285.",
+   "Trend: 8.2% of all complaints in 2016 to 2020, 6.1% in 2021 to 2025 (about the same).",
+   "533 list a crash, 369 list a fire, 314 list an injury and 3 list a death.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-recall-came-back",
+  "topics": [
+   "cars/recalls/did-the-fix-work"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: problems after a recall repair",
+  "lines": [
+   "1,316 complaints to NHTSA since 2005 are about a recall repair and mention a problem that continued or came back.",
+   "Per year: about 65 a year over 2021 to 2025; about 63 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 127.",
+   "Trend: 0.09% of all complaints in 2016 to 2020, 0.1% in 2021 to 2025 (about the same).",
+   "Where the mileage was given (896 complaints), it was typically 80,000; the middle half were between 43,000 and 115,000.",
+   "25 list a crash, 21 list a fire and 19 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 6 of 10 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-recall-loaner",
+  "topics": [
+   "cars/recalls/loaner-during-recall"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: recalls and loaner cars",
+  "lines": [
+   "5,205 complaints to NHTSA since 2005 are about a recall and mention a loaner or rental car.",
+   "Per year: about 284 a year over 2021 to 2025; about 341 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 793.",
+   "Trend: 0.6% of all complaints in 2016 to 2020, 0.5% in 2021 to 2025 (about the same).",
+   "118 list a crash, 82 list a fire, 81 list an injury and 1 lists a death.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-recall-reimbursed",
+  "topics": [
+   "cars/recalls/reimbursed-for-prior-repair"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: recalls and reimbursement",
+  "lines": [
+   "7,555 complaints to NHTSA since 2005 are about a recall and mention being reimbursed.",
+   "Per year: about 348 a year over 2021 to 2025; about 329 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 716.",
+   "Trend: 0.5% of all complaints in 2016 to 2020, 0.6% in 2021 to 2025 (about the same).",
+   "156 list a crash, 153 list a fire, 73 list an injury and 1 lists a death.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-used-open-recall",
+  "topics": [
+   "cars/recalls/used-car-open-recall"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: used cars sold with an open recall",
+  "lines": [
+   "612 complaints to NHTSA since 2005 are about a car bought used or from a dealer and mention an open recall.",
+   "Per year: about 48 a year over 2021 to 2025; about 38 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 131.",
+   "Trend: 0.04% of all complaints in 2016 to 2020, 0.08% in 2021 to 2025 (up).",
+   "Where the mileage was given (194 complaints), it was typically 88,000; the middle half were between 50,000 and 112,000.",
+   "21 list a crash, 16 list a fire and 8 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 7 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-recall-refused",
+  "topics": [
+   "cars/recalls/dealer-wont-do-recall"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: recall repairs refused",
+  "lines": [
+   "1,904 complaints to NHTSA since 2005 are about a dealer or maker that would not do a recall repair.",
+   "Per year: about 107 a year over 2021 to 2025; about 97 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 251.",
+   "Trend: 0.1% of all complaints in 2016 to 2020, 0.2% in 2021 to 2025 (about the same).",
+   "Where the mileage was given (935 complaints), it was typically 87,000; the middle half were between 57,000 and 120,000.",
+   "37 list a crash, 28 list a fire and 20 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-do-not-drive",
+  "topics": [
+   "cars/recalls/do-not-drive-recall"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: do-not-drive and park-outside recalls",
+  "lines": [
+   "279 complaints to NHTSA since 2005 are about a recall and mention a warning not to drive the car or to park it outside.",
+   "Per year: about 23 a year over 2021 to 2025; about 20 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 53.",
+   "Where the mileage was given (70 complaints), it was typically 61,000; the middle half were between 25,000 and 101,000.",
+   "6 list a crash, 5 list a fire, 6 list an injury and 1 lists a death.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-extended-warranty",
+  "topics": [
+   "cars/warranty/third-party-extended-warranty-claim"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: extended warranties, engines and transmissions",
+  "lines": [
+   "3,236 complaints to NHTSA since 2005 are about a car of any make and mention an extended warranty or service contract along with the engine or transmission.",
+   "Per year: about 204 a year over 2021 to 2025; about 172 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 372.",
+   "Trend: 0.2% of all complaints in 2016 to 2020, 0.3% in 2021 to 2025 (up).",
+   "Where the mileage was given (1,882 complaints), it was typically 77,000; the middle half were between 54,000 and 100,000.",
+   "18 list a crash, 21 list a fire and 17 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 8 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-odometer",
+  "topics": [
+   "cars/used/odometer-rollback-discovered"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: odometer fraud and rollbacks",
+  "lines": [
+   "1,053 complaints to NHTSA since 2005 are about odometer fraud, a rollback or a mileage discrepancy.",
+   "Per year: about 87 a year over 2021 to 2025; about 50 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 492.",
+   "9 list a crash, 3 list a fire and 2 list an injury.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by make, model, model year and words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 9 of 9 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-recall-ford-oil-pump-belt",
+  "topics": [
+   "cars/engine/ford-1-0-ecoboost-wet-belt-failure",
+   "cars/engine/ford-1-0-ecoboost-belt-preventive"
+  ],
+  "source": "NHTSA recall notice",
+  "source_url": "https://www.nhtsa.gov/recalls?nhtsaId=23V905000",
+  "title": "Ford 1.0L oil pump belt recall",
+  "lines": [
+   "The oil pump drive belt or its tensioner can fail and the engine can lose oil pressure.",
+   "Recall 23V905, December 2023: 139,730 vehicles, model years 2016 to 2022.",
+   "A recall covers cars that could have the defect. It is not a count of cars that failed. Look up your VIN at nhtsa.gov/recalls to see if yours is open."
+  ],
+  "period": "December 2023",
+  "counted": "2026-12-21",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "nhtsa-recall-bolt",
+  "topics": [
+   "cars/ev/chevy-bolt-battery-recall-replacement"
+  ],
+  "source": "NHTSA recall notice",
+  "source_url": "https://www.nhtsa.gov/recalls?nhtsaId=21V650000",
+  "title": "Chevy Bolt battery recalls",
+  "lines": [
+   "The battery could catch fire when charged to full or nearly full.",
+   "Recall 21V560, July 2021: 57,414 vehicles, model years 2017 to 2019.",
+   "Recall 21V650, August 2021: 52,414 vehicles, model years 2020 to 2022.",
+   "A recall covers cars that could have the defect. It is not a count of cars that failed. Look up your VIN at nhtsa.gov/recalls to see if yours is open."
+  ],
+  "period": "July 2021 to August 2021",
+  "counted": "2026-12-21",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "nhtsa-recall-leaf-fast-charge",
+  "topics": [
+   "cars/ev/nissan-leaf-battery-degradation"
+  ],
+  "source": "NHTSA recall notice",
+  "source_url": "https://www.nhtsa.gov/recalls?nhtsaId=25V655000",
+  "title": "Nissan Leaf fast-charging recalls",
+  "lines": [
+   "The battery can overheat during Level 3 (fast) charging.",
+   "Recall 24V700, September 2024: 25,704 vehicles, model years 2019 to 2020.",
+   "Recall 25V655, September 2025: 19,077 vehicles, model years 2021 to 2022.",
+   "A recall covers cars that could have the defect. It is not a count of cars that failed. Look up your VIN at nhtsa.gov/recalls to see if yours is open."
+  ],
+  "period": "September 2024 to September 2025",
+  "counted": "2026-12-21",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "nhtsa-recall-tundra-camshaft",
+  "topics": [
+   "cars/engine/toyota-tundra-camshaft-recall"
+  ],
+  "source": "NHTSA recall notice",
+  "source_url": "https://www.nhtsa.gov/recalls?nhtsaId=26V750000",
+  "title": "Toyota Tundra camshaft recall",
+  "lines": [
+   "Some camshafts may have been made wrong and can crack.",
+   "Recall 26V750, November 2026: 62,490 vehicles, model years 2022 to 2026.",
+   "A recall covers cars that could have the defect. It is not a count of cars that failed. Look up your VIN at nhtsa.gov/recalls to see if yours is open."
+  ],
+  "period": "November 2026",
+  "counted": "2026-12-21",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "nhtsa-recall-toyota-v35a",
+  "topics": [
+   "cars/engine/toyota-v35a-engine-recall"
+  ],
+  "source": "NHTSA recall notice",
+  "source_url": "https://www.nhtsa.gov/recalls?nhtsaId=26V320000",
+  "title": "Toyota and Lexus V35A engine debris recalls",
+  "lines": [
+   "Debris left from manufacturing can get into the engine and make a main bearing fail.",
+   "Recall 24V381, May 2024: 102,092 vehicles, model years 2022 to 2023.",
+   "Recall 25V767, November 2025: 126,691 vehicles, model years 2022 to 2024.",
+   "Recall 26V320, May 2026: 43,566 vehicles, model year 2024.",
+   "A recall covers cars that could have the defect. It is not a count of cars that failed. Look up your VIN at nhtsa.gov/recalls to see if yours is open."
+  ],
+  "period": "May 2024 to May 2026",
+  "counted": "2026-12-21",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "nhtsa-recall-theta-bearing",
+  "topics": [
+   "cars/engine/hyundai-kia-theta2-replacement"
+  ],
+  "source": "NHTSA recall notice",
+  "source_url": "https://www.nhtsa.gov/recalls?nhtsaId=17V226000",
+  "title": "Hyundai and Kia engine bearing recalls",
+  "lines": [
+   "Debris or machining errors from manufacturing can wear out the engine bearings early.",
+   "Recall 15V568, September 2015: 470,000 vehicles, model years 2011 to 2012.",
+   "Recall 17V224, March 2017: 618,160 vehicles, model years 2011 to 2014.",
+   "Recall 17V226, March 2017: 572,000 vehicles, model years 2013 to 2014.",
+   "A recall covers cars that could have the defect. It is not a count of cars that failed. Look up your VIN at nhtsa.gov/recalls to see if yours is open."
+  ],
+  "period": "September 2015 to March 2017",
+  "counted": "2026-12-21",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "nhtsa-recall-iccu",
+  "topics": [
+   "cars/electrical/hyundai-ioniq5-iccu-failure"
+  ],
+  "source": "NHTSA recall notice",
+  "source_url": "https://www.nhtsa.gov/recalls?nhtsaId=24V867000",
+  "title": "Hyundai, Genesis and Kia charging unit recalls",
+  "lines": [
+   "The Integrated Charging Control Unit can be damaged and stop charging the 12-volt battery, and the car can lose drive power.",
+   "Recall 24V868, November 2024: 145,642 vehicles, model years 2022 to 2025.",
+   "Recall 24V867, November 2024: 62,872 vehicles, model years 2022 to 2024.",
+   "A recall covers cars that could have the defect. It is not a count of cars that failed. Look up your VIN at nhtsa.gov/recalls to see if yours is open."
+  ],
+  "period": "November 2024",
+  "counted": "2026-12-21",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "nhtsa-recall-hk-abs",
+  "topics": [
+   "cars/brakes/abs-brake-fluid-fire-recall-hyundai-kia",
+   "cars/electrical/hyundai-kia-abs-fire-recall-wait"
+  ],
+  "source": "NHTSA recall notice",
+  "source_url": "https://www.nhtsa.gov/recalls?nhtsaId=23V652000",
+  "title": "Hyundai and Kia ABS module recalls",
+  "lines": [
+   "The ABS module can short inside, which can start a fire in the engine compartment.",
+   "Recall 23V651, September 2023: 1,649,478 vehicles, model years 2010 to 2015.",
+   "Recall 23V652, September 2023: 1,730,192 vehicles, model years 2010 to 2019.",
+   "A recall covers cars that could have the defect. It is not a count of cars that failed. Look up your VIN at nhtsa.gov/recalls to see if yours is open."
+  ],
+  "period": "September 2023",
+  "counted": "2026-12-21",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "nhtsa-recall-tipm-relay",
+  "topics": [
+   "cars/electrical/jeep-tipm-failure"
+  ],
+  "source": "NHTSA recall notice",
+  "source_url": "https://www.nhtsa.gov/recalls?nhtsaId=19V813000",
+  "title": "Jeep and Dodge fuel pump relay recalls",
+  "lines": [
+   "The fuel pump relay inside the TIPM can fail, so the engine can stall without warning.",
+   "Recall 14V530, September 2014: 189,206 vehicles, model year 2011.",
+   "Recall 15V115, February 2015: 339,525 vehicles, model years 2012 to 2013.",
+   "Recall 19V813, November 2019: 528,594 vehicles, model years 2011 to 2013.",
+   "A recall covers cars that could have the defect. It is not a count of cars that failed. Look up your VIN at nhtsa.gov/recalls to see if yours is open."
+  ],
+  "period": "September 2014 to November 2019",
+  "counted": "2026-12-21",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "cfpb-dispute",
+  "topics": [
+   "other/payments/credit-card-chargeback-not-as-described",
+   "other/payments/chargeback-item-not-received",
+   "other/payments/chargeback-lost-then-regulator-complaint"
+  ],
+  "source": "CFPB Consumer Complaint Database",
+  "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+  "title": "CFPB complaints: credit card purchase disputes",
+  "lines": [
+   "89,543 complaints to the CFPB since 2017 say a credit card company wouldn't resolve a dispute about a purchase.",
+   "Per year: about 9,268 a year over 2021 to 2025. 14,720 came in 2025 and 26,206 in 2026 through December 21, the most of any year.",
+   "How the company says it ended: 26% with money back or another payment, 5% with a fix that wasn't money, and 67% with an explanation only.",
+   "People file these themselves and the CFPB doesn't confirm the facts. The company picks how its answer is labeled. The count shows complaints, not how often this happens."
+  ],
+  "period": "2017 to December 21, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the CFPB's own product and issue labels. The current labels began in April 2017, so older complaints aren't included.",
+  "kind": "export"
+ },
+ {
+  "id": "cfpb-title",
+  "topics": [
+   "cars/used/title-delay-or-problem"
+  ],
+  "source": "CFPB Consumer Complaint Database",
+  "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+  "title": "CFPB complaints: car title problems after payoff",
+  "lines": [
+   "8,130 complaints to the CFPB since 2017 are about not getting the car title, or another problem, after a vehicle loan was paid off.",
+   "Per year: about 922 a year over 2021 to 2025. 1,215 came in 2025 and 2,063 in 2026 through December 21, the most of any year.",
+   "How the company says it ended: 4% with money back or another payment, 12% with a fix that wasn't money, and 82% with an explanation only.",
+   "People file these themselves and the CFPB doesn't confirm the facts. The company picks how its answer is labeled. The count shows complaints, not how often this happens."
+  ],
+  "period": "2017 to December 21, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the CFPB's own product and issue labels. The current labels began in April 2017, so older complaints aren't included.",
+  "kind": "export"
+ },
+ {
+  "id": "cfpb-addon",
+  "topics": [
+   "cars/warranty/cancel-service-contract-refund",
+   "cars/warranty/dealer-sold-service-contract-worth-it"
+  ],
+  "source": "CFPB Consumer Complaint Database",
+  "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+  "title": "CFPB complaints: add-ons bought with a car loan",
+  "lines": [
+   "5,652 complaints to the CFPB since 2017 are about extra products or services bought with a vehicle loan, a group that takes in service contracts and GAP cover.",
+   "Per year: about 620 a year over 2021 to 2025. 1,155 came in 2025 and 1,709 in 2026 through December 21, the most of any year.",
+   "How the company says it ended: 4% with money back or another payment, 5% with a fix that wasn't money, and 90% with an explanation only.",
+   "People file these themselves and the CFPB doesn't confirm the facts. The company picks how its answer is labeled. The count shows complaints, not how often this happens."
+  ],
+  "period": "2017 to December 21, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the CFPB's own product and issue labels. The current labels began in April 2017, so older complaints aren't included.",
+  "kind": "export"
+ },
+ {
+  "id": "cfpb-bnpl",
+  "topics": [
+   "other/payments/bnpl-purchase-dispute"
+  ],
+  "source": "CFPB Consumer Complaint Database",
+  "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+  "title": "CFPB complaints: buy now, pay later companies",
+  "lines": [
+   "25,903 complaints to the CFPB since 2017 name Affirm, Klarna, Sezzle or Zip.",
+   "Per year: about 2,758 a year over 2021 to 2025. 6,868 came in 2025 and 12,055 in 2026 through December 21, the most of any year.",
+   "The largest group, 5,981, says a credit report was wrong. Another 3,384 say a collector chased a debt they didn't owe, and 1,141 are about a purchase on a statement.",
+   "How the company says it ended: 1% with money back or another payment, under 0.1% with a fix that wasn't money, and 99% with an explanation only.",
+   "People file these themselves and the CFPB doesn't confirm the facts. The company picks how its answer is labeled. The count shows complaints, not how often this happens."
+  ],
+  "period": "2017 to December 21, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the CFPB's own product and issue labels and the four company names. The current labels began in April 2017, so older complaints aren't included.",
+  "kind": "export"
+ },
+ {
+  "id": "cfpb-telecom",
+  "topics": [
+   "other/subscriptions/cable-internet-cancel-retention"
+  ],
+  "source": "CFPB Consumer Complaint Database",
+  "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+  "title": "CFPB complaints: phone, internet and cable debts in collection",
+  "lines": [
+   "34,307 complaints to the CFPB since 2023 are about collectors chasing a phone, internet or cable debt.",
+   "The CFPB added this category in 2023. 2024 had 9,124, 2025 had 11,240 and 2026 had 12,054 through December 21.",
+   "Of these, 19,796 say the debt wasn't owed. Within that group, 11,223 say it wasn't theirs, 5,453 blame identity theft and 2,749 say it had been paid.",
+   "How the company says it ended: under 0.1% with money back or another payment, 32% with a fix that wasn't money, and 67% with an explanation only.",
+   "People file these themselves and the CFPB doesn't confirm the facts. The company picks how its answer is labeled. The count shows complaints, not how often this happens."
+  ],
+  "period": "2023 to December 21, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the CFPB's own product and issue labels.",
+  "kind": "export"
  }
 ]

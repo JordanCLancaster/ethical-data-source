@@ -12,8 +12,13 @@ test("every public record names a real topic, an official source, a date and a c
     assert.ok(!ids.has(r.id), `repeated id ${r.id}`); ids.add(r.id);
     assert.ok(r.topics.length, r.id);
     for (const t of r.topics) assert.ok(topics.has(t), `${r.id}: unknown topic ${t}`);
-    assert.match(r.source, SOURCES, r.id);
-    assert.match(r.source_url, /^https:\/\/([a-z0-9-]+\.)*(fda\.gov|saferproducts\.gov|cpsc\.gov|nhtsa\.gov|consumerfinance\.gov)\//, r.id);
+    if (r.kind === "study") {
+      // A study links to its own DOI, names its PubMed number and says how much of it we read.
+      assert.match(r.source_url, /^https:\/\/doi\.org\/10\.\d{4,}\/\S+$/, r.id);
+      assert.match(r.source, /, (19|20)\d\d, PubMed \d+$/, r.id);
+      assert.ok(r.read === "abstract" || r.read === "paper", r.id);
+    } else assert.match(r.source, SOURCES, r.id);
+    if (r.kind !== "study") assert.match(r.source_url, /^https:\/\/([a-z0-9-]+\.)*(fda\.gov|saferproducts\.gov|cpsc\.gov|nhtsa\.gov|consumerfinance\.gov)\//, r.id);
     assert.match(r.counted, /^20\d\d-\d\d-\d\d$/, r.id);
     assert.ok(r.lines.length >= 2 && r.lines.length <= 8, `${r.id}: the page shows at most 8 lines`);
     assert.ok(r.lines.every((l) => l.length && !/undefined|NaN|\bnull\b|Infinity/.test(l)), r.id);
@@ -34,4 +39,8 @@ test("each agency's records carry that agency's name, and downloaded files aren'
   assert.match(oven, /agency's public database, where anyone can download the same file/);
   assert.doesNotMatch(oven, /opens the exact search we ran/);
   assert.match(await get("/t/prescriptions/glp1/semaglutide-hair-loss"), /opens the exact search we ran/);
+  const tundra = await get("/t/cars/engine/toyota-tundra-camshaft-recall");
+  assert.match(tundra, /Official recall notice/);
+  assert.match(tundra, /NHTSA recall notice/);
+  assert.doesNotMatch(tundra, /U\.S\. CPSC/);
 });

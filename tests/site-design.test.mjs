@@ -37,7 +37,7 @@ test("home features public evidence, not a misleading community-only metric or h
   assert.match(html,/Find out what happened to others/);
   // The count grows as public records are added, so check it against the data instead of a fixed number.
   const withData=new Set(JSON.parse(readFileSync("src/public-records.json","utf8")).flatMap(r=>r.topics)).size;
-  const shown=Number(html.match(/Browse ([\d,]+) topics with summaries from government sources/)?.[1].replace(",",""));
+  const shown=Number(html.match(/Browse ([\d,]+) topics with summaries from government sources and published studies/)?.[1].replace(",",""));
   assert.ok(shown>=171&&shown<=withData+1,`shown ${shown}, in data ${withData}`);
   assert.match(html,/href="\/public-records"/);
   assert.doesNotMatch(html,/Across the whole site:|Mixed bleach and ammonia|Reading font:/);
