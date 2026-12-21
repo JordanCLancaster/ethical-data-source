@@ -22,7 +22,7 @@ const keyFor = (token) => "sess:" + createHash("sha256").update(token).digest("h
 const secondCookie = "eds_s=SecondFixtureSession";
 const sessions = new Map([[keyFor("FixtureSession"), "fixture-account"], [keyFor("SecondFixtureSession"), "fixture-second"]]);
 
-function fixture({ duplicate = false, human = false } = {}) {
+function fixture({ duplicate = false, human = false, sums = {} } = {}) {
   const writes = [], raw = [], audit = [], sessionReads = [];
   const preferences = new Map();
   const accounts = new Set(sessions.values());
@@ -61,6 +61,7 @@ function fixture({ duplicate = false, human = false } = {}) {
     VAULT: {
       async get(key) {
         if (key.startsWith("mig:")) return "done";
+        if (key.startsWith("sum:t:")) return sums[key.slice(6)] ?? null;
         if (key.startsWith("sess:")) {
           sessionReads.push(key);
           return sessions.has(key) ? { acct: sessions.get(key), at: Date.now() } : null;
@@ -290,4 +291,86 @@ test("suggested-topic switch restores the draft and waits for a separately verif
   assert.equal(fake.raw[0].story, "A private draft.");
   assert.equal(fake.raw[0].research_ok, true);
   assert.equal(fake.links().length, 0);
+});
+
+
+test("sparse topic explains the unknown before questions and offers a report without sign-in", async () => {
+  const f = fixture({ sums: { [topic]: { n: 7, o: { fine: 7 } } } });
+  const response = await f.fetch(topicUrl);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("x-robots-tag"), "noindex, follow");
+  const html = await response.text();
+  assert.ok(html.indexOf('id="topic-evidence"') >= 0 && html.indexOf('id="topic-evidence"') < html.indexOf('id="qform"'));
+  assert.match(html, /Not enough reports yet to show a summary/);
+  assert.match(html, /not a random sample/);
+  assert.match(html, /Bookmark this topic page/);
+  assert.match(html, /href="#survey">Answer the questions/);
+  assert.ok(html.includes('/report?topic=' + encodeURIComponent(topic) + '">Write a full report'));
+  const structured = html.match(/<script type="application\/ld\+json">([^<]*)<\/script>/)?.[1];
+  assert.ok(structured);
+  assert.equal(JSON.parse(structured).mainEntity, undefined);
+  const teaser = await (await f.fetch(topicUrl + "?view=teaser")).text();
+  assert.match(teaser, /Not enough reports yet to show even a short version/);
+  assert.doesNotMatch(teaser, /most commonly reported outcome/);
+  assert.equal(f.raw.length, 0);
+});
+
+test("existing public records are visible ahead of the survey and still make a sparse topic indexable", async () => {
+  const records = JSON.parse(readFileSync(new URL("../src/public-records.json", import.meta.url), "utf8"));
+  const allTopics = JSON.parse(readFileSync(new URL("../src/topics.json", import.meta.url), "utf8"));
+  const entry = records.find((r) => allTopics.some((t) => t.t === r.topics[0]));
+  assert.ok(entry);
+  const publicTopic = entry.topics[0];
+  const f = fixture();
+  const response = await f.fetch("/t/" + publicTopic);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("x-robots-tag"), null);
+  const html = await response.text();
+  assert.ok(html.indexOf(">Public records<") >= 0 && html.indexOf(">Public records<") < html.indexOf('id="topic-evidence"'));
+  assert.ok(html.includes("From government and published sources, not from our reporters."));
+  assert.ok(html.includes(entry.source));
+  assert.match(html, /Not enough reports yet to show a summary/);
+  const sitemap = await (await f.fetch("/sitemap.xml")).text();
+  assert.ok(sitemap.includes("/t/" + publicTopic + "</loc>"));
+  assert.equal(f.raw.length, 0);
+});
+
+test("short summary stays optional and its most-common wording is not a majority claim", async () => {
+  const f = fixture({ sums: { [topic]: { n: 10, o: { fine: 4, vet: 3, worse: 3 } } } });
+  const response = await f.fetch(topicUrl);
+  assert.equal(response.headers.get("x-robots-tag"), null);
+  const html = await response.text();
+  assert.match(html, /Read the short version/);
+  assert.doesNotMatch(html, /most commonly reported outcome was/);
+  const teasePage = await f.fetch(topicUrl + "?view=teaser");
+  assert.equal(teasePage.headers.get("x-robots-tag"), "noindex");
+  assert.match(await teasePage.text(), /The most commonly reported outcome was/);
+  assert.equal(f.raw.length, 0);
+});
+
+test("pilot guide is readable without an account and keeps sparse topic and report routes separate", async () => {
+  const f = fixture();
+  const path = "/guides/washer-odors-and-battery-aging";
+  const response = await f.fetch(path);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("x-robots-tag"), null);
+  const guide = await response.text();
+  for (const name of ["Whirlpool:", "Apple Support:", "Nissan:"]) assert.ok(guide.includes(name));
+  assert.equal((guide.match(/What we don't know yet:/g) || []).length, 3);
+  const linkedTopics = [...guide.matchAll(/href="\/t\/([^"]+)">Open the topic/g)].map((m) => m[1]);
+  assert.equal(linkedTopics.length, 3);
+  const sitemap = await (await f.fetch("/sitemap.xml")).text();
+  assert.ok(sitemap.includes(path + "</loc>"));
+  for (const slug of linkedTopics) {
+    assert.ok((await f.fetch("/t/" + slug)).ok);
+    assert.equal((await f.fetch("/t/" + slug)).headers.get("x-robots-tag"), "noindex, follow");
+    assert.ok(!sitemap.includes("/t/" + slug + "</loc>"));
+    const reportUrl = "/report?topic=" + encodeURIComponent(slug);
+    assert.ok(guide.includes(reportUrl + '">Report what happened'));
+    const report = await (await f.fetch(reportUrl)).text();
+    assert.match(report, /name="consent_ok"/);
+    assert.equal(checkbox(report, field), undefined);
+  }
+  assert.ok((await (await f.fetch("/guides")).text()).includes(path));
+  assert.equal(f.raw.length, 0);
 });

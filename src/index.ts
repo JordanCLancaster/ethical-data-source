@@ -668,19 +668,29 @@ function firstSteps(topic: Topic): string {
 }
 
 function topicAside(topic: Topic) {
-  return `<aside><div class="card"><a class="btn" href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a>
-<p class="small">Want to tell the whole story? The full report has room for it. No account needed.</p></div>
-<div class="card"><strong>Not quite what happened?</strong><p class="small">If your situation is different, <a href="/report?new=1&lane=${topic.l}">start a new topic</a>. We'll check it against what we already have first.</p></div>
+  return `<aside><div class="card"><strong>Not quite what happened?</strong><p class="small">If your situation is different, <a href="/report?new=1&lane=${topic.l}">start a new topic</a>. We'll check it against what we already have first.</p></div>
 <div class="card"><strong>Go deeper</strong><p class="small">Free summary data under CC BY. Report-level data is for approved researchers.</p>
 <a class="btn out" style="padding:6px 12px;font-size:.9375rem" href="mailto:hello@ethicaldatasource.com?subject=${encodeURIComponent(`Data access: ${topic.ti}`)}">${icon("message-circle-question", "ic ic-sm")} Email us about data access</a></div></aside>`;
 }
-function topicLd(topic: Topic, n: number) {
+function topicLd(topic: Topic) {
   return `<link rel="canonical" href="${ORIGIN}/t/${topic.t}"><script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "WebPage", name: topic.ti, description: topic.q, url: `${ORIGIN}/t/${topic.t}`,
     isPartOf: { "@type": "WebSite", name: "Ed's Ethical Data Source", url: ORIGIN },
     about: { "@type": "Question", name: topic.q },
-    mainEntity: { "@type": "Dataset", name: `Reported outcomes: ${topic.ti}`, description: `Counts of outcomes reported by people this happened to. ${n} reports so far.`, license: "https://creativecommons.org/licenses/by/4.0/", creator: { "@type": "Organization", name: "Global Panopticon LLC" } },
   }).replace(/</g, "\\u003c")}</script>`;
+}
+
+function topicEvidence(topic: Topic, records: string, enough: boolean) {
+  return `${records}<section class="card" aria-labelledby="topic-evidence">
+<h2 style="margin-top:0" id="topic-evidence">What people reported</h2>
+<p>${enough
+  ? "There are enough reports for a short summary. The questions can show a closer match if enough people reported a similar case."
+  : "Not enough reports yet to show a summary or say how often this happens."}</p>
+${CAVEAT}
+<p class="small">Already happened to you? Share what happened. No account needed. Please don't try anything just to report it.</p>
+<div class="btns"><a class="btn" href="#survey">Answer the questions</a><a class="btn out" href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a>${enough ? `<a class="btn out" href="/t/${topic.t}?view=teaser" rel="nofollow">Read the short version</a>` : ""}</div>
+<p class="small">Want to check again later? Bookmark this topic page. You don't need to sign in or leave an email.</p>
+</section>`;
 }
 
 async function topicPage(req: Request, env: Env, slug: string, url: URL) {
@@ -691,8 +701,10 @@ async function topicPage(req: Request, env: Env, slug: string, url: URL) {
   if (url.searchParams.get("view") === "teaser") {
     let tease = "Not enough reports yet to show even a short version. Your answers would help the next person.";
     if (sum.n >= min) {
-      const top = OUTCOMES.map(([k, v]) => ({ v, n: sum.o[k] ?? 0 })).sort((a, b) => b.n - a.n)[0];
-      tease = `Most people who reported this said: ${top.v}.`;
+      const ranked = OUTCOMES.map(([k, v]) => ({ v, n: sum.o[k] ?? 0 })).sort((a, b) => b.n - a.n);
+      const [top, next] = ranked;
+      if (top.n > next.n) tease = `The most commonly reported outcome was: ${top.v}.`;
+      else tease = top.n ? "No one outcome was reported more often than the others at the top." : "There is not enough outcome information to show a short summary.";
     }
     return withNoindex(page(`${topic.ti}: short version`, `${topicHead(topic)}
 <section class="card"><h2 style="margin-top:0">The short version</h2><p class="tease">${esc(tease)}</p>
@@ -730,7 +742,7 @@ ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`,
   // sitemap, only when it shows real data: a public-record entry, or enough reports to publish numbers
   // (MIN_REPORTS_TO_PUBLISH). Empty topic pages stay live and linked from hubs and search, with "noindex, follow".
   const pub = await refRecordsBox(env, topic.t);
-  const res = page(topic.ti, `${topicHead(topic)}<div class="grid2"><div>${firstSteps(topic)}${answer}${pub}${CAVEAT}</div>${topicAside(topic)}</div>`, topic.q, topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
+  const res = page(topic.ti, `${topicHead(topic)}<div class="grid2"><div>${firstSteps(topic)}${topicEvidence(topic, pub, sum.n >= min)}${answer}</div>${topicAside(topic)}</div>`, topic.q, topicLd(topic) + (humanOn(env) ? TS_SCRIPT : ""));
   return privateContribution(pub || sum.n >= min ? res : withRobots(res, "noindex, follow"));
 }
 
@@ -841,18 +853,66 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   return page(`Your result: ${topic.ti}`, `${banner(topic, topic.l)}<h1>${esc(topic.ti)}</h1>
 <section class="card">${result}${yours}<p class="warn">${esc(riskWarning(topic.l))}</p>${CAVEAT}</section>
 ${optin}
-<div class="card"><h2 style="margin-top:0">Your private code</h2><p>Save it. You can use it to update or delete what you just told us, and we can't show it again.</p><div class="code">${code}</div><p class="small">Use it at <a href="/my">ethicaldatasource.com/my</a>. ${reportAccountReceipt(accountLink)}</p></div>`);
+<div class="card"><h2 style="margin-top:0">Your private code</h2><p>Save it. You can use it to update or delete what you just told us, and we can't show it again.</p><div class="code">${code}</div><p class="small">Use it at <a href="/my">ethicaldatasource.com/my</a>. ${reportAccountReceipt(accountLink)}</p></div>
+<p><a class="btn out" href="/t/${topic.t}">Back to the topic</a></p>`);
 }
 
 // ---------------- guides (articles) ----------------
 const PUBLISHER_LINE = `Published by Ed's Ethical Data Source, run by Global Panopticon LLC. We gather ethical data from individual people's own reports to answer questions that haven't been investigated enough, and we never publish anyone's individual report.`;
+const PRACTICAL_GUIDE_PATH = "/guides/washer-odors-and-battery-aging";
+const PRACTICAL_GUIDE_TITLE = "Washer odors, iPhone battery life, and Nissan LEAF battery aging";
+const PRACTICAL_GUIDE_DESC = "What Whirlpool, Apple, and Nissan say about three everyday problems, and which real-world outcomes we still don't know.";
+const PRACTICAL_QUESTIONS = [
+  {
+    heading: "Why does a front-load washer smell musty?",
+    topic: "appliances/washer/front-load-mold-smell",
+    known: "Whirlpool identifies moisture and residue around the door seal as possible causes of front-load washer odors.",
+    unknown: "We don't yet know how often the smell stays away after people clean the seal.",
+    source: "Whirlpool: How to Remove Smells in a Front Load Washer",
+    url: "https://www.whirlpool.com/blog/washers-and-dryers/smells-in-front-load-washer.html",
+  },
+  {
+    heading: "Why does an older iPhone need charging more often?",
+    topic: "appliances/phone/battery-health-replacement",
+    known: "Apple explains that as an iPhone battery ages, it holds less charge and can run for less time between charges.",
+    unknown: "We don't yet know how much everyday runtime people gain after a replacement, by model and starting battery health.",
+    source: "Apple Support: iPhone battery and performance",
+    url: "https://support.apple.com/en-us/101575",
+  },
+  {
+    heading: "How does a 2024 Nissan LEAF show battery capacity loss?",
+    topic: "cars/ev/nissan-leaf-battery-degradation",
+    known: "Nissan's U.S. warranty booklet for the 2024 LEAF describes battery capacity loss in segments on the car's gauge.",
+    unknown: "We don't yet know at what age and mileage owners typically notice the first segment disappear.",
+    source: "Nissan: 2024 LEAF Warranty Information Booklet (PDF)",
+    url: "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/leaf/2024/2024-nissan-leaf-warranty-booklet.pdf#page=12",
+  },
+] as const;
+
+function practicalGuide() {
+  return page(PRACTICAL_GUIDE_TITLE, `<p class="small"><a href="/guides">Guides</a></p>
+<article class="guide"><h1>${esc(PRACTICAL_GUIDE_TITLE)}</h1>
+<p class="muted">${esc(PRACTICAL_GUIDE_DESC)}</p>
+${PRACTICAL_QUESTIONS.map((q) => `<section class="card">
+<h2 style="margin-top:0">${esc(q.heading)}</h2>
+<p><strong>What the source says:</strong> ${esc(q.known)}</p>
+<p class="small">Source: <a href="${esc(q.url)}" rel="noopener">${esc(q.source)}</a></p>
+<p><strong>What we don't know yet:</strong> ${esc(q.unknown)}</p>
+<div class="btns"><a class="btn out" href="/t/${q.topic}">Open the topic</a>
+<a class="btn" href="/report?topic=${encodeURIComponent(q.topic)}">Report what happened</a></div>
+</section>`).join("")}
+<p>Only report things that already happened. You don't need an account. Bookmark a topic to check for an updated summary later.</p>
+${CAVEAT}<p class="small">${esc(PUBLISHER_LINE)}</p></article>`, PRACTICAL_GUIDE_DESC, `<link rel="canonical" href="${ORIGIN}${PRACTICAL_GUIDE_PATH}">`);
+}
+
 function guidesIndex() {
   const rows = ARTICLES.map((a) => ({ topic: a.topic, title: a.title, question: a.description, lane: a.lane }));
   const list = `<ul class="trows">${ARTICLES.map((a) => { const m = LANE_META[a.lane] ?? LANE_META.other; return `<li><a class="trow" href="/guides/${a.slug}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon("file-text", "ic")}</span><span class="tt"><span class="ttl">${esc(a.title)}</span><span class="tq">${esc(a.description)}</span></span>${icon("chevron-right", "ic chev")}</a></li>`; }).join("")}</ul>`;
   void rows;
   return page("Guides", `<div class="pagehead" style="--bg:#FEF3C7;--fg:#92400E"><span class="lic">${icon("file-text", "ic ic-lg")}</span><h1>Guides</h1></div>
-<p>Plain-language guides to things people look up after something happens, checked against vet and medical sources and linked to what other people reported.</p>${list}
-<p class="small">${esc(PUBLISHER_LINE)}</p>`, "Plain-language guides, checked against vet and medical sources, linked to real reported outcomes.", `<link rel="canonical" href="${ORIGIN}/guides">`);
+<p>Plain-language guides to things people look up after something happens, with sources and links to report what happened.</p>
+<div class="card"><h2 style="margin-top:0"><a href="${PRACTICAL_GUIDE_PATH}">${esc(PRACTICAL_GUIDE_TITLE)}</a></h2><p>${esc(PRACTICAL_GUIDE_DESC)}</p></div>${list}
+<p class="small">${esc(PUBLISHER_LINE)}</p>`, "Plain-language guides with sources and links to real reported outcomes.", `<link rel="canonical" href="${ORIGIN}/guides">`);
 }
 // ---------------- AI source verification (Jordan, 19 Dec) ----------------
 // Anything we take from existing studies or public records is checked on the back end (an AI on our own computer,
@@ -1893,7 +1953,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/donate") return Response.redirect(`${ORIGIN}/support`, 301);
   if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /my\nDisallow: /account\nDisallow: /search\nDisallow: /admin\n\nSitemap: ${ORIGIN}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
   if (p === "/sitemap.xml") {
-    const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/how-we-check", ...(RESEARCH_PUBLIC ? ["/research", ...(REGISTRY as any[]).map((r) => `/research/${r.id}`)] : []), "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/terms", "/privacy", "/consent", ...Object.keys(LANES).map((l) => `/${l}`)];
+    const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/how-we-check", ...(RESEARCH_PUBLIC ? ["/research", ...(REGISTRY as any[]).map((r) => `/research/${r.id}`)] : []), "/support", "/licenses", "/guides", PRACTICAL_GUIDE_PATH, ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/terms", "/privacy", "/consent", ...Object.keys(LANES).map((l) => `/${l}`)];
     const withData = await topicsWithData(env); // empty topic pages are left out (and carry noindex) until they show data
     for (const t of TOPICS as any[]) if (withData.has(t.t)) urls.push(`/t/${t.t}`);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${ORIGIN}${u.split("/").map(encodeURIComponent).join("/")}</loc><lastmod>${SITE_UPDATED}</lastmod></url>`).join("")}</urlset>`;
@@ -1930,6 +1990,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/how-we-count") return page("How we count", md(HOW_WE_COUNT));
   if (p === "/licenses") return page("Licenses and credits", md(LICENSES));
   if (p === "/guides") return guidesIndex();
+  if (p === PRACTICAL_GUIDE_PATH) return practicalGuide();
   if (p.startsWith("/guides/")) return guidePage(env, p.slice(8));
   if (p.startsWith("/t/")) {
     const slug = decodeURIComponent(p.slice(3)).toLowerCase();
