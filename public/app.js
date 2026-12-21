@@ -142,9 +142,21 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
     if (!hist.length) log.appendChild(el("div", "edm ed", topic ? "Hi, I'm Ed. Answer the questions on this page for the result that matches your case. Ask me if you're stuck, or if this isn't quite what happened." : "Hi, I'm Ed. Tell me what happened, like \"my dog swallowed a sock\", and I'll find the topic for it."));
     hist.forEach(render); log.scrollTop = log.scrollHeight; chips.hidden = hist.length > 0;
   }
-  var CHIPS = [["Find my topic", "Help me find the right topic for what happened."], ["Add a report", "I want to add a report about something that happened."], ["Start a new topic", null]];
-  if (topic) CHIPS.unshift(["Answer this page's questions with Ed", "fill"]);
-  CHIPS.forEach(function (c) { var b = el("button", null, c[0]); b.type = "button"; b.addEventListener("click", function () { if (c[1] === "fill") { startFill(topic); return; } if (!c[1]) { location.href = "/report?new=1"; return; } send(c[1]); }); chips.appendChild(b); });
+  var CHIPS = [
+    { label: "Find my topic", message: "Help me find the right topic for what happened." },
+    { label: "Add a report", href: topic ? "/report?topic=" + encodeURIComponent(topic) : "/report" },
+    { label: "Start a new topic", href: "/report?new=1" }
+  ];
+  if (topic) CHIPS.unshift({ label: "Answer this page's questions with Ed", fill: true });
+  CHIPS.forEach(function (c) {
+    var b = el("button", null, c.label); b.type = "button";
+    b.addEventListener("click", function () {
+      if (c.fill) { startFill(topic); return; }
+      if (c.href) { ss("ed-open", "0"); location.href = c.href; return; }
+      send(c.message);
+    });
+    chips.appendChild(b);
+  });
 
   // Guided answers: Ed asks the topic's own questions one at a time, as tap buttons (no AI in this part, so
   // every answer maps exactly to the report's fields). At the end Ed shows every answer and asks the visitor to
