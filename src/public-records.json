@@ -6764,29 +6764,6 @@
   "read": "abstract"
  },
  {
-  "id": "study-pubmed-16220670",
-  "topics": [
-   "pets/dogs/small-breed-vaccine-reaction",
-   "pets/dogs/sick-after-multiple-vaccines-same-day",
-   "pets/dogs/puppy-lethargic-after-vaccines",
-   "pets/dogs/face-swelling-hives-after-vaccine"
-  ],
-  "source": "J Am Vet Med Assoc, 2005, PubMed 16220670",
-  "source_url": "https://doi.org/10.2460/javma.2005.227.1102",
-  "title": "Study: vaccine reactions in 1.2 million dogs",
-  "lines": [
-   "Vets recorded 4,678 reactions within 3 days of vaccines given to 1,226,159 dogs. That is 38 per 10,000 dogs.",
-   "Smaller dogs had more reactions. Each extra vaccine at the same visit raised the risk by 27% in dogs up to 22 pounds and by 12% in bigger dogs.",
-   "Dogs aged 1 to 3 had more reactions than puppies 2 to 9 months old.",
-   "This counts problems among all the animals in the records, so it does give a rate. Mild problems that owners never mentioned are missing."
-  ],
-  "period": "2005",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
-  "kind": "study",
-  "read": "abstract"
- },
- {
   "id": "study-pubmed-26517617",
   "topics": [
    "pets/dogs/lepto-vaccine-reaction"
@@ -7396,26 +7373,6 @@
   "read": "abstract"
  },
  {
-  "id": "study-pubmed-25217381",
-  "topics": [
-   "pets/cats/toilet-bowl-cleaner-water"
-  ],
-  "source": "Vet Rec, 2015, PubMed 25217381",
-  "source_url": "https://doi.org/10.1136/vr.102653",
-  "title": "Study: 245 cats exposed to a common disinfectant",
-  "lines": [
-   "The cats got into cleaners with benzalkonium chloride. 230 of 245 (94%) got sick and recovered, 12 never had signs and 3 (1%) died.",
-   "Drooling (54%), mouth or tongue sores and fever were the most common signs. They began 6.4 hours later on average.",
-   "Not every toilet cleaner has this ingredient. Check the label.",
-   "These cases came from calls to a poison line or from owner reports. They show what callers reported, not every pet this happened to."
-  ],
-  "period": "2015",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
-  "kind": "study",
-  "read": "abstract"
- },
- {
   "id": "study-pubmed-17605670",
   "topics": [
    "pets/cats/lethargic-after-vaccines",
@@ -7845,26 +7802,6 @@
    "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
   ],
   "period": "2015",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
-  "kind": "study",
-  "read": "abstract"
- },
- {
-  "id": "study-pubmed-32232045",
-  "topics": [
-   "other/food/keto-flu"
-  ],
-  "source": "Front Nutr, 2020, PubMed 32232045",
-  "source_url": "https://doi.org/10.3389/fnut.2020.00020",
-  "title": "Study: \"keto flu\" as people describe it online",
-  "lines": [
-   "Researchers read posts by 300 people on 43 forums. 101 described having keto flu themselves.",
-   "The most common complaints were flu-like feelings, headache, tiredness, nausea, dizziness and \"brain fog.\"",
-   "Reports peaked in the first week and faded after 4 weeks. The 8 people who said when it ended gave a typical 4.5 days.",
-   "Forum posts can't show how common this is. People who feel fine rarely post."
-  ],
-  "period": "2020",
   "counted": "2026-12-21",
   "methods": "M4 M8 M9",
   "kind": "study",
@@ -11658,26 +11595,6 @@
   "read": "abstract"
  },
  {
-  "id": "study-pubmed-9569166",
-  "topics": [
-   "pets/cats/onion-or-garlic"
-  ],
-  "source": "J Am Vet Med Assoc, 1998, PubMed 9569166",
-  "source_url": "https://pubmed.ncbi.nlm.nih.gov/9569166/",
-  "title": "Lab study: cats fed baby food with onion powder",
-  "lines": [
-   "Damaged red blood cells climbed to between 33% and 53% of the total in cats that ate it.",
-   "The cats ate normally and didn't become anemic on the baby food.",
-   "In a second test, food that was 2.5% onion powder did cause anemia.",
-   "The cats were healthy and ate it every day for weeks. One bite is a different situation."
-  ],
-  "period": "1998",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "study",
-  "read": "abstract"
- },
- {
   "id": "study-pubmed-29430681",
   "topics": [
    "pets/cats/xylitol-gum"
@@ -12091,26 +12008,6 @@
    "The study compared 39 sick people with 66 others in 2008. It doesn't show how often raw batter is safe."
   ],
   "period": "2013",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
-  "kind": "study",
-  "read": "abstract"
- },
- {
-  "id": "study-pubmed-25006230",
-  "topics": [
-   "other/food/moldy-soft-cheese-or-yogurt"
-  ],
-  "source": "mBio, 2014, PubMed 25006230",
-  "source_url": "https://doi.org/10.1128/mBio.01390-14",
-  "title": "Study: the mold behind a yogurt recall",
-  "lines": [
-   "More than 200 people told FDA they got sick after eating yogurt with this mold.",
-   "They reported vomiting, nausea and diarrhea.",
-   "The mold also made mice sick. The authors say people with weak immune systems could be at special risk.",
-   "People reported these cases themselves, and the study couldn't prove the mold caused each one."
-  ],
-  "period": "2014",
   "counted": "2026-12-21",
   "methods": "M4 M8 M9",
   "kind": "study",
@@ -13637,6 +13534,2539 @@
    "All 15 people were having surgery for breast cancer. The study wasn't about swelling or pain."
   ],
   "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "report-doe-ev-cold-range-2024",
+  "topics": [
+   "cars/ev/cold-weather-range-loss"
+  ],
+  "source": "U.S. Department of Energy, program record on electric cars in cold weather",
+  "source_url": "https://www.energy.gov/sites/default/files/2024-10/Impact_of_Cold_Ambient_Temperature_on_BEV_Performance_v15_TechEditFinal_12Sep2024__0.pdf",
+  "title": "Lab test: how much range electric cars lost in the cold",
+  "lines": [
+   "At 20°F, electric cars lost 41% of their range on average with the cabin kept at 72°F.",
+   "A gas car in the same test lost 10%.",
+   "At 0°F, the loss was about half. It ran from 39% on steady highway drives to 59% in city driving with a lot of idling.",
+   "Warming up the car while it was plugged in saved 9% to 20% of the energy on a short city trip at 20°F.",
+   "This was a small set of 2019 and 2020 cars on indoor rollers. Newer cars with a heat pump may lose less."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Department of Energy",
+  "read": "paper"
+ },
+ {
+  "id": "report-caa-ev-winter-2025",
+  "topics": [
+   "cars/ev/cold-weather-range-loss",
+   "cars/ev/cold-weather-range-loss-ford-mach-e-vw-id4",
+   "cars/ev/cold-weather-charging-slow"
+  ],
+  "source": "CAA, winter test of electric cars, February 2025",
+  "source_url": "https://www.caa.ca/news/caa-conducts-road-test-of-ev-range-charge-in-winter-conditions/",
+  "title": "Road test: 13 electric cars driven until empty in a Canadian winter",
+  "lines": [
+   "It was 5°F to 19°F. The cars went 14% to 39% less far than their official range.",
+   "Ford Mustang Mach-E: 208 miles, 31% less than official.",
+   "Volkswagen ID.4: 210 miles, 20% less than official.",
+   "At a fast charger, 15 minutes added as little as 12 miles for one car and as much as 127 miles for another.",
+   "Only one car of each model was tested. The official range is the Canadian one. Some news stories gave 28% for the ID.4, but the club's own page says 20%."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Canadian Automobile Association",
+  "read": "paper"
+ },
+ {
+  "id": "report-inl-ev-cold-charging-2018",
+  "topics": [
+   "cars/ev/cold-weather-charging-slow"
+  ],
+  "source": "Idaho National Laboratory, study of fast charging in cold weather",
+  "source_url": "https://inl.gov/feature-story/ev-charging-in-cold-temperatures-could-pose-challenges-for-drivers/",
+  "title": "Study: about 500 fast charges of electric taxis in New York City",
+  "lines": [
+   "It covered charges from 15°F to 103°F.",
+   "After 30 minutes, a battery at 32°F held 36% less charge than one at 77°F.",
+   "In the coldest weather, charging was about three times slower.",
+   "All the cars were Nissan Leafs. Many newer cars can warm the battery before a fast charge, and this study didn't test that."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Idaho National Laboratory",
+  "read": "paper"
+ },
+ {
+  "id": "report-geotab-ev-battery-2025",
+  "topics": [
+   "cars/ev/battery-range-loss-by-age",
+   "cars/ev/battery-range-loss-first-year"
+  ],
+  "source": "Geotab, electric car battery health study",
+  "source_url": "https://www.geotab.com/blog/ev-battery-health/",
+  "title": "Company study: battery loss in more than 22,700 electric cars and vans",
+  "lines": [
+   "Batteries lost 2.3% of their capacity a year on average, across 21 models.",
+   "At that pace, a battery has about 82% left after 8 years.",
+   "Many lost more in the first year or two, then slowed down.",
+   "Those that used powerful fast chargers often lost 3.0% a year. Those that rarely fast charged lost 1.5%.",
+   "Geotab sells tracking for company fleets, so these are mostly work vehicles. It doesn't say how the car's battery health number was worked out."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Geotab",
+  "read": "paper"
+ },
+ {
+  "id": "report-p3-ev-battery-2024",
+  "topics": [
+   "cars/ev/battery-health-high-mileage",
+   "cars/ev/battery-range-loss-first-year"
+  ],
+  "source": "P3 Group and Aviloo, battery aging in practice",
+  "source_url": "https://www.p3-group.com/wp-content/uploads/2024/11/241125_Whitepaper_SOH_EN.pdf",
+  "title": "Company study: battery tests of more than 7,000 electric cars",
+  "lines": [
+   "Most batteries still held over 80% of their charge after 200,000 kilometers (about 124,000 miles).",
+   "The loss was steepest in the first 30,000 kilometers (about 19,000 miles), then slowed down.",
+   "Battery health varied a lot between cars with the same mileage.",
+   "Few cars had gone past 124,000 miles, and cars whose battery had already died aren't in the data. Aviloo sells battery tests."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "P3 Group",
+  "read": "paper"
+ },
+ {
+  "id": "report-arxiv-ev-battery-readout-2026",
+  "topics": [
+   "cars/ev/used-ev-battery-health-check",
+   "cars/ev/battery-warranty-claim-capacity"
+  ],
+  "source": "arXiv 2603.21592, March 2026",
+  "source_url": "https://arxiv.org/abs/2603.21592",
+  "title": "Study: does the car's own battery health number match the real battery?",
+  "lines": [
+   "The team followed 1,114 electric cars from five makers for 375 days.",
+   "Cars of the same model differed by 12% to 25% in real capacity.",
+   "On most cars, the health number the car reports barely matched the real capacity.",
+   "Of the worst 10% of batteries, 93% were not flagged by the car.",
+   "The cars were all in South Korea, and their owners chose to take part. Other makers may report better numbers."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Published study",
+  "read": "paper"
+ },
+ {
+  "id": "report-adac-phev-battery-2025",
+  "topics": [
+   "cars/phev/battery-range-loss"
+  ],
+  "source": "ADAC, plug-in hybrid battery study with Aviloo",
+  "source_url": "https://presse.adac.de/meldungen/adac-ev/technik/adac-studie-zu-plug-in-hybriden-batterien-altern-sehr-unterschiedlich.html",
+  "title": "Motoring club study: 28,500 battery tests of plug-in hybrids",
+  "lines": [
+   "The more a car was driven on electricity, the faster its battery aged.",
+   "Mercedes batteries aged little on average. Many Mitsubishi batteries lost a lot early, then slowed down.",
+   "The club says a used one should still have at least 88% at 62,000 miles and 80% at 124,000 miles.",
+   "Those figures are the club's advice for buyers, not averages. The cars were tested in Europe, and Aviloo sells battery tests."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ADAC",
+  "read": "paper"
+ },
+ {
+  "note": "The second car has its own report from the same test program (car 0462).",
+  "id": "report-inl-prius-battery-2012",
+  "topics": [
+   "cars/hybrid/battery-lifespan-miles"
+  ],
+  "source": "U.S. Department of Energy, 2010 Toyota Prius battery test results",
+  "source_url": "https://www.energy.gov/sites/default/files/2014/02/f8/batterygenIIIprius6063.pdf",
+  "title": "Government test: two 2010 Prius batteries after 160,000 miles",
+  "lines": [
+   "One battery had lost 19% of its capacity. The other had lost 20%.",
+   "Both cars reached 160,000 miles in under 3 years, on their first battery.",
+   "Only two cars were tested. Batteries also wear out with age, and these were only about 3 years old."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Department of Energy",
+  "read": "paper"
+ },
+ {
+  "id": "report-nrel-hpwh-cost-2016",
+  "topics": [
+   "appliances/water-heater/heat-pump-running-cost",
+   "appliances/water-heater/heat-pump-cold-basement"
+  ],
+  "source": "National Renewable Energy Laboratory, heat pump water heaters in the Northeast",
+  "source_url": "https://doi.org/10.2172/1239736",
+  "title": "Field study: 14 heat pump water heaters in Massachusetts and Rhode Island",
+  "lines": [
+   "They cost $84 to $423 a year to run, or $181 on average.",
+   "A plain electric heater in the same homes would have cost $396 on average.",
+   "One basement was below 50°F from December to April. That heater ran mostly on plain electric heat and saved much less.",
+   "The costs use the U.S. electricity price from 2011, 11.7 cents a unit, so yours will be higher. Newer models may do better in the cold."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "National Renewable Energy Laboratory",
+  "read": "paper"
+ },
+ {
+  "id": "report-nrel-hpwh-noise-2016",
+  "topics": [
+   "appliances/water-heater/heat-pump-noise"
+  ],
+  "source": "National Renewable Energy Laboratory, owner survey on heat pump water heaters",
+  "source_url": "https://doi.org/10.2172/1239736",
+  "title": "Field study: what 11 owners said about heat pump water heater noise",
+  "lines": [
+   "2 of 11 owners said the noise had been a problem.",
+   "4 of 11 had run out of hot water at some point.",
+   "8 of 11 had noticed lower energy bills, and all of them were happy with the heater.",
+   "This is a small survey, and the heaters were models from about 2010 to 2012."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "National Renewable Energy Laboratory",
+  "read": "paper"
+ },
+ {
+  "id": "report-asu-salt-free-2014",
+  "topics": [
+   "appliances/water-softener/salt-free-results"
+  ],
+  "source": "WateReuse Research Foundation, alternatives to salt water softeners",
+  "source_url": "https://waterboards.ca.gov/water_issues/programs/grants_loans/water_recycling/research/ion_exchange_water_softeners.pdf",
+  "title": "Lab test: how much scale salt-free systems stopped",
+  "lines": [
+   "The crystal type, called TAC, cut scale by 89% to 97%.",
+   "Magnetic and electric types cut it by about 43% to 51%.",
+   "A regular salt softener cut it by 94%.",
+   "Each test ran for 21 days with real water from Arizona. It measured scale on a heater, not how soft the water felt or how long the system lasted."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "WateReuse Research Foundation",
+  "read": "paper"
+ },
+ {
+  "id": "report-fpl-deck-finish-2001",
+  "topics": [
+   "diy/deck/deck-stain-peeling-first-year",
+   "diy/deck/deck-stain-brand-durability",
+   "diy/deck/deck-stain-guarantee-claim",
+   "diy/deck/deck-stain-cedar-vs-pt"
+  ],
+  "source": "U.S. Forest Service, test of deck finishes",
+  "source_url": "https://research.fs.usda.gov/treesearch/5862",
+  "title": "Outdoor test: 32 deck finishes left in the weather in Oregon",
+  "lines": [
+   "By 21 months, the finishes no longer kept water out well.",
+   "By 39 months, all 32 were in poor shape.",
+   "The authors say 2 to 3 years should be seen as excellent for a finish like this on an open deck.",
+   "These were clear and lightly tinted finishes on cedar and Douglas fir. Solid stains and pressure-treated pine weren't tested, and products have changed since 2001."
+  ],
+  "period": "2001",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Forest Service",
+  "read": "paper"
+ },
+ {
+  "id": "report-ibhs-shingle-age-2023",
+  "topics": [
+   "diy/roofing/shingle-actual-lifespan"
+  ],
+  "source": "IBHS, shingle roofs after the 2020 Midwest windstorm",
+  "source_url": "https://www.lcc.mn.gov/hcpi/background/1.%20Risk%20Mitigation%20and%20Property%20Resilience%20to%20Natural%20Hazards,%20and%20the%20Effect%20on%20Insurance/1%20-%20IBHS%20ShinglePerformanceMidwestDerecho_Report.pdf",
+  "title": "Storm study: shingle roof age and wind damage on 669 Iowa homes",
+  "lines": [
+   "A roof more than 10 years old had about a 25% chance of visible damage.",
+   "A roof 3 to 6 years old had about a 5% chance.",
+   "The biggest jumps came at 7 to 8 years and at 9 to 10 years.",
+   "This was one storm with gusts of 85 to 120 miles an hour. It shows how age weakens shingles, not how many years a roof lasts in normal weather."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Insurance Institute for Business & Home Safety",
+  "read": "paper"
+ },
+ {
+  "id": "report-nist-shingle-age-2026",
+  "topics": [
+   "diy/roofing/shingle-actual-lifespan"
+  ],
+  "source": "NIST, roof age and shingle damage in Hurricane Laura",
+  "source_url": "https://www.nist.gov/publications/effects-roof-age-asphalt-shingle-performance-during-high-wind-events",
+  "title": "Storm study: shingle roof age and damage in Hurricane Laura",
+  "lines": [
+   "Older roofs had more damage where the wind was about the same.",
+   "Damage went up clearly at around 8 years.",
+   "Older roofs that slope on all four sides did worse than other shapes of the same age.",
+   "The authors say 8 years fits this one storm and isn't a general rule. Damage was judged from photos taken from the air."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "National Institute of Standards and Technology",
+  "read": "paper"
+ },
+ {
+  "id": "report-bsc-unvented-roof-2015",
+  "topics": [
+   "diy/roofing/poor-ventilation-roof-mold"
+  ],
+  "source": "U.S. Department of Energy, field test of roofs without vents",
+  "source_url": "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/unvented-roofs-asphalt-shingles-cold-hothumid.pdf",
+  "title": "Field test: seven roof sections near Chicago over one winter",
+  "lines": [
+   "The section with normal vents stayed dry enough to be safe.",
+   "All the other sections got wet enough in spring for mold to grow.",
+   "When they were opened up, the ones with fiberglass had wet wood and mold. The ones with cellulose had only small problems.",
+   "These were test sections over a garage, watched for one winter. A real attic can be damp for other reasons, such as a bath fan that blows into it."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Department of Energy",
+  "read": "paper"
+ },
+ {
+  "id": "report-ornl-sealed-attic-2016",
+  "topics": [
+   "diy/insulation/spray-foam-roof-leak-trapped-water"
+  ],
+  "source": "Oak Ridge National Laboratory, spray foam attics in Charleston",
+  "source_url": "https://doi.org/10.2172/1344250",
+  "title": "Field test: attics sealed with spray foam in a hot, humid climate",
+  "lines": [
+   "The air in the sealed attics got very damp on hot afternoons, over 80% to 90% humidity.",
+   "In the attic with open-cell foam, the roof wood was slightly wet and had water marks.",
+   "The attic with closed-cell foam was drier. The normal vented attic dried out as it warmed up.",
+   "This was one test building in Charleston, South Carolina. No roof leak was tested, so it doesn't show whether foam hides one."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Oak Ridge National Laboratory",
+  "read": "paper"
+ },
+ {
+  "id": "report-ftc-ultrasonic-2001",
+  "topics": [
+   "diy/pest/mice-ultrasonic-repeller"
+  ],
+  "source": "FTC, warning to sellers of ultrasonic pest devices",
+  "source_url": "https://www.ftc.gov/news-events/news/press-releases/2001/05/ftc-warns-manufacturers-retailers-ultrasonic-pest-control-devices",
+  "title": "Government warning to makers of plug-in pest repellers",
+  "lines": [
+   "The agency sent letters to more than 60 makers and sellers.",
+   "It said claims to get rid of mice or bugs must be backed by scientific evidence.",
+   "It had already acted against six companies over such claims from 1985 to 1997.",
+   "This is about what sellers claimed. The agency didn't test the devices, and it is from 2001."
+  ],
+  "period": "2001",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Federal Trade Commission",
+  "read": "paper"
+ },
+ {
+  "id": "report-whitford-ultrasonic-2018",
+  "topics": [
+   "diy/pest/mice-ultrasonic-repeller"
+  ],
+  "source": "Vertebrate Pest Conference, 2018",
+  "source_url": "https://escholarship.org/uc/item/3239b3cj",
+  "title": "Home test: one ultrasonic repeller in an old farmhouse",
+  "lines": [
+   "With the device on, 11 mice were caught over three seasons.",
+   "With it off, 91 were caught over three matching seasons.",
+   "The author notes that earlier studies found such devices did little or nothing.",
+   "This was one house, the author's own, with one brand and snap traps set the whole time. The maker promotes this author's work on its website."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Published study",
+  "read": "paper"
+ },
+ {
+  "id": "report-fsec-oversized-2014",
+  "topics": [
+   "appliances/heat-pump/oversized-unit"
+  ],
+  "source": "Florida Solar Energy Center, test of heat pump size",
+  "source_url": "https://www.aceee.org/files/proceedings/2014/data/papers/1-371.pdf",
+  "title": "Lab house test: a right-sized heat pump against one that was too big",
+  "lines": [
+   "With a basic one-speed heat pump, the right size used about 10% less power for cooling.",
+   "With a variable-speed one, the bigger unit used about 7% less.",
+   "Humidity stayed about the same: 50% with the right size and 49% with the big one-speed unit.",
+   "This was one test house in Florida with no family living in it. The bigger unit was about 55% too large."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Florida Solar Energy Center",
+  "read": "paper"
+ },
+ {
+  "id": "study-pubmed-18307506",
+  "topics": [
+   "pets/dogs/onion"
+  ],
+  "source": "J Vet Pharmacol Ther, 2008, PubMed 18307506",
+  "source_url": "https://doi.org/10.1111/j.1365-2885.2007.00930.x",
+  "title": "Lab study: six healthy dogs fed cooked onion for two days",
+  "lines": [
+   "Each dog got 30 grams of cooked onion per kilogram of body weight each day.",
+   "The onion broke down their red blood cells, which causes anemia.",
+   "Several blood measures were at their worst 3 to 5 days later.",
+   "That is a lot of onion: 300 grams a day for a 10-kilogram dog. A bite of food with onion in it is far less."
+  ],
+  "period": "2008",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-4035943",
+  "topics": [
+   "pets/dogs/onion"
+  ],
+  "source": "Vet Pathol, 1985, PubMed 4035943",
+  "source_url": "https://doi.org/10.1177/030098588502200414",
+  "title": "Lab study: dogs given one dose of dried onion",
+  "lines": [
+   "Damaged red blood cells showed up within one day.",
+   "The share of blood made up of red cells fell by 19 percentage points on average by day 5.",
+   "New red cells started to appear 5 days after the onion.",
+   "The dogs were given onion on purpose. The summary doesn't say how much, so it can't tell you if your dog ate too much."
+  ],
+  "period": "1985",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2264269",
+  "topics": [
+   "pets/dogs/cigarette",
+   "pets/dogs/nicotine-pouch",
+   "pets/dogs/nicotine-gum-patch"
+  ],
+  "source": "Vet Hum Toxicol, 1990, PubMed 2264269",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/2264269/",
+  "title": "Case report: nicotine poisoning in a dog",
+  "lines": [
+   "The author says dogs readily eat chewing tobacco because it tastes sweet.",
+   "Cigarette tobacco tastes bad to dogs, so the author calls it less of a threat.",
+   "Signs can include drooling, vomiting, diarrhea and a fast heartbeat. Some animals collapse.",
+   "This is one dog, written up in 1990. The summary doesn't mention nicotine pouches, gum or patches."
+  ],
+  "period": "1990",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26834265",
+  "topics": [
+   "pets/dogs/cigarette"
+  ],
+  "source": "Can Vet J, 2016, PubMed 26834265",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/26834265/",
+  "title": "Case report: a dog that ate cigarette butts",
+  "lines": [
+   "The dog collapsed and was breathing fast.",
+   "Fluid had built up around its heart, and its heartbeat was abnormal.",
+   "The dog died.",
+   "The authors say this is the first report of its kind. This is only one dog, so it can't show how often this happens."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-21827595",
+  "topics": [
+   "pets/dogs/magnets"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2011, PubMed 21827595",
+  "source_url": "https://doi.org/10.1111/j.1476-4431.2011.00653.x",
+  "title": "Case report: a dog that swallowed four magnets",
+  "lines": [
+   "The magnets made holes in the stomach and the colon, and the belly became infected.",
+   "The dog had surgery and intensive care, and recovered fully.",
+   "This is only one dog, so it can't show how often this happens."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25671286",
+  "topics": [
+   "pets/dogs/magnets"
+  ],
+  "source": "J Am Vet Med Assoc, 2015, PubMed 25671286",
+  "source_url": "https://doi.org/10.2460/javma.246.5.537",
+  "title": "Case report: a small dog that swallowed magnetic desk toys",
+  "lines": [
+   "The dog had been vomiting for 3 days before it was sent to a specialist.",
+   "The magnets had made holes in its food pipe and stomach.",
+   "It died 48 hours after surgery. The authors say immediate surgery would likely have helped.",
+   "This is only one dog, so it can't show how often this happens."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20439941",
+  "topics": [
+   "pets/dogs/magnets"
+  ],
+  "source": "J Am Anim Hosp Assoc, 2010, PubMed 20439941",
+  "source_url": "https://doi.org/10.5326/0460181",
+  "title": "Case report: two dogs that swallowed magnets",
+  "lines": [
+   "Both dogs were vomiting.",
+   "One had a hole in its bowel. The other had tissue pinched between two magnets.",
+   "Both had surgery and did very well.",
+   "This is only two dogs. A dog that passed a single magnet at home might never be reported."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30039996",
+  "topics": [
+   "pets/dogs/button-battery",
+   "pets/dogs/battery-alkaline"
+  ],
+  "source": "J Am Anim Hosp Assoc, 2018, PubMed 30039996",
+  "source_url": "https://doi.org/10.5326/JAAHA-MS-6606",
+  "title": "Case report: a dog that swallowed two disk batteries",
+  "lines": [
+   "The dog hadn't eaten for 4 days and had first been treated for an upset stomach.",
+   "The batteries had burned through the bowel wall.",
+   "Surgery went well, but the dog died soon after.",
+   "These were flat disk batteries, not AA batteries. This is only one dog, so it can't show how often this happens."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17402611",
+  "topics": [
+   "pets/dogs/ate-recalled-food-aflatoxin"
+  ],
+  "source": "J Vet Diagn Invest, 2007, PubMed 17402611",
+  "source_url": "https://doi.org/10.1177/104063870701900205",
+  "title": "Study: nine dogs that ate recalled food with aflatoxin",
+  "lines": [
+   "4 of the dogs died and 5 were put to sleep after their livers failed.",
+   "The food had 223 to 579 parts per billion of aflatoxin B1, a poison made by mold.",
+   "These dogs were studied because they died. The study can't show how many dogs ate the food and were fine."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23493170",
+  "topics": [
+   "pets/dogs/swam-in-blue-green-algae"
+  ],
+  "source": "Toxins (Basel), 2013, PubMed 23493170",
+  "source_url": "https://doi.org/10.3390/toxins5030556",
+  "title": "Report: three dogs that died after an algae bloom in the Netherlands",
+  "lines": [
+   "All three had been exposed to blue-green algae scum on one lake in fall 2011.",
+   "The scum and the vomit of one dog both held microcystin, a poison the algae make.",
+   "Only dogs that died were reported. Dogs that swam there and were fine aren't counted."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36914100",
+  "topics": [
+   "pets/dogs/swam-in-blue-green-algae"
+  ],
+  "source": "Toxicon, 2023, PubMed 36914100",
+  "source_url": "https://doi.org/10.1016/j.toxicon.2023.107086",
+  "title": "Report: three dogs that died after visiting a river in Canada",
+  "lines": [
+   "All three died after a visit to one river in New Brunswick in July 2018.",
+   "Two of them had been eating a dried mat of algae before they got sick.",
+   "Tests found anatoxins, which attack the nerves, in the mat and in one dog's vomit.",
+   "Only dogs that died were reported. Dogs that went there and were fine aren't counted."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-18289286",
+  "topics": [
+   "pets/dogs/laxative-stool-softener"
+  ],
+  "source": "J Vet Intern Med, 2008, PubMed 18289286",
+  "source_url": "https://doi.org/10.1111/j.1939-1676.2007.0025.x",
+  "title": "Lab study: a laxative given to eight healthy dogs",
+  "lines": [
+   "The laxative was sodium phosphate, which is also used for people.",
+   "Phosphate in the blood went up and calcium went down, but the dogs showed no signs.",
+   "Their blood was back to normal within 24 hours.",
+   "Vets gave the dogs measured doses. A dog that eats a whole bottle could do much worse, and other laxatives work differently."
+  ],
+  "period": "2008",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32379367",
+  "topics": [
+   "pets/dogs/laxative-stool-softener"
+  ],
+  "source": "J Vet Intern Med, 2020, PubMed 32379367",
+  "source_url": "https://doi.org/10.1111/jvim.15784",
+  "title": "Case report: a dog that breathed in a liquid laxative",
+  "lines": [
+   "A small amount of a polyethylene glycol solution went into the dog's lungs.",
+   "It seemed fine at first, then quickly ran low on oxygen.",
+   "Vets washed out its lungs, and it recovered fully.",
+   "The harm came from breathing the liquid in, not from swallowing it. This is only one dog, so it can't show how often this happens."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9111719",
+  "topics": [
+   "pets/dogs/drank-salt-water-at-beach",
+   "pets/dogs/ate-ice-melt"
+  ],
+  "source": "J Am Anim Hosp Assoc, 1997, PubMed 9111719",
+  "source_url": "https://doi.org/10.5326/15473317-33-2-113",
+  "title": "Case report: a dog that ate homemade salt dough",
+  "lines": [
+   "The dog had been having a seizure for 45 minutes when it got to the vet.",
+   "The sodium in its blood was 211. Normal for the lab was 145 to 158.",
+   "It died in spite of treatment.",
+   "This was salt-and-flour dough, not sea water or ice melt. All of them can hold a lot of salt. This is only one dog, so it can't show how often this happens."
+  ],
+  "period": "1997",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-3610796",
+  "topics": [
+   "pets/dogs/chewed-desiccant-or-calcium-chloride-packet",
+   "pets/dogs/ice-melt-paw-irritation",
+   "pets/dogs/ate-ice-melt"
+  ],
+  "source": "J Am Vet Med Assoc, 1987, PubMed 3610796",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/3610796/",
+  "title": "Study: calcium chloride on dogs' skin",
+  "lines": [
+   "A yard product that was 77% to 80% calcium chloride burned one dog's skin within 24 hours.",
+   "It left raised, raw spots where it had touched.",
+   "Five healthy dogs got the same kind of spots in tests with small amounts.",
+   "The study looked at skin, not at dogs that swallowed it. Many ice melts and moisture absorbers use calcium chloride, so check the label."
+  ],
+  "period": "1987",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30538939",
+  "topics": [
+   "pets/dogs/diaper-cream-zinc"
+  ],
+  "source": "Open Vet J, 2018, PubMed 30538939",
+  "source_url": "https://doi.org/10.4314/ovj.v8i4.17",
+  "title": "Case report: a dog that licked off zinc oxide cream for days",
+  "lines": [
+   "The cream had been put on for sores from diarrhea, and the dog ate a lot of it over time.",
+   "It became very anemic, weak and stopped eating.",
+   "It got supportive care and recovered fully.",
+   "This dog ate the cream over many days, not once. This is only one dog, so it can't show how often this happens."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20045836",
+  "topics": [
+   "pets/dogs/weed-killer-sprayed-area",
+   "pets/dogs/walked-on-fertilized-lawn"
+  ],
+  "source": "J Am Anim Hosp Assoc, 2010, PubMed 20045836",
+  "source_url": "https://doi.org/10.5326/0460043",
+  "title": "Case report: a dog poisoned by the weed killer 2,4-D",
+  "lines": [
+   "The dog had a stiff walk and stiff legs that came and went for 24 hours.",
+   "The weed killer was found in its blood and urine.",
+   "It got fluids for 36 hours and improved a lot.",
+   "The summary doesn't say how the dog was exposed. Weed killers differ, so check the label. This is only one dog, so it can't show how often this happens."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-42384617",
+  "topics": [
+   "pets/dogs/weed-killer-sprayed-area"
+  ],
+  "source": "Environ Toxicol Chem, 2026, PubMed 42384617",
+  "source_url": "https://doi.org/10.1093/etojnl/vgag142",
+  "title": "Study: glyphosate weed killer in the urine of 71 pet dogs",
+  "lines": [
+   "68% of the dogs had glyphosate in their urine.",
+   "The highest level was about 40 times the highest found in Australian people.",
+   "Levels weren't clearly linked to outdoor play, diet or health problems.",
+   "The study measured exposure in Australia. It didn't test whether the weed killer made any dog sick."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-8009799",
+  "topics": [
+   "pets/dogs/positive-lyme-test"
+  ],
+  "source": "Vet Rec, 1994, PubMed 8009799",
+  "source_url": "https://doi.org/10.1136/vr.134.15.369",
+  "title": "Study: 21 dogs in Japan that had been bitten by ticks",
+  "lines": [
+   "16 of the 21 dogs tested positive for the Lyme germ.",
+   "13 of those 16 had signs such as fever, tiredness, not eating or an odd walk.",
+   "The signs eased within 5 days of antibiotics.",
+   "This is a small, older study from Japan, where the ticks are a different kind."
+  ],
+  "period": "1994",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2329074",
+  "topics": [
+   "pets/dogs/positive-lyme-test"
+  ],
+  "source": "J Am Vet Med Assoc, 1990, PubMed 2329074",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/2329074/",
+  "title": "Study: Lyme antibodies in dogs from New York and Connecticut",
+  "lines": [
+   "Of 48 healthy dogs, 43 (89.6%) had antibodies to the Lyme germ on two or more tests.",
+   "Lame dogs also stayed positive for weeks or months: 118 of 127 (92.9%).",
+   "Antibody levels changed little or not at all, even after antibiotics.",
+   "Dogs were picked from areas with many ticks, and this is a 1990 study. It shows a positive test alone doesn't mean a dog is sick."
+  ],
+  "period": "1990",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-3997647",
+  "topics": [
+   "pets/dogs/positive-lyme-test"
+  ],
+  "source": "J Am Vet Med Assoc, 1985, PubMed 3997647",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/3997647/",
+  "title": "Study: records of 52 dogs in Connecticut that tested positive for Lyme",
+  "lines": [
+   "19 of the 52 dogs (37%) had a history of lameness that came and went.",
+   "The dogs came from tick-heavy parts of southern Connecticut, and this is a 1985 study with older tests."
+  ],
+  "period": "1985",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16220670",
+  "topics": [
+   "pets/dogs/sick-a-week-after-vaccine",
+   "pets/dogs/lump-at-vaccine-site"
+  ],
+  "source": "J Am Vet Med Assoc, 2005, PubMed 16220670",
+  "source_url": "https://doi.org/10.2460/javma.2005.227.1102",
+  "title": "Study: 1.2 million dogs, problems within 3 days of a vaccine",
+  "lines": [
+   "4,678 problems were recorded among 1,226,159 dogs. That is about 38 per 10,000 dogs.",
+   "Small dogs had a higher rate than big dogs.",
+   "Each extra vaccine in one visit raised the risk by 27% in dogs of 22 pounds or less, and by 12% in bigger dogs.",
+   "It only counted problems found within 3 days, so it can't speak to ones that start later."
+  ],
+  "period": "2005",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2004997",
+  "topics": [
+   "pets/dogs/lump-at-vaccine-site"
+  ],
+  "source": "J Am Vet Med Assoc, 1991, PubMed 2004997",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/2004997/",
+  "title": "Study: lumps where 8 cats and 2 dogs got a rabies shot",
+  "lines": [
+   "The firm lumps showed up about 2 weeks to 2 months after the shot.",
+   "Most of the spots healed within a few weeks after a sample was taken.",
+   "These pets had lumps that a vet chose to send to a lab, so they don't show how often lumps happen. Vaccines have changed since 1989."
+  ],
+  "period": "1991",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-3721967",
+  "topics": [
+   "pets/dogs/lump-at-vaccine-site"
+  ],
+  "source": "J Am Vet Med Assoc, 1986, PubMed 3721967",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/3721967/",
+  "title": "Study: bald spots where 13 dogs got a rabies shot",
+  "lines": [
+   "The dark, hairless spots were 2 to 5 centimeters wide.",
+   "They were first seen 3 to 6 months after the shot.",
+   "10 of the 13 dogs were Poodles.",
+   "The study only looked at dogs that had a spot. The vaccines used then may differ from today's."
+  ],
+  "period": "1986",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25587733",
+  "topics": [
+   "pets/dogs/vomiting-after-spay"
+  ],
+  "source": "J Am Vet Med Assoc, 2015, PubMed 25587733",
+  "source_url": "https://doi.org/10.2460/javma.246.3.327",
+  "title": "Study: vomiting in 244 dogs in the day after surgery",
+  "lines": [
+   "30 of the 244 dogs (12.3%) vomited or brought up food within 24 hours of waking up.",
+   "Dogs having stomach or bowel surgery had a much higher risk.",
+   "These were not routine spays. They were operations at a referral hospital, so a healthy young dog may do better."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34914625",
+  "topics": [
+   "pets/dogs/vomiting-after-spay"
+  ],
+  "source": "J Am Vet Med Assoc, 2021, PubMed 34914625",
+  "source_url": "https://doi.org/10.2460/javma.21.05.0237",
+  "title": "Study: 105 older dogs given anti-nausea medicine for surgery",
+  "lines": [
+   "No dog vomited. 2 of 105 (1.9%) brought up food.",
+   "4 of 105 (3.8%) looked nauseous, and 1 got pneumonia from breathing in food or fluid.",
+   "These dogs were older, had major surgery and all got anti-nausea medicine. Not every clinic gives it."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30381469",
+  "topics": [
+   "pets/dogs/too-active-after-spay"
+  ],
+  "source": "Vet Rec, 2018, PubMed 30381469",
+  "source_url": "https://doi.org/10.1136/vr.104950",
+  "title": "Study: healing after keyhole spays in 132 dogs",
+  "lines": [
+   "21 of the 132 dogs (15.9%) had a problem in the first two weeks, mostly at the cut.",
+   "Of 65 owners who answered a survey, 95% were satisfied.",
+   "The summary doesn't say if activity caused the problems. Keyhole spays use small cuts, so an open spay may heal differently."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24737184",
+  "topics": [
+   "pets/dogs/shaved-double-coat-regrowth"
+  ],
+  "source": "Tierarztl Prax Ausg K Kleintiere Heimtiere, 2014, PubMed 24737184",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/24737184/",
+  "title": "Study: how fast hair grew back in 90 dogs clipped at the vet",
+  "lines": [
+   "Hair was slow to grow back in 11 of the 90 dogs (12.2%).",
+   "After 6 months, hair had started to grow back in all but one dog.",
+   "That dog's coat had grown back by 10 months.",
+   "These dogs were clipped for shots or surgery, not shaved all over, and they were many breeds."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16412119",
+  "topics": [
+   "pets/dogs/shaved-double-coat-regrowth"
+  ],
+  "source": "Vet Dermatol, 2006, PubMed 16412119",
+  "source_url": "https://doi.org/10.1111/j.1365-3164.2005.00497.x",
+  "title": "Lab study: hair growth in 24 clipped Siberian Huskies",
+  "lines": [
+   "Hair on the lower back grew back more slowly than hair on the thighs.",
+   "Rubbing in melatonin twice a day for 2 months made no difference.",
+   "Brushing twice a day made no difference either.",
+   "The study lasted 2 months and clipped small areas. It didn't follow the dogs until the coat was full."
+  ],
+  "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37069018",
+  "topics": [
+   "pets/dogs/cough-voice-change-after-intubation"
+  ],
+  "source": "Vet Anaesth Analg, 2023, PubMed 37069018",
+  "source_url": "https://doi.org/10.1016/j.vaa.2023.02.007",
+  "title": "Survey: problems vets see from breathing tubes in dogs and cats",
+  "lines": [
+   "Animal anesthesia specialists rated coughing while the tube goes in as one of the most common problems in dogs.",
+   "They said minor problems happen more often than major ones.",
+   "This is what vets remember, not a count. The summary doesn't cover coughing days later or a changed voice."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32436976",
+  "topics": [
+   "pets/dogs/tick-head-left-in"
+  ],
+  "source": "Ulus Travma Acil Cerrahi Derg, 2020, PubMed 32436976",
+  "source_url": "https://doi.org/10.14744/tjtes.2020.59680",
+  "title": "Study in people: how often ticks broke during removal",
+  "lines": [
+   "The tick broke in 15 of 93 cases (16.1%).",
+   "That happened most often when people pulled the tick off themselves.",
+   "Tweezers and a loop of thread both worked when used the right way.",
+   "These were people at an emergency room, not dogs. The summary doesn't say what happened to the spot later."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39644466",
+  "topics": [
+   "pets/dogs/hot-pavement-paw-burn"
+  ],
+  "source": "Dermatol Online J, 2024, PubMed 39644466",
+  "source_url": "https://doi.org/10.5070/D330464105",
+  "title": "Report: puppies with sore pads from pavement that wasn't hot",
+  "lines": [
+   "Puppies' soft pads can wear raw from rubbing on pavement, even when it isn't hot.",
+   "The author says this is rubbing damage, not a burn.",
+   "The report describes the problem. It doesn't say how many puppies had it or how long pads took to heal."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-42095174",
+  "topics": [
+   "pets/dogs/acorns"
+  ],
+  "source": "Can Vet J, 2026, PubMed 42095174",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/42095174/",
+  "title": "Case report: a small dog that ate dried acorns for 8 days",
+  "lines": [
+   "Its kidneys were failing, and it was vomiting and barely passing urine.",
+   "Fluids alone didn't help. It got better with dialysis.",
+   "The authors say acorn poisoning is rarely reported in dogs.",
+   "Acorns were the suspected cause, not a proven one. This is only one dog, so it can't show how often this happens."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41123769",
+  "topics": [
+   "pets/dogs/insulin-pen"
+  ],
+  "source": "Vet Res Commun, 2025, PubMed 41123769",
+  "source_url": "https://doi.org/10.1007/s11259-025-10938-y",
+  "title": "Report: dogs given insulin by mistake",
+  "lines": [
+   "20 dogs got sick within hours of a rabies shot event in Brazil.",
+   "They shook, couldn't stand still, breathed fast and cried out.",
+   "7 were examined after death, and insulin was found in the blood of 3.",
+   "These dogs were injected. Insulin that is swallowed acts differently, but a chewed pen could also stick a dog."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20622239",
+  "topics": [
+   "pets/dogs/raw-entrails-carcass"
+  ],
+  "source": "J Vet Diagn Invest, 2010, PubMed 20622239",
+  "source_url": "https://doi.org/10.1177/104063871002200423",
+  "title": "Case report: dogs poisoned by the body of a horse",
+  "lines": [
+   "Two dogs were poisoned by the drug that had been used to put the horse to sleep.",
+   "The horse had been dead for more than 2 years.",
+   "At least one other dog had probably died from it.",
+   "This only applies to animals put to sleep with a drug. It says nothing about wild animals that died another way."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40927260",
+  "topics": [
+   "pets/dogs/raw-entrails-carcass"
+  ],
+  "source": "Can Vet J, 2025, PubMed 40927260",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/40927260/",
+  "title": "Case report: a dog that ate the remains of a pet rat",
+  "lines": [
+   "The rat had been put to sleep with a drug, then frozen and burned.",
+   "The dog became dull and wobbly.",
+   "It got better with treatment and went home 40 hours after it arrived.",
+   "The drug was the suspected cause, not a proven one. This is only one dog, so it can't show how often this happens."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16035450",
+  "topics": [
+   "pets/dogs/ate-recalled-food-vitamin-d",
+   "pets/dogs/vitamin-d"
+  ],
+  "source": "J Small Anim Pract, 2005, PubMed 16035450",
+  "source_url": "https://doi.org/10.1111/j.1748-5827.2005.tb00329.x",
+  "title": "Case report: two dogs fed the same food with too much vitamin D",
+  "lines": [
+   "One dog had been tired, stiff, and drinking and urinating a lot for two weeks.",
+   "Both dogs had too much calcium in their blood.",
+   "The first dog's calcium went back to normal with medicine and a new food.",
+   "This is only two dogs. It was one brand, and the report is from 2005."
+  ],
+  "period": "2005",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-1650054",
+  "topics": [
+   "pets/dogs/vitamin-d"
+  ],
+  "source": "Vet Hum Toxicol, 1991, PubMed 1650054",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/1650054/",
+  "title": "Case report: a young dog that ate rat bait made with vitamin D3",
+  "lines": [
+   "The dog was very weak, wouldn't eat and vomited on and off.",
+   "Its blood calcium came down with treatment, then went back up on day 6.",
+   "It was put to sleep on day 9.",
+   "Rat bait has much more vitamin D than most supplements. This is only one dog, so it can't show how often this happens."
+  ],
+  "period": "1991",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33751786",
+  "topics": [
+   "pets/dogs/laundry-air-freshener"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2021, PubMed 33751786",
+  "source_url": "https://doi.org/10.1111/vec.13057",
+  "title": "Poison line study: 443 dogs that got into laundry detergent",
+  "lines": [
+   "294 dogs bit a detergent pod and 149 got into regular liquid or powder.",
+   "Dogs that bit a pod were 1.8 times as likely to get sick.",
+   "They were also more likely to vomit and cough. Most should do well with care, the authors say.",
+   "The study was about detergent, not dryer sheets or car air fresheners. These cases came from calls to a poison line."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-19119969",
+  "topics": [
+   "pets/cats/fight-abscess"
+  ],
+  "source": "J Am Vet Med Assoc, 2009, PubMed 19119969",
+  "source_url": "https://doi.org/10.2460/javma.234.1.81",
+  "title": "Trial: antibiotics for 177 cats with abscesses or infected wounds",
+  "lines": [
+   "With one antibiotic shot, 86 of 89 cats (97%) were well by day 28.",
+   "With 14 days of antibiotic drops, 80 of 88 cats (91%) were well.",
+   "No cat died or had a serious problem from the medicine.",
+   "All the cats got an antibiotic, so this can't show how many would heal without one. The summary doesn't say how many were drained."
+  ],
+  "period": "2009",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17764432",
+  "topics": [
+   "pets/cats/household-mold-exposure"
+  ],
+  "source": "J Am Vet Med Assoc, 2007, PubMed 17764432",
+  "source_url": "https://doi.org/10.2460/javma.231.5.731",
+  "title": "Case report: two cats from a home with black mold",
+  "lines": [
+   "Both cats bled into their lungs while under anesthesia for a dental cleaning. Both died.",
+   "Their home was badly moldy after storm damage 7 months earlier.",
+   "Old blood samples held a marker of the black mold Stachybotrys.",
+   "This is only two cats, and both had been put under. It doesn't show what mold does to a cat day to day."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25217381",
+  "topics": [
+   "pets/cats/liquid-potpourri",
+   "pets/cats/toilet-bowl-cleaner-water"
+  ],
+  "source": "Vet Rec, 2015, PubMed 25217381",
+  "source_url": "https://doi.org/10.1136/vr.102653",
+  "title": "Poison line study: 245 cats exposed to benzalkonium chloride",
+  "lines": [
+   "It is a germ killer found in many home cleaners.",
+   "Drooling (54%), a sore tongue (40%) and fever (40%) were the most common signs.",
+   "230 cats (94%) recovered and 3 (1.2%) died.",
+   "Those with a known recovery time took about 3 days.",
+   "These cats got into cleaners. Some liquid potpourri has a similar chemical, so check the label. These cases came from calls to a poison line."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38622748",
+  "topics": [
+   "pets/cats/liquid-potpourri"
+  ],
+  "source": "Acta Vet Scand, 2024, PubMed 38622748",
+  "source_url": "https://doi.org/10.1186/s13028-024-00737-x",
+  "title": "Case report: a kitten burned by a mold remover",
+  "lines": [
+   "The spray held 5% benzalkonium chloride, which is also used in some home fragrances.",
+   "The kitten had bad burns in its mouth and on its skin and needed a feeding tube.",
+   "It spent 10 days in the hospital and was well 3 weeks after exposure.",
+   "This was a mold remover, not potpourri. This is only one kitten, so it can't show how often this happens."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29270305",
+  "topics": [
+   "pets/cats/vitamin-d3-supplement"
+  ],
+  "source": "JFMS Open Rep, 2017, PubMed 29270305",
+  "source_url": "https://doi.org/10.1177/2055116917743613",
+  "title": "Case report: three cats fed kitten food with too much vitamin D",
+  "lines": [
+   "All three had too much calcium in their blood.",
+   "It went away when the food was stopped and they were treated.",
+   "The vitamin D came from food, not from a bottle of pills. This is only three cats, so it can't show how often this happens."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34490396",
+  "topics": [
+   "pets/cats/vitamin-d3-supplement"
+  ],
+  "source": "Front Vet Sci, 2021, PubMed 34490396",
+  "source_url": "https://doi.org/10.3389/fvets.2021.707741",
+  "title": "Case report: five cats that ate food with far too much vitamin D",
+  "lines": [
+   "All five got better once the food was stopped and they were treated.",
+   "Two of them were left with long-term kidney disease.",
+   "The vitamin D came from food, not from a bottle of pills. This is only five cats, so it can't show how often this happens."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-4062739",
+  "topics": [
+   "pets/cats/slug-or-snail-bait",
+   "pets/dogs/ate-slug-snail-bait"
+  ],
+  "source": "Aust Vet J, 1985, PubMed 4062739",
+  "source_url": "https://doi.org/10.1111/j.1751-0813.1985.tb14249.x",
+  "title": "Vet survey: 280 dogs and 12 cats poisoned by slug or snail bait",
+  "lines": [
+   "The survey covered 34 vet practices over 7 months.",
+   "About 8% to 9% of the dogs died.",
+   "Cats did worse: 17% died with one kind of bait and 50% with the other.",
+   "Only 12 cats were in the survey, so the cat numbers are shaky. It is from 1985, and one of the two baits, methiocarb, may no longer be sold where you live."
+  ],
+  "period": "1985",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32913659",
+  "topics": [
+   "pets/cats/slug-or-snail-bait"
+  ],
+  "source": "JFMS Open Rep, 2020, PubMed 32913659",
+  "source_url": "https://doi.org/10.1177/2055116920940177",
+  "title": "Case report: a cat poisoned by slug bait",
+  "lines": [
+   "The cat came in shaking and barely awake.",
+   "It was kept under anesthesia for 28 hours.",
+   "It went home after 8 days, fully recovered.",
+   "This is only one cat, so it can't show how often this happens."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9569166",
+  "topics": [
+   "pets/cats/onion-or-garlic",
+   "pets/cats/cheese-powder-boxed-mac"
+  ],
+  "source": "J Am Vet Med Assoc, 1998, PubMed 9569166",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/9569166/",
+  "title": "Lab study: 42 cats fed food with onion powder",
+  "lines": [
+   "Baby food with onion powder damaged 33% to 53% of the cats' red blood cells at its worst.",
+   "More onion powder did more damage.",
+   "Cats on the highest amount, 2.5% onion powder, started to become anemic.",
+   "The cats ate it for weeks. This wasn't a test of cheese powder, so check the box for onion or garlic powder."
+  ],
+  "period": "1998",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37859962",
+  "topics": [
+   "pets/cats/ate-unknown-substance-now-sick"
+  ],
+  "source": "Vet World, 2023, PubMed 37859962",
+  "source_url": "https://doi.org/10.14202/vetworld.2023.1940-1951",
+  "title": "Hospital study: 166 cats treated for poisoning",
+  "lines": [
+   "Vets never found out what the poison was in 48.2% of the cats.",
+   "Rat poison (21.1%) and toxic plants (12.0%) were next.",
+   "88.6% of the cats lived.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-8621317",
+  "topics": [
+   "pets/cats/adhd-medication"
+  ],
+  "source": "J Am Vet Med Assoc, 1996, PubMed 8621317",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/8621317/",
+  "title": "Case report: a cat given one 5-milligram ADHD pill by mistake",
+  "lines": [
+   "The pill was methylphenidate.",
+   "13 hours later the cat was restless, shaking and circling, with a fast heartbeat.",
+   "It got fluids and a calming drug, and was normal within 25 hours of the pill.",
+   "Other ADHD pills, such as amphetamine, can act differently. This is only one cat, so it can't show how often this happens."
+  ],
+  "period": "1996",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23048076",
+  "topics": [
+   "pets/cats/ate-mushroom"
+  ],
+  "source": "J Feline Med Surg, 2013, PubMed 23048076",
+  "source_url": "https://doi.org/10.1177/1098612X12463010",
+  "title": "Case report: a cat that was seen eating mushrooms",
+  "lines": [
+   "The cat showed signs of muscarine poisoning, which comes from some wild mushrooms.",
+   "It was treated with atropine and went home after 2 days.",
+   "Mushrooms differ a lot, and some are far more deadly. This is only one cat, so it can't show how often this happens."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33194217",
+  "topics": [
+   "pets/cats/bee-wasp-sting"
+  ],
+  "source": "JFMS Open Rep, 2020, PubMed 33194217",
+  "source_url": "https://doi.org/10.1177/2055116920962431",
+  "title": "Case report: a cat stung on the eye by a bee",
+  "lines": [
+   "The stinger was stuck in the clear front of the eye and was taken out under anesthesia.",
+   "The cat healed well with eye drops and other medicine.",
+   "Most stings are on the paw or face, not the eye. This is only one cat, so it can't show how often this happens."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34206345",
+  "topics": [
+   "pets/cats/unknown-houseplant-eaten"
+  ],
+  "source": "Animals (Basel), 2021, PubMed 34206345",
+  "source_url": "https://doi.org/10.3390/ani11071853",
+  "title": "Owner surveys: cats that eat plants",
+  "lines": [
+   "Very few cats seemed sick before they ate plants.",
+   "27% of the cats in one survey and 37% in the other often vomited after eating plants.",
+   "The surveys were about any plant, mostly harmless ones such as grass. They don't show what a toxic plant does."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26397735",
+  "topics": [
+   "pets/cats/dog-dewormer-given"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2015, PubMed 26397735",
+  "source_url": "https://doi.org/10.1111/vec.12371",
+  "title": "Study: 20 cats given too much ivermectin by mistake",
+  "lines": [
+   "All 20 got a high-dose shot and were treated with fat given into a vein.",
+   "14 never got sick. 6 did, 3 of them badly.",
+   "Thin cats had worse signs.",
+   "These cats were injected and treated early, before signs began. A cat that ate a dog wormer at home may differ."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25970221",
+  "topics": [
+   "pets/cats/dog-dewormer-given"
+  ],
+  "source": "J Am Vet Med Assoc, 2015, PubMed 25970221",
+  "source_url": "https://doi.org/10.2460/javma.246.11.1238",
+  "title": "Case report: five cats given horse ivermectin paste in their ears",
+  "lines": [
+   "About 12 hours later all five were shaking and blind, with wide pupils.",
+   "All five recovered fully and could see again.",
+   "This was horse paste in the ears, not a dog wormer by mouth. This is only five cats, so it can't show how often this happens."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41847487",
+  "topics": [
+   "pets/cats/topical-pain-gel-licked"
+  ],
+  "source": "Can Vet J, 2026, PubMed 41847487",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/41847487/",
+  "title": "Case report: two cats whose owner used diclofenac pain cream",
+  "lines": [
+   "Both cats lived with a person who had used the cream for 3 months.",
+   "Both had the drug in their blood and a badly injured liver.",
+   "One was put to sleep.",
+   "The authors couldn't prove the cream was the cause. Other pain gels use other drugs."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26088566",
+  "topics": [
+   "pets/cats/plastic-wrapper"
+  ],
+  "source": "J Feline Med Surg, 2016, PubMed 26088566",
+  "source_url": "https://doi.org/10.1177/1098612X15591589",
+  "title": "Owner survey: what cats eat that isn't food",
+  "lines": [
+   "Shoelaces and threads were most common, then plastic, then fabric.",
+   "Cats that ate such things vomited more often than other cats.",
+   "The summary doesn't say how many cats needed surgery or passed the plastic."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-8197716",
+  "topics": [
+   "pets/cats/tea-tree-oil-on-skin"
+  ],
+  "source": "Vet Hum Toxicol, 1994, PubMed 8197716",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/8197716/",
+  "title": "Poison center report: tea tree oil put on dogs and cats",
+  "lines": [
+   "Pets became weak, wobbly and shaky, mostly after far too much oil was put on their skin.",
+   "With treatment they recovered within 2 to 3 days.",
+   "These cases came from calls to a poison line or from owner reports. They show what callers reported, not every pet this happened to."
+  ],
+  "period": "1994",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-1455609",
+  "topics": [
+   "pets/birds/nonstick-appliance"
+  ],
+  "source": "Vet Hum Toxicol, 1992, PubMed 1455609",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/1455609/",
+  "title": "Case report: ten parrots that died while an oven cleaned itself",
+  "lines": [
+   "The oven was running its self-clean cycle nearby.",
+   "All ten birds died suddenly with badly damaged lungs.",
+   "The report is about one home's birds. It can't show how often this happens."
+  ],
+  "period": "1992",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10879927",
+  "topics": [
+   "pets/birds/nonstick-appliance"
+  ],
+  "source": "Avian Dis, 2000, PubMed 10879927",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/10879927/",
+  "title": "Farm report: chicks that died under new nonstick-coated heat lamps",
+  "lines": [
+   "The barn held 2,400 chicks. 52% of them died within 72 hours.",
+   "The only change was 48 new heat lamp bulbs coated with PTFE, the nonstick coating used on pans.",
+   "A second flock in the same barn also lost more chicks than usual.",
+   "These were chicks close to the bulbs in a barn. Pet birds weren't part of this report."
+  ],
+  "period": "2000",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22330651",
+  "topics": [
+   "pets/birds/nonstick-appliance"
+  ],
+  "source": "Comp Med, 2012, PubMed 22330651",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/22330651/",
+  "title": "Lab report: young chickens that died under nonstick-coated heat lamps",
+  "lines": [
+   "60 of 65 four-day-old chicks (92.3%) died or were dying.",
+   "8 of 10 two-week-old chicks (80%) did too.",
+   "About half of the bulbs were coated with PTFE. Once they were replaced, it stopped.",
+   "These were chicks in a lab. Pet birds weren't part of this report."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29327962",
+  "topics": [
+   "pets/birds/xylitol"
+  ],
+  "source": "J Avian Med Surg, 2017, PubMed 29327962",
+  "source_url": "https://doi.org/10.1647/2016-234",
+  "title": "Report: wild birds that died after drinking xylitol nectar",
+  "lines": [
+   "29 wild sugarbirds died after drinking homemade nectar sweetened with xylitol.",
+   "Most showed signs within 15 minutes, such as weakness and falling off the perch.",
+   "A few that seemed sick got better and flew away.",
+   "The nectar was made with xylitol. A crumb of sugar-free gum is much less. The cause was presumed, not proven."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20875232",
+  "topics": [
+   "pets/chickens/rodenticide"
+  ],
+  "source": "J Chromatogr Sci, 2010, PubMed 20875232",
+  "source_url": "https://doi.org/10.1093/chromsci/48.9.714",
+  "title": "Lab study: hens given bromadiolone, a stronger rat poison",
+  "lines": [
+   "No poison was found in the egg whites.",
+   "It was in the yolk on days 4 to 5 after a small dose, and days 2 to 9 after a big one.",
+   "The authors say the amount was well below what would harm a person.",
+   "The hens got one measured dose. The study was about eggs, not about whether hens got sick."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36800301",
+  "topics": [
+   "pets/horses/insecticide-fly-spray"
+  ],
+  "source": "Am J Vet Res, 2023, PubMed 36800301",
+  "source_url": "https://doi.org/10.2460/ajvr.22.10.0176",
+  "title": "Study: permethrin put on the skin of five horses again and again",
+  "lines": [
+   "Stronger spray and more uses did more damage to the skin.",
+   "The strongest, 10%, was tested against 1.5% and 5%.",
+   "The horses were treated four times a day for up to 10 days, more than most labels allow."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-6508668",
+  "topics": [
+   "pets/horses/insecticide-fly-spray"
+  ],
+  "source": "Aust Vet J, 1984, PubMed 6508668",
+  "source_url": "https://doi.org/10.1111/j.1751-0813.1984.tb15536.x",
+  "title": "Case report: four horses sprayed with amitraz",
+  "lines": [
+   "3 of the 4 got sick within 24 hours. They were dull and wobbly, and their guts stopped moving.",
+   "It lasted up to 6 days. All of them survived with treatment.",
+   "The spray was partly made from an old batch that had likely broken down.",
+   "Amitraz is a tick spray for cattle and dogs, not a normal horse fly spray."
+  ],
+  "period": "1984",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29053033",
+  "topics": [
+   "other/injectables/after-dissolving-swelling"
+  ],
+  "source": "Orbit, 2018, PubMed 29053033",
+  "source_url": "https://doi.org/10.1080/01676830.2017.1383465",
+  "title": "Case report: five people allergic to hyaluronidase",
+  "lines": [
+   "They got it in a numbing shot near the eye, not to dissolve filler.",
+   "Swelling started right away in some and up to 6 days later in others.",
+   "For most, it settled in 3 to 5 days with treatment.",
+   "These five all had an allergy. Normal swelling after dissolving filler is a different thing, and this doesn't show how common either is."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29266254",
+  "topics": [
+   "other/nails/acrylate-allergy-eyelids-face"
+  ],
+  "source": "Contact Dermatitis, 2018, PubMed 29266254",
+  "source_url": "https://doi.org/10.1111/cod.12942",
+  "title": "Study: 136 people with a nail acrylate allergy",
+  "lines": [
+   "50 of them (36.8%) had a rash on the face.",
+   "For 14 (10.3%) the face was the only place.",
+   "59 (43.4%) were customers. The rest got it from working with nails.",
+   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28603598",
+  "topics": [
+   "other/nails/acrylate-allergy-eyelids-face"
+  ],
+  "source": "Dermatol Reports, 2017, PubMed 28603598",
+  "source_url": "https://doi.org/10.4081/dr.2017.7198",
+  "title": "Case report: a woman whose eyelid rash came from artificial nails",
+  "lines": [
+   "She was a 45-year-old accountant, so she hadn't worked with nails.",
+   "The authors say a rash on the eyelids from nails is rarely seen.",
+   "This is only one person, so it can't show how often this happens."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29757951",
+  "topics": [
+   "supplements/caffeine-powder/measuring-mistake"
+  ],
+  "source": "Nutrients, 2018, PubMed 29757951",
+  "source_url": "https://doi.org/10.3390/nu10050611",
+  "title": "Review: 92 deaths from caffeine alone",
+  "lines": [
+   "The authors searched for published deaths where caffeine was the only cause and found 92.",
+   "They say it has become easy to buy pure caffeine powder and pills online.",
+   "These are only deaths that someone wrote up. The summary doesn't say how many were measuring mistakes."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29884665",
+  "topics": [
+   "supplements/caffeine-powder/measuring-mistake"
+  ],
+  "source": "BMJ Case Rep, 2018, PubMed 29884665",
+  "source_url": "https://doi.org/10.1136/bcr-2018-224185",
+  "title": "Case report: a woman who took 5,000 milligrams of caffeine by mistake",
+  "lines": [
+   "It was pure caffeine meant for a pre-workout drink.",
+   "She nearly fainted, and her heartbeat became dangerous.",
+   "She was treated in the hospital and went home 5 days later with no symptoms.",
+   "She got to the hospital within 30 minutes. This is only one person, so it can't show how often this happens."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28438661",
+  "topics": [
+   "other/food/too-much-coffee"
+  ],
+  "source": "Food Chem Toxicol, 2017, PubMed 28438661",
+  "source_url": "https://doi.org/10.1016/j.fct.2017.04.002",
+  "title": "Review: 381 studies on caffeine safety",
+  "lines": [
+   "Up to 400 milligrams a day wasn't linked to harm in healthy adults.",
+   "For healthy pregnant women, the limit was 300 milligrams a day.",
+   "The review looked at healthy people. It says some people are more sensitive, and five or more cups can go over the limit."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-1611413",
+  "topics": [
+   "other/food/drinking-on-empty-stomach"
+  ],
+  "source": "Br J Psychol, 1992, PubMed 1611413",
+  "source_url": "https://doi.org/10.1111/j.2044-8295.1992.tb02440.x",
+  "title": "Trial: 133 men who drank with or without a meal first",
+  "lines": [
+   "Men who ate first had less alcohol in their blood.",
+   "They also did better on tests of reaction and attention.",
+   "They still did worse than when sober.",
+   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+  ],
+  "period": "1992",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2066719",
+  "topics": [
+   "other/food/drinking-on-empty-stomach"
+  ],
+  "source": "J Forensic Sci, 1991, PubMed 2066719",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/2066719/",
+  "title": "Lab study: healthy men who drank fast on an empty stomach",
+  "lines": [
+   "Blood alcohol peaked within 45 minutes in 77% of the men.",
+   "It peaked within 75 minutes in 97% of them.",
+   "The same dose gave very different peaks, from 52 to 136 milligrams per deciliter.",
+   "The men drank whisky quickly after a night without food. The study measured alcohol in the blood, not how they felt."
+  ],
+  "period": "1991",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38984293",
+  "topics": [
+   "other/food/moldy-bread-bite"
+  ],
+  "source": "Food Chem X, 2024, PubMed 38984293",
+  "source_url": "https://doi.org/10.1016/j.fochx.2024.101563",
+  "title": "Lab study: how far mold poisons spread in bread",
+  "lines": [
+   "For most molds, the poisons stayed in the moldy spot and right below it.",
+   "One poison, citrinin, spread through almost all of the bread that was tested.",
+   "No one ate the bread. The authors suggest cutting off mold for animal feed, not for people."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17118875",
+  "topics": [
+   "other/food/moldy-fruit"
+  ],
+  "source": "Food Addit Contam, 2006, PubMed 17118875",
+  "source_url": "https://doi.org/10.1080/02652030600887610",
+  "title": "Lab study: mold poison in rotten apples",
+  "lines": [
+   "Between 2% and 6% of the mold poison patulin had moved into the healthy part around the rot.",
+   "The authors say cutting away some of the good apple around the rot may help.",
+   "The study was on apples. Soft fruit such as strawberries can differ, and no one ate the fruit."
+  ],
+  "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34743054",
+  "topics": [
+   "other/food/moldy-fruit"
+  ],
+  "source": "Food Chem, 2022, PubMed 34743054",
+  "source_url": "https://doi.org/10.1016/j.foodchem.2021.131490",
+  "title": "Lab study: mold poison in apples and strawberries",
+  "lines": [
+   "The mold poison patulin was found in every moldy fruit that was tested.",
+   "It had spread from the rotten part into parts that looked fine.",
+   "The summary doesn't say how much had spread, and no one ate the fruit."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31027818",
+  "topics": [
+   "other/food/moldy-hard-cheese"
+  ],
+  "source": "Food Microbiol, 2019, PubMed 31027818",
+  "source_url": "https://doi.org/10.1016/j.fm.2019.03.026",
+  "title": "Lab study: mold poisons in a firm cheese",
+  "lines": [
+   "Mold poisons were found as deep as 1.6 centimeters under the mold.",
+   "The authors say trimming is fine while the mold is still white.",
+   "Once it turns blue, they say to throw the cheese out.",
+   "This was one mold on Comté cheese. Cheddar and other molds can differ, and no one ate the cheese."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33548840",
+  "topics": [
+   "other/food/refroze-thawed-meat"
+  ],
+  "source": "Meat Sci, 2021, PubMed 33548840",
+  "source_url": "https://doi.org/10.1016/j.meatsci.2021.108453",
+  "title": "Lab study: beef and chicken frozen, thawed and frozen again",
+  "lines": [
+   "Germ counts went up when the meat was frozen again and stored.",
+   "The meat also held less water.",
+   "Germs were added on purpose, and no one ate the meat. It doesn't show how often people get sick."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25466093",
+  "topics": [
+   "other/food/refroze-thawed-meat"
+  ],
+  "source": "Food Chem, 2015, PubMed 25466093",
+  "source_url": "https://doi.org/10.1016/j.foodchem.2014.09.095",
+  "title": "Lab study: chicken breast frozen and thawed up to six times",
+  "lines": [
+   "With each round the fat and protein broke down more.",
+   "The meat lost color and held less water.",
+   "The study was about quality, not about germs or illness."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29550662",
+  "topics": [
+   "other/food/old-frozen-meat-freezer-burn"
+  ],
+  "source": "Meat Sci, 2018, PubMed 29550662",
+  "source_url": "https://doi.org/10.1016/j.meatsci.2018.03.006",
+  "title": "Lab study: pork kept frozen for up to 18 months",
+  "lines": [
+   "The fat got more rancid for up to 15 months, and the meat leaked more juice.",
+   "Counts of several germs went down while the meat was frozen.",
+   "The longest test was 18 months, not years. The summary doesn't say how the meat tasted."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25529287",
+  "topics": [
+   "other/food/old-frozen-meat-freezer-burn"
+  ],
+  "source": "Meat Sci, 2015, PubMed 25529287",
+  "source_url": "https://doi.org/10.1016/j.meatsci.2014.12.003",
+  "title": "Lab study: lamb kept frozen for up to 21 months",
+  "lines": [
+   "Color, juice and fat quality slowly got worse the longer it was frozen.",
+   "The authors say lamb was still acceptable after 21 months if used soon after thawing.",
+   "Machines measured the quality. No one tasted the meat."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32113779",
+  "topics": [
+   "other/food/expired-milk"
+  ],
+  "source": "J Dairy Sci, 2020, PubMed 32113779",
+  "source_url": "https://doi.org/10.3168/jds.2019-17418",
+  "title": "Tasting study: 100 shoppers and milk near its date",
+  "lines": [
+   "Shoppers offered 27 to 29 cents more for fresh milk when they could see the date.",
+   "When they tasted it without seeing the date, the gap was only 1 to 3 cents.",
+   "The milk was near its date, not past it, and had been kept cold. The study was about taste, not getting sick."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25006230",
+  "topics": [
+   "other/food/expired-yogurt"
+  ],
+  "source": "mBio, 2014, PubMed 25006230",
+  "source_url": "https://doi.org/10.1128/mBio.01390-14",
+  "title": "Study: yogurt with mold in it that made people sick",
+  "lines": [
+   "More than 200 people told the FDA they had nausea, vomiting or diarrhea.",
+   "The company took the yogurt off the market.",
+   "In tests, the mold made mice and insects sick.",
+   "The cause was mold in the yogurt when it was sold, not its date."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9099658",
+  "topics": [
+   "other/food/leftovers-past-4-days"
+  ],
+  "source": "N Engl J Med, 1997, PubMed 9099658",
+  "source_url": "https://doi.org/10.1056/NEJM199704173361604",
+  "title": "Case report: two people who ate four-day-old pasta",
+  "lines": [
+   "A 17-year-old and his father got sick after eating spaghetti with pesto.",
+   "The boy's liver failed within two days, and he died. His father recovered.",
+   "A poison from the germ Bacillus cereus was found in the pan.",
+   "This is very rare. The summary doesn't say how the pasta was stored over the four days."
+  ],
+  "period": "1997",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22012017",
+  "topics": [
+   "other/food/takeout-left-out-overnight"
+  ],
+  "source": "J Clin Microbiol, 2011, PubMed 22012017",
+  "source_url": "https://doi.org/10.1128/JCM.05129-11",
+  "title": "Case report: a young man who died after eating contaminated pasta",
+  "lines": [
+   "He was 20, and he died after eating a spaghetti meal.",
+   "High levels of a poison from the germ Bacillus cereus were found in the spaghetti.",
+   "This is very rare. The summary doesn't say how long the pasta sat out."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23592829",
+  "topics": [
+   "other/food/takeout-left-out-overnight",
+   "other/food/leftovers-past-4-days"
+  ],
+  "source": "Clin Infect Dis, 2013, PubMed 23592829",
+  "source_url": "https://doi.org/10.1093/cid/cit244",
+  "title": "U.S. outbreaks from three common germs in cooked food",
+  "lines": [
+   "1,229 outbreaks from these germs were reported from 1998 to 2008.",
+   "Rice dishes were behind 50% of the Bacillus cereus outbreaks.",
+   "Meat or poultry was behind 63% of the Clostridium perfringens outbreaks.",
+   "Mistakes in making or handling the food were reported in 93%.",
+   "Only outbreaks that were reported are counted. One person who got sick at home from leftovers would not be."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32232045",
+  "topics": [
+   "other/food/keto-digestion"
+  ],
+  "source": "Front Nutr, 2020, PubMed 32232045",
+  "source_url": "https://doi.org/10.3389/fnut.2020.00020",
+  "title": "Study: what people online said about the \"keto flu\"",
+  "lines": [
+   "101 of 300 forum users described having it themselves.",
+   "Common complaints were headache, tiredness, nausea, dizziness and an upset stomach.",
+   "Reports were most common early on and faded after 4 weeks.",
+   "These are posts from people who went online to talk about it. People who felt fine are missing."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-15148063",
+  "topics": [
+   "other/food/keto-digestion"
+  ],
+  "source": "Ann Intern Med, 2004, PubMed 15148063",
+  "source_url": "https://doi.org/10.7326/0003-4819-140-10-200405180-00006",
+  "title": "Trial: 120 people on a keto diet or a low-fat diet for 24 weeks",
+  "lines": [
+   "Minor side effects were more common on keto.",
+   "Even so, more people stuck with keto: 76% finished, against 57% on low fat.",
+   "The keto group also took supplements, which could have caused some side effects. The summary doesn't list them."
+  ],
+  "period": "2004",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38327148",
+  "topics": [
+   "other/food/going-vegan-first-weeks"
+  ],
+  "source": "Ann Med, 2024, PubMed 38327148",
+  "source_url": "https://doi.org/10.1080/07853890.2024.2305693",
+  "title": "Trial: 65 students who went vegan or ate meat for 8 weeks",
+  "lines": [
+   "The vegan group went to the bathroom slightly more often each week.",
+   "They did not have more belly discomfort, even at first.",
+   "They ate more fiber than the meat group.",
+   "These were young, fit students in Germany. One study can't tell you what will happen to you."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22104320",
+  "topics": [
+   "other/food/going-vegan-first-weeks"
+  ],
+  "source": "Nutr J, 2011, PubMed 22104320",
+  "source_url": "https://doi.org/10.1186/1475-2891-10-128",
+  "title": "Trials: gas in people who ate half a cup of beans a day",
+  "lines": [
+   "Fewer than half had more gas in the first week of pinto or baked beans.",
+   "With black-eyed peas it was 19%.",
+   "Between 3% and 11% also said they had more gas on food without beans.",
+   "The trials added beans to normal diets. They weren't about going vegan."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30385262",
+  "topics": [
+   "other/food/cutting-sugar-first-week"
+  ],
+  "source": "Appetite, 2019, PubMed 30385262",
+  "source_url": "https://doi.org/10.1016/j.appet.2018.10.032",
+  "title": "Study: 25 teens who stopped sugary drinks for 3 days",
+  "lines": [
+   "They reported more cravings and headaches.",
+   "They also felt less motivated, less able to focus and less well overall.",
+   "This is a small study of overweight teens who drank 3 or more a day. Some of those drinks have caffeine, which can cause headaches when you stop."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29516533",
+  "topics": [
+   "prescriptions/otc/multisymptom-for-one-symptom"
+  ],
+  "source": "Br J Clin Pharmacol, 2018, PubMed 29516533",
+  "source_url": "https://doi.org/10.1111/bcp.13551",
+  "title": "Study: 14,481 U.S. adults who take acetaminophen",
+  "lines": [
+   "6.3% took more than the daily limit of 4 grams on at least one day of the week.",
+   "It happened more in cold and flu season.",
+   "The main reason was all-in-one cold and flu medicines, which often have acetaminophen in them.",
+   "People kept their own diaries. The study counted doses, not side effects."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31562931",
+  "topics": [
+   "prescriptions/otc/benadryl-plus-robitussin"
+  ],
+  "source": "Acad Pediatr, 2020, PubMed 31562931",
+  "source_url": "https://doi.org/10.1016/j.acap.2019.09.006",
+  "title": "Study: mistakes with cough and cold medicine in children",
+  "lines": [
+   "513 of 4,756 bad reactions (10.8%) came from a dosing mistake. In 93.2% of those the dose was wrong.",
+   "The Benadryl drug and the cough drug in Robitussin were behind most of the mistakes.",
+   "No child died from a mistake.",
+   "These were children under 12. The study doesn't report on taking the two drugs together."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16335333",
+  "topics": [
+   "prescriptions/otc/sleep-antihistamine-with-valerian-or-kava"
+  ],
+  "source": "Sleep, 2005, PubMed 16335333",
+  "source_url": "https://doi.org/10.1093/sleep/28.11.1465",
+  "title": "Trial: valerian with hops, or Benadryl's drug, for sleep",
+  "lines": [
+   "184 adults with mild sleep trouble took one of them or a fake pill.",
+   "Both helped a little. Most differences from the fake pill were small.",
+   "No one had a serious side effect or next-day hangover that stood out.",
+   "Nobody took both at the same time, so it can't show what the mix does."
+  ],
+  "period": "2005",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16010204",
+  "topics": [
+   "prescriptions/otc/sleep-antihistamine-with-valerian-or-kava"
+  ],
+  "source": "Medicine (Baltimore), 2005, PubMed 16010204",
+  "source_url": "https://doi.org/10.1097/01.md.0000172299.72364.95",
+  "title": "Trial: kava or valerian for worry and sleep in 391 people",
+  "lines": [
+   "Neither one worked better than a fake pill over 4 weeks.",
+   "Nobody took kava and valerian together, and the trial didn't include Benadryl."
+  ],
+  "period": "2005",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10792199",
+  "topics": [
+   "prescriptions/otc/herbal-sleep-supplement-with-bp-meds"
+  ],
+  "source": "Br J Clin Pharmacol, 2000, PubMed 10792199",
+  "source_url": "https://doi.org/10.1046/j.1365-2125.2000.00195.x",
+  "title": "Trial: melatonin with the blood pressure drug nifedipine",
+  "lines": [
+   "47 people whose blood pressure was under control added 5 milligrams of melatonin at night.",
+   "After 4 weeks their blood pressure was higher: up 6.5 points on top and 4.9 on the bottom.",
+   "Their heart rate went up by about 4 beats a minute.",
+   "This was melatonin with one drug, nifedipine. Herbal sleep aids and other blood pressure drugs may act differently."
+  ],
+  "period": "2000",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-7974252",
+  "topics": [
+   "prescriptions/otc/sleep-aid-in-pregnancy"
+  ],
+  "source": "Teratology, 1994, PubMed 7974252",
+  "source_url": "https://doi.org/10.1002/tera.1420500105",
+  "title": "Review: 27 studies of a pregnancy medicine with doxylamine",
+  "lines": [
+   "Doxylamine is also the sleep drug in some store-bought sleep aids.",
+   "Birth defects were no more common in babies whose mothers took it in the first three months.",
+   "The medicine was taken for morning sickness, with vitamin B6. Other sleep aids use other drugs, so ask your doctor or pharmacist."
+  ],
+  "period": "1994",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38246430",
+  "topics": [
+   "diy/mold/pro-remediation-failed-clearance"
+  ],
+  "source": "J Hosp Infect, 2024, PubMed 38246430",
+  "source_url": "https://doi.org/10.1016/j.jhin.2023.11.024",
+  "title": "Study: how long mold took to clear after a flood in a new hospital",
+  "lines": [
+   "The clean-up, with mold treatment, took 3 weeks.",
+   "Mold in the air of the flooded areas took 38 weeks to match the dry areas.",
+   "It then stayed normal for the 6 weeks that were left in the study.",
+   "This was one large building before it opened, not a home."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22519834",
+  "topics": [
+   "diy/mold/diy-vs-pro-remediation"
+  ],
+  "source": "Indoor Air, 2012, PubMed 22519834",
+  "source_url": "https://doi.org/10.1111/j.1600-0668.2012.00785.x",
+  "title": "Study: air in 73 Iowa homes after a flood",
+  "lines": [
+   "49 homes had finished their clean-up and 24 were still working on it.",
+   "Homes still being fixed had much more mold and dust in the air.",
+   "People in those homes had more doctor-diagnosed allergies.",
+   "The summary doesn't compare owners who did the work themselves with hired crews."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-43137928",
+  "topics": [
+   "diy/pest/mice-bucket-trap"
+  ],
+  "source": "Integr Zool, 2026, PubMed 43137928",
+  "source_url": "https://doi.org/10.1111/1749-4877.70247",
+  "title": "Study: trapping mice in two New Jersey apartment buildings",
+  "lines": [
+   "Mice caught or found dead fell by 77% to 89% from week 1 to week 4.",
+   "Mice went to bait stations most, then snap traps, then live traps that hold many mice.",
+   "They went to glue boards least.",
+   "The live traps were store-bought, not buckets. Many kinds of traps and poison were used at once."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27613544",
+  "topics": [
+   "diy/pest/mice-peppermint-oil",
+   "diy/pest/mice-dryer-sheets-home-remedies"
+  ],
+  "source": "J Chem Ecol, 2016, PubMed 27613544",
+  "source_url": "https://doi.org/10.1007/s10886-016-0760-5",
+  "title": "Review: 54 studies of plant smells and oils against mice and rats",
+  "lines": [
+   "Essential oils did best in lab tests.",
+   "Results didn't hold up well from the lab to real life.",
+   "The authors say that is why so few plant-based products are approved.",
+   "The summary doesn't give a result for peppermint oil alone, and dryer sheets weren't tested."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28634803",
+  "topics": [
+   "diy/pest/mice-peppermint-oil"
+  ],
+  "source": "Environ Sci Pollut Res Int, 2017, PubMed 28634803",
+  "source_url": "https://doi.org/10.1007/s11356-017-9533-0",
+  "title": "Lab study: three essential oils in food for wild house mice",
+  "lines": [
+   "Bergamot oil made mice eat less.",
+   "Lavender and thyme oil made no difference.",
+   "Peppermint oil wasn't tested. The oils were mixed into food, not put around holes."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38031880",
+  "topics": [
+   "cars/ev/public-charger-broken",
+   "cars/ev/charger-payment-refused",
+   "cars/ev/charger-ran-out-of-range-stranded"
+  ],
+  "source": "Hum Factors, 2024, PubMed 38031880",
+  "source_url": "https://doi.org/10.1177/00187208231215242",
+  "title": "Study: every public fast charger in the San Francisco Bay Area",
+  "lines": [
+   "The team tried 655 chargers at 182 stations. 73.3% worked.",
+   "23.5% didn't, because of dead screens, payment trouble, failed starts, network trouble or broken plugs.",
+   "At another 3.2% the cable was too short to reach the car.",
+   "Charging companies had claimed that 95% to 98% were working.",
+   "It covers one region and chargers open to all brands. Things may have changed since the test."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40533472",
+  "topics": [
+   "cars/ev/public-charger-broken"
+  ],
+  "source": "Nat Commun, 2025, PubMed 40533472",
+  "source_url": "https://doi.org/10.1038/s41467-025-60091-y",
+  "title": "Study: 470,142 driver reviews of U.S. charging stations",
+  "lines": [
+   "Drivers in cities and in poorer areas reported more broken chargers than others.",
+   "Most of the trouble was with hardware and other technical failures.",
+   "Poorer areas also had 64% fewer public stations per person.",
+   "These are reviews from an app. Drivers may be more likely to write one when something goes wrong."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31007415",
+  "topics": [
+   "appliances/washer/bearing-failure",
+   "appliances/washer/control-module-failure"
+  ],
+  "source": "J Clean Prod, 2019, PubMed 31007415",
+  "source_url": "https://doi.org/10.1016/j.jclepro.2019.01.044",
+  "title": "Repair center study: about 11,000 broken washers and dishwashers",
+  "lines": [
+   "Common washer faults were the electronics, shock absorbers and bearings, doors, carbon brushes and pumps.",
+   "Bad bearings, drums and electronics were the least likely to be repaired.",
+   "Doors and carbon brushes were the most likely to be repaired.",
+   "Washers that weren't repaired were 12.6 years old on average.",
+   "The repairs were done in Europe, where most washers are front loaders. The summary doesn't give repair prices."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34970071",
+  "topics": [
+   "appliances/water-softener/salt-free-results"
+  ],
+  "source": "Environ Eng Sci, 2021, PubMed 34970071",
+  "source_url": "https://doi.org/10.1089/ees.2021.0047",
+  "title": "Lab test: seven kinds of devices that claim to stop scale",
+  "lines": [
+   "Results ran from no scale stopped at all to 100% stopped.",
+   "The test covered regular softeners, magnets, electric devices, salt-free media and added chemicals.",
+   "The summary doesn't say which device got which score. The test lasted about 5 days with lab-made hard water."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-14972075",
+  "topics": [
+   "other/food/going-vegan-first-weeks"
+  ],
+  "source": "Public Health Nutr, 2004, PubMed 14972075",
+  "source_url": "https://doi.org/10.1079/phn2003522",
+  "title": "Survey: how often 20,630 British adults go to the bathroom",
+  "lines": [
+   "Vegan men went 11.6 times a week on average, against 9.5 for men who ate meat.",
+   "Vegan women went 10.5 times a week, against 8.2 for women who ate meat.",
+   "More fiber and more fluids also went with going more often.",
+   "These people had already chosen their diets. The survey doesn't show what happens in the first weeks of a switch."
+  ],
+  "period": "2004",
   "counted": "2026-12-21",
   "methods": "M4 M8 M9",
   "kind": "study",

@@ -613,7 +613,7 @@ async function findEvidence(req: Request, env: Env): Promise<Response> {
     const topic = TOPIC_MAP.get(match.topic);
     const official = (SEED_BY_TOPIC.get(match.topic) ?? [])[0];
     const href = "/t/" + match.topic.split("/").map(encodeURIComponent).join("/");
-    const source = official ? `<div class="match-source"><span class="kicker">${official.kind === "study" ? "" : "Official source · "}${esc(agencyName(official))}</span>
+    const source = official ? `<div class="match-source"><span class="kicker">${official.kind === "study" || official.kind === "report" ? "" : "Official source · "}${esc(agencyName(official))}</span>
 <p>${esc(official.kind === "agency-notice" ? "Official recall notice. Check the original notice to see which models it covers." : official.title)}</p>
 <a href="${href}#public-records">See public records and source</a></div>` :
       `<p class="small">${esc(topic?.q ?? "Open this topic to see what’s available.")}</p>`;
@@ -1274,9 +1274,10 @@ async function adminApi(req: Request, env: Env, who: string, which: string): Pro
 // 1. rows saved through /admin after a source check (check mark, confirmed by a person);
 // 2. counts we read straight from a public database (src/public-records.json). These show a grey check
 //    (grey check), until a person confirms them.
-type SeedRecord = { id: string; kind?: "agency-notice" | "export" | "study" | "survey"; by?: string; read?: "abstract" | "paper"; topics: readonly string[]; source: string; source_url: string; title: string; lines: readonly string[]; period?: string; counted: string; methods?: string; note?: string };
+type SeedRecord = { id: string; kind?: "agency-notice" | "export" | "study" | "survey" | "report"; by?: string; read?: "abstract" | "paper"; topics: readonly string[]; source: string; source_url: string; title: string; lines: readonly string[]; period?: string; counted: string; methods?: string; note?: string };
 // "export" records were counted from an agency's downloadable file, so the link opens the database, not one search.
 // "survey" records are shares or typical amounts worked out from a government survey's public file, using its weights.
+// "report" records quote a published test or field report from a lab, agency, club or company that isn't a journal paper.
 // "study" records quote outcomes from one published paper; "read" says whether we had its abstract or the whole paper.
 // "by" names the publisher when the source line doesn't start with an agency listed below.
 function agencyName(s: SeedRecord): string {
@@ -1304,14 +1305,16 @@ async function refRecordsBox(env: Env, topic: string): Promise<string> {
   };
   const seedItem = (s: SeedRecord) => {
     if (s.kind === "agency-notice") return `<li><span class="small"><strong>Official recall notice</strong></span> · ${body(s.title, s.period, s.lines, s.source_url, s.source)}</li>`;
-const study = s.kind === "study";
-    const pending = study ? "Pending: taken from the paper, not yet confirmed by a person" : "Pending: counted from the source, not yet confirmed by a person";
+    const study = s.kind === "study", report = s.kind === "report";
+    const pending = report ? "Pending: taken from the report, not yet confirmed by a person" : study ? "Pending: taken from the paper, not yet confirmed by a person" : "Pending: counted from the source, not yet confirmed by a person";
     const how = study
       ? `<strong>Read ${esc(s.counted)}.</strong> These numbers come from the paper's ${s.read === "paper" ? "full text" : "abstract, its published summary"}. We checked that the link opens this paper, that it isn't marked as retracted, and that the numbers we use add up. We haven't run our full fraud checks on it yet.`
+      : report
+      ? `<strong>Read ${esc(s.counted)}.</strong> These numbers come from the published report itself, not from a news story. We checked that the link opens it and that the numbers we use add up. We haven't run our full fraud checks on it yet.`
       : s.kind === "survey"
       ? `<strong>Worked out ${esc(s.counted)}.</strong> We worked these out from the survey's own public file, not from an article. We gave each home the weight the agency assigns it, so the shares stand for homes across the country.`
       : `<strong>Counted ${esc(s.counted)}.</strong> We read these counts straight from the source database, not from an article, and checked that the yearly counts add up to the total.`;
-    const link = study ? "The source link opens the paper's own page or its PubMed record." : s.kind === "export" || s.kind === "survey" ? "The source link opens the agency's public database, where anyone can download the same file." : "The source link opens the exact search we ran.";
+    const link = report ? "The source link opens the report or its publisher's page." : study ? "The source link opens the paper's own page or its PubMed record." : s.kind === "export" || s.kind === "survey" ? "The source link opens the agency's public database, where anyone can download the same file." : "The source link opens the exact search we ran.";
     const mark = `<details class="verif vpend"><summary aria-label="${pending}" title="${pending}">${icon("clock")}</summary><span class="small">${how}${methodsLine(s.methods)}${s.note ? ` ${esc(s.note)}` : ""} A person hasn't confirmed this entry yet, so this record is marked pending. ${link} <a href="/how-we-check">How we check</a>.</span></details>`;
     return `<li>${mark} ${body(s.title, s.period, s.lines, s.source_url, s.source)}</li>`;
   };

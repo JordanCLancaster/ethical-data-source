@@ -17,8 +17,12 @@ test("every public record names a real topic, an official source, a date and a c
       assert.match(r.source_url, /^https:\/\/(doi\.org\/10\.\d{4,}\/\S+|pubmed\.ncbi\.nlm\.nih\.gov\/\d+\/)$/, r.id);
       assert.match(r.source, /, (19|20)\d\d, PubMed \d+$/, r.id);
       assert.ok(r.read === "abstract" || r.read === "paper", r.id);
+    } else if (r.kind === "report") {
+      // A report names who published it and links to the publisher's own site or the report's DOI.
+      assert.ok(r.by, `${r.id}: needs the publisher's name`);
+      assert.match(r.source_url, /^https:\/\/(doi\.org\/10\.\d{4,}\/\S+|([a-z0-9-]+\.)*(energy\.gov|inl\.gov|usda\.gov|nist\.gov|ftc\.gov|ca\.gov|mn\.gov|caa\.ca|adac\.de|geotab\.com|p3-group\.com|arxiv\.org|escholarship\.org|aceee\.org)\/\S+)$/, r.id);
     } else assert.match(r.source, SOURCES, r.id);
-    if (r.kind !== "study") assert.match(r.source_url, /^https:\/\/([a-z0-9-]+\.)*(fda\.gov|saferproducts\.gov|cpsc\.gov|nhtsa\.gov|consumerfinance\.gov|cdc\.gov|fcc\.gov|data\.texas\.gov|data\.cityofnewyork\.us|data\.wa\.gov|data\.oregon\.gov|data\.ct\.gov|data\.pa\.gov|census\.gov|eia\.gov)\//, r.id);
+    if (r.kind !== "study" && r.kind !== "report") assert.match(r.source_url, /^https:\/\/([a-z0-9-]+\.)*(fda\.gov|saferproducts\.gov|cpsc\.gov|nhtsa\.gov|consumerfinance\.gov|cdc\.gov|fcc\.gov|data\.texas\.gov|data\.cityofnewyork\.us|data\.wa\.gov|data\.oregon\.gov|data\.ct\.gov|data\.pa\.gov|census\.gov|eia\.gov)\//, r.id);
     if (/^(CDC|FCC|Texas|NYC|Washington|Oregon|Connecticut|Pennsylvania|U\.S\. (Census|Energy))/.test(r.source)) assert.ok(r.by, `${r.id}: needs the publisher's name`);
     assert.match(r.counted, /^20\d\d-\d\d-\d\d$/, r.id);
     assert.ok(r.lines.length >= 2 && r.lines.length <= 8, `${r.id}: the page shows at most 8 lines`);
@@ -51,4 +55,8 @@ test("each agency's records carry that agency's name, and downloaded files aren'
   const kitchen = await get("/t/diy/cost/kitchen-remodel-actual-vs-budget");
   assert.match(kitchen, /worked these out from the survey's own public file/);
   assert.doesNotMatch(kitchen, /yearly counts add up/);
+  const cold = await get("/t/cars/ev/cold-weather-range-loss");
+  assert.match(cold, /come from the published report itself/);
+  assert.match(cold, /opens the report or its publisher's page/);
+  assert.doesNotMatch(cold, /isn't marked as retracted|opens the exact search we ran/);
 });
