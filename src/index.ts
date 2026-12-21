@@ -1,3 +1,5 @@
+import { ACCOUNT_SCREEN } from "./account-screen";
+import { protectPassword, validPassword, verifyPassword } from "./account-password";
 import { ANKER_RECALL } from "./public-recall";
 import { SITE_DESIGN } from "./site-design";
 import { isCloseTopic, questionKind } from "./topic-match";
@@ -42,6 +44,8 @@ export interface Env {
   EMAIL_FALLBACK_API_KEY?: string;
   STRIPE_SECRET_KEY?: string;
   AI?: Ai; // Workers AI, for Ed
+  ACCOUNT_OTP_KEY?: string; // dedicated Worker secret for private account challenge verification
+  PASSWORD_AUTH?: string; // enable only after deployment checks and an approved rollout
   RL_WRITE?: RateLimit; RL_ED?: RateLimit; RL_READ?: RateLimit; // rate limits (wrangler.toml [[ratelimits]])
   ACCESS_TEAM_DOMAIN?: string; ACCESS_AUD?: string; ADMIN_EMAILS?: string; // admin dashboard (Cloudflare Access)
   TURNSTILE_SITE_KEY?: string; TURNSTILE_SECRET_KEY?: string; // human check (Jordan said yes 19 Dec)
@@ -182,6 +186,10 @@ const DDL = [
   `CREATE TABLE IF NOT EXISTS topic_candidates (candidate_id TEXT PRIMARY KEY, proposed_topic TEXT NOT NULL, lane TEXT, source TEXT NOT NULL, demand INTEGER NOT NULL DEFAULT 0, draft_json TEXT, research_json TEXT, confidence REAL, status TEXT NOT NULL DEFAULT 'queued', merged_into TEXT, decided_by TEXT, decided_at INTEGER, reason TEXT, created_at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS topic_flags (candidate_id TEXT NOT NULL, flag TEXT NOT NULL, detail TEXT, cleared_by TEXT, cleared_at INTEGER, PRIMARY KEY (candidate_id, flag))`,
   `CREATE TABLE IF NOT EXISTS accounts (account_id TEXT PRIMARY KEY, email_hash TEXT NOT NULL UNIQUE, created_month TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS account_credentials (account_id TEXT PRIMARY KEY NOT NULL REFERENCES accounts(account_id) ON DELETE CASCADE, verifier TEXT NOT NULL, changed_at INTEGER NOT NULL, attempt_window INTEGER NOT NULL DEFAULT 0, attempts INTEGER NOT NULL DEFAULT 0)`,
+  `CREATE TABLE IF NOT EXISTS account_email_challenges (purpose TEXT NOT NULL, email_hash TEXT NOT NULL, verifier TEXT NOT NULL, expires_at INTEGER NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, used_at INTEGER, PRIMARY KEY (purpose, email_hash))`,
+  `CREATE INDEX IF NOT EXISTS idx_account_email_challenge_expiry ON account_email_challenges(expires_at)`,
+  `CREATE TABLE IF NOT EXISTS account_email_send_limits (email_hash TEXT PRIMARY KEY, bucket INTEGER NOT NULL, uses INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS account_report_preferences (account_id TEXT PRIMARY KEY NOT NULL REFERENCES accounts(account_id) ON DELETE CASCADE, save_by_default INTEGER NOT NULL CHECK (save_by_default IN (0,1)))`,
   `CREATE TABLE IF NOT EXISTS account_reports (account_id TEXT NOT NULL, report_id TEXT NOT NULL, PRIMARY KEY (account_id, report_id))`,
   `CREATE TABLE IF NOT EXISTS followup_stats (variant TEXT NOT NULL, step INTEGER NOT NULL, month TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (variant, step, month))`,
@@ -999,7 +1007,7 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
 <label><strong>Your email</strong><input type="email" name="email" required maxlength="254" autocomplete="email"></label>
 <div class="chk"><input type="checkbox" id="fu_ok" name="fu_ok" value="1" required><label for="fu_ok">Email me these follow-up questions. My email is kept apart from my answers, used only for these follow-ups, and deleted when they end or when I stop them.</label></div>
 <input type="hidden" name="action" value="optin"><button class="btn">Send me the follow-ups</button>
-<p class="small">Rather not give an email? <a href="/f/${tok}">Bookmark this link</a> and come back to it, keep your code below, or <a href="/account">make a free account</a>.</p></form>`;
+<p class="small">Rather not give an email? <a href="/f/${tok}">Bookmark this link</a> and come back to it, keep your code below, or <a href="/account/create">create a free account</a>.</p></form>`;
   return page(`Your result: ${topic.ti}`, `${banner(topic, topic.l)}<h1>${esc(topic.ti)}</h1>
 <section class="card">${result}${yours}<p class="warn">${esc(riskWarning(topic.l))}</p>${CAVEAT}</section>
 ${optin}
@@ -1804,63 +1812,92 @@ async function getSession(req: Request, env: Env): Promise<{ acct: string; at: n
   const t = cookie(req, "eds_s"); if (!t) return null;
   const key = `sess:${await sha(t)}`;
   const v = (await env.VAULT.get(key, "json")) as any;
-  return v?.acct ? { acct: v.acct, at: v.at, key } : null;
+  if (!v?.acct) return null;
+  // Toggling the password UI off must not make invalidated sessions valid again.
+  const credentials = await env.CORE.prepare("SELECT changed_at FROM account_credentials WHERE account_id=?").bind(v.acct).first<{ changed_at: number }>();
+  if (credentials && credentials.changed_at > v.at) return null;
+  return { acct: v.acct, at: v.at, key };
 }
 function redirect(to: string, setCookie?: string): Response {
   const h = new Headers({ location: to }); if (setCookie) h.append("set-cookie", setCookie);
   return new Response(null, { status: 303, headers: h });
 }
-async function sendCode(env: Env, email: string, eh: string, purpose: "signin" | "delete"): Promise<"ok" | "limit" | "fail"> {
-  const rk = `otprate:${eh}:${new Date().toISOString().slice(0, 13)}`;
-  const n = Number((await env.VAULT.get(rk)) ?? "0") + 1;
-  if (n > OTP_SENDS_PER_HOUR) return "limit";
-  await env.VAULT.put(rk, String(n), { expirationTtl: 7200 });
+async function accountCodeVerifier(env: Env, eh: string, purpose: AccountIntent | "delete", code: string): Promise<string | null> {
+  if (!env.ACCOUNT_OTP_KEY || env.ACCOUNT_OTP_KEY.length < 32) return null;
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode(env.ACCOUNT_OTP_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("HMAC", key, enc.encode(JSON.stringify([purpose, eh, code])));
+  return Array.from(new Uint8Array(signature), b => b.toString(16).padStart(2, "0")).join("");
+}
+async function sendCode(env: Env, email: string, eh: string, purpose: AccountIntent | "delete"): Promise<"ok" | "limit" | "fail"> {
+  const now = Date.now();
   const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0");
-  await env.VAULT.put(`otp:${purpose}:${eh}`, JSON.stringify({ h: await sha(code), tries: 0 }), { expirationTtl: OTP_MIN * 60 });
-  const subject = purpose === "signin" ? `Your sign-in code: ${code}` : `Code to confirm deleting your account: ${code}`;
-  const text = purpose === "signin"
-    ? `Your Ed's Ethical Data Source sign-in code is ${code}\n\nIt works for ${OTP_MIN} minutes. If you didn't ask for it, you can ignore this email.`
-    : `Someone asked to delete your Ed's Ethical Data Source account and all its reports. The code is ${code}\n\nIt works for ${OTP_MIN} minutes. If this wasn't you, don't use the code, and sign in to check your account.`;
+  const verifier = await accountCodeVerifier(env, eh, purpose, code);
+  if (!verifier) return "fail";
+  const bucket = Math.floor(now / 3600000);
+  const budget = await env.CORE.prepare("INSERT INTO account_email_send_limits (email_hash,bucket,uses) VALUES (?,?,1) ON CONFLICT(email_hash) DO UPDATE SET uses=CASE WHEN bucket=excluded.bucket THEN uses+1 ELSE 1 END, bucket=excluded.bucket WHERE bucket<>excluded.bucket OR uses<? RETURNING uses").bind(eh,bucket,OTP_SENDS_PER_HOUR).first();
+  if (!budget) return "limit";
+  await env.CORE.prepare("INSERT INTO account_email_challenges (purpose,email_hash,verifier,expires_at,attempts,used_at) VALUES (?,?,?,?,0,NULL) ON CONFLICT(purpose,email_hash) DO UPDATE SET verifier=excluded.verifier,expires_at=excluded.expires_at,attempts=0,used_at=NULL").bind(purpose,eh,verifier,now + OTP_MIN * 60000).run();
+  const subject = purpose === "delete" ? "Confirm account deletion" : purpose === "create" ? "Verify your email to create an account" : purpose === "reset" ? "Reset your Ed’s password" : "Your Ed’s sign-in code";
+  const description = purpose === "delete" ? "confirm account deletion" : purpose === "create" ? "verify your email and create an account" : purpose === "reset" ? "set a new password" : "sign in";
+  const text = `Use this Ed's Ethical Data Source code to ${description}: ${code}\n\nIt works for ${OTP_MIN} minutes. If you didn't ask for it, ignore this email.`;
   try { await sendEmail({ to: email, kind: "account_link", subject, text }, env as any); return "ok"; }
   catch (e) { console.error("email send failed", String(e).slice(0, 80)); return "fail"; }
 }
-async function checkCode(env: Env, eh: string, purpose: "signin" | "delete", code: string): Promise<"ok" | "bad" | "expired"> {
-  const key = `otp:${purpose}:${eh}`;
-  const v = (await env.VAULT.get(key, "json")) as any;
-  if (!v) return "expired";
-  if (v.tries >= OTP_TRIES) { await env.VAULT.delete(key); return "expired"; }
-  if (v.h === await sha(code.replace(/\D/g, ""))) { await env.VAULT.delete(key); return "ok"; }
-  await env.VAULT.put(key, JSON.stringify({ h: v.h, tries: v.tries + 1 }), { expirationTtl: OTP_MIN * 60 });
-  return "bad";
+async function checkCode(env: Env, eh: string, purpose: AccountIntent | "delete", code: string): Promise<"ok" | "bad" | "expired"> {
+  if (code.length > 32) return "bad";
+  const normalized = code.replace(/ /g, "");
+  const verifier = await accountCodeVerifier(env, eh, purpose, normalized);
+  if (!verifier) return "expired";
+  const now = Date.now();
+  const claimed = await env.CORE.prepare("UPDATE account_email_challenges SET attempts=attempts+1, used_at=CASE WHEN verifier=? THEN ? ELSE used_at END WHERE purpose=? AND email_hash=? AND used_at IS NULL AND expires_at>? AND attempts<? RETURNING used_at").bind(verifier,now,purpose,eh,now,OTP_TRIES).first<{ used_at: number | null }>();
+  return !claimed ? "expired" : claimed.used_at === now ? "ok" : "bad";
 }
-async function startSession(env: Env, acct: string): Promise<string> {
+async function startSession(env: Env, acct: string, authenticatedAt = Date.now()): Promise<string> {
   const t = rand(32);
-  await env.VAULT.put(`sess:${await sha(t)}`, JSON.stringify({ acct, at: Date.now() }), { expirationTtl: SESSION_DAYS * 86400 });
+  await env.VAULT.put(`sess:${await sha(t)}`, JSON.stringify({ acct, at: authenticatedAt }), { expirationTtl: SESSION_DAYS * 86400 });
   return `eds_s=${t}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}`;
 }
 const acctPage = (title: string, body: string) => page(title, `<div class="card" style="max-width:640px">${body}</div>`);
-function signInForm(msg = "", email = "") {
-  return acctPage("Sign in", `<h1>Sign in or make an account</h1>
-<p>No password. We email you a six-digit code. Accounts are free and optional. Public summaries never show your identity or individual report.</p>
-${msg ? `<p class="small" role="alert" style="color:#991B1B"><strong>${msg}</strong></p>` : ""}
-<form method="post" action="/account"><input type="hidden" name="action" value="send">
-<label><strong>Email</strong><input style="margin-top:6px" type="email" name="email" value="${esc(email)}" autocomplete="email" required maxlength="254"></label>
-<p class="small">Your email is kept apart from your reports and is never shown, sold or shared.</p>
-<p class="small">Have a private report code? <a href="/my">Check, update or delete a report with your private code</a>.</p>
-<button class="btn">Email me a code</button></form>
-<p class="small" style="margin-top:16px">An account lets you find and manage reports you save to it. It doesn’t import or access chat history.</p>`);
+type AccountIntent = "signin" | "create" | "reset";
+const accountUrl = (i: AccountIntent) => i === "create" ? "/account/create" : i === "reset" ? "/account/recover" : "/account/email";
+const passInput = `<div class="auth-field"><label for="new-password">Set a password</label><input id="new-password" type="password" name="password" autocomplete="new-password" minlength="15" maxlength="256" required aria-describedby="password-help"><p class="auth-help" id="password-help">Use at least 15 characters. A few unrelated words are easier to remember.</p></div>`;
+const authAlert = (msg: string) => msg ? `<p class="auth-alert" role="alert">${esc(msg)}</p>` : "";
+function accountEntryScreen(title: string, body: string): Response {
+  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | Ed’s Ethical Data Source</title><link rel="icon" type="image/svg+xml" href="/brand/ed.svg"><style>${ACCOUNT_SCREEN}</style></head><body><main class="auth-shell"><a class="auth-brand" href="/"><img src="/brand/ed.svg" alt="" width="29" height="31">Ed’s Ethical Data Source</a><section class="auth-card" aria-labelledby="account-title"><h1 id="account-title">${esc(title)}</h1>${body}</section><p class="auth-guest"><a href="/report">Report without an account</a> · <a href="/my">Manage a report with a private code</a></p></main></body></html>`,{headers:{"content-type":"text/html; charset=utf-8"}});
 }
-function codeForm(email: string, isNew: boolean, msg = "") {
-  return acctPage("Enter your code", `<h1>Check your email</h1>
-<p>We sent a six-digit code to <strong>${esc(email)}</strong>. It works for ${OTP_MIN} minutes. Check spam if it isn't there.</p>
-${msg ? `<p class="small" role="alert" style="color:#991B1B"><strong>${msg}</strong></p>` : ""}
-<form method="post" action="/account"><input type="hidden" name="action" value="verify"><input type="hidden" name="email" value="${esc(email)}">
-<label><strong>Code</strong><input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required></label>
-${isNew ? `<p style="margin-top:14px"><strong>New account</strong></p>
-<div class="chk"><input type="checkbox" id="a_age" name="age_ok" value="1" required><label for="a_age">I'm 18 or older.</label></div>
-<div class="chk"><input type="checkbox" id="a_ok" name="consent_ok" value="1" required><label for="a_ok">I agree to the <a href="/terms">Terms</a>, the <a href="/privacy">Privacy Policy</a> and how <a href="/consent">consent and my data</a> work.</label></div>` : ""}
-<button class="btn">${isNew ? "Make my account" : "Sign in"}</button></form>
-<form method="post" action="/account" style="margin-top:10px"><input type="hidden" name="action" value="send"><input type="hidden" name="email" value="${esc(email)}"><button class="btn out">Send a new code</button></form>`);
+function signInForm(msg = "", email = "", intent: AccountIntent = "signin", passwords = false, useCode = false) {
+  if (passwords && intent === "signin" && !useCode) {
+    return accountEntryScreen("Sign in", `${authAlert(msg)}
+<form method="post" action="/account"><input type="hidden" name="action" value="password">
+<div class="auth-field"><label for="account-email">Email address</label><input id="account-email" type="email" name="email" value="${esc(email)}" autocomplete="username" required maxlength="254"></div>
+<div class="auth-field"><div class="auth-row"><label for="account-password">Password</label><a href="/account/recover">Forgot password?</a></div><input id="account-password" type="password" name="password" autocomplete="current-password" required maxlength="256"></div>
+<button class="auth-primary">Sign in</button></form>
+<p class="auth-code"><a href="/account/email">Use an email code instead</a></p>
+<p class="auth-new">New to Ed’s? <a href="/account/create">Create account</a></p>`);
+  }
+  const create = intent === "create";
+  const recovery = intent === "reset";
+  const title = create ? "Create account" : recovery ? "Reset your password" : passwords ? "Sign in with an email code" : "Sign in";
+  const explanation = create ? "Save reports and find them again. Your email isn’t shown with a report." : recovery ? "We’ll send a code to the email on your account." : "We’ll email you a one-time sign-in code. This won’t create an account.";
+  return accountEntryScreen(title, `<p class="auth-help">${explanation}</p>${authAlert(msg)}
+<form method="post" action="${accountUrl(intent)}"><input type="hidden" name="action" value="send">
+<div class="auth-field"><label for="account-email">Email address</label><input id="account-email" type="email" name="email" value="${esc(email)}" autocomplete="email" required maxlength="254"></div>
+<button class="auth-primary">${create ? "Send verification code" : recovery ? "Send reset code" : "Email me a sign-in code"}</button></form>
+<p class="auth-new">${create ? 'Already registered? <a href="/account">Sign in</a>' : recovery || passwords ? '<a href="/account">Back to password sign-in</a>' : 'New to Ed’s? <a href="/account/create">Create account</a>'}</p>`);
+}
+function codeForm(email: string, intent: AccountIntent, msg = "", passwords = false) {
+  const create = intent === "create";
+  const actionUrl = accountUrl(intent);
+  return accountEntryScreen("Check your email", `<p class="auth-help">If this address can be used to ${create ? "create an account" : intent === "reset" ? "reset a password" : "sign in"}, we sent a six-digit code to <strong>${esc(email)}</strong>. It works for ${OTP_MIN} minutes.</p>
+<p class="auth-help"><a href="${actionUrl}">Use a different email</a></p>${authAlert(msg)}
+<form method="post" action="${actionUrl}"><input type="hidden" name="action" value="verify"><input type="hidden" name="email" value="${esc(email)}">
+<div class="auth-field"><label for="account-code">Code</label><input id="account-code" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required></div>
+${passwords && intent !== "signin" ? passInput : ""}
+${create ? `<div class="auth-check"><input type="checkbox" id="a_age" name="age_ok" value="1" required><label for="a_age">I’m 18 or older.</label></div>
+<div class="auth-check"><input type="checkbox" id="a_ok" name="consent_ok" value="1" required><label for="a_ok">I agree to the <a href="/terms">Terms</a>, <a href="/privacy">Privacy Policy</a> and <a href="/consent">consent and data policy</a>.</label></div>` : ""}
+<button class="auth-primary">${create ? "Create account" : intent === "reset" ? "Set password" : "Sign in"}</button></form>
+<form method="post" action="${actionUrl}" class="auth-code"><input type="hidden" name="action" value="send"><input type="hidden" name="email" value="${esc(email)}"><button class="auth-link">Send a new code</button></form>`);
 }
 async function dashboard(env: Env, s: { acct: string; at: number }, msg = "") {
   const v = (await env.VAULT.get(`acct:${s.acct}`, "json")) as any;
@@ -1887,39 +1924,67 @@ ${list ? `<ul class="list">${list}</ul>` : `<p>No reports in your account yet. <
 <div class="btns"><form method="post" action="/account"><input type="hidden" name="action" value="signout"><button class="btn out">Sign out</button></form>
 ${del ? "" : `<form method="post" action="/account"><input type="hidden" name="action" value="delete_start"><button class="btn red">Delete my account and saved reports</button></form>`}</div>`);
 }
-async function accountPage(req: Request, env: Env): Promise<Response> {
+async function accountPage(req: Request, env: Env, intent: AccountIntent = "signin"): Promise<Response> {
+  const create = intent === "create";
+  const passwords = env.PASSWORD_AUTH === "1";
+  if (intent === "reset" && !passwords) return redirect("/account");
   const s = await getSession(req, env);
-  if (req.method === "GET") return s ? dashboard(env, s) : signInForm();
+  const viaCode = new URL(req.url).pathname.replace(/\/+$/, "") === "/account/email";
+  if (req.method === "GET" || req.method === "HEAD") return s ? (create || viaCode || intent === "reset" ? redirect("/account") : dashboard(env, s)) : signInForm("", "", intent, passwords, viaCode);
   const f = await req.formData();
   const action = String(f.get("action") ?? "");
-  if (action === "send") {
+  if ((intent !== "signin" || viaCode) && action !== "send" && action !== "verify") return new Response("Unknown account action", { status: 400 });
+  if (action === "send" || action === "verify" || (passwords && action === "password")) {
+    if (req.headers.get("origin") !== new URL(req.url).origin) return new Response("Bad origin", { status: 403 });
+    if (s) return redirect("/account");
     const email = String(f.get("email") ?? "").trim().slice(0, 254);
-    if (!validEmail(email)) return signInForm("That email doesn't look right. Please check it.", email);
-    const eh = await emailHash(email);
-    const isNew = !(await env.VAULT.get(`acct:e:${eh}`));
-    const r = await sendCode(env, email, eh, "signin");
-    if (r === "limit") return signInForm("Too many codes sent to this email. Please wait an hour and try again.", email);
-    if (r === "fail") return signInForm("We couldn't send the email just now. Please try again in a few minutes.", email);
-    return codeForm(email, isNew);
-  }
-  if (action === "verify") {
-    const email = String(f.get("email") ?? "").trim().slice(0, 254);
-    if (!validEmail(email)) return signInForm();
+    if (!validEmail(email)) return signInForm("That email doesn’t look right. Please check it.", email, intent, passwords, action !== "password");
     const eh = await emailHash(email);
     let acct = await env.VAULT.get(`acct:e:${eh}`);
-    const isNew = !acct;
-    if (isNew && (f.get("age_ok") !== "1" || f.get("consent_ok") !== "1")) return codeForm(email, true, "Please tick both boxes to make an account.");
-    const ok = await checkCode(env, eh, "signin", String(f.get("code") ?? ""));
-    if (ok === "expired") return signInForm("That code has expired or was used too many times. Send a new one.", email);
-    if (ok === "bad") return codeForm(email, isNew, "That code didn't match. Try again.");
-    if (!acct) {
+    if (action === "password") {
+      const pw = String(f.get("password") ?? "");
+      const failed = () => signInForm("Email or password didn’t match. You can also sign in with an email code.", email, intent, passwords);
+      if (!validPassword(pw)) return failed();
+      const authenticatedAt = Date.now();
+      const window = Math.floor(authenticatedAt / (15 * 60_000));
+      const stored = acct ? await env.CORE.prepare(
+        "UPDATE account_credentials SET attempts=CASE WHEN attempt_window=? THEN attempts+1 ELSE 1 END, attempt_window=? WHERE account_id=? AND (attempt_window<>? OR attempts<8) RETURNING verifier, changed_at"
+      ).bind(window, window, acct, window).first<{ verifier: string; changed_at: number }>() : null;
+      if (!(await verifyPassword(pw, stored?.verifier ?? null)) || !stored || !acct || stored.changed_at > authenticatedAt) return failed();
+      await env.CORE.prepare("UPDATE account_credentials SET attempts=0 WHERE account_id=? AND verifier=?").bind(acct,stored.verifier).run();
+      return redirect("/account", await startSession(env, acct, authenticatedAt));
+    }
+    if (action === "send") {
+      if (create ? !acct : !!acct) {
+        // Keep eligibility out of the response; don't send accounts down the wrong path.
+        const r = await sendCode(env, email, eh, intent);
+        if (r === "fail") console.warn("Account email could not be sent");
+      }
+      return codeForm(email, intent, "", passwords);
+    }
+    if (create && (f.get("age_ok") !== "1" || f.get("consent_ok") !== "1")) return codeForm(email, intent, "Please tick both boxes to create an account.", passwords);
+    if (create ? !!acct : !acct) return codeForm(email, intent, "That code didn’t match or has expired. Check the address and request a new code.", passwords);
+    const setPassword = passwords && intent !== "signin";
+    const pw = String(f.get("password") ?? "");
+    if (setPassword && !validPassword(pw)) return codeForm(email, intent, "Use a password with at least 15 characters and at most 256.", passwords);
+    const ok = await checkCode(env, eh, intent, String(f.get("code") ?? ""));
+    if (ok !== "ok") return codeForm(email, intent, "That code didn’t match or has expired. Check the address and request a new code.", passwords);
+    const verifier = setPassword ? await protectPassword(pw) : null;
+    if (!acct && create) {
       acct = "A" + rand(20);
-      await env.CORE.prepare("INSERT INTO accounts (account_id,email_hash,created_month) VALUES (?,?,?)").bind(acct, eh, month()).run();
+      const added = await env.CORE.prepare("INSERT OR IGNORE INTO accounts (account_id,email_hash,created_month) VALUES (?,?,?)").bind(acct, eh, month()).run();
+      if (added.meta.changes !== 1) return signInForm("Couldn’t create an account. If you already have one, sign in instead.", "", intent);
       await env.VAULT.put(`acct:${acct}`, JSON.stringify({ email, eh }));
       await env.VAULT.put(`acct:e:${eh}`, acct);
       await env.AUDIT.put(`consents/${month()}/acct-${await sha(acct)}.json`, JSON.stringify({ account: await sha(acct), month: month(), consent_text_version: CONSENT_VERSION, age_ok: true, consent_ok: true }));
     }
-    return redirect("/account", await startSession(env, acct));
+    if (!acct) return signInForm("Please sign in first.", "", "signin", passwords);
+    const authenticatedAt = Date.now();
+    if (verifier) {
+      const saved = await env.CORE.prepare("INSERT INTO account_credentials (account_id,verifier,changed_at) SELECT account_id,?,? FROM accounts WHERE account_id=? ON CONFLICT(account_id) DO UPDATE SET verifier=excluded.verifier,changed_at=excluded.changed_at,attempts=0").bind(verifier,authenticatedAt,acct).run();
+      if (saved.meta.changes !== 1) return signInForm("Couldn’t set a password. Please start again.", "", intent, passwords);
+    }
+    return redirect("/account", await startSession(env, acct, authenticatedAt));
   }
   if (!s) return signInForm("Please sign in first.");
   if (action === "signout") {
@@ -2158,7 +2223,7 @@ async function route(req: Request, env: Env): Promise<Response> {
     return privateContribution(direct ? await reportForm(req, env, url) : await reportEntry(req, env));
   }
   if (p === "/my") return withNoindex(await myPage(req, env));
-  if (p === "/account") return privateContribution(withNoindex(await accountPage(req, env)));
+  if (p === "/account" || p === "/account/create" || p === "/account/recover" || p === "/account/email") return privateContribution(withNoindex(await accountPage(req, env, p === "/account/create" ? "create" : p === "/account/recover" ? "reset" : "signin")));
   if (p === "/admin" || p.startsWith("/admin/")) {
     const who = await adminIdentity(req, env);
     if (!who) return notFound();
@@ -2199,6 +2264,10 @@ async function route(req: Request, env: Env): Promise<Response> {
 // ---------------- cron: batch summaries + purge ----------------
 async function runCron(env: Env) {
   await ensure(env);
+  await env.CORE.batch([
+    env.CORE.prepare("DELETE FROM account_email_challenges WHERE expires_at<=?").bind(Date.now()),
+    env.CORE.prepare("DELETE FROM account_email_send_limits WHERE bucket<?").bind(Math.floor(Date.now()/3600000)-1),
+  ]);
   const rows = await env.CORE.prepare("SELECT topic, outcome, COUNT(*) AS n FROM reports WHERE status='live' GROUP BY topic, outcome").all<{ topic: string; outcome: string; n: number }>();
   const by = new Map<string, Sum>();
   let total = 0;

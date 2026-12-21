@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { build } from "esbuild";
 import { test } from "node:test";
 const path="/t/other/delivery/porch-theft-camera-evidence", origin="https://ethicaldatasource.com";
-const {outputFiles:[f]}=await build({entryPoints:["src/index.ts"],bundle:true,format:"esm",loader:{".md":"text"},write:false});
+const {outputFiles:[f]}=await build({entryPoints:["src/index.ts"], external: ["node:crypto"],bundle:true,format:"esm",loader:{".md":"text"},write:false});
 const {default:worker}=await import("data:text/javascript;base64,"+Buffer.from(f.contents).toString("base64"));
 function fixture(){
  const raw=[],sql=[];

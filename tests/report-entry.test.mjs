@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { build } from "esbuild";
-const {outputFiles:[f]} = await build({entryPoints:["src/index.ts"],bundle:true,format:"esm",loader:{".md":"text"},write:false});
+const {outputFiles:[f]} = await build({entryPoints:["src/index.ts"],external:["node:crypto"],bundle:true,format:"esm",loader:{".md":"text"},write:false});
 const {default: worker} = await import("data:text/javascript;base64,"+Buffer.from(f.contents).toString("base64"));
 const origin = "https://ethicaldatasource.com";
 const porch = {topic:"other/delivery/porch-theft-camera-evidence", title:"Package stolen from porch (on camera)"};

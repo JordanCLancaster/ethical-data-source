@@ -8,7 +8,7 @@ import { build } from "esbuild";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const { outputFiles: [bundle] } = await build({
-  absWorkingDir: root, entryPoints: ["src/index.ts"], bundle: true, format: "esm",
+  absWorkingDir: root, entryPoints: ["src/index.ts"], external: ["node:crypto"], bundle: true, format: "esm",
   loader: { ".md": "text" }, write: false,
 });
 const { default: worker } = await import("data:text/javascript;base64," + Buffer.from(bundle.contents).toString("base64"));
