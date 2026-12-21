@@ -3,23 +3,48 @@ import { createHash } from "node:crypto";
 import { build } from "esbuild";
 import { test } from "node:test";
 
-const { outputFiles: [bundle] } = await build({ entryPoints: ["src/index.ts"], bundle: true, format: "esm", write: false, loader: { ".md": "text" } });
+const { outputFiles: [bundle] } = await build({ entryPoints: ["src/index.ts"], external: ["node:crypto"], bundle: true, format: "esm", write: false, loader: { ".md": "text" } });
 const { default: worker } = await import("data:text/javascript;base64," + Buffer.from(bundle.contents).toString("base64"));
 const origin = "https://eds-fixture.invalid";
 const hash = text => createHash("sha256").update(text).digest("hex");
 const existing = "existing@example.invalid";
 const fresh = "new@example.invalid";
-function fixture() {
+function fixture(passwords = false) {
   const kv = new Map([["acct:e:" + hash("eds-acct-v1:" + existing), "ExistingAccount"]]);
-  const writes = [], mail = [];
+  const writes = [], mail = [], credentials = new Map();
   const env = {
-    CORE: { batch: async () => [], prepare(sql) { return { bind(...args) { this.args = args; return this; }, first: async () => null, all: async () => ({ results: [] }), async run() { writes.push([sql, this.args]); return { meta: { changes: 1 } }; } }; } },
+    ...(passwords ? { PASSWORD_AUTH: "1" } : {}),
+    CORE: { batch: async () => [], prepare(sql) { return {
+      bind(...args) { this.args = args; return this; },
+      async first() {
+        if (sql.startsWith("UPDATE account_credentials SET attempts=CASE")) {
+          const [window,,account] = this.args; const c = credentials.get(account);
+          if (!c || (c.window===window && c.attempts>=8)) return null;
+          c.attempts=c.window===window ? c.attempts+1 : 1; c.window=window;
+          return {...c};
+        }
+        if (sql.startsWith("SELECT changed_at FROM account_credentials")) return credentials.get(this.args[0]) ?? null;
+        return null;
+      },
+      all: async () => ({ results: [] }),
+      async run() {
+        if (sql.startsWith("INSERT INTO account_credentials")) {
+          const [verifier,changed_at,acct] = this.args;
+          credentials.set(acct,{verifier,changed_at,attempts:0,window:0});
+        }
+        if (sql.startsWith("UPDATE account_credentials SET attempts=0")) {
+          const [acct,verifier] = this.args; const c=credentials.get(acct);
+          if(c?.verifier===verifier)c.attempts=0;
+        }
+        writes.push([sql, this.args]); return { meta: { changes: 1 } };
+      }
+    }; } },
     VAULT: { get: async (k, kind) => kind === "json" && kv.has(k) ? JSON.parse(kv.get(k)) : kv.get(k) ?? null, put: async (k,v) => kv.set(k,v), delete: async k => kv.delete(k) },
     AUDIT: { put: async () => {} },
     EMAIL_PROVIDER: "resend", EMAIL_API_KEY: "synthetic-not-a-real-key", EMAIL_FROM: "fixture@example.invalid",
   };
-  const req = (path, fields, requestOrigin = origin) => worker.fetch(new Request(origin+path, { ...(fields ? { method:"POST", body:new URLSearchParams(fields), headers:{ origin: requestOrigin } } : {}) }),env);
-  return { kv, writes, mail, req, receive: async (_url, opts) => { const msg=JSON.parse(opts.body);mail.push(msg);return new Response("{}",{ status:200 }); } };
+  const req = (path, fields, requestOrigin = origin, cookie) => worker.fetch(new Request(origin+path, { ...(fields ? { method:"POST", body:new URLSearchParams(fields) } : {}), headers:{ ...(fields ? {origin:requestOrigin}:{}), ...(cookie ? {cookie}:{}) } }),env);
+  return { kv, writes, mail, credentials, req, receive: async (_url, opts) => { const msg=JSON.parse(opts.body);mail.push(msg);return new Response("{}",{ status:200 }); } };
 }
 test("separate entry points have the right intent and never cache", async()=>{
   const x = fixture();
@@ -58,4 +83,34 @@ test("sign-in cannot create accounts; creation requires a dedicated code and aff
     assert.equal(x.writes.length,1);
     assert.equal((await x.req("/account/create",{action:"send",email:"third@example.invalid"},"https://different.invalid")).status,403);
   } finally { globalThis.fetch=oldFetch; }
+});
+
+test("flagged password recovery requires its own email code, invalidates old sessions and preserves email access",async()=>{
+  const x = fixture(true);
+  const oldFetch=globalThis.fetch; globalThis.fetch=x.receive;
+  const code=()=>x.mail.at(-1).text.match(/: (\d{6})/)[1];
+  const pw="synthetic fixture words for Ed";
+  const newer="a completely different synthetic phrase";
+  try {
+    const signIn=await (await x.req("/account")).text();
+    assert.match(signIn,/autocomplete="current-password"/);assert.match(signIn,/Use an email code instead/);
+    await x.req("/account",{action:"send",email:existing});const signinCode=code();
+    const old=await x.req("/account",{action:"verify",email:existing,code:signinCode});
+    const priorCookie=old.headers.get("set-cookie").split(";")[0];
+    await x.req("/account/recover",{action:"send",email:existing});const recoveryCode=code();
+    const wrongPurpose=await x.req("/account",{action:"verify",email:existing,code:recoveryCode});
+    assert.equal(wrongPurpose.headers.has("set-cookie"),false);
+    await new Promise(r=>setTimeout(r,5));
+    const recovered=await x.req("/account/recover",{action:"verify",email:existing,code:recoveryCode,password:pw});
+    assert.equal(recovered.status,303);
+    assert.doesNotMatch(x.credentials.get("ExistingAccount").verifier,/synthetic fixture/);
+    const revoked=await (await x.req("/account",null,origin,priorCookie)).text();
+    assert.match(revoked,/<h1>Sign in/);
+    const auth=await x.req("/account",{action:"password",email:existing,password:pw});
+    assert.equal(auth.status,303);
+    const no=await x.req("/account",{action:"password",email:existing,password:newer});
+    assert.equal(no.headers.has("set-cookie"),false);
+    const replay=await x.req("/account/recover",{action:"verify",email:existing,code:recoveryCode,password:newer});
+    assert.equal(replay.headers.has("set-cookie"),false);
+  } finally {globalThis.fetch=oldFetch;}
 });

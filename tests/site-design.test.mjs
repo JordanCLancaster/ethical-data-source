@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { build } from "esbuild";
 import { test } from "node:test";
-const {outputFiles:[f]}=await build({entryPoints:["src/index.ts"],bundle:true,format:"esm",loader:{".md":"text"},write:false});
+const {outputFiles:[f]}=await build({entryPoints:["src/index.ts"], external: ["node:crypto"],bundle:true,format:"esm",loader:{".md":"text"},write:false});
 const {default:worker}=await import("data:text/javascript;base64,"+Buffer.from(f.contents).toString("base64"));
 const fake=(summary)=>({CORE:{batch:async()=>[],prepare(){return {bind(){return this},first:async()=>null,all:async()=>({results:[]}),run:async()=>({success:true})}}},VAULT:{get:async k=>k.startsWith("mig:")?"done":k.startsWith("sum:t:")?summary:null,put:async()=>{}},MIN_REPORTS_TO_PUBLISH:"10"});
 const request=async (path,source)=>worker.fetch(new Request("https://ethicaldatasource.com"+path),fake(source));
