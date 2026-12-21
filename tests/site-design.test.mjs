@@ -19,7 +19,8 @@ test("the approved topic layout keeps safety, outcomes and report choices indepe
   assert.ok(html.indexOf("Grapes can be toxic to dogs")< html.indexOf("tel:+18884264435"));
   assert.match(html,/ASPCA source/); assert.match(html,/Call local clinics to confirm availability/);
   assert.match(html,/Alternative: <a href="tel:\+18557647661">Pet Poison Helpline/);
-  assert.match(html,/id="reported-outcomes"/);assert.match(html,/href="#survey"/);
+  assert.match(html,/id="reported-outcomes"/);assert.match(html,/<details class="report-accordion" id="survey"><summary><strong>Start a report<\/strong>/);
+  assert.equal((html.match(/>Start a report</g)||[]).length,1);
   assert.ok(html.indexOf('id="reported-outcomes"')< html.indexOf('id="qform"'));
   assert.match(html,/Not enough firsthand reports to show outcomes yet/);assert.doesNotMatch(html,/9 published reports/);
   assert.match(html,/data-topic-share="https:\/\/ethicaldatasource\.com\/t\/pets\/dogs\/single-grape"/);
@@ -63,4 +64,17 @@ test("display controls are available without putting unexplained font switches i
   assert.match(html,/data-font="std"/);
   assert.match(html,/data-font="lx"/);
   assert.match(html,/Your preference is saved in this browser/);
+});
+
+test("mobile navigation identifies the current destination without changing the owl", async () => {
+  const h=await (await request("/account")).text();
+  assert.match(h,/<a href="\/account" aria-current="page">/);
+  assert.match(h,/<span>Privacy<\/span>/);
+  assert.ok(h.indexOf("Email me a code") < h.indexOf("manage a report using its private code"));
+});
+test("package theft shows reporting rather than unrelated poison-control actions", async () => {
+  const h=await (await request("/t/other/delivery/porch-theft-camera-evidence")).text();
+  assert.doesNotMatch(h,/class="paths-help care-contact"|<h2>Emergency services<\/h2>/);
+  assert.match(h,/class="report-accordion" id="survey"><summary><strong>Start a report/);
+  assert.match(h,/Send report for review/);
 });

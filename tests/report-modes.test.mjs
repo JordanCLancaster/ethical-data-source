@@ -82,3 +82,18 @@ test("historic later outcome stays separate from the initial outcome",async()=>{
  assert.deepEqual(saved.later_observation,{note:"Died months later. Cause unknown.",when:"year",relation:"unknown"});
  assert.equal(db.prepare("SELECT outcome_final FROM reports ORDER BY rowid DESC LIMIT 1").get().outcome_final,null);
 });
+
+test("account shows saved-report status, without links to unpublished or deleted topics",async()=>{
+ const f=draft("account","Fixture: report pending outcome");
+ await request("/report",f,cookie1);
+ const {report_id,topic}=db.prepare("SELECT r.report_id,r.topic FROM account_reports a JOIN reports r ON r.report_id=a.report_id WHERE a.account_id=? ORDER BY r.rowid DESC LIMIT 1").get("one");
+ db.prepare("UPDATE reports SET status='pending' WHERE report_id=?").run(report_id);
+ const h=await (await request("/account",null,cookie1)).text();
+ assert.match(h,/Waiting for an outcome/);assert.doesNotMatch(h,new RegExp('href="/t/'+topic+'"'));
+ assert.ok(h.indexOf('id="followed-topics"')<h.indexOf('class="account-disclosure account-settings"'));
+ assert.match(h,/<summary>Add a past report with a private code<\/summary>/);
+ db.prepare("UPDATE reports SET status='withdrawn_pending' WHERE report_id=?").run(report_id);
+ const after=await (await request("/account",null,cookie1)).text();
+ assert.match(after,/Deleted, waiting to be erased/);
+ assert.doesNotMatch(after,new RegExp('href="/t/'+topic+'"'));
+});

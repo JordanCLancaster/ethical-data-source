@@ -448,9 +448,12 @@ main h1{font-size:clamp(1.5rem,5.5vw,2rem);margin:4px 0}
 const ORIGIN = "https://ethicaldatasource.com";
 const SITE_UPDATED = "2026-12-19"; // bump when page content changes (sitemap lastmod)
 function page(title: string, body: string, desc = "Real outcomes from people it already happened to.", head = ""): Response {
+  const current = (href: string) => href === "/explore" && title === "Explore all topics" ||
+    href === "/report" && title === "Add your report" || href === "/anonymous" && title === "Anonymous report" ||
+    href === "/account" && ["Your account","Sign in","Enter your code","Confirm deletion"].includes(title) ? ' aria-current="page"' : "";
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} | Ed's Ethical Data Source</title><link rel="icon" type="image/svg+xml" href="/brand/ed.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0C4A6E"><meta name="apple-mobile-web-app-title" content="Ed's EDS"><meta name="theme-color" content="#0C4A6E"><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ed's Ethical Data Source"><meta property="og:type" content="website"><meta property="og:image" content="${ORIGIN}/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">${head}<style>${CSS}${SITE_DESIGN}</style><script src="/app.js" defer></script></head><body class="site-design"><a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap"><a class="logo" href="/"><span class="logoed">${ED_SVG}</span>Ed's Ethical Data Source</a><nav class="nav" aria-label="Main"><a href="/explore">${icon("compass")}<span>Explore</span></a><a href="/report">${icon("plus")}<span class="lg">Add a report</span><span class="sm">Add report</span></a><a href="/anonymous">${icon("hat-glasses")}<span>Anonymous</span></a><a href="/account">${icon("circle-user")}<span>Account</span></a></nav></div></header>
+<header><div class="wrap"><a class="logo" href="/"><span class="logoed">${ED_SVG}</span>Ed's Ethical Data Source</a><nav class="nav" aria-label="Main"><a href="/explore"${current("/explore")}>${icon("compass")}<span>Explore</span></a><a href="/report"${current("/report")}>${icon("plus")}<span class="lg">Add a report</span><span class="sm">Add report</span></a><a href="/anonymous"${current("/anonymous")}>${icon("hat-glasses")}<span>Privacy</span></a><a href="/account"${current("/account")}>${icon("circle-user")}<span>Account</span></a></nav></div></header>
 <main class="wrap" id="main" tabindex="-1">${body}</main>
 <footer><div class="wrap"><div style="display:flex;align-items:center;gap:14px;margin-bottom:10px"><span style="font-weight:700;color:#FFFEFA;font-size:20px">Ed's Ethical Data Source</span></div>
 <p class="small" style="color:#B6C2CF">Reports from people it already happened to. We never ask anyone to test anything. This is not medical, veterinary or legal advice. In an emergency, call 911.</p>
@@ -768,6 +771,7 @@ function topicLd(topic: Topic, n: number) {
 const GRAPE_SOURCE = "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets";
 const mapLink = (query: string) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
 function topicHelp(topic: Topic): string {
+  if (topic.t === PORCH_THEFT_TOPIC) return "";
   const pet = topic.l === "pets";
   if (!pet && !["supplements", "prescriptions", "other", "diy"].includes(topic.l) && !(topic.f ?? []).includes("emergency")) return "";
   const map = pet ? "24-hour emergency veterinarian" : "hospital emergency department";
@@ -805,8 +809,7 @@ ${sum.n < min ? "<p>Not enough firsthand reports to show outcomes yet.</p>" : `<
 <p><a href="/how-we-count">How we count reports</a></p></section>`;
 }
 function topicEditorial(sum: Sum, min: number, topic: string) {
-  return `<div class="editorial-flow">${outcomePanel(sum, min, topic)}<section class="editorial-contribution"><h2>Share what happened</h2>
-<p>Start now or after it’s over. No account needed.</p><p><a href="#survey"><strong>Start a report</strong></a></p></section></div>`;
+  return `<div class="editorial-flow">${outcomePanel(sum, min, topic)}</div>`;
 }
 
 async function topicPage(req: Request, env: Env, slug: string, url: URL) {
@@ -859,8 +862,9 @@ ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`,
   const pub = await refRecordsBox(env, topic.t);
   const res = page(topic.ti, `<article class="site-topic"><p class="topic-tag"><a href="/${esc(topic.l)}">${esc(LANES[topic.l] ?? topic.l)}</a></p>
 <h1>${esc(topic.t === "pets/dogs/single-grape" ? "Dog ate grapes" : topic.ti)}</h1>${topicAnswer(topic)}
-${topicHelp(topic)}${firstSteps(topic)}${pub}${topicEditorial(sum, min, topic.t)}${topicShare(topic)}
-<details class="report-accordion" id="survey"${url.hash === "#survey" || url.searchParams.has("from") ? " open" : ""}><summary>Answer the topic questions</summary>${answer}</details>
+${topicHelp(topic)}${firstSteps(topic)}${pub}${topicEditorial(sum, min, topic.t)}
+<details class="report-accordion" id="survey"${url.hash === "#survey" || url.searchParams.has("from") ? " open" : ""}><summary><strong>Start a report</strong><span class="small">No account needed</span></summary>${answer}</details>
+${topicShare(topic)}
 <p class="small">${topic.t === PORCH_THEFT_TOPIC ? "" : `<a href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a> · `}<a href="/report?new=1&lane=${esc(topic.l)}">Start a different topic</a></p></article>`, topic.q, topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
   return privateContribution(pub || sum.n >= min ? res : withRobots(res, "noindex, follow"));
 }
@@ -1892,17 +1896,17 @@ async function startSession(env: Env, acct: string): Promise<string> {
   await env.VAULT.put(`sess:${await sha(t)}`, JSON.stringify({ acct, at: Date.now() }), { expirationTtl: SESSION_DAYS * 86400 });
   return `eds_s=${t}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}`;
 }
-const acctPage = (title: string, body: string) => page(title, `<div class="card" style="max-width:640px">${body}</div>`);
+const acctPage = (title: string, body: string) => page(title, `<div class="account-page card">${body}</div>`);
 function signInForm(msg = "", email = "") {
   return acctPage("Sign in", `<h1>Sign in or make an account</h1>
-<p>No password. We email you a six-digit code. Accounts are free and optional. Public summaries never show your identity or individual report.</p>
+<p>Use your email to sign in or create a free account. No password needed.</p>
 ${msg ? `<p class="small" role="alert" style="color:#991B1B"><strong>${msg}</strong></p>` : ""}
 <form method="post" action="/account"><input type="hidden" name="action" value="send">
 <label><strong>Email</strong><input style="margin-top:6px" type="email" name="email" value="${esc(email)}" autocomplete="email" required maxlength="254"></label>
-<p class="small">Your email is kept apart from your reports and is never shown, sold or shared.</p>
-<p class="small">Have a private report code? <a href="/my">Check, update or delete a report with your private code</a>.</p>
+<p class="small">Your email stays private and is kept apart from your reports.</p>
 <button class="btn">Email me a code</button></form>
-<p class="small" style="margin-top:16px">An account lets you find and manage reports you save to it. It doesn’t import or access chat history.</p>`);
+<p class="account-alternative small">No account needed to <a href="/my">manage a report using its private code</a>.</p>
+<p class="small">An account lets you find saved reports and follow topics. It doesn’t import or access chat history.</p>`);
 }
 function codeForm(email: string, isNew: boolean, msg = "") {
   return acctPage("Enter your code", `<h1>Check your email</h1>
@@ -1920,8 +1924,15 @@ async function dashboard(env: Env, s: { acct: string; at: number }, msg = "") {
   const v = (await env.VAULT.get(`acct:${s.acct}`, "json")) as any;
   const del = (await env.VAULT.get(`delacct:${s.acct}`, "json")) as any;
   const saveDefault = !del ? await accountReportDefault(env, s.acct) : null;
-  const rows = await env.CORE.prepare("SELECT r.report_id, r.topic, r.status FROM account_reports a JOIN reports r ON r.report_id=a.report_id WHERE a.account_id=? ORDER BY r.period_month DESC").bind(s.acct).all<any>();
-  const list = (rows.results ?? []).map((r: any) => `<li><a href="/t/${esc(r.topic)}">${esc(TOPIC_MAP.get(r.topic)?.ti ?? r.topic)}</a> <span class="small">(${r.status === "withdrawn_pending" ? "deleted, waiting to be erased" : r.status === "held" ? "waiting for review" : "counted"})</span></li>`).join("");
+  const rows = del ? [] : (await env.CORE.prepare("SELECT r.topic,r.status,t.title FROM account_reports a JOIN reports r ON r.report_id=a.report_id LEFT JOIN topics t ON t.topic=r.topic AND t.status='live' WHERE a.account_id=? ORDER BY r.period_month DESC LIMIT 100").bind(s.acct).all<{topic:string;status:string;title:string|null}>()).results ?? [];
+  const reportStatus: Record<string,string> = {withdrawn_pending:"Deleted, waiting to be erased",held:"Waiting for review",pending:"Waiting for an outcome",removed:"Not included in results",live:"Accepted"};
+  const list = rows.map(r => {
+    const slug = REDIRECTS[r.topic] ?? r.topic;
+    const title = r.title ?? TOPIC_MAP.get(slug)?.ti ?? slug.split("/").at(-1)?.replace(/-/g," ") ?? "Your report";
+    const linked = !DROPPED[slug] && (r.title || TOPIC_MAP.has(slug)) && r.status !== "withdrawn_pending" && r.status !== "removed";
+    const label = linked ? `<a href="/t/${esc(slug.split("/").map(encodeURIComponent).join("/"))}">${esc(title)}</a>` : `<strong>${esc(title)}</strong>`;
+    return `<li>${label} <span class="small">(${reportStatus[r.status] ?? "Status unavailable"})</span></li>`;
+  }).join("");
   const days = graceDays(env);
   const following = del ? [] : (await env.CORE.prepare("SELECT f.candidate_id,c.proposed_topic,c.merged_into,c.status,c.draft_json FROM account_topic_follows f JOIN topic_candidates c ON c.candidate_id=f.candidate_id WHERE f.account_id=? ORDER BY c.created_at DESC LIMIT 100").bind(s.acct).all<{candidate_id:string;proposed_topic:string;merged_into:string|null;status:string;draft_json:string|null}>()).results ?? [];
   const followRows = following.map(c => {
@@ -1935,20 +1946,20 @@ async function dashboard(env: Env, s: { acct: string; at: number }, msg = "") {
 ${msg ? `<p role="status"><strong>${msg}</strong></p>` : ""}
 ${del ? `<div class="banner" style="margin-top:0"><h2>Your account is set to be deleted</h2><p>Everything will be erased for good ${days} days after you asked. Changed your mind?</p><form method="post" action="/account"><input type="hidden" name="action" value="undo_delete"><button class="btn">Keep my account</button></form></div>` : ""}
 <p class="small">Signed in as ${esc(v?.email ?? "")}</p>
+${del ? "" : `<section aria-labelledby="followed-topics"><h2 id="followed-topics" style="font-size:21px">Topics you follow</h2>${followRows ? `<ul class="list follow-rows">${followRows}</ul>` : "<p>No topics followed yet. Topics you suggest through your account will appear here.</p>"}</section>`}
+${del ? "" : `<section aria-labelledby="saved-reports"><h2 id="saved-reports" style="font-size:21px">Saved reports</h2>
+${list ? `<ul class="list">${list}</ul>` : `<p>No reports in your account yet. <a href="/report">Add a report</a>, or add one you sent before using its private code.</p>`}
+<details class="account-disclosure"><summary>Add a past report with a private code</summary><form method="post" action="/account"><input type="hidden" name="action" value="link">
+<label><strong>Private report code</strong><input type="text" name="code" autocomplete="off" placeholder="Your private code" required></label>
+<button class="btn out" style="margin-top:8px">Add to my account</button></form></details></section>`}
+<details class="account-disclosure account-settings"${del || /preference/i.test(msg) ? " open" : ""}><summary>Account settings</summary>
 ${saveDefault === null ? "" : `<section aria-labelledby="report-preference-title"><h2 id="report-preference-title" style="font-size:21px">New report preference</h2>
 <form method="post" action="/account"><input type="hidden" name="action" value="report_preference">
 <div class="chk"><input type="checkbox" id="report_save_by_default" name="save_by_default" value="1" autocomplete="off"${saveDefault ? " checked" : ""}><label for="report_save_by_default">Save new reports to my account by default</label></div>
 <p class="small">Affects new forms only. You can change the choice on each report before sending. Existing reports and public summaries don’t change. This doesn’t import or give us access to your chat history.</p>
 <button class="btn out">Save preference</button></form></section>`}
-${del ? "" : `<section aria-labelledby="followed-topics"><h2 id="followed-topics" style="font-size:21px">Topics you follow</h2>${followRows ? `<ul class="list follow-rows">${followRows}</ul>` : "<p>No topics followed yet. Topics you suggest through your account will appear here.</p>"}</section>`}
-<h2 style="font-size:21px">Reports saved to your account</h2>
-${list ? `<ul class="list">${list}</ul>` : `<p>No reports in your account yet. <a href="/report">Add a report</a>, or add one you sent before using its private code.</p>`}
-<form method="post" action="/account" style="margin-top:12px"><input type="hidden" name="action" value="link">
-<label><strong>Add a report you sent before</strong><input type="text" name="code" autocomplete="off" placeholder="Your private code" required></label>
-<button class="btn out" style="margin-top:8px">Add to my account</button></form>
-<hr style="margin:24px 0;border:0;border-top:1.5px dashed #D9CCB2">
 <div class="btns"><form method="post" action="/account"><input type="hidden" name="action" value="signout"><button class="btn out">Sign out</button></form>
-${del ? "" : `<form method="post" action="/account"><input type="hidden" name="action" value="delete_start"><button class="btn red">Delete my account and saved reports</button></form>`}</div>`);
+${del ? "" : `<form method="post" action="/account"><input type="hidden" name="action" value="delete_start"><button class="btn red">Delete account</button></form>`}</div></details>`);
 }
 async function accountPage(req: Request, env: Env): Promise<Response> {
   const s = await getSession(req, env);
