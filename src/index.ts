@@ -690,33 +690,35 @@ const mapLink = (query: string) => "https://www.google.com/maps/search/?api=1&qu
 function topicHelp(topic: Topic): string {
   const pet = topic.l === "pets";
   if (!pet && !["supplements", "prescriptions", "other", "diy"].includes(topic.l) && !(topic.f ?? []).includes("emergency")) return "";
-  const grape = topic.t === "pets/dogs/single-grape";
   const map = pet ? "24-hour emergency veterinarian" : "hospital emergency department";
-  return `<section class="banner paths-help" aria-label="Emergency help">
-<div><p class="topic-kicker">Urgent</p><h2>Find help now</h2><p>${grape ? "<strong>Grapes can be toxic to dogs.</strong> If your dog may have eaten any, call a veterinarian or animal poison control now." : pet ? "If your animal is in trouble now, call a veterinarian or an emergency animal hospital." : "If someone is in immediate danger, call 911. Don’t wait to read or submit a report."}</p></div>
-<div class="paths-call"><span class="paths-label">${pet ? "ASPCA Poison Control" : "Emergency services"}</span>
-<div class="paths-primary"><a class="btn red" href="${pet ? "tel:+18884264435" : "tel:911"}">${icon("phone")} ${pet ? "(888) 426-4435" : "Call 911"}</a><span class="paths-confirm">Call local ${pet ? "clinics" : "hospitals"} to confirm availability.</span></div>
-<p class="paths-terms">${pet ? `U.S. · 24 hours · Fees may apply · <a href="${grape ? GRAPE_SOURCE : "https://www.aspca.org/pet-care/aspca-poison-control"}" rel="noopener">ASPCA source</a> · <a href="tel:+18557647661">Pet Poison Helpline</a>` : '<a href="tel:+18002221222">U.S. Poison Control: 1-800-222-1222</a>'}</p></div>
-<div class="paths-map"><a class="btn" href="${mapLink(map + " near me")}" rel="noopener">${icon("locate")} Use my location</a>
-<details data-eds-map="${esc(map)}"><summary class="btn out">${icon("map-pin")} Enter ZIP</summary><div class="zip-input"><label>U.S. ZIP code<input type="text" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="U.S. ZIP code"></label><button class="btn" type="button">Open Maps</button><p class="small" role="status">Opens Google Maps.</p></div><noscript><p><a href="${mapLink(map)}" rel="noopener">Open Maps and enter your area there</a></p></noscript></details>
-<span class="small">Maps may ask for your location.</span></div></section>`;
+  return `<section class="paths-help care-contact" aria-label="Emergency help">
+<div class="care-primary"><div><p class="care-eyebrow">Get help now</p><h2>${pet ? "ASPCA Poison Control" : "Emergency services"}</h2>
+<p class="care-detail">${pet ? "U.S. · Available 24/7 · Fees may apply" : "For immediate danger in the U.S."}</p></div>
+<a class="btn red" href="${pet ? "tel:+18884264435" : "tel:911"}"${pet ? ' aria-label="Call ASPCA Poison Control at 888 426 4435"' : ""}>${pet ? "Call (888) 426-4435" : "Call 911"}</a></div>
+<p class="care-alternative">${pet ? 'Alternative: <a href="tel:+18557647661">Pet Poison Helpline</a>' : 'For a suspected poisoning: <a href="tel:+18002221222">Poison Control (800) 222-1222</a>'}</p>
+<div class="paths-map"><a class="map-link" href="${mapLink(map + " near me")}" rel="noopener">${icon("locate")} Use my location</a>
+<details data-eds-map="${esc(map)}"><summary class="map-link">${icon("map-pin")} Enter ZIP</summary><div class="zip-input"><label>U.S. ZIP code<input type="text" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="U.S. ZIP code"></label><button class="btn" type="button">Open Maps</button><p class="small" role="status">Opens Google Maps.</p></div><noscript><p><a href="${mapLink(map)}" rel="noopener">Open Maps and enter your area there</a></p></noscript></details>
+<span class="small">Call local ${pet ? "clinics" : "hospitals"} to confirm availability.</span></div></section>`;
 }
-function topicChoices(topic: Topic, count: number, min: number) {
+function topicAnswer(topic: Topic): string {
+  if (topic.t === "pets/dogs/single-grape") return `<p class="editorial-answer"><strong>Grapes can be toxic to dogs.</strong> If your dog may have eaten any, call a veterinarian or animal poison control now. <a href="${GRAPE_SOURCE}" rel="noopener">ASPCA source</a></p>`;
+  if (topic.l === "pets") return '<p class="editorial-answer">If your animal is in trouble now, call a veterinarian or an emergency animal hospital.</p>';
+  return `<p class="editorial-answer">${esc(topic.q)}</p>`;
+}
+function topicShare(topic: Topic) {
   const canonical = ORIGIN + "/t/" + topic.t.split("/").map(encodeURIComponent).join("/");
-  return `<section class="topic-paths" aria-label="Ways to use this topic">
-<div class="topic-path"><div><span><span class="topic-kicker scope-optional">Optional reading</span><h2>Reported outcomes</h2></span>
-<a class="btn out" href="#reported-outcomes">${icon("bar-chart-3")} See reported outcomes</a></div>
-<p>${count >= min ? "See what people reported. These reports can’t predict what will happen in your case." : "Not enough firsthand reports to show outcomes yet. Reports can’t predict what will happen in your case."}</p></div>
-<div class="topic-path report"><div><span><span class="topic-kicker scope-optional">Optional contribution</span><h2>Start a report</h2></span>
-<a class="btn" href="#survey">${icon("file-text")} Start a report</a></div>
-<p>Still happening or already ended? Start when you’re ready and finish later. No account needed.</p></div></section>
-<div class="topic-tools"><span class="small">Public topic · ${esc(topic.ti)}</span><span><button class="share-topic" type="button" data-topic-share="${esc(canonical)}">${icon("link")} Copy topic link</button> <span class="share-status" role="status"></span></span></div>`;
+  return `<div class="topic-tools"><span><button class="share-topic" type="button" data-topic-share="${esc(canonical)}">${icon("link")} Copy topic link</button> <span class="share-status" role="status"></span></span></div>`;
 }
 function outcomePanel(sum: Sum, min: number) {
-  if (sum.n < min) return `<section id="reported-outcomes" class="card" aria-labelledby="reported-title"><h2 id="reported-title">Reported outcomes</h2><p>Not enough firsthand reports to publish outcomes yet.</p>${CAVEAT}</section>`;
-  const rows = OUTCOMES.filter(([key]) => (sum.o[key] ?? 0) > 0).map(([key,label]) => `<tr><th scope="row">${esc(label)}</th><td>${sum.o[key]}</td></tr>`).join("");
-  return `<section id="reported-outcomes" class="card" aria-labelledby="reported-title"><h2 id="reported-title">Reported outcomes</h2><p>${sum.n} published reports.</p>
-<table class="outcome-table"><thead><tr><th scope="col">Outcome</th><th scope="col">Reports</th></tr></thead><tbody>${rows}</tbody></table>${CAVEAT}</section>`;
+  const rows = sum.n >= min ? OUTCOMES.filter(([key]) => (sum.o[key] ?? 0) > 0).map(([key,label]) => `<tr><th scope="row">${esc(label)}</th><td>${sum.o[key]}</td></tr>`).join("") : "";
+  return `<section id="reported-outcomes" aria-labelledby="reported-title"><h2 id="reported-title">What happened to others?</h2>
+${sum.n < min ? "<p>Not enough firsthand reports to show outcomes yet.</p>" : `<p>${sum.n} published reports.</p>
+<table class="outcome-table"><thead><tr><th scope="col">Outcome</th><th scope="col">Reports</th></tr></thead><tbody>${rows}</tbody></table><p>These reports can’t predict what will happen in your case.</p>`}
+<p><a href="/how-we-count">How we count reports</a></p></section>`;
+}
+function topicEditorial(sum: Sum, min: number) {
+  return `<div class="editorial-flow">${outcomePanel(sum, min)}<section class="editorial-contribution"><h2>Share what happened</h2>
+<p>Start now or after it’s over. No account needed.</p><p><a href="#survey"><strong>Start a report</strong></a></p></section></div>`;
 }
 
 async function topicPage(req: Request, env: Env, slug: string, url: URL) {
@@ -767,8 +769,8 @@ ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`,
   // (MIN_REPORTS_TO_PUBLISH). Empty topic pages stay live and linked from hubs and search, with "noindex, follow".
   const pub = await refRecordsBox(env, topic.t);
   const res = page(topic.ti, `<article class="site-topic"><p class="topic-tag"><a href="/${esc(topic.l)}">${esc(LANES[topic.l] ?? topic.l)}</a></p>
-<h1>${esc(topic.ti)}</h1><p class="topic-question">${topic.t === "pets/dogs/single-grape" ? "Choose any action. Don’t wait for reports or a map before calling." : esc(topic.q)}</p>
-${topicHelp(topic)}${topicChoices(topic, sum.n, min)}${firstSteps(topic)}${outcomePanel(sum, min)}${pub}
+<h1>${esc(topic.t === "pets/dogs/single-grape" ? "Dog ate grapes" : topic.ti)}</h1>${topicAnswer(topic)}
+${topicHelp(topic)}${topicEditorial(sum, min)}${topicShare(topic)}${firstSteps(topic)}${pub}
 <details class="report-accordion" id="survey"${url.hash === "#survey" || url.searchParams.has("from") ? " open" : ""}><summary>Answer the topic questions</summary>${answer}</details>
 <p class="small"><a href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a> · <a href="/report?new=1&lane=${esc(topic.l)}">Start a different topic</a></p></article>`, topic.q, topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
   return privateContribution(pub || sum.n >= min ? res : withRobots(res, "noindex, follow"));

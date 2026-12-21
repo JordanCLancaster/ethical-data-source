@@ -18,9 +18,10 @@ test("the approved topic layout keeps safety, outcomes and report choices indepe
   assert.equal(r.headers.get("x-robots-tag"),"noindex, follow");
   assert.ok(html.indexOf("Grapes can be toxic to dogs")< html.indexOf("tel:+18884264435"));
   assert.match(html,/ASPCA source/); assert.match(html,/Call local clinics to confirm availability/);
-  assert.match(html,/href="#reported-outcomes"/);assert.match(html,/href="#survey"/);
+  assert.match(html,/Alternative: <a href="tel:\+18557647661">Pet Poison Helpline/);
+  assert.match(html,/id="reported-outcomes"/);assert.match(html,/href="#survey"/);
   assert.ok(html.indexOf('id="reported-outcomes"')< html.indexOf('id="qform"'));
-  assert.match(html,/Not enough firsthand reports to publish outcomes yet/);assert.doesNotMatch(html,/9 published reports/);
+  assert.match(html,/Not enough firsthand reports to show outcomes yet/);assert.doesNotMatch(html,/9 published reports/);
   assert.match(html,/data-topic-share="https:\/\/ethicaldatasource\.com\/t\/pets\/dogs\/single-grape"/);
   assert.match(html,/data-eds-map="24-hour emergency veterinarian"/);
   assert.match(html,/name="consent_ok"/);

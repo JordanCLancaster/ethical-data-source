@@ -135,7 +135,7 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
     if (help.children.length > 1) panel.insertBefore(help, panel.querySelector(".edlog"));
   }
   var shade = el("div", "eds-shade"); shade.hidden = true; shade.setAttribute("aria-hidden", "true");
-  (document.querySelector("header nav.nav") || document.body).appendChild(fab); document.body.appendChild(shade); document.body.appendChild(panel);
+  document.body.appendChild(fab); document.body.appendChild(shade); document.body.appendChild(panel);
   var log = panel.querySelector(".edlog"), chips = panel.querySelector(".edchips"), form = panel.querySelector(".edform"), input = panel.querySelector("textarea"), busy = false;
 
   function card(href, title, sub, cls) { var a = el("a", "edcard" + (cls ? " " + cls : "")); a.href = href; a.appendChild(el("b", null, title)); if (sub) a.appendChild(el("span", null, sub)); return a; }
