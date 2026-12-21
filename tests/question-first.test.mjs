@@ -6,6 +6,7 @@ const {default:worker}=await import("data:text/javascript;base64,"+Buffer.from(f
 const origin="https://ethicaldatasource.com";
 const bank={topic:"appliances/charger/power-bank-overheated",title:"Power bank overheated, melted or caught fire"};
 const sock={topic:"pets/dogs/sock",title:"Dog swallowed a sock"};
+const ice={topic:"appliances/refrigerator/samsung-ice-maker-freezing-leaking",title:"Samsung French-door ice maker freezing over or leaking"};
 const grape={topic:"pets/dogs/single-grape",title:"Dog ate one or two grapes"};
 const fixture=(rows=[],model)=>{let reads=0,calls=0;const env={CORE:{batch:async()=>[],prepare(sql){return {bind(){return this},first:async()=>null,all:async()=>{if(sql.includes("topics_fts")){reads++;return {results:[...rows]}}return {results:[]}},run:async()=>({success:true})}}},VAULT:{get:async()=>null,put:async()=>{}},AI:{run:async()=>{calls++;return {response:model}}}};return {get:(p)=>worker.fetch(new Request(origin+p),env),find:q=>worker.fetch(new Request(origin+"/find",{method:"POST",headers:{origin},body:new URLSearchParams({q})}),env),counts:()=>[reads,calls]}};
 test("home has one question field, a no-JavaScript search alternative, and a visible new-topic option",async()=>{
@@ -18,8 +19,8 @@ test("a relevant result displays original public evidence without opening chat o
  assert.match(r.headers.get("cache-control")??"",/no-store/);assert.equal(r.headers.get("location"),null);assert.deepEqual(x.counts(),[1,0]);
 });
 test("no match offers starting a topic but never attaches the question to the link",async()=>{
- const x=fixture([sock]),h=await (await x.find("Label maker keeps freezing")).text();
- assert.match(h,/No close match/);assert.match(h,/href="\/report\?new=1"/);assert.doesNotMatch(h,/Dog swallowed a sock|new=1&amp;q=/);assert.deepEqual(x.counts(),[1,0]);
+ const x=fixture([sock,ice]),h=await (await x.find("Label maker keeps freezing")).text();
+ assert.match(h,/No close match/);assert.match(h,/href="\/report\?new=1"/);assert.doesNotMatch(h,/Dog swallowed a sock|French-door ice maker|new=1&amp;q=/);assert.deepEqual(x.counts(),[1,0]);
 });
 test("immediate danger bypasses retrieval and AI, and matched grape exposure shows urgent help before evidence",async()=>{
  const a=fixture([sock]);const h=await (await a.find("My dog can’t breathe")).text();
@@ -27,4 +28,9 @@ test("immediate danger bypasses retrieval and AI, and matched grape exposure sho
  const b=fixture([grape]);const p=await (await b.find("My dog ate grapes")).text();
  assert.ok(p.indexOf('tel:+18884264435')>0 && p.indexOf('tel:+18884264435')<p.indexOf("1 close match"));
  assert.deepEqual(b.counts(),[1,0]);
+});
+
+test("an explicit ice-maker query still returns the matching model family",async()=>{
+ const x=fixture([ice]),h=await (await x.find("My ice maker froze")).text();
+ assert.match(h,/1 close match/);assert.match(h,/French-door ice maker/);
 });

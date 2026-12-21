@@ -7,19 +7,23 @@ const SUBJECTS: Record<string, string> = {
   toddler: "human", child: "human", son: "human", daughter: "human", baby: "human", adult: "human", people: "human", person: "human",
   phone: "phone", iphone: "phone", android: "phone", smartphone: "phone", laptop: "laptop", macbook: "laptop",
   washer: "washer", washingmachine: "washer", dryer: "dryer", dishwasher: "dishwasher",
+  labelmaker: "labelmaker", icemaker: "icemaker", coffeemaker: "coffeemaker", breadmaker: "breadmaker",
 };
 const WORDS: Record<string, string> = {
   puppies: "puppy", kitties: "kitten", children: "child", washed: "wash", washing: "wash",
+  freezing: "freeze", freezes: "freeze", froze: "freeze", frozen: "freeze",
   swelling: "swell", swollen: "swell", swelled: "swell", moldy: "mold", mould: "mold", mouldy: "mold",
   smells: "smell", smelled: "smell", smelling: "smell", odor: "smell", odour: "smell", musty: "smell",
   ate: "eat", eating: "eat", eaten: "eat", swallowed: "swallow", swallowing: "swallow",
   threw: "vomit", vomiting: "vomit", vomited: "vomit",
 };
 const GENERIC = new Set((
-  "a about actually after again all already always am an and any anything are as at away back bad be because been before being best both but by can case cases cause change check could day days did do does doing done down during each early eat either else enough even ever experienced feels feel find first for from get gets getting give go goes going good got had happen happened happening happens has have having he help here her hers him his how i if in into is it its just keep kind know last later let like little look looking lot many may me might more most much my near need never new next no none not now number of off often okay old on once one only or other others our out over own part people please problem problems probably put question questions really report reports results right same say said see seems she should since so some someone something start still stop stopped sure take took taken taking tell than that the their them then there these they thing things think this those time times to today together too topic topics tried try two under up us use used using very want was way we well were what whatever when where which while who why will with without work worked working would yesterday you your swallowing swallow got hurt sick illness symptoms urgent emergency vomiting vomit pet animal dose amount product name aint cant couldnt didnot didnt doesnot doesnt dont hadnt hasnt havent isnt mightnt mustnt shant shouldnt wasnt werent wont wouldnt im ive id ill hes shes its thats whos whats youre"
+  "a about actually after again all already always am an and any anything are as at away back bad be because been before being best both but by can case cases cause change check could day days did do does doing done down during each early eat either else enough even ever experienced feels feel find first for from get gets getting give go goes going good got had happen happened happening happens has have having he help here her hers him his how i if in into is it its just keep kind know last later let like little look looking lot maker many may me might more most much my near need never new next no none not now number of off often okay old on once one only or other others our out over own part people please problem problems probably put question questions really report reports results right same say said see seems she should since so some someone something start still stop stopped sure take took taken taking tell than that the their them then there these they thing things think this those time times to today together too topic topics tried try two under up us use used using very want was way we well were what whatever when where which while who why will with without work worked working would yesterday you your swallowing swallow got hurt sick illness symptoms urgent emergency vomiting vomit pet animal dose amount product name aint cant couldnt didnot didnt doesnot doesnt dont hadnt hasnt havent isnt mightnt mustnt shant shouldnt wasnt werent wont wouldnt im ive id ill hes shes its thats whos whats youre"
 ).split(" "));
 function tokens(text: string): string[] {
-  const clean = text.toLowerCase().replace(/['’]/g, "").replace(/tube[ -]+socks?/g, "sock").replace(/washing[ -]+machines?/g, "washingmachine");
+  const clean = text.toLowerCase().replace(/['’]/g, "").replace(/tube[ -]+socks?/g, "sock").replace(/washing[ -]+machines?/g, "washingmachine")
+    .replace(/\blabel[ -]+(?:makers?|printers?)\b/g, "labelmaker")
+    .replace(/\b(ice|coffee|bread)[ -]+makers?\b/g, "$1maker");
   return [...new Set((clean.match(/[a-z][a-z0-9]*/g) ?? []).map(w =>
     WORDS[w] ?? (w.length >= 4 && !w.endsWith("ss") && w.endsWith("s") ? w.slice(0, -1) : w)
   ))];
