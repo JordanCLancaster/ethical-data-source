@@ -439,3 +439,16 @@ test("Field Guide is limited to homepage and topic landings without changing nav
   assert.equal(f.raw.length, 0);
   assert.equal(f.audit.length, 0);
 });
+
+test("dog-grape landing gives the cited urgent action before outcomes without changing contact links", async () => {
+  const f = fixture();
+  const grape = await (await f.fetch("/t/pets/dogs/single-grape")).text();
+  const safety = grape.indexOf("Grapes can be toxic to dogs.");
+  assert.ok(safety > 0 && safety < grape.indexOf('id="topic-evidence"'));
+  assert.match(grape, /contact a veterinarian or animal poison control now/);
+  assert.match(grape, /Source: ASPCA Poison Control/);
+  assert.ok(grape.includes('href="tel:+18884264435"'));
+  assert.ok(grape.includes('href="tel:+18557647661"'));
+  const another = await (await f.fetch("/t/pets/dogs/ibuprofen")).text();
+  assert.doesNotMatch(another, /Grapes can be toxic to dogs/);
+});

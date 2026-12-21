@@ -474,6 +474,7 @@ font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.025
 .field-guide .btn:active{transform:none;box-shadow:none}
 .field-guide .banner,.field-guide .slimsos{background:#f9eee9;box-shadow:none;border:0;border-left:3px solid #a23128;border-radius:0}
 .field-guide .banner h2{color:#83241e;font-family:inherit;font-weight:700}
+.field-guide .grape-safety{margin:4px 0 8px}
 .field-home .hero{padding-block:clamp(24px,6vw,58px) 24px}
 .field-home .hero h1,.field-home .sechead h2{background:none;padding-bottom:0}
 .field-home .hero .lede{max-width:55ch;margin:0 0 16px}
@@ -541,6 +542,7 @@ function banner(t: Topic | undefined, lane: string): string {
   const human = ["supplements", "prescriptions", "other", "diy"].includes(lane);
   if (lane === "pets") {
     return `<section class="banner" aria-label="Emergency help"><h2>Is your animal in trouble right now?</h2>
+${t?.t === "pets/dogs/single-grape" ? `<p class="grape-safety"><strong>Grapes can be toxic to dogs.</strong> If your dog may have eaten any, contact a veterinarian or animal poison control now. <a href="https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets" rel="noopener">Source: ASPCA Poison Control</a>.</p>` : ""}
 <div class="btns"><a class="btn red" href="https://www.google.com/maps/search/24+hour+emergency+vet+near+me" rel="noopener">Find a 24-hour vet near me</a>
 <a class="btn out" href="tel:+18884264435"><span class="lg">ASPCA Poison Control </span><span class="sm">ASPCA<br></span>(888) 426-4435</a>
 <a class="btn out" href="tel:+18557647661"><span class="lg">Pet Poison Helpline </span><span class="sm">Pet Poison Helpline<br></span>(855) 764-7661</a></div>
