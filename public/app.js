@@ -254,6 +254,7 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
       });
     }
   }
+  var returnTo = null;
   function open() {
     panel.hidden = false; shade.hidden = false; panel.classList.add("open"); document.body.classList.add("eds-chat-open");
     fab.hidden = true; fab.setAttribute("aria-expanded", "true"); updateMode();
@@ -261,9 +262,14 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
   }
   function close() {
     panel.classList.remove("open"); panel.hidden = true; shade.hidden = true; document.body.classList.remove("eds-chat-open");
-    updateMode(); fab.hidden = false; fab.setAttribute("aria-expanded", "false"); ss("ed-open", "0"); fab.focus({ preventScroll: true });
+    updateMode(); fab.hidden = false; fab.setAttribute("aria-expanded", "false"); ss("ed-open", "0"); (returnTo && returnTo.isConnected ? returnTo : fab).focus({ preventScroll: true }); returnTo = null;
   }
   fab.addEventListener("click", open);
+  document.querySelectorAll("[data-ed-refine]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      returnTo = button; open(); var field = document.getElementById("what-happened"); if (field && !input.value) input.value = field.value;
+    });
+  });
   shade.addEventListener("click", close);
   panel.querySelector(".edx").addEventListener("click", close);
   compact.addEventListener("change", updateMode);
@@ -287,7 +293,7 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
   form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });
   input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input.value); } });
   input.addEventListener("input", function () { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 140) + "px"; });
-  if (ss("ed-open") === "1") open();
+  if (!document.querySelector("[data-home-results]") && ss("ed-open") === "1") open();
 })();
 
 // Find-as-you-type (density pass, 19 Dec): suggestions under every find box; on list pages, also narrows the list.

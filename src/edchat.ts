@@ -21,6 +21,11 @@ const hits = new Map<string, { m: number; n: number }>(); // per-isolate rate li
 const EMERGENCY = /\b(not breathing|can'?t breathe|stopped breathing|unconscious|unresponsive|collapsed?|seizure|seizing|convuls|bleeding (a lot|heavily|badly)|choking|overdos|od'?d|suicid|kill (myself|me)|chest pain|swollen (face|throat|tongue)|anaphyla)/i;
 const STOP = new Set("a an the my i me we our is was were be been am are it its this that what how why when do does did to of in on for with and or but if so can could should would will has have had just like after ate eaten eat swallowed got get now hes shes he she his her him they them their its im ive dont didnt not no yes very really some any took take taking took cant can couldnt wont this morning today yesterday last night week".split(" "));
 
+export function edSearchWords(s: string): string[] {
+  return s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 1 && !STOP.has(w));
+}
+export function edNeedsUrgentHelp(s: string): boolean { return EMERGENCY.test(s.replace(/[’‘]/g, "\x27")); }
+
 function emergencyLine(lane: string | undefined): string {
   if (lane === "pets") return "If your animal is in trouble right now, call your vet or a 24-hour emergency vet first. ASPCA Animal Poison Control: (888) 426-4435. Pet Poison Helpline: (855) 764-7661.";
   return "If someone is in danger right now, call 911. For a possible poisoning, Poison Control is 1-800-222-1222. In a mental health crisis, call or text 988.";
@@ -59,14 +64,13 @@ export async function edChat(req: Request, env: { AI?: Ai }, deps: EdDeps): Prom
   const pageTopic = typeof body?.topic === "string" ? deps.topicInfo(body.topic.slice(0, 120)) : undefined;
 
   // Retrieve broadly, then show only close matches for the current question.
-  const words = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w));
-  const candidates = await deps.searchTopics(words(last.content).join(" "), 12);
+  const candidates = await deps.searchTopics(edSearchWords(last.content).join(" "), 12);
   const found = candidates.filter((r) => isCloseTopic(last.content, { ...r, question: deps.topicInfo(r.topic)?.q })).slice(0, 4);
   const topics = found.map((r) => { const t = deps.topicInfo(r.topic); return { id: r.topic, title: r.title, q: t?.q ?? "", lane: deps.lanes[t?.l ?? r.topic.split("/")[0]] ?? "" }; });
   const kind = questionKind(last.content);
   const lane = kind ?? (found[0]?.topic.split("/")[0] || pageTopic?.l);
-  const urgent = EMERGENCY.test(last.content);
-  const newTopic = words(last.content).length ? last.content.slice(0, 120) : "";
+  const urgent = edNeedsUrgentHelp(last.content);
+  const newTopic = edSearchWords(last.content).length ? last.content.slice(0, 120) : "";
 
   let reply = "";
   if (env.AI && topics.length) {
