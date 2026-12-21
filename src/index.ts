@@ -184,6 +184,7 @@ const DDL = [
   `CREATE TABLE IF NOT EXISTS accounts (account_id TEXT PRIMARY KEY, email_hash TEXT NOT NULL UNIQUE, created_month TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS account_report_preferences (account_id TEXT PRIMARY KEY NOT NULL REFERENCES accounts(account_id) ON DELETE CASCADE, save_by_default INTEGER NOT NULL CHECK (save_by_default IN (0,1)))`,
   `CREATE TABLE IF NOT EXISTS account_reports (account_id TEXT NOT NULL, report_id TEXT NOT NULL, PRIMARY KEY (account_id, report_id))`,
+  `CREATE TABLE IF NOT EXISTS account_topic_follows (account_id TEXT NOT NULL REFERENCES accounts(account_id) ON DELETE CASCADE, candidate_id TEXT NOT NULL REFERENCES topic_candidates(candidate_id) ON DELETE CASCADE, PRIMARY KEY (account_id,candidate_id))`,
   `CREATE TABLE IF NOT EXISTS followup_stats (variant TEXT NOT NULL, step INTEGER NOT NULL, month TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (variant, step, month))`,
   `CREATE TABLE IF NOT EXISTS tokens (h TEXT PRIMARY KEY, val TEXT NOT NULL)`, // hashed report codes + follow-up tokens (moved off KV 19 Dec: KV free = 1,000 writes/day)
   `CREATE TABLE IF NOT EXISTS verifications (k TEXT PRIMARY KEY, url TEXT NOT NULL, claim TEXT NOT NULL, verdict TEXT NOT NULL, model TEXT, note TEXT, checked_at INTEGER NOT NULL)`, // AI source checks (Jordan, 19 Dec)
@@ -449,7 +450,7 @@ const SITE_UPDATED = "2026-12-19"; // bump when page content changes (sitemap la
 function page(title: string, body: string, desc = "Real outcomes from people it already happened to.", head = ""): Response {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} | Ed's Ethical Data Source</title><link rel="icon" type="image/svg+xml" href="/brand/ed.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0C4A6E"><meta name="apple-mobile-web-app-title" content="Ed's EDS"><meta name="theme-color" content="#0C4A6E"><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ed's Ethical Data Source"><meta property="og:type" content="website"><meta property="og:image" content="${ORIGIN}/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">${head}<style>${CSS}${SITE_DESIGN}</style><script src="/app.js" defer></script></head><body class="site-design"><a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap"><a class="logo" href="/"><span class="logoed">${ED_SVG}</span>Ed's Ethical Data Source</a><nav class="nav" aria-label="Main"><a href="/explore">${icon("search")}<span>Search</span></a><a href="/report">${icon("plus")}<span class="lg">Add a report</span><span class="sm">Add report</span></a><a href="/anonymous">${icon("hat-glasses")}<span>Anonymous</span></a><a href="/account">${icon("circle-user")}<span>Account</span></a></nav></div></header>
+<header><div class="wrap"><a class="logo" href="/"><span class="logoed">${ED_SVG}</span>Ed's Ethical Data Source</a><nav class="nav" aria-label="Main"><a href="/explore">${icon("compass")}<span>Explore</span></a><a href="/report">${icon("plus")}<span class="lg">Add a report</span><span class="sm">Add report</span></a><a href="/anonymous">${icon("hat-glasses")}<span>Anonymous</span></a><a href="/account">${icon("circle-user")}<span>Account</span></a></nav></div></header>
 <main class="wrap" id="main" tabindex="-1">${body}</main>
 <footer><div class="wrap"><div style="display:flex;align-items:center;gap:14px;margin-bottom:10px"><span style="font-weight:700;color:#FFFEFA;font-size:20px">Ed's Ethical Data Source</span></div>
 <p class="small" style="color:#B6C2CF">Reports from people it already happened to. We never ask anyone to test anything. This is not medical, veterinary or legal advice. In an emergency, call 911.</p>
@@ -538,19 +539,20 @@ function legalPart(which: "terms" | "privacy"): string {
 }
 
 // ---------------- pages ----------------
-function questionFinder(q = ""): string {
+function questionFinder(q = "", regular = false): string {
   return `<form class="question-finder" method="post" action="/find" role="search" aria-label="Find evidence"><label for="what-happened">What happened?</label>
 <div class="question-entry"><input id="what-happened" name="q" type="search" maxlength="120" value="${esc(q)}" placeholder="e.g. My power bank overheated" autocomplete="off" aria-describedby="question-private" required>
 <button class="btn" type="submit">Find evidence</button></div>
-<div class="question-alternatives"><button type="submit" formmethod="get" formaction="/search">Use regular search</button><span id="question-private" class="small">Leave out names and addresses.</span></div></form>`;
+<div class="question-alternatives"><span id="question-private" class="small">Leave out names and addresses.</span>${regular ? '<button class="plain-search" type="submit" formmethod="get" formaction="/search">Search exact words</button>' : ""}</div></form>`;
 }
 function questionUrgentHelp(): string {
   return `<details class="question-help"><summary><strong>Get urgent help</strong> without waiting for a result.</summary>
 <div class="question-help-links"><a href="tel:911">U.S. emergency: Call 911</a><a href="tel:+18002221222">Poison Control for people</a><a href="tel:+18884264435">ASPCA Poison Control for pets</a></div></details>`;
 }
-function startTopicNotice(missing = false): string {
+function startTopicNotice(missing = false, question = ""): string {
   if (!missing) return `<a class="start-topic-link" href="/report?new=1"><span><strong>Start a new topic</strong><span>Don’t see yours?</span></span>${icon("arrow-right")}</a>`;
-  return `<section class="start-topic-notice" aria-labelledby="missing-topic-title"><div><h2 id="missing-topic-title">No close match</h2><p>Tell us what happened. We’ll review it before adding a topic.</p></div><a href="/report?new=1">Start a new topic ${icon("arrow-right")}</a></section>`;
+  const action = question ? `<form method="post" action="/report/start"><input type="hidden" name="title" value="${esc(question)}"><button type="submit">Start a new topic ${icon("arrow-right")}</button></form>` : `<a href="/report?new=1">Start a new topic ${icon("arrow-right")}</a>`;
+  return `<section class="start-topic-notice" aria-labelledby="missing-topic-title"><div><h2 id="missing-topic-title">No close match</h2><p>Tell us what happened. We’ll review it before adding a topic.</p></div>${action}</section>`;
 }
 function evidenceUrgency(question: string): string {
   const category = questionKind(question);
@@ -606,8 +608,8 @@ async function findEvidence(req: Request, env: Env): Promise<Response> {
   const actions = `<button class="find-refine" type="button" data-ed-refine>Refine with Ed</button>`;
   const unmatched = !immediate && !close.length;
   const body = `<div class="evidence-finder-page" data-home-results><h1>Find out what happened to others.</h1>
-${unmatched ? `${questionUrgentHelp()}${startTopicNotice(true)}${questionFinder(q)}<div class="find-follow">${actions}</div>` :
-`<p class="lede">Ask in your own words. See matching topics and where the information comes from.</p>${questionFinder(q)}
+${unmatched ? `${questionUrgentHelp()}${startTopicNotice(true,q)}${questionFinder(q,true)}<div class="find-follow">${actions}</div>` :
+`<p class="lede">Ask in your own words. See matching topics and where the information comes from.</p>${questionFinder(q,!immediate)}
 ${immediate ? evidenceUrgency(q) : urgentTopic ? topicHelp(urgentTopic) : questionUrgentHelp()}
 ${immediate ? "" : `<section class="question-results"><h2>${close.length} close match${close.length===1?"":"es"}</h2>${evidence.join("")}<div class="find-follow">${actions}<a href="/report?new=1">Still not yours? Start a new topic</a></div></section>`}`}</div>`;
   return privateContribution(page(immediate ? "Get urgent help" : "Evidence matches",body));
@@ -618,7 +620,7 @@ async function home(_env: Env) {
   return page("What happened to others", `
 <section class="hero"><div class="herogrid"><div><h1>Find out what happened to others.</h1>
 <p class="lede">Explore official records and firsthand reports. See what each source can tell you.</p>
-${questionFinder()}
+${questionFinder("",true)}
 ${startTopicNotice()}
 ${chips ? `<p class="small" style="margin:14px 0 0">Example topics</p><ul class="chips">${chips}</ul>` : ""}</div></div></section>
 ${questionUrgentHelp()}
@@ -665,19 +667,24 @@ async function search(env: Env, q: string) {
   const qq = q.trim().slice(0, 120);
   if (!qq) return Response.redirect("https://ethicaldatasource.com/", 302);
   const terms = qq.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 1).slice(0, 8);
+  let hadIndexHits = false;
   let results: { topic: string; title: string }[] = [];
   if (terms.length) {
     const r = await env.CORE.prepare("SELECT topic,title FROM topics_fts WHERE topics_fts MATCH ? ORDER BY rank LIMIT 30").bind(terms.map((t) => `"${t}"*`).join(" OR ")).all<{ topic: string; title: string }>();
-    results = r.results ?? [];
+    hadIndexHits = !!r.results?.length;
+    results = (r.results ?? []).filter(row => {
+      const searchable = `${row.title} ${row.topic.replace(/[/-]/g," ")} ${TOPIC_MAP.get(row.topic)?.q ?? ""}`.toLowerCase().split(/[^a-z0-9]+/);
+      return terms.every(term => searchable.some(word=>word.startsWith(term)));
+    });
   }
-  if (!results.length && terms.length) {
+  if (!hadIndexHits && terms.length) {
     const now = Date.now();
     await env.CORE.prepare("INSERT INTO search_misses (phrase_norm,hits,first_seen,last_seen) VALUES (?,1,?,?) ON CONFLICT(phrase_norm) DO UPDATE SET hits=hits+1,last_seen=excluded.last_seen").bind(terms.join(" "), now, now).run();
   }
   const counts = await reportCounts(env), min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
   const list = results.length ? topicRows(results.map((r) => ({ ...r, question: TOPIC_MAP.get(r.topic)?.q })), counts, min, true) : "";
   return page(`Search: ${qq}`, `<h1>Results for "${esc(qq)}"</h1>
-${list}${startTopicNotice(!results.length)}`);
+${list ? `${questionFinder(scrub(qq),true)}${list}${startTopicNotice()}` : `${startTopicNotice(true,scrub(qq))}${questionFinder(scrub(qq),true)}`}`);
 }
 
 // Shared topic ranking (Ed, the find-as-you-type box): topics with more of the typed words rank first.
@@ -1375,8 +1382,20 @@ async function fuStat(env: Env, variant: string, step: number, field: "sent" | "
   await env.CORE.prepare(`INSERT INTO followup_stats (variant,step,month,${field}) VALUES (?,?,?,1) ON CONFLICT(variant,step,month) DO UPDATE SET ${field}=${field}+1`).bind(variant, step, month()).run();
 }
 async function followupPage(req: Request, env: Env, tok: string): Promise<Response> {
-  const rec = /^[A-Z0-9]{10,40}$/i.test(tok) ? (JSON.parse((await tokGet(env, `fu:${await sha(tok)}`)) ?? "null") as { id: string; topic: string; mode: string } | null) : null;
+  const rec = /^[A-Z0-9]{10,40}$/i.test(tok) ? (JSON.parse((await tokGet(env, `fu:${await sha(tok)}`)) ?? "null") as { id: string; topic: string; mode: string; candidate?: string | null } | null) : null;
   if (!rec) return page("Link not found", `<div class="card"><p>This follow-up link has expired or doesn't match. You can still <a href="/my">update a report with your code</a>.</p></div>`);
+  if (rec.mode === "report-checkback") {
+    if (req.method !== "GET") return new Response("Method not allowed",{status:405,headers:{allow:"GET"}});
+    const r = await env.CORE.prepare("SELECT status FROM reports WHERE report_id=?").bind(rec.id).first<{status:string}>();
+    const c = rec.candidate && r && r.status !== "withdrawn_pending" ? await env.CORE.prepare("SELECT status,merged_into FROM topic_candidates WHERE candidate_id=?").bind(rec.candidate).first<{status:string;merged_into:string|null}>() : null;
+    const unavailable = !r || r.status === "withdrawn_pending" || r.status === "removed";
+    const status = unavailable ? "This report is no longer available." : c?.status === "rejected" ? "The topic wasn’t added." : c?.status === "queued" || r.status === "held" ? "Waiting for review." : "Your report is on file.";
+    const destination = c?.status === "merged" ? c.merged_into : !rec.candidate || c?.status === "approved" ? rec.topic : null;
+    const publicTopic = !unavailable && destination && !DROPPED[destination] ? await findTopicAny(env, REDIRECTS[destination] ?? destination) : undefined;
+    const pageResponse = privateContribution(page("Report follow-up",`<div class="card"><h1>Check back on your report</h1><p>${status}</p>${publicTopic ? `<p><a href="/t/${esc(publicTopic.t)}">See the topic and its latest results</a></p>` : ""}<p class="small">Use your private report code to <a href="/my">update or delete your report</a>.</p></div>`));
+    pageResponse.headers.set("referrer-policy","no-referrer");
+    return pageResponse;
+  }
   const topic = await findTopicAny(env, rec.topic);
   const title = topic?.ti ?? rec.topic;
   const q = (await env.VAULT.get(`fq:${rec.id}`, "json")) as any;
@@ -1464,14 +1483,35 @@ function reportAccountChoice(signedInDefault: boolean | null, override?: boolean
   return `<div class="chk"><input type="checkbox" id="${REPORT_ACCOUNT_FIELD}" name="${REPORT_ACCOUNT_FIELD}" value="1" autocomplete="off"${(override ?? signedInDefault) ? " checked" : ""}><label for="${REPORT_ACCOUNT_FIELD}">Save this report to my account. This privately links it to your profile so you can find it again. It does not change what appears in public summaries.</label></div>`;
 }
 
+const REPORT_MODE_FIELD = "report_mode";
+type ReportMode = "anonymous" | "followup" | "account";
+function reportMode(form?: FormData): ReportMode | undefined | null {
+  const v = form?.getAll(REPORT_MODE_FIELD) ?? [];
+  if (!v.length) return undefined; // existing report clients
+  return v.length === 1 && (v[0] === "anonymous" || v[0] === "followup" || v[0] === "account") ? v[0] : null;
+}
+function reportModeChoice(selected: ReportMode, signedIn: boolean, newTopic: boolean): string {
+  const modes: [ReportMode,string,string][] = [
+    ["anonymous","Stay anonymous","No email or account. Keep your private report code."],
+    ["followup","Stay anonymous with follow-up","Get a private link to check back. No email or account needed."],
+    ["account",signedIn ? "Save to my account" : "Create an account or sign in",newTopic ? "Save this report privately and follow the topic to see updates in your account." : "Save this report privately so you can find it in your account."],
+  ];
+  return `<fieldset class="report-modes"><legend>How would you like to send this?</legend>
+${modes.map(([value,title,detail]) => `<label class="report-mode"><input type="radio" name="${REPORT_MODE_FIELD}" value="${value}"${selected === value ? " checked" : ""} required><span><strong>${title}</strong><small>${detail}</small></span></label>`).join("")}
+${signedIn ? "" : '<p class="report-signin small"><a href="/account" target="_blank" rel="noopener noreferrer">Create an account or sign in</a> (opens a new tab). Then return here and send. Your answers stay in this tab.</p>'}</fieldset>`;
+}
+
 function choseReportAccount(form: FormData): boolean {
   const values = form.getAll(REPORT_ACCOUNT_FIELD);
-  return values.length === 1 && values[0] === "1";
+  const mode = reportMode(form);
+  return mode === undefined ? values.length === 1 && values[0] === "1" : mode === "account";
 }
 
 /** Carry an explicit yes through a review screen, but never introduce a yes there. */
 function keepReportAccountChoice(form: FormData): string {
-  return choseReportAccount(form) ? `<input type="hidden" name="${REPORT_ACCOUNT_FIELD}" value="1">` : "";
+  const mode = reportMode(form);
+  if (mode) return `<input type="hidden" name="${REPORT_MODE_FIELD}" value="${mode}">`;
+  return mode === undefined && choseReportAccount(form) ? `<input type="hidden" name="${REPORT_ACCOUNT_FIELD}" value="1">` : "";
 }
 
 async function linkReportIfChosen(req: Request, env: Env, form: FormData, id: string): Promise<ReportAccountLink> {
@@ -1496,7 +1536,7 @@ function privateContribution(response: Response): Response {
   return new Response(response.body, { status: response.status, headers });
 }
 
-async function reportForm(req: Request, env: Env, url: URL, review?: { draft: FormData; topic?: Topic }) {
+async function reportForm(req: Request, env: Env, url: URL, review?: { draft: FormData; topic?: Topic; notice?: string; prefilled?: boolean }) {
   const slug = url.searchParams.get("topic") ?? "";
   const t = review?.topic ?? (slug ? await findTopicAny(env, slug) : undefined);
   if (t?.t === PORCH_THEFT_TOPIC) return redirect(`/t/${PORCH_THEFT_TOPIC}#survey`);
@@ -1504,22 +1544,32 @@ async function reportForm(req: Request, env: Env, url: URL, review?: { draft: Fo
   const q = draft ? lim(draft.get("new_title"), 160) : url.searchParams.get("q") ?? "";
   const lane = t?.l ?? (draft ? lim(draft.get("lane"), 20) : url.searchParams.get("lane") ?? "");
   const checked = (name: string) => draft?.get(name) === "1" ? " checked" : "";
-  const laneOpts = Object.entries(LANES).map(([k, v]) => `<option value="${k}"${k === lane ? " selected" : ""}>${esc(v)}</option>`).join("");
+  const laneOpts = `<option value="" disabled${!LANES[lane] ? " selected" : ""}>Choose a category</option>` + Object.entries(LANES).map(([k, v]) => `<option value="${k}"${k === lane ? " selected" : ""}>${esc(v)}</option>`).join("");
+  const laterOptions = [["","Skip"],["days","Within days"],["weeks","Within weeks"],["months","Within months"],["year","Within a year"],["beyond-year","More than a year later"],["unsure","Not sure"]].map(([value,label])=>`<option value="${value}"${draft?.get("later_when")===value ? " selected" : ""}>${label}</option>`).join("");
   const outcomes = OUTCOMES.map(([k, v], i) => `<label><input type="radio" name="outcome" value="${k}"${i === 0 ? " required" : ""}${draft?.get("outcome") === k ? " checked" : ""}> ${esc(v)}</label>`).join("");
   const found = FOUND.map(([k, v]) => `<option value="${k}"${draft?.get("found") === k ? " selected" : ""}>${esc(v)}</option>`).join("");
-  const accountChoice = reportAccountChoice(await reportAccountDefault(req, env), draft ? choseReportAccount(draft) : url.searchParams.get("anonymous") === "1" ? false : undefined);
-  return page("Add your report", `${banner(t, lane || "pets")}
+  const saveDefault = await reportAccountDefault(req, env);
+  const legacyAccount = draft ? choseReportAccount(draft) : saveDefault === true;
+  const choiceMode = reportMode(draft) ?? (url.searchParams.get("anonymous") !== "1" && legacyAccount ? "account" : "anonymous");
+  const showModes = !t || reportMode(draft) !== undefined;
+  const accountChoice = showModes ? reportModeChoice(choiceMode, saveDefault !== null, !t) : reportAccountChoice(saveDefault, draft ? choseReportAccount(draft) : url.searchParams.get("anonymous") === "1" ? false : undefined);
+  return page("Add your report", `${t?.f?.includes("emergency") ? banner(t,t.l) : ""}
 <h1>${t ? `Your report: ${esc(t.ti)}` : "Start a new topic"}</h1>
-<p class="muted">No account needed. We publish summaries, not your individual report or identity. If you’re signed in, your account setting chooses the starting value for “Save this report to my account.” You can change it below. Nothing is saved until you agree to the required boxes and press Send.</p>
-${review ? `<p class="small" role="status">${t ? "Review your answers for this topic, then press Send when you’re ready. Nothing has been saved." : "That topic is no longer available. Your answers are still here; nothing was saved."}</p>` : ""}
+${review?.notice ? `<p role="alert" class="banner">${esc(review.notice)}</p>` : ""}
+<p class="muted">No account needed. We publish summaries, not your individual report or identity. ${showModes ? "Choose how to send your report below." : "If you’re signed in, you can choose whether to save this report to your account."}</p>
+${review && !review.notice ? `<p class="small" role="status">${review.prefilled ? "We’ve filled in your question. You can edit it before sending." : t ? "Review your answers for this topic, then press Send when you’re ready. Nothing has been saved." : "That topic is no longer available. Your answers are still here; nothing was saved."}</p>` : ""}
+${t?.f?.includes("emergency") ? "" : questionUrgentHelp()}
 <form method="post" action="/report" class="grid2"><div>
 ${t ? `<input type="hidden" name="topic" value="${esc(t.t)}">${draft && q ? `<input type="hidden" name="new_title" value="${esc(q)}">` : ""}` : `<div class="card"><label><strong>What kind of thing is it?</strong><select name="lane" required>${laneOpts}</select></label>
 <label style="display:block;margin-top:10px"><strong>In a few words, what happened?</strong><input type="text" name="new_title" value="${esc(q)}" placeholder="For example: my cat ate a hair tie" required maxlength="160"></label></div>`}
-<fieldset class="card opts" style="border:1px solid #E2E8F0"><legend><strong>How did it turn out?</strong></legend>${outcomes}</fieldset>
-<div class="card"><label><strong>Tell us what happened</strong><br><span class="small">As much as you're comfortable with: what, how much, how long ago, what you did.</span><textarea name="story" maxlength="8000">${esc(lim(draft?.get("story") ?? null))}</textarea></label>
+<fieldset class="card opts" style="border:1px solid #E2E8F0"><legend><strong>At the time, how did it turn out?</strong></legend>${outcomes}</fieldset>
+<div class="card"><label><strong>Anything else about what happened?</strong> <span class="small">(optional)</span><br><span class="small">For example: when it happened or what you did.</span><textarea name="story" maxlength="8000">${esc(lim(draft?.get("story") ?? null))}</textarea></label>
 <p class="small">Please leave out names, phone numbers and addresses. We remove any we spot.</p></div>
-<div class="card"><label><strong>What do you think made the difference?</strong> <span class="small">(optional)</span><textarea name="difference" maxlength="2000">${esc(lim(draft?.get("difference") ?? null, 2000))}</textarea></label></div>
-<div class="card"><label><strong>How did you find us?</strong><select name="found">${found}</select></label></div>
+<details class="report-extra"${draft?.get("later_note") || draft?.get("later_when") || draft?.get("difference") || (draft?.get("found") && draft.get("found") !== "other") ? " open" : ""}><summary>More details <span class="small">(optional)</span></summary>
+<label><strong>Anything you’d like to add about what happened later?</strong><span class="small"> You don’t need to say whether the two were related.</span><textarea name="later_note" maxlength="1200">${esc(lim(draft?.get("later_note") ?? null,1200))}</textarea></label>
+<label><strong>About how much later?</strong><select name="later_when">${laterOptions}</select></label>
+<label><strong>What do you think made the difference?</strong><textarea name="difference" maxlength="2000">${esc(lim(draft?.get("difference") ?? null, 2000))}</textarea></label>
+<label><strong>How did you find us?</strong><select name="found">${found}</select></label></details>
 </div><aside><div class="card"><h2 style="margin-top:0;font-size:20px">Before you send</h2>
 <div id="consent-box" tabindex="0" role="region" aria-label="Consent statement">${consentStatement(env)}</div>
 <p id="consent-hint" class="small" aria-live="polite">Please read to the end of the statement to unlock both boxes.</p>
@@ -1527,7 +1577,7 @@ ${t ? `<input type="hidden" name="topic" value="${esc(t.t)}">${draft && q ? `<in
 <div class="chk"><input type="checkbox" id="consent_ok" name="consent_ok" value="1" required${checked("consent_ok")}><label for="consent_ok">I agree to the consent statement above.</label></div>
 <div class="chk"><input type="checkbox" id="research_ok" name="research_ok" value="1"${checked("research_ok")}><label for="research_ok">Optional: include my report, with personal details removed, in data shared with approved researchers.</label></div>
 ${accountChoice}
-<p class="small">You'll get a private code to update or delete your report. This form does not ask for an email address. Want extra privacy? <a href="/anonymous#tips">How to stay anonymous</a>.</p>
+<p class="small">You'll get a private code to update or delete your report. Want extra privacy? <a href="/anonymous#tips">How to stay anonymous</a>.</p>
 ${humanBox(env)}<button class="btn" style="width:100%">Send my report</button></div></aside></form>`, undefined, humanOn(env) ? TS_SCRIPT : "");
 }
 
@@ -1663,6 +1713,15 @@ async function submitReport(req: Request, env: Env) {
     const topic = DROPPED[slug] ? undefined : await findTopicAny(env, slug);
     return reportForm(req, env, new URL(req.url), { draft: f, topic });
   }
+  const mode = reportMode(f);
+  if (mode === null || mode === "account") {
+    const session = mode === "account" ? await getSession(req, env) : null;
+    if (mode === null || !session || await accountReportDefault(env, session.acct) === null || await env.VAULT.get(`delacct:${session.acct}`)) {
+      const slug = lim(f.get("topic"), 240);
+      const topic = slug ? await findTopicAny(env, slug) : undefined;
+      return reportForm(req, env, new URL(req.url), { draft:f, topic, notice: mode === null ? "Choose one way to send. Nothing was submitted." : "Finish signing in, then send again. Your answers are still here and nothing was submitted." });
+    }
+  }
   // Server re-checks both required consents; nothing is stored without them.
   if (f.get("age_ok") !== "1" || f.get("consent_ok") !== "1")
     return new Response((await page("One more step", `<div class="card"><h1>One more step</h1><p>Please tick both boxes: that you're 18 or older, and that you agree to the consent statement. Nothing was saved.</p><p><a href="/report">Back to the form</a></p></div>`).text()), { status: 400, headers: { "content-type": "text/html; charset=utf-8" } });
@@ -1676,6 +1735,8 @@ async function submitReport(req: Request, env: Env) {
   if (slug === PORCH_THEFT_TOPIC) return redirect(`/t/${PORCH_THEFT_TOPIC}#survey`);
   const t = slug && !DROPPED[slug] ? await findTopicAny(env, slug) : undefined;
   let lane = t?.l ?? String(f.get("lane") ?? "other");
+  if (!t && mode && (!LANES[lane] || !lim(f.get("new_title"),160).trim()))
+    return reportForm(req,env,new URL(req.url),{draft:f,notice:"Choose a category and add a short title. Your answers are still here and nothing was submitted."});
   if (!LANES[lane]) lane = "other";
   const id = rand(26);
   const m = month();
@@ -1689,7 +1750,7 @@ async function submitReport(req: Request, env: Env) {
     if (terms.length) hits = (await env.CORE.prepare("SELECT topic,title FROM topics_fts WHERE topics_fts MATCH ? ORDER BY rank LIMIT 6").bind(terms.map((w) => `"${w}"*`).join(" OR ")).all<{ topic: string; title: string }>()).results ?? [];
     hits = hits.filter((h) => !DROPPED[h.topic] && isCloseTopic(lim(f.get("new_title"), 160), h, true));
     if (hits.length) {
-      const keep = ["lane", "new_title", "outcome", "story", "difference", "found", "research_ok", "age_ok", "consent_ok"].map((k) => `<input type="hidden" name="${k}" value="${esc(String(f.get(k) ?? ""))}">`).join("") + keepReportAccountChoice(f) + (typeof hv === "string" ? `<input type="hidden" name="hv" value="${esc(hv)}">` : "");
+      const keep = ["lane", "new_title", "outcome", "story", "difference", "later_note", "later_when", "found", "research_ok", "age_ok", "consent_ok"].map((k) => `<input type="hidden" name="${k}" value="${esc(String(f.get(k) ?? ""))}">`).join("") + keepReportAccountChoice(f) + (typeof hv === "string" ? `<input type="hidden" name="hv" value="${esc(hv)}">` : "");
       return page("Is it one of these?", `<div class="card" style="max-width:760px"><h1>Before we add a new topic</h1>
 <p>Does one of these match what happened? Choosing it keeps your answers and lets you review them before sending. Nothing is saved just by switching topics.</p>
 <form method="post" action="/report">${keep}
@@ -1707,21 +1768,37 @@ async function submitReport(req: Request, env: Env) {
   }
   const story = lim(f.get("story"));
   const diff = lim(f.get("difference"), 2000);
+  const laterNote = scrub(lim(f.get("later_note"),1200).trim());
+  const when = f.get("later_when");
+  const laterWhen = typeof when === "string" && ["days","weeks","months","year","beyond-year","unsure"].includes(when) ? when : null;
+  const later = laterNote ? { note:laterNote, when:laterWhen, relation:"unknown" } : null;
   const research = f.get("research_ok") === "1";
   const found = lim(f.get("found"), 20);
   const rawKey = `reports/${m}/${id}.json`;
-  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: slug, lane, outcome, story: scrub(story), difference: scrub(diff), found, month: m, research_ok: research, candidate }));
+  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: slug, lane, outcome, story: scrub(story), difference: scrub(diff), found, month: m, research_ok: research, candidate, ...(later ? { later_observation:later } : {}) }));
   await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,outcome,extra_json,free_text_scrub,status) VALUES (?,?,?,?,'generic.v1',1,'web',1,1,?,?,?,?,?)`)
     .bind(id, rawKey, lane, slug, m, outcome, JSON.stringify({ difference: scrub(diff), found, research_ok: research }), scrub(story), t && !(await restrictedHold(env, slug, lane, story)) ? "live" : "held").run();
   await env.AUDIT.put(`consents/${m}/${id}.json`, JSON.stringify({ report_id: id, month: m, consent_text_version: REPORT_CONSENT_VERSION, age_ok: true, consent_ok: true, research_ok: research }));
   const code = rand(20);
   await tokPut(env, `code:${await sha(code)}`, id);
   const accountLink = await linkReportIfChosen(req, env, f, id);
-  return page("Thank you", `<div class="card"><h1>Thank you. Your report counts.</h1>
+  let followed = false, followLink = "";
+  if (candidate && mode === "account" && accountLink === "linked") {
+    const result = await env.CORE.prepare("INSERT OR IGNORE INTO account_topic_follows (account_id,candidate_id) SELECT a.account_id,? FROM account_reports a WHERE a.report_id=?").bind(candidate,id).run();
+    followed = result.meta.changes === 1;
+  }
+  if (mode === "followup") {
+    const token = rand(24);
+    await tokPut(env, `fu:${await sha(token)}`, JSON.stringify({id,topic:slug,mode:"report-checkback",candidate}));
+    followLink = `<p><a class="btn out" href="/f/${token}">Open your private follow-up link</a></p><p class="small">Bookmark it to check back. It does not send emails.</p>`;
+  }
+  return page("Thank you", `<div class="card"><h1>Thank you for sharing what happened.</h1>
 <p>This is your private code. Save it now. You can use it to update or delete your report. We can't show it again.</p>
 <div class="code">${code}</div>
 <p class="small">Use it at <a href="/my">ethicaldatasource.com/my</a>. ${reportAccountReceipt(accountLink)}</p>
-${t ? `<p>New reports are added to the counts in batches a few times a day, so no report can be matched to the moment it was sent.</p><p><a class="btn" href="/t/${t.t}">Back to the topic</a></p>`
+${followed ? '<p>You’re following this topic. See its status under <a href="/account#followed-topics">Topics you follow</a>.</p>' : ""}
+${followLink}
+${t ? `<p>Reports that clear review can appear in public summaries when there are enough responses.</p><p><a class="btn" href="/t/${t.t}">Back to the topic</a></p>`
      : `<p>This is a new topic. It goes to review, and your report is kept with it.</p>`}
 <p class="small">Your experience helps the next person in the same spot.</p></div>`);
 }
@@ -1846,6 +1923,14 @@ async function dashboard(env: Env, s: { acct: string; at: number }, msg = "") {
   const rows = await env.CORE.prepare("SELECT r.report_id, r.topic, r.status FROM account_reports a JOIN reports r ON r.report_id=a.report_id WHERE a.account_id=? ORDER BY r.period_month DESC").bind(s.acct).all<any>();
   const list = (rows.results ?? []).map((r: any) => `<li><a href="/t/${esc(r.topic)}">${esc(TOPIC_MAP.get(r.topic)?.ti ?? r.topic)}</a> <span class="small">(${r.status === "withdrawn_pending" ? "deleted, waiting to be erased" : r.status === "held" ? "waiting for review" : "counted"})</span></li>`).join("");
   const days = graceDays(env);
+  const following = del ? [] : (await env.CORE.prepare("SELECT f.candidate_id,c.proposed_topic,c.merged_into,c.status,c.draft_json FROM account_topic_follows f JOIN topic_candidates c ON c.candidate_id=f.candidate_id WHERE f.account_id=? ORDER BY c.created_at DESC LIMIT 100").bind(s.acct).all<{candidate_id:string;proposed_topic:string;merged_into:string|null;status:string;draft_json:string|null}>()).results ?? [];
+  const followRows = following.map(c => {
+    let label = "New topic";
+    try { const title = JSON.parse(c.draft_json ?? "{}")?.title; if (typeof title === "string") label = title; } catch {}
+    const target = c.status === "approved" ? c.proposed_topic : c.status === "merged" ? c.merged_into : null;
+    const status = target ? "Available" : c.status === "rejected" ? "Not added" : "Waiting for review";
+    return `<li><div>${target ? `<a href="/t/${esc(target.split("/").map(encodeURIComponent).join("/"))}">${esc(label)}</a>` : `<strong>${esc(label)}</strong>`} <span class="small">(${status})</span></div><form method="post" action="/account"><input type="hidden" name="action" value="unfollow_topic"><input type="hidden" name="candidate" value="${esc(c.candidate_id)}"><button class="btn out">Unfollow</button></form></li>`;
+  }).join("");
   return acctPage("Your account", `<h1>Your account</h1>
 ${msg ? `<p role="status"><strong>${msg}</strong></p>` : ""}
 ${del ? `<div class="banner" style="margin-top:0"><h2>Your account is set to be deleted</h2><p>Everything will be erased for good ${days} days after you asked. Changed your mind?</p><form method="post" action="/account"><input type="hidden" name="action" value="undo_delete"><button class="btn">Keep my account</button></form></div>` : ""}
@@ -1855,6 +1940,7 @@ ${saveDefault === null ? "" : `<section aria-labelledby="report-preference-title
 <div class="chk"><input type="checkbox" id="report_save_by_default" name="save_by_default" value="1" autocomplete="off"${saveDefault ? " checked" : ""}><label for="report_save_by_default">Save new reports to my account by default</label></div>
 <p class="small">Affects new forms only. You can change the choice on each report before sending. Existing reports and public summaries don’t change. This doesn’t import or give us access to your chat history.</p>
 <button class="btn out">Save preference</button></form></section>`}
+${del ? "" : `<section aria-labelledby="followed-topics"><h2 id="followed-topics" style="font-size:21px">Topics you follow</h2>${followRows ? `<ul class="list follow-rows">${followRows}</ul>` : "<p>No topics followed yet. Topics you suggest through your account will appear here.</p>"}</section>`}
 <h2 style="font-size:21px">Reports saved to your account</h2>
 ${list ? `<ul class="list">${list}</ul>` : `<p>No reports in your account yet. <a href="/report">Add a report</a>, or add one you sent before using its private code.</p>`}
 <form method="post" action="/account" style="margin-top:12px"><input type="hidden" name="action" value="link">
@@ -1902,6 +1988,13 @@ async function accountPage(req: Request, env: Env): Promise<Response> {
   if (action === "signout") {
     await env.VAULT.delete(s.key);
     return redirect("/account", "eds_s=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+  }
+  if (action === "unfollow_topic") {
+    if (req.headers.get("origin") !== new URL(req.url).origin) return new Response("Bad origin", {status:403});
+    const id = f.get("candidate");
+    if (typeof id !== "string" || !/^user-[a-z0-9]{10}$/i.test(id)) return dashboard(env,s,"That topic was not changed.");
+    const result = await env.CORE.prepare("DELETE FROM account_topic_follows WHERE account_id=? AND candidate_id=?").bind(s.acct,id).run();
+    return dashboard(env,s,result.meta.changes === 1 ? "Topic unfollowed." : "That topic wasn’t followed.");
   }
   if (action === "report_preference") {
     if (req.headers.get("origin") !== new URL(req.url).origin) return new Response("Bad origin", { status: 403 });
@@ -2032,7 +2125,7 @@ function notFound() {
 function secure(res: Response): Response {
   const h = new Headers(res.headers);
   h.set("x-content-type-options", "nosniff");
-  h.set("referrer-policy", "strict-origin-when-cross-origin");
+  if (!h.has("referrer-policy")) h.set("referrer-policy", "strict-origin-when-cross-origin");
   h.set("x-frame-options", "DENY");
   h.set("permissions-policy", "camera=(), microphone=(), geolocation=()");
   h.set("strict-transport-security", "max-age=31536000; includeSubDomains");
@@ -2122,6 +2215,14 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/public-records") return publicEvidencePage(url);
   if (p === "/accessibility") return accessibilityPage();
   if (p === "/search") { const rl = await overLimit(env.RL_READ, req, "search"); if (rl) return rl; return withNoindex(await search(env, url.searchParams.get("q") ?? "")); }
+  if (p === "/report/start") {
+    if (req.method !== "POST") return redirect("/report?new=1");
+    const form = await req.formData().catch(()=>null);
+    const value = form?.getAll("title") ?? [];
+    const draft = new FormData();
+    if (value.length === 1 && typeof value[0] === "string") draft.set("new_title",scrub(lim(value[0],120)).trim());
+    return privateContribution(withNoindex(await reportForm(req,env,url,{draft,prefilled:true})));
+  }
   if (p === "/report") return privateContribution(req.method === "POST" ? withNoindex(await submitReport(req, env)) : await reportForm(req, env, url));
   if (p === "/my") return withNoindex(await myPage(req, env));
   if (p === "/account") return privateContribution(withNoindex(await accountPage(req, env)));
@@ -2208,7 +2309,7 @@ async function runCron(env: Env) {
       const v = (await env.VAULT.get(`acct:${acct}`, "json")) as any;
       if (v?.eh) await env.VAULT.delete(`acct:e:${v.eh}`);
       await env.VAULT.delete(`acct:${acct}`);
-      await env.CORE.batch([env.CORE.prepare("DELETE FROM account_reports WHERE account_id=?").bind(acct), env.CORE.prepare("DELETE FROM accounts WHERE account_id=?").bind(acct)]);
+      await env.CORE.batch([env.CORE.prepare("DELETE FROM account_topic_follows WHERE account_id=?").bind(acct), env.CORE.prepare("DELETE FROM account_reports WHERE account_id=?").bind(acct), env.CORE.prepare("DELETE FROM accounts WHERE account_id=?").bind(acct)]);
       await env.VAULT.delete(k.name);
       await env.AUDIT.put(`deletions/${month()}/${await sha(acct)}-account-erased.json`, JSON.stringify({ action: "account_erased", month: month() }));
     }
