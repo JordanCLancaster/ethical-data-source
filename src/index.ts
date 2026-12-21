@@ -613,7 +613,7 @@ async function findEvidence(req: Request, env: Env): Promise<Response> {
     const topic = TOPIC_MAP.get(match.topic);
     const official = (SEED_BY_TOPIC.get(match.topic) ?? [])[0];
     const href = "/t/" + match.topic.split("/").map(encodeURIComponent).join("/");
-    const source = official ? `<div class="match-source"><span class="kicker">Official source · ${esc(official.kind === "agency-notice" ? "U.S. CPSC" : "FDA")}</span>
+    const source = official ? `<div class="match-source"><span class="kicker">Official source · ${esc(agencyName(official))}</span>
 <p>${esc(official.kind === "agency-notice" ? "Official recall notice. Check the original notice to see which models it covers." : official.title)}</p>
 <a href="${href}#public-records">See public records and source</a></div>` :
       `<p class="small">${esc(topic?.q ?? "Open this topic to see what’s available.")}</p>`;
@@ -1267,7 +1267,14 @@ async function adminApi(req: Request, env: Env, who: string, which: string): Pro
 // 1. rows saved through /admin after a source check (check mark, confirmed by a person);
 // 2. counts we read straight from a public database (src/public-records.json). These show a grey check
 //    (grey check), until a person confirms them.
-type SeedRecord = { id: string; kind?: "agency-notice"; topics: readonly string[]; source: string; source_url: string; title: string; lines: readonly string[]; period?: string; counted: string; methods?: string; note?: string };
+type SeedRecord = { id: string; kind?: "agency-notice" | "export"; topics: readonly string[]; source: string; source_url: string; title: string; lines: readonly string[]; period?: string; counted: string; methods?: string; note?: string };
+// "export" records were counted from an agency's downloadable file, so the link opens the database, not one search.
+function agencyName(s: SeedRecord): string {
+  if (s.kind === "agency-notice" || s.source.startsWith("CPSC")) return "U.S. CPSC";
+  if (s.source.startsWith("NHTSA")) return "U.S. NHTSA";
+  if (s.source.startsWith("CFPB")) return "U.S. CFPB";
+  return "FDA";
+}
 const SEED_BY_TOPIC = new Map<string, SeedRecord[]>();
 for (const r of [...PUBLIC_RECORDS as SeedRecord[], ANKER_RECALL] as SeedRecord[]) for (const t of r.topics) { const a = SEED_BY_TOPIC.get(t); if (a) a.push(r); else SEED_BY_TOPIC.set(t, [r]); }
 async function refRecordsBox(env: Env, topic: string): Promise<string> {
@@ -1285,7 +1292,7 @@ async function refRecordsBox(env: Env, topic: string): Promise<string> {
   };
   const seedItem = (s: SeedRecord) => {
     if (s.kind === "agency-notice") return `<li><span class="small"><strong>Official recall notice</strong></span> · ${body(s.title, s.period, s.lines, s.source_url, s.source)}</li>`;
-    const mark = `<details class="verif vpend"><summary aria-label="Pending: counted from the source, not yet confirmed by a person" title="Pending: counted from the source, not yet confirmed by a person">${icon("clock")}</summary><span class="small"><strong>Counted ${esc(s.counted)}.</strong> We read these counts straight from the source database, not from an article, and checked that the yearly counts add up to the total.${methodsLine(s.methods)}${s.note ? ` ${esc(s.note)}` : ""} A person hasn't confirmed this entry yet, so this record is marked pending. The source link opens the exact search we ran. <a href="/how-we-check">How we check</a>.</span></details>`;
+    const mark = `<details class="verif vpend"><summary aria-label="Pending: counted from the source, not yet confirmed by a person" title="Pending: counted from the source, not yet confirmed by a person">${icon("clock")}</summary><span class="small"><strong>Counted ${esc(s.counted)}.</strong> We read these counts straight from the source database, not from an article, and checked that the yearly counts add up to the total.${methodsLine(s.methods)}${s.note ? ` ${esc(s.note)}` : ""} A person hasn't confirmed this entry yet, so this record is marked pending. ${s.kind === "export" ? "The source link opens the agency's public database, where anyone can download the same file." : "The source link opens the exact search we ran."} <a href="/how-we-check">How we check</a>.</span></details>`;
     return `<li>${mark} ${body(s.title, s.period, s.lines, s.source_url, s.source)}</li>`;
   };
   return `<section class="card" id="public-records" data-nosnippet><h2 class="icon-heading" style="margin-top:0;font-size:20px">${icon("files")} Public records</h2><p class="small">From government and published sources, not from our reporters. They count different things in different ways, so they're shown apart from our numbers.</p><ul class="list">${rows.map(item).join("")}${seeds.slice(0, Math.max(0, 5 - rows.length)).map(seedItem).join("")}</ul></section>`;
@@ -1319,9 +1326,9 @@ function publicEvidencePage(url: URL): Response {
   <p>Five models: ${esc(models)}. Units recalled are not units that failed; these figures do not give a failure rate.</p><p><a href="${ANKER_RECALL.source_url}" rel="noopener">See the original recall notice</a> · <a href="/t/appliances/charger/power-bank-overheated#public-records">See the related topic</a></p></section>` : ""}
   <h2>Browse ${all.length} topics with public records</h2>
   <form class="evidence-find" action="/public-records" method="get" role="search"><label for="evidence-query">Find a topic with public records</label><div class="searchbox"><input id="evidence-query" name="q" type="search" maxlength="100" value="${esc(q)}"><button class="btn">Search records</button></div></form>
-  ${q ? `<p>${list.length} matching topics for “${esc(q)}”. <a href="/public-records">Clear search</a></p>` : ""}
+  ${q ? `<p>${list.length} matching topic${list.length === 1 ? "" : "s"} for “${esc(q)}”. <a href="/public-records">Clear search</a></p>` : ""}
   ${detail || "<p>No matching public records in this directory.</p>"}
-  <p class="small">FDA reports are records submitted to the agency. They don’t establish what caused an event or how common it is. Recall notices measure something different from adverse-event reports. We do not combine those counts.</p>
+  <p class="small">Reports sent to FDA, the Consumer Product Safety Commission and the National Highway Traffic Safety Administration are records people submitted to those agencies. They don’t establish what caused an event or how common it is. Recall notices measure something different from adverse-event reports. We do not combine those counts.</p>
   </article>`, "Browse source-linked government records and notices, separate from community reports.", `<link rel="canonical" href="${ORIGIN}/public-records">`);
 }
 function accessibilityPage(): Response {

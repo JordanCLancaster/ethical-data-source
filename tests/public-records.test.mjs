@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { build } from "esbuild";
+const json = (p) => JSON.parse(readFileSync(p, "utf8"));
+const records = json("src/public-records.json");
+const topics = new Set(json("src/topics.json").map((t) => t.t));
+const SOURCES = /^(FDA|CPSC|NHTSA|CFPB)\b/;
+test("every public record names a real topic, an official source, a date and a caveat", () => {
+  const ids = new Set();
+  for (const r of records) {
+    assert.ok(!ids.has(r.id), `repeated id ${r.id}`); ids.add(r.id);
+    assert.ok(r.topics.length, r.id);
+    for (const t of r.topics) assert.ok(topics.has(t), `${r.id}: unknown topic ${t}`);
+    assert.match(r.source, SOURCES, r.id);
+    assert.match(r.source_url, /^https:\/\/([a-z0-9-]+\.)*(fda\.gov|saferproducts\.gov|cpsc\.gov|nhtsa\.gov|consumerfinance\.gov)\//, r.id);
+    assert.match(r.counted, /^20\d\d-\d\d-\d\d$/, r.id);
+    assert.ok(r.lines.length >= 2 && r.lines.length <= 8, `${r.id}: the page shows at most 8 lines`);
+    assert.ok(r.lines.every((l) => l.length && !/undefined|NaN|\bnull\b|Infinity/.test(l)), r.id);
+  }
+});
+test("no topic holds more public records than its page can show", () => {
+  const n = {};
+  for (const r of records) for (const t of r.topics) n[t] = (n[t] ?? 0) + 1;
+  for (const [t, c] of Object.entries(n)) assert.ok(c <= 5, `${t} has ${c}`);
+});
+test("each agency's records carry that agency's name, and downloaded files aren't called an exact search", async () => {
+  const { outputFiles: [f] } = await build({ entryPoints: ["src/index.ts"], external: ["node:crypto"], bundle: true, format: "esm", loader: { ".md": "text" }, write: false });
+  const { default: worker } = await import("data:text/javascript;base64," + Buffer.from(f.contents).toString("base64"));
+  const env = { CORE: { batch: async () => [], prepare() { return { bind() { return this; }, first: async () => null, all: async () => ({ results: [] }), run: async () => ({ success: true }) }; } }, VAULT: { get: async (k) => k.startsWith("mig:") ? "done" : null, put: async () => {} }, MIN_REPORTS_TO_PUBLISH: "10" };
+  const get = async (p) => (await worker.fetch(new Request("https://ethicaldatasource.com" + p), env)).text();
+  const oven = await get("/t/appliances/range/oven-door-glass-shattered");
+  assert.match(oven, /CPSC SaferProducts\.gov/);
+  assert.match(oven, /agency's public database, where anyone can download the same file/);
+  assert.doesNotMatch(oven, /opens the exact search we ran/);
+  assert.match(await get("/t/prescriptions/glp1/semaglutide-hair-loss"), /opens the exact search we ran/);
+});

@@ -1968,5 +1968,1216 @@
   "counted": "2026-12-19",
   "methods": "M4",
   "note": "1 of these reports has no date."
+ },
+ {
+  "id": "cpsc-dishwasher-fire",
+  "topics": [
+   "appliances/dishwasher/fire-or-burning-smell"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: dishwashers and fire or burning smells",
+  "lines": [
+   "2,083 of the 70,000 reports in CPSC's public file are about dishwashers that caught fire, smoked, sparked, melted or smelled of burning.",
+   "Per year: about 54 a year over 2021 to 2025; about 78 a year over 2016 to 2025.",
+   "Trend: 83.8% of reports about this kind of product in 2016 to 2020, 76.3% in 2021 to 2025 (about the same).",
+   "3 list a hospital or emergency room visit, 8 list care by a doctor or other medical professional and 131 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (1,479 reports), the product was typically 7.0 years old when reported; the middle half were 4.2 to 9.0 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 11 of 11 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-dishwasher-control",
+  "topics": [
+   "appliances/dishwasher/control-board-failure"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: dishwasher control boards and panels",
+  "lines": [
+   "873 of the 70,000 reports in CPSC's public file are about a dishwasher control board or control panel.",
+   "Per year: about 20 a year over 2021 to 2025; about 27 a year over 2016 to 2025.",
+   "2 list a hospital or emergency room visit, 4 list care by a doctor or other medical professional and 40 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (635 reports), the product was typically 7.8 years old when reported; the middle half were 5.9 to 9.7 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 22 of 22 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-dishwasher-leak",
+  "topics": [
+   "appliances/dishwasher/leak-damaged-floor"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: dishwasher leaks",
+  "lines": [
+   "68 of the 70,000 reports in CPSC's public file are about a dishwasher that leaked or flooded.",
+   "Per year: about 2.6 a year over 2021 to 2025; about 3.1 a year over 2016 to 2025.",
+   "1 lists care by a doctor or other medical professional and 3 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (57 reports), the product was typically 4.0 years old when reported; the middle half were 2.1 to 7.0 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 18 of 22 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-dishwasher-recall",
+  "topics": [
+   "appliances/dishwasher/recall-repair-outcome"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: dishwashers and recalls",
+  "lines": [
+   "663 of the 70,000 reports in CPSC's public file are about a dishwasher and mention a recall.",
+   "Per year: about 8.8 a year over 2021 to 2025; about 20 a year over 2016 to 2025.",
+   "1 lists a hospital or emergency room visit, 1 lists care by a doctor or other medical professional and 43 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (501 reports), the product was typically 6.8 years old when reported; the middle half were 4.2 to 9.0 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 14 of 15 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-oven-glass",
+  "topics": [
+   "appliances/range/oven-door-glass-shattered",
+   "appliances/range/oven-glass-shattered-warranty-outcome"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: oven and range glass shattering",
+  "lines": [
+   "2,354 of the 70,000 reports in CPSC's public file are about oven or range glass that shattered.",
+   "Per year: about 126 a year over 2021 to 2025; about 113 a year over 2016 to 2025.",
+   "Trend: 20.3% of reports about this kind of product in 2016 to 2020, 24.2% in 2021 to 2025 (about the same).",
+   "11 list a hospital or emergency room visit, 11 list care by a doctor or other medical professional and 333 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (1,570 reports), the product was typically 3.3 years old when reported; the middle half were 1.7 to 5.6 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 21 of 22 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-samsung-knob",
+  "topics": [
+   "appliances/range/samsung-range-knob-turned-on-accidentally",
+   "appliances/range/samsung-knob-lock-recall-received"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: Samsung range knobs turned on by accident",
+  "lines": [
+   "239 of the 70,000 reports in CPSC's public file are about a Samsung range knob turned on by a bump, a pet or by accident.",
+   "Per year: about 25 a year over 2021 to 2025; about 19 a year over 2016 to 2025.",
+   "1 lists a death, 2 list a hospital or emergency room visit, 7 list care by a doctor or other medical professional and 30 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (191 reports), the product was typically 2.0 years old when reported; the middle half were 0.6 to 4.1 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 19 of 22 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-range-element",
+  "topics": [
+   "appliances/range/heating-element-burned-out"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: range and oven heating elements",
+  "lines": [
+   "143 of the 70,000 reports in CPSC's public file are about a range or oven heating element that burned, sparked, broke or blew.",
+   "Per year: about 3.2 a year over 2021 to 2025; about 4.3 a year over 2016 to 2025.",
+   "6 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (105 reports), the product was typically 7.3 years old when reported; the middle half were 4.3 to 10.0 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 9 of 12 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-gas-lighting",
+  "topics": [
+   "appliances/range/gas-igniter-failure"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: gas ranges that won't light or light late",
+  "lines": [
+   "141 of the 70,000 reports in CPSC's public file are about a gas range or oven that would not light, or lit late.",
+   "Per year: about 8 a year over 2021 to 2025; about 8.1 a year over 2016 to 2025.",
+   "1 lists care by a doctor or other medical professional and 9 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (115 reports), the product was typically 1.5 years old when reported; the middle half were 0.4 to 4.6 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 9 of 12 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-gas-knob",
+  "topics": [
+   "diy/exposure/gas-burner-on-no-flame-1h",
+   "diy/exposure/gas-burner-on-low-hours"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: gas range knobs turned on by accident",
+  "lines": [
+   "491 of the 70,000 reports in CPSC's public file are about a gas range knob that got bumped or turned on by accident, often with gas flowing and no flame.",
+   "Per year: about 30 a year over 2021 to 2025; about 32 a year over 2016 to 2025.",
+   "Trend: 23.3% of reports about this kind of product in 2016 to 2020, 20.4% in 2021 to 2025 (about the same).",
+   "1 lists a death, 3 list a hospital or emergency room visit, 1 lists care by a doctor or other medical professional and 35 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (381 reports), the product was typically 1.3 years old when reported; the middle half were 0.5 to 3.3 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 14 of 15 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-gas-smell",
+  "topics": [
+   "diy/exposure/gas-smell-no-leak-found"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: gas smells and leaks from ranges",
+  "lines": [
+   "518 of the 70,000 reports in CPSC's public file are about a gas range and mention a gas smell or a gas leak.",
+   "Per year: about 29 a year over 2021 to 2025; about 30 a year over 2016 to 2025.",
+   "Trend: 21.5% of reports about this kind of product in 2016 to 2020, 19.5% in 2021 to 2025 (about the same).",
+   "1 lists a death, 5 list a hospital or emergency room visit, 8 list care by a doctor or other medical professional and 46 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (409 reports), the product was typically 1.5 years old when reported; the middle half were 0.4 to 3.5 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 11 of 11 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-self-clean",
+  "topics": [
+   "diy/exposure/self-cleaning-oven-fumes"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: oven self-clean cycles",
+  "lines": [
+   "324 of the 70,000 reports in CPSC's public file are about an oven's self-clean cycle and mention smoke, fumes, a smell, heat or fire.",
+   "Per year: about 11 a year over 2021 to 2025; about 15 a year over 2016 to 2025.",
+   "2 list a hospital or emergency room visit, 5 list care by a doctor or other medical professional and 47 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (258 reports), the product was typically 3.1 years old when reported; the middle half were 1.4 to 6.2 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 9 of 12 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-gas-range-co",
+  "topics": [
+   "diy/exposure/gas-stove-air-quality-worry"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: gas ranges and carbon monoxide",
+  "lines": [
+   "146 of the 70,000 reports in CPSC's public file are about a gas range and mention carbon monoxide.",
+   "Per year: about 9.2 a year over 2021 to 2025; about 8.3 a year over 2016 to 2025.",
+   "15 list a hospital or emergency room visit, 16 list care by a doctor or other medical professional and 19 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (120 reports), the product was typically 2.2 years old when reported; the middle half were 1.0 to 4.6 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 11 of 12 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-microwave-fire",
+  "topics": [
+   "appliances/microwave/sparking-or-burning"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: microwaves that sparked, smoked or burned",
+  "lines": [
+   "976 of the 70,000 reports in CPSC's public file are about microwaves that sparked, smoked, melted, burned or caught fire.",
+   "Per year: about 38 a year over 2021 to 2025; about 44 a year over 2016 to 2025.",
+   "Trend: 58.4% of reports about this kind of product in 2016 to 2020, 59.7% in 2021 to 2025 (about the same).",
+   "1 lists a death, 2 list a hospital or emergency room visit, 11 list care by a doctor or other medical professional and 103 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (727 reports), the product was typically 2.5 years old when reported; the middle half were 1.1 to 4.6 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 13 of 15 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-microwave-otr",
+  "topics": [
+   "appliances/microwave/over-range-microwave-failure"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: over-the-range microwaves",
+  "lines": [
+   "588 of the 70,000 reports in CPSC's public file are about a microwave mounted over a range or stove.",
+   "Per year: about 18 a year over 2021 to 2025; about 24 a year over 2016 to 2025.",
+   "1 lists a hospital or emergency room visit, 6 list care by a doctor or other medical professional and 70 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (436 reports), the product was typically 3.0 years old when reported; the middle half were 1.6 to 4.7 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-dryer-fire",
+  "topics": [
+   "appliances/dryer/dryer-fire",
+   "appliances/dryer/load-self-ignited"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: clothes dryers and fire",
+  "lines": [
+   "379 of the 70,000 reports in CPSC's public file are about clothes dryers that caught fire, smoked, sparked or smelled of burning.",
+   "Per year: about 17 a year over 2021 to 2025; about 20 a year over 2016 to 2025.",
+   "1 lists a hospital or emergency room visit, 2 list care by a doctor or other medical professional and 29 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (281 reports), the product was typically 4.0 years old when reported; the middle half were 1.9 to 6.7 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 13 of 15 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-dryer-lint",
+  "topics": [
+   "appliances/dryer/when-was-vent-last-cleaned"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: dryer lint and overheating",
+  "lines": [
+   "162 of the 70,000 reports in CPSC's public file are about clothes dryers and mention lint along with fire, smoke, heat or a burning smell.",
+   "Per year: about 8.8 a year over 2021 to 2025; about 9.1 a year over 2016 to 2025.",
+   "9 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (122 reports), the product was typically 3.3 years old when reported; the middle half were 1.4 to 5.8 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 14 of 15 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-phone-battery",
+  "topics": [
+   "appliances/phone/swollen-battery",
+   "appliances/phone/swollen-battery-coverage"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: swollen phone batteries",
+  "lines": [
+   "147 of the 70,000 reports in CPSC's public file are about a phone battery that swelled.",
+   "Per year: about 5.6 a year over 2021 to 2025; about 4.7 a year over 2016 to 2025.",
+   "7 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (106 reports), the product was typically 2.2 years old when reported; the middle half were 1.5 to 3.6 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 22 of 22 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-laptop-battery",
+  "topics": [
+   "appliances/laptop/swollen-battery-trackpad",
+   "appliances/laptop/swollen-battery-repair-cost"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: swollen laptop, tablet and hotspot batteries",
+  "lines": [
+   "224 of the 70,000 reports in CPSC's public file are about a swollen battery in a laptop, tablet or hotspot.",
+   "Per year: about 19 a year over 2021 to 2025; about 17 a year over 2016 to 2025.",
+   "1 lists care by a doctor or other medical professional and 7 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (171 reports), the product was typically 2.8 years old when reported; the middle half were 1.5 to 4.3 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 22 of 22 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-battery-swollen",
+  "topics": [
+   "appliances/battery/swollen-battery-disposal"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: swollen rechargeable batteries",
+  "lines": [
+   "488 of the 70,000 reports in CPSC's public file are about a rechargeable battery that swelled, in any product.",
+   "Per year: about 30 a year over 2021 to 2025; about 26 a year over 2016 to 2025.",
+   "Trend: 0.6% of all CPSC reports in 2016 to 2020, 0.7% in 2021 to 2025 (about the same).",
+   "1 lists a hospital or emergency room visit, 2 list care by a doctor or other medical professional and 17 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (368 reports), the product was typically 2.2 years old when reported; the middle half were 1.3 to 3.7 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 12 of 12 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-battery-swollen-heat",
+  "topics": [
+   "appliances/battery/swollen-battery-fire"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: swollen batteries with heat, smoke or fire",
+  "lines": [
+   "155 of the 70,000 reports in CPSC's public file are about a swollen rechargeable battery and also mention smoke, burning, melting or fire.",
+   "Per year: about 11 a year over 2021 to 2025; about 9.1 a year over 2016 to 2025.",
+   "2 list care by a doctor or other medical professional and 16 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (115 reports), the product was typically 2.0 years old when reported; the middle half were 1.0 to 3.4 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 8 of 11 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-power-bank",
+  "topics": [
+   "appliances/charger/power-bank-overheated"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: power banks that overheated or burned",
+  "lines": [
+   "247 of the 70,000 reports in CPSC's public file are about a power bank that overheated, smoked, swelled or caught fire.",
+   "Per year: about 23 a year over 2021 to 2025; about 16 a year over 2016 to 2025.",
+   "11 list a hospital or emergency room visit, 12 list care by a doctor or other medical professional and 34 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (186 reports), the product was typically 1.1 years old when reported; the middle half were 0.5 to 2.3 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 14 of 15 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-magnetic-pack",
+  "topics": [
+   "appliances/charger/magsafe-power-bank-overheat"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: magnetic phone chargers and battery packs",
+  "lines": [
+   "61 of the 70,000 reports in CPSC's public file are about a magnetic phone charger or battery pack that overheated, swelled, burst or burned.",
+   "Per year: about 5.8 a year over 2021 to 2025; about 3.4 a year over 2016 to 2025.",
+   "6 list a hospital or emergency room visit, 4 list care by a doctor or other medical professional and 13 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (52 reports), the product was typically 0.8 years old when reported; the middle half were 0.5 to 1.2 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 9 of 11 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-charger-fire",
+  "topics": [
+   "appliances/charger/universal-battery-charger-fire"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: battery chargers that burned or melted",
+  "lines": [
+   "569 of the 70,000 reports in CPSC's public file are about battery chargers and adapters of every kind that burned, smoked, sparked or melted.",
+   "Per year: about 43 a year over 2021 to 2025; about 39 a year over 2016 to 2025.",
+   "Trend: 1.0% of all CPSC reports in 2016 to 2020, 1.1% in 2021 to 2025 (about the same).",
+   "16 list a hospital or emergency room visit, 17 list care by a doctor or other medical professional and 100 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (432 reports), the product was typically 0.8 years old when reported; the middle half were 0.2 to 1.9 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 14 of 15 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-samsung-ice",
+  "topics": [
+   "appliances/refrigerator/samsung-ice-maker-freezing-leaking",
+   "appliances/refrigerator/samsung-ice-maker-case-outcome"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: Samsung refrigerator ice makers",
+  "lines": [
+   "829 of the 70,000 reports in CPSC's public file are about a Samsung refrigerator and mention its ice maker.",
+   "Per year: about 129 a year over 2021 to 2025; about 80 a year over 2016 to 2025.",
+   "Trend: 26.4% of reports about this kind of product in 2016 to 2020, 32.1% in 2021 to 2025 (about the same).",
+   "11 list a hospital or emergency room visit, 32 list care by a doctor or other medical professional and 162 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (687 reports), the product was typically 5.3 years old when reported; the middle half were 3.9 to 6.9 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 20 of 22 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-fridge-ice",
+  "topics": [
+   "appliances/refrigerator/ice-maker-stopped-making-ice",
+   "appliances/refrigerator/ice-maker-failed-again-after-repair"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: refrigerator ice makers, any brand",
+  "lines": [
+   "1,207 of the 70,000 reports in CPSC's public file are about a refrigerator of any brand and mention the ice maker.",
+   "Per year: about 164 a year over 2021 to 2025; about 105 a year over 2016 to 2025.",
+   "Trend: 40.5% of reports about this kind of product in 2016 to 2020, 40.8% in 2021 to 2025 (about the same).",
+   "15 list a hospital or emergency room visit, 38 list care by a doctor or other medical professional and 208 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (973 reports), the product was typically 4.9 years old when reported; the middle half were 3.0 to 6.7 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 15 of 15 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-fridge-cooling",
+  "topics": [
+   "appliances/refrigerator/stopped-cooling-repair-or-replace"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: refrigerators that stopped cooling",
+  "lines": [
+   "934 of the 70,000 reports in CPSC's public file are about a refrigerator or freezer that stopped cooling or let food spoil.",
+   "Per year: about 133 a year over 2021 to 2025; about 82 a year over 2016 to 2025.",
+   "Trend: 27.8% of reports about this kind of product in 2016 to 2020, 33.0% in 2021 to 2025 (about the same).",
+   "9 list a hospital or emergency room visit, 39 list care by a doctor or other medical professional and 179 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (783 reports), the product was typically 5.3 years old when reported; the middle half were 3.3 to 6.7 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 21 of 22 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-fridge-food",
+  "topics": [
+   "appliances/refrigerator/food-lost-when-fridge-failed"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: food lost to a failed refrigerator",
+  "lines": [
+   "872 of the 70,000 reports in CPSC's public file are about a refrigerator that got warm or let food spoil.",
+   "Per year: about 118 a year over 2021 to 2025; about 75 a year over 2016 to 2025.",
+   "Trend: 27.3% of reports about this kind of product in 2016 to 2020, 29.5% in 2021 to 2025 (about the same).",
+   "8 list a hospital or emergency room visit, 39 list care by a doctor or other medical professional and 188 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (733 reports), the product was typically 5.2 years old when reported; the middle half were 3.3 to 6.6 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 11 of 15 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-fridge-leak",
+  "topics": [
+   "appliances/refrigerator/ice-maker-water-line-leak",
+   "appliances/refrigerator/freezer-failure-flooded-kitchen"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: refrigerators that leaked water",
+  "lines": [
+   "238 of the 70,000 reports in CPSC's public file are about a refrigerator or freezer that leaked water.",
+   "Per year: about 34 a year over 2021 to 2025; about 21 a year over 2016 to 2025.",
+   "3 list a hospital or emergency room visit, 10 list care by a doctor or other medical professional and 41 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (199 reports), the product was typically 5.2 years old when reported; the middle half were 3.0 to 6.8 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 19 of 22 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-lg-compressor",
+  "topics": [
+   "appliances/refrigerator/lg-linear-compressor-stopped-cooling",
+   "appliances/refrigerator/lg-compressor-settlement-claim-paid"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: LG refrigerator compressors",
+  "lines": [
+   "20 of the 70,000 reports in CPSC's public file are about an LG refrigerator compressor.",
+   "Per year: about 2.4 a year over 2021 to 2025; about 1.7 a year over 2016 to 2025.",
+   "2 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 17 of 20 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-fridge-sealed",
+  "topics": [
+   "appliances/refrigerator/sealed-system-leak-repair"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: refrigerator sealed systems",
+  "lines": [
+   "147 of the 70,000 reports in CPSC's public file are about a refrigerator and mention refrigerant, the evaporator or the sealed system.",
+   "Per year: about 20 a year over 2021 to 2025; about 12 a year over 2016 to 2025.",
+   "4 list a hospital or emergency room visit, 5 list care by a doctor or other medical professional and 28 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (127 reports), the product was typically 4.8 years old when reported; the middle half were 2.5 to 6.3 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 8 of 12 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-washer-mold",
+  "topics": [
+   "appliances/washer/front-load-mold-smell"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: washing machine mold",
+  "lines": [
+   "276 of the 70,000 reports in CPSC's public file are about a washing machine and mention mold or mildew.",
+   "Per year: about 2.2 a year over 2021 to 2025; about 18 a year over 2016 to 2025.",
+   "3 list a hospital or emergency room visit, 28 list care by a doctor or other medical professional and 36 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (209 reports), the product was typically 4.2 years old when reported; the middle half were 2.4 to 6.1 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 14 of 15 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-washer-leak",
+  "topics": [
+   "appliances/washer/hose-burst-flood-cost",
+   "appliances/washer/slow-hidden-leak-gradual-damage"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: washing machine leaks and floods",
+  "lines": [
+   "127 of the 70,000 reports in CPSC's public file are about a washing machine and mention leaking or flooding, from any cause.",
+   "Per year: about 4 a year over 2021 to 2025; about 8.4 a year over 2016 to 2025.",
+   "1 lists a hospital or emergency room visit, 1 lists care by a doctor or other medical professional and 12 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (101 reports), the product was typically 3.1 years old when reported; the middle half were 1.5 to 4.9 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 8 of 11 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-furnace-hx",
+  "topics": [
+   "appliances/furnace/cracked-heat-exchanger-diagnosis",
+   "appliances/furnace/second-opinion-outcome",
+   "appliances/furnace/heat-exchanger-warranty-labor"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: cracked furnace heat exchangers",
+  "lines": [
+   "24 of the 70,000 reports in CPSC's public file are about a furnace or boiler with a cracked, rusted or failed heat exchanger.",
+   "Per year: about 1.4 a year over 2021 to 2025; about 1.3 a year over 2016 to 2025.",
+   "1 lists care by a doctor or other medical professional and 3 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 10 of 11 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-furnace-co",
+  "topics": [
+   "appliances/furnace/co-alarm-went-off",
+   "diy/exposure/co-symptoms-furnace-water-heater"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: furnaces, boilers, water heaters and carbon monoxide",
+  "lines": [
+   "72 of the 70,000 reports in CPSC's public file are about a furnace, boiler or water heater and mention carbon monoxide.",
+   "Per year: about 5.4 a year over 2021 to 2025; about 4.3 a year over 2016 to 2025.",
+   "1 lists a death, 4 list a hospital or emergency room visit, 4 list care by a doctor or other medical professional and 12 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (45 reports), the product was typically 4.0 years old when reported; the middle half were 1.4 to 7.9 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 13 of 15 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-tankless",
+  "topics": [
+   "appliances/water-heater/tankless-lifespan-by-brand"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: tankless water heaters",
+  "lines": [
+   "59 of the 70,000 reports in CPSC's public file are about a tankless water heater, with any problem.",
+   "Per year: about 4.6 a year over 2021 to 2025; about 2.9 a year over 2016 to 2025.",
+   "1 lists a death, 1 lists a hospital or emergency room visit, 1 lists care by a doctor or other medical professional and 6 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (37 reports), the product was typically 1.9 years old when reported; the middle half were 0.5 to 3.7 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 15 of 15 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-smart-lock",
+  "topics": [
+   "appliances/smart-home/smart-lock-failure"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: electronic and smart door locks",
+  "lines": [
+   "22 of the 70,000 reports in CPSC's public file are about an electronic or smart door lock.",
+   "Per year: about 2.2 a year over 2021 to 2025; about 1.5 a year over 2016 to 2025.",
+   "1 lists a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 8 of 11 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-appliance-recall",
+  "topics": [
+   "appliances/general/recall-remedy-received"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: large appliances and recalls",
+  "lines": [
+   "708 of the 70,000 reports in CPSC's public file are about a range, dishwasher or other large appliance and mention a recall.",
+   "Per year: about 24 a year over 2021 to 2025; about 34 a year over 2016 to 2025.",
+   "Trend: 1.2% of all CPSC reports in 2016 to 2020, 0.6% in 2021 to 2025 (down).",
+   "3 list a hospital or emergency room visit, 6 list care by a doctor or other medical professional and 86 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (549 reports), the product was typically 4.7 years old when reported; the middle half were 2.1 to 7.2 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 14 of 15 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-heater-co",
+  "topics": [
+   "diy/exposure/co-alarm-space-heater-woodstove"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: heaters, stoves, fireplaces and carbon monoxide",
+  "lines": [
+   "22 of the 70,000 reports in CPSC's public file are about a space heater, stove or fireplace and mention carbon monoxide.",
+   "Per year: about 1.6 a year over 2021 to 2025; about 1.2 a year over 2016 to 2025.",
+   "2 list a death, 1 lists a hospital or emergency room visit, 3 list care by a doctor or other medical professional and 3 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 11 of 12 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-generator-co",
+  "topics": [
+   "diy/exposure/generator-indoors-garage"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: generators and carbon monoxide",
+  "lines": [
+   "25 of the 70,000 reports in CPSC's public file are about a generator and mention carbon monoxide.",
+   "Per year: about 3.6 a year over 2021 to 2025; about 2.2 a year over 2016 to 2025.",
+   "3 list a death, 4 list a hospital or emergency room visit, 2 list care by a doctor or other medical professional and 1 lists a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 12 of 12 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-co-alarm-sounded",
+  "topics": [
+   "diy/exposure/co-alarm-no-symptoms"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: carbon monoxide alarms going off",
+  "lines": [
+   "82 of the 70,000 reports in CPSC's public file are about a home product, most often a gas range, and mention a carbon monoxide alarm going off.",
+   "Per year: about 5.2 a year over 2021 to 2025; about 4.7 a year over 2016 to 2025.",
+   "4 list a hospital or emergency room visit, 11 list care by a doctor or other medical professional and 10 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (64 reports), the product was typically 2.7 years old when reported; the middle half were 1.0 to 5.1 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 11 of 12 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-co-alarms",
+  "topics": [
+   "diy/exposure/co-alarm-night-battery-expired",
+   "diy/exposure/co-alarm-chemical-trigger"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: carbon monoxide alarms that failed or false-alarmed",
+  "lines": [
+   "162 of the 70,000 reports in CPSC's public file are about the carbon monoxide alarm itself: false alarms, chirping, early end of life or not sounding.",
+   "Per year: about 17 a year over 2021 to 2025; about 10 a year over 2016 to 2025.",
+   "1 lists a death, 7 list a hospital or emergency room visit, 2 list care by a doctor or other medical professional and 8 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (105 reports), the product was typically 0.8 years old when reported; the middle half were 0.2 to 2.5 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 12 of 12 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-paint-symptoms",
+  "topics": [
+   "diy/exposure/slept-in-freshly-painted-room",
+   "diy/exposure/primer-fumes-headache"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: symptoms after paints and coatings",
+  "lines": [
+   "29 of the 70,000 reports in CPSC's public file are about a paint, primer, varnish or coating and mention symptoms such as headache, trouble breathing or a rash.",
+   "Per year: about 0.8 a year over 2021 to 2025; about 1.9 a year over 2016 to 2025.",
+   "7 list a hospital or emergency room visit, 11 list care by a doctor or other medical professional and 7 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (24 reports), the product was typically 0.2 years old when reported; the middle half were 0.1 to 0.5 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 8 of 11 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-cleaner-breathing",
+  "topics": [
+   "diy/exposure/cleaner-fumes-cough-next-day"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: cleaners, fumes and breathing",
+  "lines": [
+   "97 of the 70,000 reports in CPSC's public file are about a household cleaner or detergent and mention fumes, coughing or breathing.",
+   "Per year: about 6.4 a year over 2021 to 2025; about 6.4 a year over 2016 to 2025.",
+   "1 lists a death, 19 list a hospital or emergency room visit, 20 list care by a doctor or other medical professional and 44 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (57 reports), the product was typically 0.1 years old when reported; the middle half were 0.0 to 0.2 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 9 of 11 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-air-freshener",
+  "topics": [
+   "diy/exposure/plug-in-air-freshener-symptoms"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: air fresheners and symptoms",
+  "lines": [
+   "27 of the 70,000 reports in CPSC's public file are about an air freshener or room scent and mention symptoms.",
+   "Per year: about 2 a year over 2021 to 2025; about 1.5 a year over 2016 to 2025.",
+   "5 list a hospital or emergency room visit, 6 list care by a doctor or other medical professional and 15 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-fiberglass",
+  "topics": [
+   "diy/exposure/fiberglass-rash-despite-cover",
+   "diy/exposure/fiberglass-dust-cough"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: fiberglass, skin and breathing",
+  "lines": [
+   "123 of the 70,000 reports in CPSC's public file are about fiberglass, mostly from inside foam mattresses, and mention skin, eyes, throat or breathing.",
+   "Per year: about 14 a year over 2021 to 2025; about 9.2 a year over 2016 to 2025.",
+   "10 list a hospital or emergency room visit, 36 list care by a doctor or other medical professional and 55 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (117 reports), the product was typically 3.7 years old when reported; the middle half were 1.9 to 5.9 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 8 of 11 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-spray-foam",
+  "topics": [
+   "diy/exposure/spray-foam-insulation-symptoms",
+   "diy/insulation/spray-foam-odor"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: spray foam insulation",
+  "lines": [
+   "40 of the 70,000 reports in CPSC's public file are about spray foam insulation, with odor and symptoms the usual complaints.",
+   "Per year: about 1.8 a year over 2021 to 2025; about 2.9 a year over 2016 to 2025.",
+   "1 lists a death, 4 list a hospital or emergency room visit, 23 list care by a doctor or other medical professional and 10 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (21 reports), the product was typically 0.5 years old when reported; the middle half were 0.2 to 2.2 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 10 of 11 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-carpet",
+  "topics": [
+   "diy/exposure/new-carpet-offgassing"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: carpets, rugs, odors and symptoms",
+  "lines": [
+   "52 of the 70,000 reports in CPSC's public file are about a carpet, rug or rug pad and mention a smell, fumes or symptoms.",
+   "Per year: about 4.2 a year over 2021 to 2025; about 3.1 a year over 2016 to 2025.",
+   "6 list a hospital or emergency room visit, 9 list care by a doctor or other medical professional and 21 list a less serious or unspecified injury. The rest list no injury or leave it blank.",
+   "Where a purchase date was given (45 reports), the product was typically 0.2 years old when reported; the middle half were 0.1 to 0.9 years old.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report, because CPSC has no field for this problem. We read a random sample of matched reports; at least 9 of 11 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-age-fridge",
+  "topics": [
+   "appliances/refrigerator/how-long-did-your-fridge-last"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: how old refrigerators and freezers were",
+  "lines": [
+   "3,516 of the 70,000 reports in CPSC's public file are about refrigerators and freezers. 2,818 of them give a purchase date.",
+   "Per year: about 402 a year over 2021 to 2025; about 258 a year over 2016 to 2025.",
+   "Typical age when the problem was reported: 4.7 years. The middle half were 2.2 to 6.6 years old.",
+   "12% were under a year old; 22% were under two; 5% were ten or older.",
+   "This is the age when a safety problem was reported, not how long these products last. People are more likely to report trouble with something newer.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Age is the report date minus the purchase date the person gave; many of those dates are estimates.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-age-dish",
+  "topics": [
+   "appliances/dishwasher/how-long-did-dishwasher-last"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: how old dishwashers were",
+  "lines": [
+   "2,426 of the 70,000 reports in CPSC's public file are about dishwashers. 1,737 of them give a purchase date.",
+   "Per year: about 71 a year over 2021 to 2025; about 96 a year over 2016 to 2025.",
+   "Typical age when the problem was reported: 6.6 years. The middle half were 3.4 to 8.8 years old.",
+   "8% were under a year old; 14% were under two; 17% were ten or older.",
+   "This is the age when a safety problem was reported, not how long these products last. People are more likely to report trouble with something newer.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Age is the report date minus the purchase date the person gave; many of those dates are estimates.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-age-micro",
+  "topics": [
+   "appliances/microwave/how-long-did-microwave-last",
+   "appliances/microwave/repair-or-replace"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: how old microwaves were",
+  "lines": [
+   "1,824 of the 70,000 reports in CPSC's public file are about microwaves. 1,371 of them give a purchase date.",
+   "Per year: about 64 a year over 2021 to 2025; about 74 a year over 2016 to 2025.",
+   "Typical age when the problem was reported: 2.5 years. The middle half were 1.3 to 4.7 years old.",
+   "20% were under a year old; 39% were under two; 5% were ten or older.",
+   "This is the age when a safety problem was reported, not how long these products last. People are more likely to report trouble with something newer.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Age is the report date minus the purchase date the person gave; many of those dates are estimates.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-age-washer",
+  "topics": [
+   "appliances/washer/how-long-did-washer-last"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: how old washing machines were",
+  "lines": [
+   "1,459 of the 70,000 reports in CPSC's public file are about washing machines. 1,174 of them give a purchase date.",
+   "Per year: about 50 a year over 2021 to 2025; about 102 a year over 2016 to 2025.",
+   "Typical age when the problem was reported: 3.0 years. The middle half were 1.4 to 5.0 years old.",
+   "18% were under a year old; 34% were under two; 3% were ten or older.",
+   "This is the age when a safety problem was reported, not how long these products last. People are more likely to report trouble with something newer.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Age is the report date minus the purchase date the person gave; many of those dates are estimates.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-age-dryer",
+  "topics": [
+   "appliances/dryer/how-long-did-dryer-last"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: how old clothes dryers were",
+  "lines": [
+   "601 of the 70,000 reports in CPSC's public file are about clothes dryers. 464 of them give a purchase date.",
+   "Per year: about 31 a year over 2021 to 2025; about 34 a year over 2016 to 2025.",
+   "Typical age when the problem was reported: 3.3 years. The middle half were 1.1 to 6.0 years old.",
+   "23% were under a year old; 34% were under two; 4% were ten or older.",
+   "This is the age when a safety problem was reported, not how long these products last. People are more likely to report trouble with something newer.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Age is the report date minus the purchase date the person gave; many of those dates are estimates.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-age-range-e",
+  "topics": [
+   "appliances/range/gas-vs-electric-range-lifespan"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: how old electric ranges and ovens were",
+  "lines": [
+   "5,549 of the 70,000 reports in CPSC's public file are about electric ranges and ovens. 4,071 of them give a purchase date.",
+   "Per year: about 272 a year over 2021 to 2025; about 256 a year over 2016 to 2025.",
+   "Typical age when the problem was reported: 4.2 years. The middle half were 1.9 to 7.0 years old.",
+   "16% were under a year old; 26% were under two; 10% were ten or older.",
+   "This is the age when a safety problem was reported, not how long these products last. People are more likely to report trouble with something newer.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Age is the report date minus the purchase date the person gave; many of those dates are estimates.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-age-range-g",
+  "topics": [
+   "appliances/range/gas-vs-electric-range-lifespan"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: how old gas ranges and ovens were",
+  "lines": [
+   "2,604 of the 70,000 reports in CPSC's public file are about gas ranges and ovens. 2,006 of them give a purchase date.",
+   "Per year: about 147 a year over 2021 to 2025; about 148 a year over 2016 to 2025.",
+   "Typical age when the problem was reported: 2.1 years. The middle half were 0.6 to 4.8 years old.",
+   "32% were under a year old; 48% were under two; 6% were ten or older.",
+   "This is the age when a safety problem was reported, not how long these products last. People are more likely to report trouble with something newer.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Age is the report date minus the purchase date the person gave; many of those dates are estimates.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-age-furn",
+  "topics": [
+   "appliances/furnace/age-at-replacement"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: how old furnaces and boilers were",
+  "lines": [
+   "161 of the 70,000 reports in CPSC's public file are about furnaces and boilers. 98 of them give a purchase date.",
+   "Per year: about 12 a year over 2021 to 2025; about 10 a year over 2016 to 2025.",
+   "Typical age when the problem was reported: 5.0 years. The middle half were 1.7 to 8.1 years old.",
+   "14% were under a year old; 28% were under two; 18% were ten or older.",
+   "This is the age when a safety problem was reported, not how long these products last. People are more likely to report trouble with something newer.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Age is the report date minus the purchase date the person gave; many of those dates are estimates.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-age-all",
+  "topics": [
+   "appliances/general/age-at-first-major-repair",
+   "appliances/warranty/failed-just-after-warranty-ended"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: how old large appliances were",
+  "lines": [
+   "18,497 of the 70,000 reports in CPSC's public file are about refrigerators, ranges, ovens, dishwashers, microwaves, washers, dryers, water heaters and furnaces. 13,989 of them give a purchase date.",
+   "Per year: about 1074 a year over 2021 to 2025; about 1004 a year over 2016 to 2025.",
+   "Typical age when the problem was reported: 3.9 years. The middle half were 1.6 to 6.6 years old.",
+   "17% were under a year old; 29% were under two; 8% were ten or older.",
+   "This is the age when a safety problem was reported, not how long these products last. People are more likely to report trouble with something newer.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Age is the report date minus the purchase date the person gave; many of those dates are estimates.",
+  "kind": "export"
  }
 ]

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { build } from "esbuild";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 const {outputFiles:[f]}=await build({entryPoints:["src/index.ts"], external: ["node:crypto"],bundle:true,format:"esm",loader:{".md":"text"},write:false});
 const {default:worker}=await import("data:text/javascript;base64,"+Buffer.from(f.contents).toString("base64"));
@@ -34,7 +35,10 @@ test("public outcomes still observe the configured threshold; non-urgent applian
 test("home features public evidence, not a misleading community-only metric or hazardous search examples", async()=>{
   const html=await (await request("/")).text();
   assert.match(html,/Find out what happened to others/);
-  assert.match(html,/171 topics with summaries from government sources/);
+  // The count grows as public records are added, so check it against the data instead of a fixed number.
+  const withData=new Set(JSON.parse(readFileSync("src/public-records.json","utf8")).flatMap(r=>r.topics)).size;
+  const shown=Number(html.match(/Browse ([\d,]+) topics with summaries from government sources/)?.[1].replace(",",""));
+  assert.ok(shown>=171&&shown<=withData+1,`shown ${shown}, in data ${withData}`);
   assert.match(html,/href="\/public-records"/);
   assert.doesNotMatch(html,/Across the whole site:|Mixed bleach and ammonia|Reading font:/);
   assert.match(html,/href="\/accessibility"/);
@@ -50,7 +54,7 @@ test("official directory exposes source, date and units without treating recall 
   assert.match(html,/www\.cpsc\.gov\/Recalls\/2025\//);
   assert.match(html,/not units that failed/);
   const result=await (await request("/public-records?q=power+bank")).text();
-  assert.match(result,/1 matching topics/);
+  assert.match(result,/\d+ matching topics? for “power bank”/);
   assert.match(result,/href="\/t\/appliances\/charger\/power-bank-overheated#public-records"/);
   const h=await (await request("/t/appliances/charger/power-bank-overheated")).text();
   assert.match(h,/Official recall notice/);
