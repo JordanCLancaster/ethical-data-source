@@ -34,3 +34,28 @@ test("an explicit ice-maker query still returns the matching model family",async
  const x=fixture([ice]),h=await (await x.find("My ice maker froze")).text();
  assert.match(h,/1 close match/);assert.match(h,/French-door ice maker/);
 });
+
+test("the directory and question results can surface checked records added after deployment", async () => {
+ const fresh = {topic:"appliances/label-maker/roller-jam",lane:"appliances",title:"Label maker roller jammed",question:"What happened when a label maker roller jammed?"};
+ const existing = bank;
+ const queries = [];
+ const env = {CORE:{batch:async()=>[],prepare(sql) {
+   queries.push(sql);
+   return {bind(){return this},run:async()=>({success:true}),
+     first:async()=>sql.includes("SELECT source,title FROM ref_records") ? {source:"Fixture agency",title:"Fixture checked record"} : null,
+     all:async()=>({results:sql.includes("JOIN ref_records") ? [fresh,{...existing,lane:"appliances",question:"existing"}] : sql.includes("topics_fts") ? [fresh] : []})};
+ }},VAULT:{get:async()=>null,put:async()=>{}}};
+ const get=async(path)=> (await worker.fetch(new Request(origin+path),env)).text();
+ const html=await get("/public-records?q=label+maker+roller");
+ assert.match(html,/1 matching topics/);
+ assert.match(html,new RegExp(fresh.topic+"#public-records"));
+ assert.ok(queries.some(sql=>sql.includes("t.status='live' AND r.verdict IN ('supported','partly')")));
+ const response=await worker.fetch(new Request(origin+"/find",{method:"POST",headers:{origin},body:new URLSearchParams({q:"My label maker roller jammed"})}),env);
+ const matches=await response.text();
+ assert.match(matches,/Published source · Fixture agency/);
+ assert.match(matches,/Fixture checked record/);
+ assert.match(matches,new RegExp(fresh.topic+"#public-records"));
+ queries.length=0;
+ await get("/");
+ assert.equal(queries.length,0,"homepage still does not touch D1");
+});

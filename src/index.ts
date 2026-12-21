@@ -612,8 +612,10 @@ async function findEvidence(req: Request, env: Env): Promise<Response> {
   const evidence = await Promise.all(close.map(async match => {
     const topic = TOPIC_MAP.get(match.topic);
     const official = (SEED_BY_TOPIC.get(match.topic) ?? [])[0];
+    const checked = await env.CORE.prepare("SELECT source,title FROM ref_records WHERE topic=? AND verdict IN ('supported','partly') ORDER BY imported_at DESC LIMIT 1").bind(match.topic).first<{ source: string; title: string }>().catch(() => null);
     const href = "/t/" + match.topic.split("/").map(encodeURIComponent).join("/");
-    const source = official ? `<div class="match-source"><span class="kicker">Official source · ${esc(official.kind === "agency-notice" ? "U.S. CPSC" : "FDA")}</span>
+    const source = checked ? `<div class="match-source"><span class="kicker">Published source · ${esc(checked.source)}</span>
+<p>${esc(checked.title)}</p><a href="${href}#public-records">See public records and source</a></div>` : official ? `<div class="match-source"><span class="kicker">Official source · ${esc(official.kind === "agency-notice" ? "U.S. CPSC" : "FDA")}</span>
 <p>${esc(official.kind === "agency-notice" ? "Official recall notice. Check the original notice to see which models it covers." : official.title)}</p>
 <a href="${href}#public-records">See public records and source</a></div>` :
       `<p class="small">${esc(topic?.q ?? "Open this topic to see what’s available.")}</p>`;
@@ -1291,18 +1293,26 @@ async function refRecordsBox(env: Env, topic: string): Promise<string> {
   return `<section class="card" id="public-records" data-nosnippet><h2 class="icon-heading" style="margin-top:0;font-size:20px">${icon("files")} Public records</h2><p class="small">From government and published sources, not from our reporters. They count different things in different ways, so they're shown apart from our numbers.</p><ul class="list">${rows.map(item).join("")}${seeds.slice(0, Math.max(0, 5 - rows.length)).map(seedItem).join("")}</ul></section>`;
 }
 
-function publicEvidenceTopics(): Topic[] {
-  return [...SEED_BY_TOPIC.keys()].filter(id => !REDIRECTS[id] && !DROPPED[id])
-    .flatMap(id => { const t = TOPIC_MAP.get(id); return t ? [t] : []; });
+async function publicEvidenceTopics(env: Env): Promise<Topic[]> {
+  const merged = new Map([...SEED_BY_TOPIC.keys()].filter(id => !REDIRECTS[id] && !DROPPED[id])
+    .flatMap(id => { const t = TOPIC_MAP.get(id); return t ? [[id, t] as const] : []; }));
+  // Only checked records attached to public topics qualify. Keep bundled evidence available if storage is down.
+  const rows = await env.CORE.prepare(
+    "SELECT DISTINCT t.topic, t.lane, t.title, t.question FROM topics t JOIN ref_records r ON r.topic=t.topic WHERE t.status='live' AND r.verdict IN ('supported','partly')"
+  ).all<{ topic: string; lane: string; title: string; question: string }>().catch(() => ({ results: [] }));
+  for (const r of rows.results ?? []) {
+    if (!REDIRECTS[r.topic] && !DROPPED[r.topic] && !merged.has(r.topic) && Object.hasOwn(LANES, r.lane))
+      merged.set(r.topic, TOPIC_MAP.get(r.topic) ?? { t: r.topic, l: r.lane, ti: r.title, q: r.question, f: [] });
+  }
+  return [...merged.values()];
 }
 function publicEvidenceIntro(): string {
-  const total = publicEvidenceTopics().length;
-  return `<section class="evidence-intro" aria-label="Official sources"><div><h2>Start with public records</h2>
-  <p>Browse ${total} topics with summaries from government sources. These are separate from reports people submit here.</p></div>
+  return `<section class="evidence-intro" aria-label="Public records"><div><h2>Start with public records</h2>
+  <p>Browse summaries from government and published sources. These are separate from reports people submit here.</p></div>
   <a href="/public-records">Explore published data ${icon("arrow-right")}</a></section>`;
 }
-function publicEvidencePage(url: URL): Response {
-  const all = publicEvidenceTopics();
+async function publicEvidencePage(env: Env, url: URL): Promise<Response> {
+  const all = await publicEvidenceTopics(env);
   const q = (url.searchParams.get("q") ?? "").trim().slice(0, 100);
   const terms = q.toLowerCase().match(/[a-z0-9]{2,}/g)?.slice(0, 8) ?? [];
   const list = all.filter(t => !terms.length || terms.every(w => `${t.t} ${t.ti} ${t.q}`.toLowerCase().includes(w)));
@@ -1313,7 +1323,7 @@ function publicEvidencePage(url: URL): Response {
     <ul class="trows">${rows.map(t => `<li><a class="trow" href="/t/${esc(t.t)}#public-records"><span class="tt">${esc(t.ti)}</span>${icon("chevron-right")}</a></li>`).join("")}</ul></details>`;
   }).join("");
   const models = ANKER_RECALL.models.join(", ");
-  return page("Public records", `<article class="evidence-page"><h1>Public records</h1><p class="lede">Government data, with the source and what it measures. These are not community submissions.</p>
+  return page("Public records", `<article class="evidence-page"><h1>Public records</h1><p class="lede">Government and published data, with the source and what it measures. These are not community submissions.</p>
   ${!q ? `<section class="evidence-example" aria-labelledby="example-recall"><p class="topic-tag">U.S. Consumer Product Safety Commission · September 18, 2025</p>
   <h2 id="example-recall">Anker power bank recall</h2><dl class="evidence-metrics"><div><dt>Units covered by the recall</dt><dd>About ${ANKER_RECALL.units.toLocaleString("en-US")}</dd></div><div><dt>Fire or explosion reports received by Anker</dt><dd>${ANKER_RECALL.incidentReports}</dd></div></dl>
   <p>Five models: ${esc(models)}. Units recalled are not units that failed; these figures do not give a failure rate.</p><p><a href="${ANKER_RECALL.source_url}" rel="noopener">See the original recall notice</a> · <a href="/t/appliances/charger/power-bank-overheated#public-records">See the related topic</a></p></section>` : ""}
@@ -2402,7 +2412,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/") return home();
   if (p === "/find") return req.method === "POST" ? withNoindex(await findEvidence(req, env)) : redirect("/");
   if (p === "/explore") return explore();
-  if (p === "/public-records") return publicEvidencePage(url);
+  if (p === "/public-records") return publicEvidencePage(env, url);
   if (p === "/accessibility") return accessibilityPage();
   if (p === "/search") { const rl = await overLimit(env.RL_READ, req, "search"); if (rl) return rl; return withNoindex(await search(env, url.searchParams.get("q") ?? "")); }
   if (p === "/report/search") {

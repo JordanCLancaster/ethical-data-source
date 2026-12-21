@@ -34,7 +34,7 @@ test("public outcomes still observe the configured threshold; non-urgent applian
 test("home features public evidence, not a misleading community-only metric or hazardous search examples", async()=>{
   const html=await (await request("/")).text();
   assert.match(html,/Find out what happened to others/);
-  assert.match(html,/171 topics with summaries from government sources/);
+  assert.match(html,/Browse summaries from government and published sources/);
   assert.match(html,/href="\/public-records"/);
   assert.doesNotMatch(html,/Across the whole site:|Mixed bleach and ammonia|Reading font:/);
   assert.match(html,/href="\/accessibility"/);
