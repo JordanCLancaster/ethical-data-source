@@ -7453,5 +7453,858 @@
   "methods": "M4 M8 M9",
   "kind": "study",
   "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29389914",
+  "topics": [
+   "diy/exposure/bug-bomb-reentered-early",
+   "diy/exposure/stayed-home-during-fogger",
+   "diy/exposure/fogger-sprayed-in-face",
+   "diy/exposure/too-many-foggers-fire",
+   "diy/exposure/fogger-with-asthma",
+   "diy/pest/bed-bug-fogger"
+  ],
+  "source": "MMWR Morb Mortal Wkly Rep, 2018, PubMed 29389914",
+  "source_url": "https://doi.org/10.15585/mmwr.mm6704a4",
+  "title": "Study: 3,222 illnesses from bug bombs in 10 states",
+  "lines": [
+   "Ten states found 3,222 illnesses tied to bug bombs (total release foggers) from 2007 to 2015. 78% were mild, 21% moderate and 0.7% severe. 4 people died.",
+   "Where a cause was recorded, 17% had stayed inside during the treatment and 15% had gone back in too early.",
+   "9% were sprayed in the face or from close up, and 6% had used too many foggers.",
+   "The odds of a moderate or severe illness were 2.5 times as high in people with asthma, and about 1.5 times as high in people who stayed inside or used too many.",
+   "68% had breathing trouble or irritation, and 49% had stomach trouble.",
+   "The cases came from state programs and poison centers, so many mild ones are missing. The study counted illnesses, not fires."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "paper"
+ },
+ {
+  "id": "study-pubmed-39263698",
+  "topics": [
+   "diy/exposure/bleach-ammonia-fumes",
+   "diy/exposure/bleach-vinegar-fumes",
+   "diy/exposure/mixed-cleaners-unknown",
+   "diy/exposure/pool-chlorine-tablet-fumes"
+  ],
+  "source": "Clin Toxicol (Phila), 2024, PubMed 39263698",
+  "source_url": "https://doi.org/10.1080/15563650.2024.2390139",
+  "title": "Study: 85,104 poison center cases of chlorine or chloramine gas",
+  "lines": [
+   "These gases can form when household cleaners are mixed. U.S. poison centers recorded 85,104 cases from 2015 to 2022, and 85% happened at home.",
+   "1,030 people (1.2%) were admitted to a regular hospital unit and 619 (0.7%) to intensive care. 26 (0.03%) died.",
+   "Yearly cases rose 61%, from 8,385 in 2015 to 13,503 in 2022.",
+   "Only cases that someone called a poison center about are counted. The study doesn't split the results by which cleaners were mixed."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32324720",
+  "topics": [
+   "diy/exposure/bleach-small-room-no-mixing"
+  ],
+  "source": "MMWR Morb Mortal Wkly Rep, 2020, PubMed 32324720",
+  "source_url": "https://doi.org/10.15585/mmwr.mm6916e1",
+  "title": "Study: poison center calls about cleaners in early 2020",
+  "lines": [
+   "U.S. poison centers took 45,550 calls about cleaners and disinfectants from January to March 2020, up 20% from the same months in 2019.",
+   "Bleach made up 62% of the rise in calls about cleaners.",
+   "The paper counts calls, not how people did afterward. It also doesn't separate bleach used alone from bleach that was mixed."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "paper"
+ },
+ {
+  "id": "study-pubmed-31095536",
+  "topics": [
+   "diy/exposure/pool-chlorine-tablet-fumes"
+  ],
+  "source": "MMWR Morb Mortal Wkly Rep, 2019, PubMed 31095536",
+  "source_url": "https://doi.org/10.15585/mmwr.mm6819a2",
+  "title": "Study: emergency room visits for pool chemical injuries",
+  "lines": [
+   "An estimated 13,508 people went to U.S. emergency rooms with pool chemical injuries from 2015 to 2017.",
+   "36% were under 18. At least 56% were hurt at a home.",
+   "Two thirds of the injuries happened between Memorial Day weekend and Labor Day.",
+   "This is an estimate from a sample of hospitals. People who never went to an emergency room are missing."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25199969",
+  "topics": [
+   "diy/exposure/spray-foam-odor-after-removal",
+   "diy/insulation/spray-foam-removal"
+  ],
+  "source": "Environ Res, 2014, PubMed 25199969",
+  "source_url": "https://doi.org/10.1016/j.envres.2014.07.015",
+  "title": "Study: 13 people made ill by badly applied spray foam",
+  "lines": [
+   "The study followed 13 adults in 10 homes where spray foam was mixed or aired out wrong, or where people came back too soon.",
+   "All had a fishy smell at home, burning eyes, cough and chest tightness. 12 of the 13 also had headaches, dizziness or trouble concentrating.",
+   "Symptoms eased when they left home and came back when they returned. All 13 moved out in the end.",
+   "These people were studied because their foam job went wrong. The study says nothing about how often that happens."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22850228",
+  "topics": [
+   "diy/exposure/radon-after-mitigation",
+   "diy/exposure/radon-short-term-above-4"
+  ],
+  "source": "Health Phys, 2012, PubMed 22850228",
+  "source_url": "https://doi.org/10.1097/HP.0b013e318250c37a",
+  "title": "Study: radon levels after a fix in 140 Minnesota homes",
+  "lines": [
+   "Homes averaged 10.3 pCi/L of radon before a contractor put in a fan system, and dropped by more than 90% on average.",
+   "Even years later, 97% of the 140 homes were under the EPA action level.",
+   "All of the systems were put in by six professional companies in one state. Homemade systems may not do as well."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23546564",
+  "topics": [
+   "prescriptions/statins/switching-statin"
+  ],
+  "source": "Ann Intern Med, 2013, PubMed 23546564",
+  "source_url": "https://doi.org/10.7326/0003-4819-158-7-201304020-00004",
+  "title": "Study: 6,579 people who tried a statin again after side effects",
+  "lines": [
+   "Doctors recorded a statin side effect in 18,778 of 107,835 people (17%).",
+   "Of 6,579 who tried a statin again within a year, 92.2% were still taking one 12 months after the side effect.",
+   "2,721 went back to the same statin. 1,295 of them (48%) were still on it a year later.",
+   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24016512",
+  "topics": [
+   "prescriptions/statins/switching-statin"
+  ],
+  "source": "Am Heart J, 2013, PubMed 24016512",
+  "source_url": "https://doi.org/10.1016/j.ahj.2013.06.004",
+  "title": "Study: 1,605 people sent to a clinic because they couldn't take a statin",
+  "lines": [
+   "72.5% could take a statin after all, over a typical follow-up of 31 months.",
+   "1,014 took one every day, 149 took one on some days only and 442 stopped.",
+   "Cholesterol fell less on some-days dosing (21%) than on daily dosing (28%).",
+   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30632102",
+  "topics": [
+   "prescriptions/general/pharmacy-changed-generic-unannounced"
+  ],
+  "source": "J Gen Intern Med, 2019, PubMed 30632102",
+  "source_url": "https://doi.org/10.1007/s11606-018-4791-1",
+  "title": "Survey: when refilled pills look different",
+  "lines": [
+   "Of 814 people taking a long-term medicine, 86% wanted the pharmacist to tell them when the pills' look changed. 37% remembered being told.",
+   "21% thought they had been given the wrong medicine, and 8% changed how they took it.",
+   "72% used the pill's look to make sure they were taking the right one.",
+   "41% of the people asked filled out the survey. Those who didn't may feel differently."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23277164",
+  "topics": [
+   "prescriptions/general/pharmacy-changed-generic-unannounced"
+  ],
+  "source": "JAMA Intern Med, 2013, PubMed 23277164",
+  "source_url": "https://doi.org/10.1001/2013.jamainternmed.997",
+  "title": "Study: pill color changes and missed seizure medicine",
+  "lines": [
+   "The study compared 11,472 people who stopped refilling a seizure medicine with 50,050 who didn't.",
+   "A change in pill color came first in 1.20% of those who stopped and 0.97% of those who didn't. That is 27% higher odds.",
+   "For people taking it for seizures, a color change went with 53% higher odds.",
+   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35441470",
+  "topics": [
+   "prescriptions/glp1/coverage-lost-mid-treatment"
+  ],
+  "source": "Diabetes Obes Metab, 2022, PubMed 35441470",
+  "source_url": "https://doi.org/10.1111/dom.14725",
+  "title": "Trial: weight after stopping semaglutide",
+  "lines": [
+   "327 people were followed for a year after stopping. They had lost 17.3% of their weight on semaglutide over 68 weeks.",
+   "A year after stopping they had regained two thirds of what they lost, which left them 5.6% below where they started.",
+   "Most of the gains in blood pressure, blood sugar and similar measures slid back toward where they began.",
+   "People in the trial also stopped the diet and exercise coaching that came with it. One study can't tell you what will happen to you."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38078870",
+  "topics": [
+   "prescriptions/glp1/coverage-lost-mid-treatment"
+  ],
+  "source": "JAMA, 2024, PubMed 38078870",
+  "source_url": "https://doi.org/10.1001/jama.2023.24945",
+  "title": "Trial: weight after stopping tirzepatide",
+  "lines": [
+   "670 people lost 20.9% of their weight on tirzepatide over 36 weeks. Half then switched to a placebo without knowing it.",
+   "Over the next year, the placebo group gained 14.0% and the group that stayed on it lost another 5.5%.",
+   "16.6% of the placebo group kept off at least 80% of what they had lost, against 89.5% of those who stayed on it.",
+   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37940101",
+  "topics": [
+   "prescriptions/glp1/tirzepatide-and-birth-control"
+  ],
+  "source": "J Am Pharm Assoc (2003), 2024, PubMed 37940101",
+  "source_url": "https://doi.org/10.1016/j.japh.2023.10.037",
+  "title": "Review: tirzepatide, similar medicines and birth control pills",
+  "lines": [
+   "The review found 6 studies. In the one on tirzepatide, less of the birth control pill's hormones got into the blood when the two were taken together.",
+   "The 5 studies of other GLP-1 medicines found no meaningful change.",
+   "The studies measured hormone levels. They didn't count pregnancies.",
+   "Ask a pharmacist or doctor whether you need a backup method when you start tirzepatide or raise the dose."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30292574",
+  "topics": [
+   "prescriptions/ssri/switched-drug-to-come-off"
+  ],
+  "source": "Addict Behav, 2019, PubMed 30292574",
+  "source_url": "https://doi.org/10.1016/j.addbeh.2018.08.027",
+  "title": "Review: how many people have withdrawal after stopping an antidepressant",
+  "lines": [
+   "Across 14 studies, 27% to 86% of people had withdrawal effects. The average was 56%.",
+   "In four large studies, 46% of the people with withdrawal effects picked the most severe rating offered.",
+   "Some people had them for weeks and some for months.",
+   "The studies differ a lot and some were online surveys, which can draw people who had a hard time. Experts still argue about the true share.",
+   "Never stop or switch an antidepressant on your own. A prescriber can plan a slower step down."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38021373",
+  "topics": [
+   "supplements/iron/alternate-day-dosing",
+   "supplements/iron/nausea",
+   "supplements/iron/constipation"
+  ],
+  "source": "EClinicalMedicine, 2023, PubMed 38021373",
+  "source_url": "https://doi.org/10.1016/j.eclinm.2023.102286",
+  "title": "Trial: iron every day or every other day in 150 women",
+  "lines": [
+   "Both groups took the same total iron, 100 mg at a time. One took it daily for 90 days and the other every other day for 180 days.",
+   "Iron stores ended up the same: a ferritin of 43.8 with daily pills and 44.8 with every other day.",
+   "On days they took iron, stomach side effects were 56% more common in the daily group.",
+   "After 6 months, 11.4% of the daily group and 3.0% of the other group were low in iron.",
+   "The women were young, lived in Switzerland and had low iron stores. One study can't tell you what will happen to you."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25700159",
+  "topics": [
+   "supplements/iron/nausea",
+   "supplements/iron/constipation",
+   "supplements/iron/black-or-green-stool",
+   "supplements/iron/switched-to-gentler-form"
+  ],
+  "source": "PLoS One, 2015, PubMed 25700159",
+  "source_url": "https://doi.org/10.1371/journal.pone.0117383",
+  "title": "Review: stomach side effects from iron pills in 6,831 adults",
+  "lines": [
+   "43 trials were combined. The odds of stomach side effects were 2.3 times as high on ferrous sulfate as on a dummy pill.",
+   "They were 3 times as high as with iron given into a vein.",
+   "In pregnancy they were 3.3 times as high as in the comparison groups, though those trials varied a lot.",
+   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-15448977",
+  "topics": [
+   "other/food/caffeine-withdrawal-quitting"
+  ],
+  "source": "Psychopharmacology (Berl), 2004, PubMed 15448977",
+  "source_url": "https://doi.org/10.1007/s00213-004-2000-x",
+  "title": "Review: what happens when people stop caffeine",
+  "lines": [
+   "In experiments, half of the people who stopped got a headache. 13% had symptoms bad enough to upset them or get in the way of daily life.",
+   "Symptoms began 12 to 24 hours after the last caffeine, peaked at 20 to 51 hours and lasted 2 to 9 days.",
+   "Other common ones were tiredness, trouble concentrating, irritability and low mood.",
+   "People who had more caffeine a day had worse symptoms, but it could happen at 100 mg a day.",
+   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+  ],
+  "period": "2004",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24235903",
+  "topics": [
+   "other/food/coffee-late-day-sleep"
+  ],
+  "source": "J Clin Sleep Med, 2013, PubMed 24235903",
+  "source_url": "https://doi.org/10.5664/jcsm.3170",
+  "title": "Study: caffeine at bedtime, 3 hours before and 6 hours before",
+  "lines": [
+   "Caffeine hurt sleep at all three times, compared with a dummy pill.",
+   "Even caffeine taken 6 hours before bed cut sleep by an amount the authors call important.",
+   "They suggest no large amounts of caffeine for at least 6 hours before bed.",
+   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-3657889",
+  "topics": [
+   "other/food/aspartame-headache"
+  ],
+  "source": "N Engl J Med, 1987, PubMed 3657889",
+  "source_url": "https://doi.org/10.1056/NEJM198711053171903",
+  "title": "Trial: aspartame in 40 people who said it gave them headaches",
+  "lines": [
+   "35% got a headache after aspartame and 45% got one after a dummy capsule. The gap was small enough to be chance.",
+   "No serious reactions happened, and other symptoms were also about equal.",
+   "Each person tried a single large dose, so the trial doesn't test drinking it every day."
+  ],
+  "period": "1987",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25786106",
+  "topics": [
+   "other/food/aspartame-headache"
+  ],
+  "source": "PLoS One, 2015, PubMed 25786106",
+  "source_url": "https://doi.org/10.1371/journal.pone.0116212",
+  "title": "Trial: people who say they are sensitive to aspartame",
+  "lines": [
+   "Volunteers ate bars with and without aspartame, not knowing which was which. None of the symptoms they rated differed between the two.",
+   "People who called themselves sensitive reported more symptoms with both bars, most of all at the first visit.",
+   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32232045",
+  "topics": [
+   "other/food/keto-flu"
+  ],
+  "source": "Front Nutr, 2020, PubMed 32232045",
+  "source_url": "https://doi.org/10.3389/fnut.2020.00020",
+  "title": "Study: \"keto flu\" as people describe it online",
+  "lines": [
+   "Researchers read posts by 300 people on 43 forums. 101 described having keto flu themselves.",
+   "The most common complaints were flu-like feelings, headache, tiredness, nausea, dizziness and \"brain fog.\"",
+   "Reports peaked in the first week and faded after 4 weeks. The 8 people who said when it ended gave a typical 4.5 days.",
+   "Forum posts can't show how common this is. People who feel fine rarely post."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34934897",
+  "topics": [
+   "other/food/carnivore-diet-digestion"
+  ],
+  "source": "Curr Dev Nutr, 2021, PubMed 34934897",
+  "source_url": "https://doi.org/10.1093/cdn/nzab133",
+  "title": "Survey: 2,029 people eating a carnivore diet",
+  "lines": [
+   "3.1% to 5.5% reported stomach or bowel symptoms, depending on the symptom.",
+   "95% said their overall health had improved.",
+   "Among those who gave recent blood tests, LDL (\"bad\") cholesterol was very high, at 172 on average.",
+   "People had been on the diet for a typical 14 months. Anyone who quit because it made them ill would be missing, and all of this is what they reported about themselves."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-12534535",
+  "topics": [
+   "other/hair-dye/face-eye-swelling",
+   "other/hair-dye/scalp-reaction-permanent-dye",
+   "other/hair-dye/after-first-reaction-what-next",
+   "other/hair-dye/delayed-reaction-2-3-days"
+  ],
+  "source": "Contact Dermatitis, 2002, PubMed 12534535",
+  "source_url": "https://doi.org/10.1034/j.1600-0536.2002.470508.x",
+  "title": "Study: 55 severe allergic reactions to hair dye",
+  "lines": [
+   "Researchers advertised for people who had reacted to hair dye and found 55 severe cases. The main problem was bad swelling of the face, scalp and ears.",
+   "They made 75 visits for care between them. 5 were admitted to a hospital and 18 took sick leave.",
+   "29% were patch tested. All of them were allergic to PPD, a common hair dye ingredient.",
+   "These people answered an ad because they had reacted badly. The study can't say how often this happens."
+  ],
+  "period": "2002",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16487280",
+  "topics": [
+   "other/hair-dye/after-first-reaction-what-next",
+   "other/hair-dye/face-eye-swelling"
+  ],
+  "source": "Contact Dermatitis, 2006, PubMed 16487280",
+  "source_url": "https://doi.org/10.1111/j.0105-1873.2006.00746.x",
+  "title": "Study: 8 children with severe hair dye reactions",
+  "lines": [
+   "The children were 12 to 15 years old. 5 were admitted to a hospital, one of them to intensive care.",
+   "6 had reacted earlier to a temporary black henna tattoo, which can hold the same ingredient as hair dye.",
+   "This is a small group of severe cases. It can't say how often this happens."
+  ],
+  "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38093676",
+  "topics": [
+   "other/nails/gel-fingertip-itch-rash",
+   "other/nails/acrylate-allergy-eyelids-face",
+   "other/nails/nail-technician-hand-reaction",
+   "other/nails/hema-free-gel-still-reacted"
+  ],
+  "source": "Contact Dermatitis, 2024, PubMed 38093676",
+  "source_url": "https://doi.org/10.1111/cod.14475",
+  "title": "Study: 67 women allergic to gel or acrylic nail products",
+  "lines": [
+   "80% of the 67 women cleared up completely once they stayed away from products with acrylates.",
+   "The rash was on the fingers in 79% and the hands in 40%. Some had it on the head or neck.",
+   "97% reacted to HEMA, one of the acrylates. 49 were customers and 18 did nails for a living.",
+   "All of them had come to a hospital skin clinic. The study can't say how many people who wear gel nails become allergic."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28504363",
+  "topics": [
+   "other/nails/nail-technician-hand-reaction",
+   "other/nails/gel-fingertip-itch-rash",
+   "other/nails/gel-nail-lifting-blisters-under-nail",
+   "other/nails/acrylic-nail-glue-reaction"
+  ],
+  "source": "Contact Dermatitis, 2017, PubMed 28504363",
+  "source_url": "https://doi.org/10.1111/cod.12817",
+  "title": "Study: 230 people allergic to nail products",
+  "lines": [
+   "93% of the 230 people had long-lasting eczema on their hands.",
+   "55 did nails for work, 56 were customers and 119 were both.",
+   "90% of those tested reacted to HEMA, an acrylate found in many gel polishes.",
+   "All of them were already patients with this allergy. The study can't say how common it is."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22134404",
+  "topics": [
+   "other/lashes/extension-glue-swollen-eyelids",
+   "other/lashes/eye-scratch-corneal"
+  ],
+  "source": "Cornea, 2012, PubMed 22134404",
+  "source_url": "https://doi.org/10.1097/ICO.0b013e31821eea10",
+  "title": "Study: 107 people with eye trouble after lash extensions",
+  "lines": [
+   "All 107 got better with eye drops or ointment.",
+   "64 had an inflamed eye surface from glue or remover getting in. 42 had an allergic reaction of the eyelids to the glue.",
+   "3 had a scraped eye surface from the tape used to hold the lids. All 3 glues tested gave off formaldehyde above the standard limit.",
+   "These people had gone to an eye doctor. The study can't say how often extensions cause trouble."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26509942",
+  "topics": [
+   "other/tattoo/infection-after-tattoo",
+   "other/tattoo/healing-raised-itchy"
+  ],
+  "source": "Dermatol Surg, 2015, PubMed 26509942",
+  "source_url": "https://doi.org/10.1097/DSS.0000000000000500",
+  "title": "Survey: tattoo problems in 501 Americans",
+  "lines": [
+   "3.2% had had an infected tattoo, 3.8% a painful one and 21.2% an itchy one.",
+   "16.2% regretted a tattoo they had.",
+   "This was a survey in New Orleans of people from 38 states, and it relied on what they remembered."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-18556275",
+  "topics": [
+   "other/piercing/nose-bump",
+   "other/piercing/keloid-or-not",
+   "other/piercing/metal-sensitivity"
+  ],
+  "source": "BMJ, 2008, PubMed 18556275",
+  "source_url": "https://doi.org/10.1136/bmj.39580.497176.25",
+  "title": "Survey: piercing problems in England",
+  "lines": [
+   "Of 754 piercings in people aged 16 to 24, 31% had a problem. 15% led the person to get professional help and 0.9% led to a hospital stay.",
+   "Earlobe piercings weren't counted. About 1 in 10 of the 10,503 adults surveyed had a piercing somewhere else.",
+   "The survey counted any problem, not only bumps or scars, and relied on memory."
+  ],
+  "period": "2008",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-19289677",
+  "topics": [
+   "other/injectables/botox-eyelid-droop",
+   "other/injectables/toxin-brow-drop-heavy-forehead"
+  ],
+  "source": "Arch Facial Plast Surg, 2009, PubMed 19289677",
+  "source_url": "https://doi.org/10.1001/archfacial.2009.5",
+  "title": "Study: drooping after repeat wrinkle injections between the brows",
+  "lines": [
+   "A droop of the eyelid or brow happened after 2.4% of first treatments and 0.6% of fifth treatments.",
+   "45 people had 55 droops in all. Most lasted less than 3 weeks.",
+   "The product was a botulinum toxin sold in the U.S. as Dysport.",
+   "People were treated by trial doctors under set rules. Results from other injectors may differ."
+  ],
+  "period": "2009",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27495260",
+  "topics": [
+   "other/injectables/botox-eyelid-droop",
+   "other/injectables/toxin-brow-drop-heavy-forehead"
+  ],
+  "source": "Aesthetic Plast Surg, 2016, PubMed 27495260",
+  "source_url": "https://doi.org/10.1007/s00266-016-0682-1",
+  "title": "Review: side effects of wrinkle injections in 42,405 people",
+  "lines": [
+   "16 trials were combined. For frown lines, a drooping eyelid was 5.6 times as likely with the toxin as with a dummy shot. Heavy eyelids were 6.9 times as likely.",
+   "Headaches were 1.5 times as likely.",
+   "The authors call the side effects mild to moderate.",
+   "These figures compare groups. They don't say how many people had each problem."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39145871",
+  "topics": [
+   "other/laser/hair-removal-burn-blister",
+   "other/laser/hair-removal-dark-patches",
+   "other/laser/hair-removal-bumps-ingrowns"
+  ],
+  "source": "Lasers Med Sci, 2024, PubMed 39145871",
+  "source_url": "https://doi.org/10.1007/s10103-024-04169-x",
+  "title": "Study: laser hair removal in 16,900 people",
+  "lines": [
+   "0.69% had a complication over a year. The most common were bruising or tiny blood spots (32% of complications), then changes in skin color (20%).",
+   "Problems were more likely on the face and neck, in younger people, with an alexandrite laser and at higher power.",
+   "All were treated at one specialist skin center. A salon may have different results."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17373163",
+  "topics": [
+   "other/laser/hair-removal-dark-patches"
+  ],
+  "source": "J Drugs Dermatol, 2007, PubMed 17373163",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/17373163/",
+  "title": "Trial: laser hair removal in 31 people with darker skin",
+  "lines": [
+   "48% had darker patches a week after treatment. Steroid cream made little difference (45%).",
+   "Light patches usually came after crusting and lasted up to 3 months.",
+   "Hair count was down 35% on average after 6 months.",
+   "This is a small trial of one laser, an alexandrite, published in 2007."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34057666",
+  "topics": [
+   "other/laser/paradoxical-hair-growth"
+  ],
+  "source": "Am J Clin Dermatol, 2021, PubMed 34057666",
+  "source_url": "https://doi.org/10.1007/s40257-021-00611-w",
+  "title": "Review: more hair growing after laser hair removal",
+  "lines": [
+   "22 studies with 9,733 people were combined. 3% grew more hair after treatment, not less.",
+   "It happened almost only on the face and neck. Elsewhere it was 0.08%.",
+   "In three of the four studies that looked, the extra hair slowly improved with more laser treatment.",
+   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36245087",
+  "topics": [
+   "other/hair/relaxer-long-term-use-health"
+  ],
+  "source": "J Natl Cancer Inst, 2022, PubMed 36245087",
+  "source_url": "https://doi.org/10.1093/jnci/djac165",
+  "title": "Study: hair straighteners and cancer of the uterus",
+  "lines": [
+   "Researchers followed women for about 11 years and found 378 cases.",
+   "Women who had used straightening products in the year before they joined had 1.8 times the rate. Those who used them more than four times that year had 2.55 times the rate.",
+   "Hair dye and perms showed no link.",
+   "The study shows a link, not proof that straighteners cause cancer. The authors say it needs to be repeated."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-7762389",
+  "topics": [
+   "prescriptions/otc/phenylephrine-spray-rebound"
+  ],
+  "source": "Acta Otolaryngol, 1995, PubMed 7762389",
+  "source_url": "https://doi.org/10.3109/00016489509133350",
+  "title": "Trial: a month of nasal decongestant spray in 20 healthy people",
+  "lines": [
+   "After 30 days of oxymetazoline spray, both groups had rebound swelling and a stuffy nose. One group used it once a night and the other three times a day.",
+   "Using it only at night didn't prevent it.",
+   "The spray was oxymetazoline, not phenylephrine. Both shrink blood vessels in the nose, but this trial tested only one of them."
+  ],
+  "period": "1995",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33788297",
+  "topics": [
+   "pets/dogs/dark-chocolate",
+   "pets/dogs/milk-chocolate",
+   "pets/dogs/chocolate-chip-cookies"
+  ],
+  "source": "J Small Anim Pract, 2021, PubMed 33788297",
+  "source_url": "https://doi.org/10.1111/jsap.13329",
+  "title": "Study: 156 times dogs ate chocolate",
+  "lines": [
+   "112 of 156 dogs (72%) had no signs. 44 (28%) did.",
+   "Of the 44 that got sick, 43 lived. 28 of them had eaten dark or bitter chocolate.",
+   "The most common signs were agitation (33 dogs), tremors (22), vomiting (21) and a fast heartbeat (28).",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23980829",
+  "topics": [
+   "pets/dogs/jerky-treat-illness"
+  ],
+  "source": "Aust Vet J, 2013, PubMed 23980829",
+  "source_url": "https://doi.org/10.1111/avj.12100",
+  "title": "Study: 108 dogs sick after dried chicken treats",
+  "lines": [
+   "All 108 dogs had eaten the same brand of dried chicken treats, made in China, for a typical 12 weeks. They had a kind of kidney damage.",
+   "6 died or were put to sleep.",
+   "88% were small dogs. Drinking and peeing more (76%), sleepiness (73%) and poor appetite (65%) were the most common signs.",
+   "Among 25 survivors with a recorded recovery, 8 were well within 2 weeks and 10 took 2 to 6 months.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33345431",
+  "topics": [
+   "pets/dogs/grain-free-diet-dcm"
+  ],
+  "source": "J Vet Intern Med, 2021, PubMed 33345431",
+  "source_url": "https://doi.org/10.1111/jvim.15972",
+  "title": "Study: 71 dogs with an enlarged heart and what they ate",
+  "lines": [
+   "Among dogs with the heart disease DCM that ate a nontraditional diet, such as grain-free, those switched to another food lived longer. The typical time was 337 days, against 215 days for those that weren't switched.",
+   "Their hearts also improved more on ultrasound.",
+   "The authors say more research is needed on whether diet causes DCM.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33741312",
+  "topics": [
+   "pets/dogs/grain-free-diet-dcm"
+  ],
+  "source": "J Vet Cardiol, 2022, PubMed 33741312",
+  "source_url": "https://doi.org/10.1016/j.jvc.2021.02.001",
+  "title": "Study: grain-free food and heart failure in 67 dogs",
+  "lines": [
+   "Dogs with DCM that had eaten grain-free food and were then switched lived a typical 344 days. Dogs that had always eaten food with grain lived 253 days. The gap could be chance.",
+   "The longer a dog had eaten grain-free food before getting sick, the worse it did.",
+   "After the switch, the grain-free group's hearts got smaller and they needed less medicine.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26453729",
+  "topics": [
+   "diy/pest/termite-bait-vs-liquid",
+   "diy/pest/formosan-termite-treatment"
+  ],
+  "source": "J Econ Entomol, 2015, PubMed 26453729",
+  "source_url": "https://doi.org/10.1093/jee/tov200",
+  "title": "Field trial: termite bait at 11 buildings in Texas",
+  "lines": [
+   "The bait system (0.5% novaluron) cleared termites from all 11 buildings, both the common underground kind and Formosan termites.",
+   "It took 5.4 months on average after the bait went in, and 10.5 months from the first day.",
+   "Stations were checked every 30 days, and bait was added only once termites showed up in one.",
+   "The trial tested one company's bait and had no liquid treatment to compare it with."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
  }
 ]
