@@ -1,3 +1,4 @@
+import { ANKER_RECALL } from "./public-recall";
 import { SITE_DESIGN } from "./site-design";
 import { isCloseTopic } from "./topic-match";
 // Ethical Data Source - v1 Worker (19 Dec 2026)
@@ -76,7 +77,7 @@ const LANE_META: Record<string, { icon: string; bg: string; fg: string; blurb: s
   diy: { icon: "hammer", bg: "#E2E8F0", fg: "#334155", blurb: "Cleaners, fumes, tools and home projects.", ex: ["Mixed bleach and vinegar", "Mixed bleach and ammonia", "Used paint thinner or mineral spirits indoors"] },
   other: { icon: "sparkles", bg: "#FCE7F3", fg: "#9D174D", blurb: "Beauty, food, moving, packages and everything else.", ex: ["Package stolen from porch (on camera)", "Infected new tattoo", "Mover held belongings for more money"] },
 };
-const POPULAR = ["Dog ate cooked chicken bones", "Mixed bleach and ammonia", "Heart racing after an energy drink", "Phone battery swelled", "Package stolen from porch (on camera)"];
+const EXAMPLE_TOPICS = ["pets/dogs/single-grape", "appliances/charger/power-bank-overheated", "other/delivery/porch-theft-camera-evidence"];
 const TITLE_MAP = new Map(TOPIC_LIST.map((x) => [x.ti, x]));
 const laneCount = (k: string) => TOPIC_LIST.filter((x) => x.l === k).length;
 // Find-as-you-type box (Jordan, 19 Dec: search right above the topics, not only at the top). Suggestions come from
@@ -453,9 +454,8 @@ function page(title: string, body: string, desc = "Real outcomes from people it 
 <footer><div class="wrap"><div style="display:flex;align-items:center;gap:14px;margin-bottom:10px"><span style="font-weight:700;color:#FFFEFA;font-size:20px">Ed's Ethical Data Source</span></div>
 <p class="small" style="color:#B6C2CF">Reports from people it already happened to. We never ask anyone to test anything. This is not medical, veterinary or legal advice. In an emergency, call 911.</p>
 <p class="small" style="color:#FDF3DC">We're new and growing fast, so we may get things wrong. Spot a problem or have an idea? <a href="/feedback">Tell us</a>.</p>
-<p class="small" style="color:#B6C2CF">Reading font: <button type="button" class="fontopt" data-font="std" aria-pressed="true">Standard</button> <button type="button" class="fontopt" data-font="lx" aria-pressed="false">Easier reading</button></p>
-<p><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/support">Support us</a><a href="/guides">Guides</a><a href="/licenses">Licenses</a><a href="/anonymous#tips">How to stay anonymous</a><a href="/witness">Willing Witness</a>${RESEARCH_PUBLIC ? `<a href="/research">Checked research</a>` : ""}<a href="/my">Update or delete a report</a></p>
-<p class="small" style="color:#B6C2CF">Run by Global Panopticon LLC. Contact: <a href="mailto:hello@ethicaldatasource.com">hello@ethicaldatasource.com</a>.</p></div></footer></body></html>`;
+<p><a href="/accessibility">Accessibility</a><a href="/public-records">Public records</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/support">Support us</a><a href="/guides">Guides</a><a href="/licenses">Licenses</a><a href="/anonymous#tips">How to stay anonymous</a><a href="/witness">Willing Witness</a>${RESEARCH_PUBLIC ? `<a href="/research">Checked research</a>` : ""}<a href="/my">Update or delete a report</a></p>
+<p class="small" style="color:#B6C2CF">Ethical Data Source is operated by Global Panopticon LLC. Contact: <a href="mailto:hello@ethicaldatasource.com">hello@ethicaldatasource.com</a>.</p></div></footer></body></html>`;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
 }
 
@@ -538,15 +538,15 @@ function legalPart(which: "terms" | "privacy"): string {
 }
 
 // ---------------- pages ----------------
-async function home(env: Env) {
-  const tot = await siteTotals(env);
-  const chips = POPULAR.map((t) => TITLE_MAP.get(t)).filter(Boolean).map((t) => `<li><a href="/t/${t!.t}">${esc(t!.ti)}</a></li>`).join("");
+async function home(_env: Env) {
+  const chips = EXAMPLE_TOPICS.map((t) => TOPIC_MAP.get(t)).filter(Boolean).map((t) => `<li><a href="/t/${t!.t}">${esc(t!.ti)}</a></li>`).join("");
   return page("What happened to others", `
-<section class="hero"><div class="herogrid"><div><h1>What happened to others when it happened to them?</h1>
-<p class="lede">Real outcomes, counted from people it already happened to.</p>
+<section class="hero"><div class="herogrid"><div><h1>Find out what happened to others.</h1>
+<p class="lede">Explore official records and firsthand reports. See what each source can tell you.</p>
 ${findBox("q", "Search what happened", "For example: dog ate grapes")}
-${chips ? `<p class="small" style="margin:14px 0 0">Popular topics</p><ul class="chips">${chips}</ul>` : ""}</div></div></section>
+${chips ? `<p class="small" style="margin:14px 0 0">Example topics</p><ul class="chips">${chips}</ul>` : ""}</div></div></section>
 ${slimBanner()}
+${publicEvidenceIntro()}
 <div class="sechead"><h2>Pick a topic</h2><a href="/explore">${icon("compass")} Explore everything</a></div>
 ${laneTiles()}
 <p class="small" style="margin-top:12px">Can't find what happened to you? <a href="/report?new=1">Start a new topic</a> and we'll check it against everything we already have.</p>
@@ -555,8 +555,7 @@ ${laneTiles()}
 ${RESEARCH_PUBLIC ? `<div class="sechead"><h2>Checked research</h2><a href="/research">${icon("shield-check")} See what we found</a></div>
 <p>We check published studies behind our topics for numbers that don't add up, signs of made-up data, reused images and undisclosed money ties, and show every finding with its evidence. <strong>${(REGISTRY_META as any).scanned}</strong> papers checked so far, <strong>${(REGISTRY as any[]).filter((r) => r.findings.length).length}</strong> with confirmed findings worth a closer look. <a href="/research">Checked research</a>.</p>` : ""}
 <div class="sechead"><h2>How it works</h2></div>
-<ol class="howto"><li><strong>Look it up.</strong> Find what happened to you, your pet, your car or your home.</li><li><strong>See what happened to others.</strong> Real counts of how it turned out, not stories picked to scare you.</li><li><strong>Add yours.</strong> No account needed. Firsthand reports help us build a clearer picture.</li></ol>
-<div class="stat" data-nosnippet>${icon("users")}<p>Across the whole site: <strong>${tot.reports}</strong> reports on <strong>${tot.topics}</strong> topics. <a href="/report">Add your report</a>.</p></div>
+<ol class="howto"><li><strong>Find a topic.</strong> Search for an event, product or question.</li><li><strong>See the evidence.</strong> Official records and community reports are labeled and shown separately.</li><li><strong>Share a firsthand experience.</strong> No account needed. <a href="/report">Add a report</a>.</li></ol>
 <p class="small">${icon("shield-check")} We never ask anyone to test anything. We only count what already happened. <a href="/how-we-count">How we count</a>.</p>`, "Real outcomes from people it already happened to: pets, supplements, medicines, cars, appliances and home projects.",
   `<link rel="canonical" href="${ORIGIN}/"><script type="application/ld+json">${JSON.stringify([
     { "@context": "https://schema.org", "@type": "WebSite", name: "Ed's Ethical Data Source", url: `${ORIGIN}/`, potentialAction: { "@type": "SearchAction", target: `${ORIGIN}/search?q={q}`, "query-input": "required name=q" } },
@@ -770,7 +769,7 @@ ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`,
   const pub = await refRecordsBox(env, topic.t);
   const res = page(topic.ti, `<article class="site-topic"><p class="topic-tag"><a href="/${esc(topic.l)}">${esc(LANES[topic.l] ?? topic.l)}</a></p>
 <h1>${esc(topic.t === "pets/dogs/single-grape" ? "Dog ate grapes" : topic.ti)}</h1>${topicAnswer(topic)}
-${topicHelp(topic)}${topicEditorial(sum, min)}${topicShare(topic)}${firstSteps(topic)}${pub}
+${topicHelp(topic)}${firstSteps(topic)}${pub}${topicEditorial(sum, min)}${topicShare(topic)}
 <details class="report-accordion" id="survey"${url.hash === "#survey" || url.searchParams.has("from") ? " open" : ""}><summary>Answer the topic questions</summary>${answer}</details>
 <p class="small"><a href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a> · <a href="/report?new=1&lane=${esc(topic.l)}">Start a different topic</a></p></article>`, topic.q, topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
   return privateContribution(pub || sum.n >= min ? res : withRobots(res, "noindex, follow"));
@@ -1124,14 +1123,14 @@ async function adminApi(req: Request, env: Env, who: string, which: string): Pro
 // 1. rows saved through /admin after a source check (check mark, confirmed by a person);
 // 2. counts we read straight from a public database (src/public-records.json). These show a grey check
 //    (grey check), until a person confirms them.
-type SeedRecord = { id: string; topics: string[]; source: string; source_url: string; title: string; lines: string[]; period?: string; counted: string; methods?: string; note?: string };
+type SeedRecord = { id: string; kind?: "agency-notice"; topics: readonly string[]; source: string; source_url: string; title: string; lines: readonly string[]; period?: string; counted: string; methods?: string; note?: string };
 const SEED_BY_TOPIC = new Map<string, SeedRecord[]>();
-for (const r of PUBLIC_RECORDS as SeedRecord[]) for (const t of r.topics) { const a = SEED_BY_TOPIC.get(t); if (a) a.push(r); else SEED_BY_TOPIC.set(t, [r]); }
+for (const r of [...PUBLIC_RECORDS as SeedRecord[], ANKER_RECALL] as SeedRecord[]) for (const t of r.topics) { const a = SEED_BY_TOPIC.get(t); if (a) a.push(r); else SEED_BY_TOPIC.set(t, [r]); }
 async function refRecordsBox(env: Env, topic: string): Promise<string> {
   const rows = (await env.CORE.prepare("SELECT * FROM ref_records WHERE topic=? AND verdict IN ('supported','partly') ORDER BY imported_at DESC LIMIT 5").bind(topic).all<any>()).results ?? [];
   const seeds = (SEED_BY_TOPIC.get(topic) ?? []).filter((s) => !rows.some((r: any) => r.id === s.id));
   if (!rows.length && !seeds.length) return "";
-  const body = (title: string, period: string | null | undefined, lines: string[], url: string, source: string) =>
+  const body = (title: string, period: string | null | undefined, lines: readonly string[], url: string, source: string) =>
     `<strong>${esc(title)}</strong>${period ? ` <span class="small">(${esc(period)})</span>` : ""}${lines.length ? `<ul class="small">${lines.slice(0, 8).map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}<span class="small">Source: <a href="${esc(url)}" rel="noopener nofollow">${esc(source)}</a></span>`;
   const item = (r: any) => {
     let sum: any = {}; try { sum = JSON.parse(r.summary_json); } catch {}
@@ -1141,10 +1140,52 @@ async function refRecordsBox(env: Env, topic: string): Promise<string> {
     return `<li>${mark} ${body(r.title, r.period, lines, r.source_url, r.source)}</li>`;
   };
   const seedItem = (s: SeedRecord) => {
+    if (s.kind === "agency-notice") return `<li><span class="small"><strong>Official recall notice</strong></span> · ${body(s.title, s.period, s.lines, s.source_url, s.source)}</li>`;
     const mark = `<details class="verif vpend"><summary aria-label="Grey check: counted from the source, not yet confirmed by a person" title="Grey check: counted from the source, not yet confirmed by a person">✓</summary><span class="small"><strong>Counted ${esc(s.counted)}.</strong> We read these counts straight from the source database, not from an article, and checked that the yearly counts add up to the total.${methodsLine(s.methods)}${s.note ? ` ${esc(s.note)}` : ""} A person hasn't confirmed this entry yet, so the check is grey. The source link opens the exact search we ran. <a href="/how-we-check">How we check</a>.</span></details>`;
     return `<li>${mark} ${body(s.title, s.period, s.lines, s.source_url, s.source)}</li>`;
   };
-  return `<section class="card" data-nosnippet><h2 style="margin-top:0;font-size:20px">Public records</h2><p class="small">From government and published sources, not from our reporters. They count different things in different ways, so they're shown apart from our numbers.</p><ul class="list">${rows.map(item).join("")}${seeds.slice(0, Math.max(0, 5 - rows.length)).map(seedItem).join("")}</ul></section>`;
+  return `<section class="card" id="public-records" data-nosnippet><h2 style="margin-top:0;font-size:20px">Public records</h2><p class="small">From government and published sources, not from our reporters. They count different things in different ways, so they're shown apart from our numbers.</p><ul class="list">${rows.map(item).join("")}${seeds.slice(0, Math.max(0, 5 - rows.length)).map(seedItem).join("")}</ul></section>`;
+}
+
+function publicEvidenceTopics(): Topic[] {
+  return [...SEED_BY_TOPIC.keys()].filter(id => !REDIRECTS[id] && !DROPPED[id])
+    .flatMap(id => { const t = TOPIC_MAP.get(id); return t ? [t] : []; });
+}
+function publicEvidenceIntro(): string {
+  const total = publicEvidenceTopics().length;
+  return `<section class="evidence-intro" aria-label="Official sources"><div><h2>Start with public records</h2>
+  <p>Browse ${total} topics with summaries from government sources. These are separate from reports people submit here.</p></div>
+  <a href="/public-records">Explore published data ${icon("arrow-right")}</a></section>`;
+}
+function publicEvidencePage(url: URL): Response {
+  const all = publicEvidenceTopics();
+  const q = (url.searchParams.get("q") ?? "").trim().slice(0, 100);
+  const terms = q.toLowerCase().match(/[a-z0-9]{2,}/g)?.slice(0, 8) ?? [];
+  const list = all.filter(t => !terms.length || terms.every(w => `${t.t} ${t.ti} ${t.q}`.toLowerCase().includes(w)));
+  const detail = Object.entries(LANES).map(([key,name]) => {
+    const rows = list.filter(t => t.l === key).sort((a,b) => a.ti.localeCompare(b.ti));
+    if (!rows.length) return "";
+    return `<details class="evidence-group"${terms.length ? " open" : ""}><summary>${esc(name)} <span class="small">${rows.length} topics</span></summary>
+    <ul class="trows">${rows.map(t => `<li><a class="trow" href="/t/${esc(t.t)}#public-records"><span class="tt">${esc(t.ti)}</span>${icon("chevron-right")}</a></li>`).join("")}</ul></details>`;
+  }).join("");
+  const models = ANKER_RECALL.models.join(", ");
+  return page("Public records", `<article class="evidence-page"><h1>Public records</h1><p class="lede">Government data, with the source and what it measures. These are not community submissions.</p>
+  ${!q ? `<section class="evidence-example" aria-labelledby="example-recall"><p class="topic-tag">U.S. Consumer Product Safety Commission · September 18, 2025</p>
+  <h2 id="example-recall">Anker power bank recall</h2><dl class="evidence-metrics"><div><dt>Units covered by the recall</dt><dd>About ${ANKER_RECALL.units.toLocaleString("en-US")}</dd></div><div><dt>Fire or explosion reports received by Anker</dt><dd>${ANKER_RECALL.incidentReports}</dd></div></dl>
+  <p>Five models: ${esc(models)}. Units recalled are not units that failed; these figures do not give a failure rate.</p><p><a href="${ANKER_RECALL.source_url}" rel="noopener">See the original recall notice</a> · <a href="/t/appliances/charger/power-bank-overheated#public-records">See the related topic</a></p></section>` : ""}
+  <h2>Browse ${all.length} topics with public records</h2>
+  <form class="evidence-find" action="/public-records" method="get" role="search"><label for="evidence-query">Find a topic with public records</label><div class="searchbox"><input id="evidence-query" name="q" type="search" maxlength="100" value="${esc(q)}"><button class="btn">Search records</button></div></form>
+  ${q ? `<p>${list.length} matching topics for “${esc(q)}”. <a href="/public-records">Clear search</a></p>` : ""}
+  ${detail || "<p>No matching public records in this directory.</p>"}
+  <p class="small">FDA reports are records submitted to the agency. They don’t establish what caused an event or how common it is. Recall notices measure something different from adverse-event reports. We do not combine those counts.</p>
+  </article>`, "Browse source-linked government records and notices, separate from community reports.", `<link rel="canonical" href="${ORIGIN}/public-records">`);
+}
+function accessibilityPage(): Response {
+  return page("Accessibility", `<article class="evidence-page"><h1>Accessibility</h1><p class="lede">Make the site easier for you to read.</p>
+  <section class="card"><h2>Display settings</h2><p>Choose a font. Your preference is saved in this browser.</p>
+  <div role="group" aria-label="Reading font"><button type="button" class="fontopt" data-font="std" aria-pressed="true">Default</button> <button type="button" class="fontopt" data-font="lx" aria-pressed="false">Lexend</button></div></section>
+  <section><h2>Text size</h2><p>Use your browser’s zoom controls to enlarge the page. On desktop, press <kbd>Ctrl +</kbd> or <kbd>⌘ +</kbd>.</p>
+  <p>Something hard to use? <a href="/feedback">Tell us</a>.</p></section></article>`);
 }
 
 async function guidePage(env: Env, slug: string) {
@@ -1946,6 +1987,8 @@ async function route(req: Request, env: Env): Promise<Response> {
   await ensure(env);
   if (p === "/") return home(env);
   if (p === "/explore") return explore();
+  if (p === "/public-records") return publicEvidencePage(url);
+  if (p === "/accessibility") return accessibilityPage();
   if (p === "/search") { const rl = await overLimit(env.RL_READ, req, "search"); if (rl) return rl; return withNoindex(await search(env, url.searchParams.get("q") ?? "")); }
   if (p === "/report") return privateContribution(req.method === "POST" ? withNoindex(await submitReport(req, env)) : await reportForm(req, env, url));
   if (p === "/my") return withNoindex(await myPage(req, env));

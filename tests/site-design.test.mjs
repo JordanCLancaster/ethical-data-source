@@ -30,3 +30,37 @@ test("public outcomes still observe the configured threshold; non-urgent applian
   const r=await request("/t/appliances/washer/front-load-mold-smell",{n:10,o:{fine:10}});const html=await r.text();
   assert.match(html,/10 published reports/);assert.doesNotMatch(html,/aria-label="Emergency help"/);
 });
+
+test("home features public evidence, not a misleading community-only metric or hazardous search examples", async()=>{
+  const html=await (await request("/")).text();
+  assert.match(html,/Find out what happened to others/);
+  assert.match(html,/171 topics with summaries from government sources/);
+  assert.match(html,/href="\/public-records"/);
+  assert.doesNotMatch(html,/Across the whole site:|Mixed bleach and ammonia|Reading font:/);
+  assert.match(html,/href="\/accessibility"/);
+  assert.match(html,/Ethical Data Source is operated by Global Panopticon LLC/);
+  assert.doesNotMatch(html,/doing business as|registered DBA/i);
+});
+test("official directory exposes source, date and units without treating recall coverage as case counts", async()=>{
+  const html=await (await request("/public-records")).text();
+  assert.match(html,/About 481,000/);
+  assert.match(html,/Fire or explosion reports received by Anker/);
+  assert.match(html,/>33<\/dd>/);
+  assert.match(html,/September 18, 2025/);
+  assert.match(html,/www\.cpsc\.gov\/Recalls\/2025\//);
+  assert.match(html,/not units that failed/);
+  const result=await (await request("/public-records?q=power+bank")).text();
+  assert.match(result,/1 matching topics/);
+  assert.match(result,/href="\/t\/appliances\/charger\/power-bank-overheated#public-records"/);
+  const h=await (await request("/t/appliances/charger/power-bank-overheated")).text();
+  assert.match(h,/Official recall notice/);
+  assert.match(h,/Not enough firsthand reports/);
+  assert.ok(h.indexOf('id="public-records"')<h.indexOf('id="reported-outcomes"'));
+});
+test("display controls are available without putting unexplained font switches in every footer", async()=>{
+  const html=await (await request("/accessibility")).text();
+  assert.match(html,/Display settings/);
+  assert.match(html,/data-font="std"/);
+  assert.match(html,/data-font="lx"/);
+  assert.match(html,/Your preference is saved in this browser/);
+});
