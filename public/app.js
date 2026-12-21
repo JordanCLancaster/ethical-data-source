@@ -284,3 +284,25 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
     document.addEventListener("click", function (e) { if (!form.contains(e.target)) list.hidden = true; });
   });
 })();
+
+// Only copy the public canonical topic URL printed by the Worker, never the address bar.
+document.querySelectorAll("[data-topic-share]").forEach((group) => {
+  const button = group.querySelector("[data-copy-topic]");
+  const details = group.querySelector("[data-topic-link]");
+  const field = details.querySelector("input");
+  const status = group.querySelector("[data-copy-status]");
+  button.hidden = false;
+  details.hidden = true;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(field.value);
+      status.textContent = "Public topic link copied.";
+    } catch {
+      details.hidden = false;
+      details.open = true;
+      status.textContent = "Copy the public topic link from the field.";
+      field.focus();
+      field.select();
+    }
+  });
+});

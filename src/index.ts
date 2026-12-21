@@ -436,6 +436,7 @@ main h1{font-size:clamp(1.5rem,5.5vw,2rem);margin:4px 0}
 @media(max-width:599px){.banner h2{font-size:1rem}.banner .small{font-size:.875rem}.banner .btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}.banner .btn.red{grid-column:1/-1}.banner .btn{font-size:.875rem;padding:6px 8px;text-align:center}}
 .curious{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 12px;border:1.5px dashed #0C4A6E;border-radius:10px;background:#F0F9FF;color:#0C4A6E;text-decoration:none;font-size:.9375rem}.curious:hover{background:#E0F2FE}.curious .ic{width:18px;height:18px;flex:none}.curious .chev{margin-left:auto}
 .qstep{padding:10px 12px}.qstep legend{font-size:1.125rem;margin-bottom:2px}.tap label{min-height:44px;font-size:1rem;padding:6px 10px;margin:5px 0;gap:10px}.tap input{width:20px;height:20px}
+.topic-share{margin-top:12px}.topic-share [data-copy-status]:empty{margin:0}.topic-share button[hidden]{display:none}
 .survey-intro h2{font-size:1.25rem;margin:0 0 4px}.survey-intro p{margin:4px 0}
 .banner .btns{gap:6px}.banner .btn{padding:6px 10px;font-size:.9375rem}
 @media(max-width:599px){.banner .btn{flex:0 1 auto}.grid2>aside{margin-top:4px}}
@@ -452,7 +453,7 @@ function page(title: string, body: string, desc = "Real outcomes from people it 
 <p class="small" style="color:#B6C2CF">Reports from people it already happened to. We never ask anyone to test anything. This is not medical, veterinary or legal advice. In an emergency, call 911.</p>
 <p class="small" style="color:#FDF3DC">We're new and growing fast, so we may get things wrong. Spot a problem or have an idea? <a href="/feedback">Tell us</a>.</p>
 <p class="small" style="color:#B6C2CF">Reading font: <button type="button" class="fontopt" data-font="std" aria-pressed="true">Standard</button> <button type="button" class="fontopt" data-font="lx" aria-pressed="false">Easier reading</button></p>
-<p><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/support">Support us</a><a href="/guides">Guides</a><a href="/licenses">Licenses</a><a href="/anonymous#tips">How to stay anonymous</a><a href="/witness">Willing Witness</a>${RESEARCH_PUBLIC ? `<a href="/research">Checked research</a>` : ""}<a href="/my">Update or delete a report</a></p>
+<p><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/research-access">Research access</a><a href="/feedback">Feedback</a><a href="/support">Support us</a><a href="/guides">Guides</a><a href="/licenses">Licenses</a><a href="/anonymous#tips">How to stay anonymous</a><a href="/witness">Willing Witness</a>${RESEARCH_PUBLIC ? `<a href="/research">Checked research</a>` : ""}<a href="/my">Update or delete a report</a></p>
 <p class="small" style="color:#B6C2CF">Run by Global Panopticon LLC. Contact: <a href="mailto:hello@ethicaldatasource.com">hello@ethicaldatasource.com</a>.</p></div></footer></body></html>`;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
 }
@@ -669,11 +670,22 @@ function firstSteps(topic: Topic): string {
 
 function topicAside(topic: Topic) {
   return `<aside><div class="card"><strong>Not quite what happened?</strong><p class="small">If your situation is different, <a href="/report?new=1&lane=${topic.l}">start a new topic</a>. We'll check it against what we already have first.</p></div>
-<div class="card"><strong>Go deeper</strong><p class="small">Free summary data under CC BY. Report-level data is for approved researchers.</p>
-<a class="btn out" style="padding:6px 12px;font-size:.9375rem" href="mailto:hello@ethicaldatasource.com?subject=${encodeURIComponent(`Data access: ${topic.ti}`)}">${icon("message-circle-question", "ic ic-sm")} Email us about data access</a></div></aside>`;
+<div class="card"><strong>Go deeper</strong><p class="small">Public summaries are free. <a href="/research-access">Learn about research access</a>.</p></div></aside>`;
+}
+function topicPublicUrl(topic: Topic) {
+  return `${ORIGIN}/t/${topic.t.split("/").map(encodeURIComponent).join("/")}`;
+}
+function topicShare(topic: Topic, bookmark = false) {
+  return `<div class="topic-share" data-topic-share>
+<button type="button" class="btn out" data-copy-topic hidden>Copy topic link</button>
+<details data-topic-link><summary>Show public topic link</summary>
+<label><span class="small">Public topic link</span><input type="text" value="${esc(topicPublicUrl(topic))}" readonly spellcheck="false"></label></details>
+<p class="small" role="status" data-copy-status></p>
+${bookmark ? `<p class="small">Want to check again later? Bookmark this topic page. You don't need an account.</p>` : ""}
+</div>`;
 }
 function topicLd(topic: Topic) {
-  return `<link rel="canonical" href="${ORIGIN}/t/${topic.t}"><script type="application/ld+json">${JSON.stringify({
+  return `<link rel="canonical" href="${esc(topicPublicUrl(topic))}"><script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "WebPage", name: topic.ti, description: topic.q, url: `${ORIGIN}/t/${topic.t}`,
     isPartOf: { "@type": "WebSite", name: "Ed's Ethical Data Source", url: ORIGIN },
     about: { "@type": "Question", name: topic.q },
@@ -689,7 +701,7 @@ function topicEvidence(topic: Topic, records: string, enough: boolean) {
 ${CAVEAT}
 <p class="small">Already happened to you? Share what happened. No account needed. Please don't try anything just to report it.</p>
 <div class="btns"><a class="btn" href="#survey">Answer the questions</a><a class="btn out" href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a>${enough ? `<a class="btn out" href="/t/${topic.t}?view=teaser" rel="nofollow">Read the short version</a>` : ""}</div>
-<p class="small">Want to check again later? Bookmark this topic page. You don't need to sign in or leave an email.</p>
+${topicShare(topic, true)}
 </section>`;
 }
 
@@ -854,7 +866,7 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
 <section class="card">${result}${yours}<p class="warn">${esc(riskWarning(topic.l))}</p>${CAVEAT}</section>
 ${optin}
 <div class="card"><h2 style="margin-top:0">Your private code</h2><p>Save it. You can use it to update or delete what you just told us, and we can't show it again.</p><div class="code">${code}</div><p class="small">Use it at <a href="/my">ethicaldatasource.com/my</a>. ${reportAccountReceipt(accountLink)}</p></div>
-<p><a class="btn out" href="/t/${topic.t}">Back to the topic</a></p>`);
+<p><a class="btn out" href="/t/${topic.t}">Back to the topic</a></p>${topicShare(topic)}`);
 }
 
 // ---------------- guides (articles) ----------------
@@ -1567,7 +1579,7 @@ async function submitReport(req: Request, env: Env) {
 <p>This is your private code. Save it now. You can use it to update or delete your report. We can't show it again.</p>
 <div class="code">${code}</div>
 <p class="small">Use it at <a href="/my">ethicaldatasource.com/my</a>. ${reportAccountReceipt(accountLink)}</p>
-${t ? `<p>New reports are added to the counts in batches a few times a day, so no report can be matched to the moment it was sent.</p><p><a class="btn" href="/t/${t.t}">Back to the topic</a></p>`
+${t ? `<p>New reports are added to the counts in batches a few times a day, so no report can be matched to the moment it was sent.</p><p><a class="btn" href="/t/${t.t}">Back to the topic</a></p>${topicShare(t)}`
      : `<p>This is a new topic. It goes to review, and your report is kept with it.</p>`}
 <p class="small">Your experience helps the next person in the same spot.</p></div>`);
 }
@@ -1863,6 +1875,16 @@ The public website code is open at [github.com/JordanCLancaster/ethical-data-sou
 - Hosting by Cloudflare. Email by Resend. Payments, when switched on, by Stripe.
 `;
 
+function researchAccessPage() {
+  return page("Research access", `<article class="guide"><h1>Research access</h1>
+<p>Public summaries are free. They describe groups of reports, not individual people or stories.</p>
+<section class="card"><h2 style="margin-top:0">Report-level research access</h2>
+<p>We’re exploring paid licensing for approved researchers. It would cover only reports whose contributors separately opted in, with identifying details removed. Researchers would need a signed agreement that prohibits identifying contributors.</p>
+<p>No dataset is offered here. If you're interested, tell us what you're studying and what data you need. Please don't include personal information or report codes.</p>
+<p><a class="btn out" href="mailto:hello@ethicaldatasource.com?subject=Research%20access">Ask about research access</a></p></section>
+<p class="small"><a href="/how-we-count">How we count</a> · <a href="/privacy">Privacy policy</a></p></article>`, "Free public summaries and how to ask about proposed access for approved researchers.", `<link rel="canonical" href="${ORIGIN}/research-access">`);
+}
+
 const HOW_WE_COUNT = `# How we count
 - Every number is a count of reports from people who chose to tell us. It is not a random sample, so it can't show the true rate or risk of anything.
 - People who had a scare and searched afterwards are more likely to report. News stories, recalls and viral posts can push reports up.
@@ -1988,6 +2010,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/privacy") return page("Privacy Policy", md(legalPart("privacy")));
   if (p === "/consent") return page("Consent and your data", md(publicText(CONSENT_DOC as string)));
   if (p === "/how-we-count") return page("How we count", md(HOW_WE_COUNT));
+  if (p === "/research-access") return researchAccessPage();
   if (p === "/licenses") return page("Licenses and credits", md(LICENSES));
   if (p === "/guides") return guidesIndex();
   if (p === PRACTICAL_GUIDE_PATH) return practicalGuide();

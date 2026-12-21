@@ -374,3 +374,44 @@ test("pilot guide is readable without an account and keeps sparse topic and repo
   assert.ok((await (await f.fetch("/guides")).text()).includes(path));
   assert.equal(f.raw.length, 0);
 });
+
+function copiedPublicUrl(html) {
+  const controls = html.match(/<div class="topic-share" data-topic-share>[\s\S]*?<\/div>/)?.[0];
+  assert.ok(controls);
+  assert.match(controls, /Copy topic link/);
+  assert.match(controls, /Show public topic link/);
+  assert.match(controls, /readonly/);
+  return controls.match(/value="([^"]+)"/)?.[1];
+}
+
+test("public sharing uses one canonical URL and does not include query strings, signed-in state or private receipt codes", async () => {
+  const f = fixture();
+  const expected = "https://ethicaldatasource.com" + topicUrl;
+  const topicPage = await f.fetch(topicUrl + "?draft=private-fixture&ref=private-referral", null, sessionCookie);
+  const html = await topicPage.text();
+  assert.equal(copiedPublicUrl(html), expected);
+  assert.match(html, /Bookmark this topic page/);
+  assert.equal(topicPage.headers.get("x-robots-tag"), "noindex, follow");
+  const receipt = await f.fetch("/report", generic(), sessionCookie);
+  const receiptPage = await receipt.text();
+  assert.match(receiptPage, /private code/i);
+  assert.equal(copiedPublicUrl(receiptPage), expected);
+  assert.notEqual(copiedPublicUrl(receiptPage), receiptPage.match(/<div class="code">([^<]+)/)?.[1]);
+  const pending = await f.fetch("/report", new URLSearchParams({lane:"other", new_title:"Fixture topic", outcome:"fine", story:"Fixture", age_ok:"1", consent_ok:"1"}));
+  assert.doesNotMatch(await pending.text(), /data-copy-topic/);
+});
+
+test("research information is separate from checked papers and offers only the existing public contact", async () => {
+  const f = fixture();
+  const response = await f.fetch("/research-access");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Public summaries are free/);
+  assert.match(html, /separately opted in/);
+  assert.match(html, /No dataset is offered here/);
+  assert.match(html, /mailto:hello@ethicaldatasource\.com\?subject=Research%20access/);
+  assert.doesNotMatch(html, /<form\b/);
+  assert.equal((await f.fetch("/research")).status, 302);
+  assert.ok((await (await f.fetch(topicUrl)).text()).includes('href="/research-access"'));
+  assert.equal(f.raw.length, 0);
+});
