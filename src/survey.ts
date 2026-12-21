@@ -124,7 +124,32 @@ const OTHER: QSet = {
   ],
 };
 
-const BY_TOPIC: Record<string, QSet> = { "pets/dogs/sock": DOG_SOCK };
+export const PORCH_THEFT_TOPIC = "other/delivery/porch-theft-camera-evidence";
+const PORCH_THEFT: QSet = {
+  id: "other.delivery.porch-theft.v1", who: "this porch theft",
+  whoLike: () => "similar porch theft reports",
+  qs: [
+    { id: "firsthand_role", q: "How do you know what happened?", opts: [
+      ["affected", "It was my package or property"], ["direct_witness", "I saw it happen myself"],
+    ] },
+    { id: "camera", q: "Is there camera footage of the theft?", key: 2,
+      help: "Only tell us whether it exists. Do not send footage or a link.",
+      opts: [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]] },
+    { id: "police_status", q: "What happened with the police report?", key: 1, opts: [
+      ["not_reported", "Not reported to police"], ["no_response_yet", "Reported; no response yet"],
+      ["responded", "Police responded"], ["unsure", "I don't know"],
+    ] },
+    { id: "suspect_status", q: "As far as you know, was anyone identified or caught?", opts: [
+      ["not_identified", "No one was identified"], ["identified_not_caught", "Someone was identified but not caught"],
+      ["caught", "Someone was caught"], ["unsure", "I don't know"],
+    ] },
+    { id: "package_recovery", q: "Was the package recovered?", opts: [
+      ["not_recovered", "No, it has not been recovered"], ["recovered", "Yes, it was recovered"], ["unsure", "I don't know"],
+    ] },
+  ],
+};
+
+const BY_TOPIC: Record<string, QSet> = { "pets/dogs/sock": DOG_SOCK, [PORCH_THEFT_TOPIC]: PORCH_THEFT };
 const BY_LANE: Record<string, QSet> = {
   pets: PETS, supplements: HEALTH("you", "supplements.default.v1"), prescriptions: HEALTH("you", "prescriptions.default.v1"),
   cars: CARS, appliances: APPLIANCES, diy: DIY, other: OTHER,

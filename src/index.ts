@@ -24,7 +24,7 @@ import { edChat } from "./edchat";
 import { adminIdentity } from "./admin";
 import { ARTICLES } from "./articles";
 import { SUPPORT_OPTIONS, isSupportOption, createSupportCheckout } from "./support";
-import { questionsFor, labelOf, CARE, LASTING, WRITE_IN, OTHER_LABEL, type QSet } from "./survey";
+import { PORCH_THEFT_TOPIC, questionsFor, labelOf, CARE, LASTING, WRITE_IN, OTHER_LABEL, type QSet } from "./survey";
 
 export interface Env {
   CORE: D1Database;
@@ -708,15 +708,23 @@ function topicShare(topic: Topic) {
   const canonical = ORIGIN + "/t/" + topic.t.split("/").map(encodeURIComponent).join("/");
   return `<div class="topic-tools"><span><button class="share-topic" type="button" data-topic-share="${esc(canonical)}">${icon("link")} Copy topic link</button> <span class="share-status" role="status"></span></span></div>`;
 }
-function outcomePanel(sum: Sum, min: number) {
-  const rows = sum.n >= min ? OUTCOMES.filter(([key]) => (sum.o[key] ?? 0) > 0).map(([key,label]) => `<tr><th scope="row">${esc(label)}</th><td>${sum.o[key]}</td></tr>`).join("") : "";
+const PORCH_OUTCOMES: [string, string][] = [
+  ["porch-recovered", "Package recovered"], ["porch-not_recovered", "Package not recovered at the time of reporting"], ["porch-unsure", "Recovery unknown"],
+];
+const outcomeChoices = (topic: string) => topic === PORCH_THEFT_TOPIC ? PORCH_OUTCOMES : OUTCOMES;
+function outcomePanel(sum: Sum, min: number, topic: string) {
+  if (topic === PORCH_THEFT_TOPIC) {
+    const filtered = Object.fromEntries(PORCH_OUTCOMES.map(([key]) => [key, sum.o[key] ?? 0]));
+    sum = { n: Object.values(filtered).reduce((a,b)=>a+b,0), o: filtered };
+  }
+  const rows = sum.n >= min ? outcomeChoices(topic).filter(([key]) => (sum.o[key] ?? 0) > 0).map(([key,label]) => `<tr><th scope="row">${esc(label)}</th><td>${sum.o[key]}</td></tr>`).join("") : "";
   return `<section id="reported-outcomes" aria-labelledby="reported-title"><h2 id="reported-title">What happened to others?</h2>
 ${sum.n < min ? "<p>Not enough firsthand reports to show outcomes yet.</p>" : `<p>${sum.n} published reports.</p>
 <table class="outcome-table"><thead><tr><th scope="col">Outcome</th><th scope="col">Reports</th></tr></thead><tbody>${rows}</tbody></table><p>These reports can’t predict what will happen in your case.</p>`}
 <p><a href="/how-we-count">How we count reports</a></p></section>`;
 }
-function topicEditorial(sum: Sum, min: number) {
-  return `<div class="editorial-flow">${outcomePanel(sum, min)}<section class="editorial-contribution"><h2>Share what happened</h2>
+function topicEditorial(sum: Sum, min: number, topic: string) {
+  return `<div class="editorial-flow">${outcomePanel(sum, min, topic)}<section class="editorial-contribution"><h2>Share what happened</h2>
 <p>Start now or after it’s over. No account needed.</p><p><a href="#survey"><strong>Start a report</strong></a></p></section></div>`;
 }
 
@@ -725,6 +733,7 @@ async function topicPage(req: Request, env: Env, slug: string, url: URL) {
   if (!topic) return notFound();
   const sum = await topicSum(env, slug);
   const min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
+  if (topic.t === PORCH_THEFT_TOPIC && url.searchParams.get("view") === "teaser") return redirect(`/t/${topic.t}#reported-outcomes`);
   if (url.searchParams.get("view") === "teaser") {
     let tease = "Not enough reports yet to show even a short version. Your answers would help the next person.";
     if (sum.n >= min) {
@@ -756,7 +765,7 @@ async function topicPage(req: Request, env: Env, slug: string, url: URL) {
 ${accountChoice}
 ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`, "final"),
   ];
-  const answer = `<section class="card survey-intro"><h2 style="margin-top:0">Share what happened</h2>
+  const answer = topic.t === PORCH_THEFT_TOPIC ? porchForm(env, accountChoice) : `<section class="card survey-intro"><h2 style="margin-top:0">Share what happened</h2>
 <p>Answer a few questions about ${esc(set.who)}. If it’s still happening, you can add the outcome later. You don’t need an account.</p>
 <a class="curious" href="/t/${topic.t}?view=teaser" rel="nofollow">${icon("compass", "ic")}<span><strong>Just curious?</strong> See the short version</span>${icon("chevron-right", "ic chev")}</a></section>
 <form method="post" action="/t/${topic.t}" id="qform" data-total="${set.qs.length + 1}">
@@ -769,9 +778,9 @@ ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`,
   const pub = await refRecordsBox(env, topic.t);
   const res = page(topic.ti, `<article class="site-topic"><p class="topic-tag"><a href="/${esc(topic.l)}">${esc(LANES[topic.l] ?? topic.l)}</a></p>
 <h1>${esc(topic.t === "pets/dogs/single-grape" ? "Dog ate grapes" : topic.ti)}</h1>${topicAnswer(topic)}
-${topicHelp(topic)}${firstSteps(topic)}${pub}${topicEditorial(sum, min)}${topicShare(topic)}
+${topicHelp(topic)}${firstSteps(topic)}${pub}${topicEditorial(sum, min, topic.t)}${topicShare(topic)}
 <details class="report-accordion" id="survey"${url.hash === "#survey" || url.searchParams.has("from") ? " open" : ""}><summary>Answer the topic questions</summary>${answer}</details>
-<p class="small"><a href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a> · <a href="/report?new=1&lane=${esc(topic.l)}">Start a different topic</a></p></article>`, topic.q, topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
+<p class="small">${topic.t === PORCH_THEFT_TOPIC ? "" : `<a href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a> · `}<a href="/report?new=1&lane=${esc(topic.l)}">Start a different topic</a></p></article>`, topic.q, topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
   return privateContribution(pub || sum.n >= min ? res : withRobots(res, "noindex, follow"));
 }
 
@@ -790,10 +799,48 @@ async function matchedResult(env: Env, slug: string, set: QSet, a: Record<string
   return { use: [] as string[], n: 0, rows: [], enough: false };
 }
 
+function porchForm(env: Env, accountChoice: string): string {
+  const set = questionsFor(PORCH_THEFT_TOPIC, "other");
+  return `<section class="card" aria-labelledby="porch-form-title"><h2 id="porch-form-title">Report a package theft</h2>
+<p>If it happened to you or you saw it yourself, choose what you know. There’s nothing to write or upload. This does not file a police report.</p>
+<form method="post" action="/t/${PORCH_THEFT_TOPIC}">
+${set.qs.map(q=>`<fieldset class="opts"><legend>${esc(q.q)}</legend>${q.help ? `<p class="small">${esc(q.help)}</p>` : ""}${q.opts.map(([id,title])=>`<label><input type="radio" name="a_${q.id}" value="${esc(id)}" required> ${esc(title)}</label>`).join("")}</fieldset>`).join("")}
+<p class="small">We review reports before they can count. Only aggregate results may be public. <a href="/consent">Consent and your data</a></p>
+<div class="chk"><label><input type="checkbox" name="age_ok" value="1" required> I’m 18 or older.</label></div>
+<div class="chk"><label><input type="checkbox" name="consent_ok" value="1" required> I agree to let Ethical Data Source save these answers for this report.</label></div>
+<div class="chk"><label><input type="checkbox" name="release_ok" value="1" required> ${esc(RELEASE)}</label></div>${accountChoice}${humanBox(env)}
+<button class="btn" type="submit">Send report for review</button></form></section>`;
+}
+async function porchSubmit(req: Request, env: Env, f: FormData): Promise<Response> {
+  const set = questionsFor(PORCH_THEFT_TOPIC, "other"), answers: Record<string,string> = {};
+  const allowed = new Set(["age_ok","consent_ok","release_ok",REPORT_ACCOUNT_FIELD,"cf-turnstile-response",...set.qs.map(q=>`a_${q.id}`)]);
+  const failed = (why: string) => page("Nothing was saved", `<h1>Nothing was saved</h1><p>${esc(why)}</p><p><a href="/t/${PORCH_THEFT_TOPIC}#survey">Back to the report</a></p>`);
+  if ([...f.keys()].some(k=>!allowed.has(k)) || [...f.values()].some(v=>typeof v!=="string")) return failed("This form only accepts the listed choices, not stories, identifying details, or uploads.");
+  for (const q of set.qs) {
+    const values = f.getAll(`a_${q.id}`);
+    if (values.length !== 1 || typeof values[0] !== "string" || !q.opts.some(([key])=>key===values[0])) return failed("Please select one listed answer for each question. Use ‘I don’t know’ where available.");
+    answers[q.id]=values[0];
+  }
+  if (["age_ok","consent_ok","release_ok"].some(k=>f.getAll(k).length!==1||f.get(k)!=="1")) return failed("The age and consent answers are required.");
+  if (await humanCheck(env,f)===false) return humanFail(`<p><a href="/t/${PORCH_THEFT_TOPIC}#survey">Back to the report</a></p>`);
+  const id=rand(26),m=month(),rawKey=`reports/${m}/${id}.json`;
+  const outcome=`porch-${answers.package_recovery}`;
+  await env.RAW.put(rawKey,JSON.stringify({report_id:id,topic:PORCH_THEFT_TOPIC,lane:"other",answers,outcome,month:m,template:set.id}));
+  // Closed choices still go to the existing private moderation queue. Never publish on intake.
+  await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,subject_json,outcome,trust_weight,status,created_at) VALUES (?,?,'other',?,?,1,'survey',1,1,?,?,?,1,'held',?)`)
+    .bind(id,rawKey,PORCH_THEFT_TOPIC,set.id,m,JSON.stringify(answers),outcome,Date.now()).run();
+  await env.AUDIT.put(`consents/${m}/${id}.json`,JSON.stringify({report_id:id,month:m,consent_text_version:REPORT_CONSENT_VERSION,age_ok:true,consent_ok:true,release_ok:true,release_text:RELEASE,template:set.id}));
+  const code=rand(20);await tokPut(env,`code:${await sha(code)}`,id);
+  const link=await linkReportIfChosen(req,env,f,id);
+  return page("Report awaiting review",`<h1>Report awaiting review</h1><p>Thanks. These answers are not public and haven’t been sent to police.</p>
+<p>Save this private code to check the status or delete your report.</p><div class="code">${code}</div><p><a href="/my">Manage your report</a>. ${reportAccountReceipt(link)}</p>`);
+}
+
 async function topicSubmit(req: Request, env: Env, slug: string) {
   const topic = await findTopicAny(env, slug);
   if (!topic) return notFound();
   const f = await req.formData();
+  if (slug === PORCH_THEFT_TOPIC) return porchSubmit(req, env, f);
   const mode = String(f.get("mode") ?? "");
   if (mode === "curious") return redirect(`/t/${topic.t}?view=teaser`);
   const set = questionsFor(topic.t, topic.l);
@@ -1045,18 +1092,25 @@ async function adminPage(env: Env, who: string, msg = "") {
     n("SELECT COUNT(*) AS n FROM reports WHERE status='pending'"), n("SELECT COUNT(*) AS n FROM reports WHERE created_at > ?", weekAgo),
     n("SELECT COUNT(*) AS n FROM topic_candidates WHERE status='queued'"), n("SELECT COUNT(*) AS n FROM ref_records"),
   ]);
-  const heldRows = (await env.CORE.prepare("SELECT report_id,topic,period_month,trust_weight,free_text_scrub FROM reports WHERE status='held' ORDER BY rowid DESC LIMIT 25").all<any>()).results ?? [];
+  const heldRows = (await env.CORE.prepare("SELECT report_id,topic,period_month,trust_weight,free_text_scrub, CASE WHEN topic=? THEN subject_json ELSE NULL END AS closed_answers FROM reports WHERE status='held' ORDER BY rowid DESC LIMIT 25").bind(PORCH_THEFT_TOPIC).all<any>()).results ?? [];
   const candRows = (await env.CORE.prepare("SELECT candidate_id,proposed_topic,lane,draft_json,demand FROM topic_candidates WHERE status='queued' ORDER BY created_at DESC LIMIT 25").all<any>()).results ?? [];
   const misses = (await env.CORE.prepare("SELECT phrase_norm,hits FROM search_misses ORDER BY hits DESC, last_seen DESC LIMIT 20").all<any>()).results ?? [];
   const claims = ARTICLES.flatMap((a) => a.sources.map((s) => ({ guide: a.slug, name: s.name, url: s.url, claim: s.note })));
   const vrows = new Map(((await env.CORE.prepare("SELECT k,verdict,model,checked_at FROM verifications").all<any>()).results ?? []).map((r: any) => [r.k, r]));
   const claimRows = await Promise.all(claims.map(async (c) => ({ ...c, v: vrows.get(await verifKey(c.url, c.claim)) as any })));
   const btn = (action: string, id: string, label: string, cls = "out") => `<form method="post" action="/admin" style="display:inline"><input type="hidden" name="action" value="${action}"><input type="hidden" name="id" value="${esc(id)}"><button class="btn ${cls}" style="padding:6px 12px;font-size:15px">${label}</button></form>`;
+  const heldContent = (r: any) => {
+    if (r.topic !== PORCH_THEFT_TOPIC || !r.closed_answers) return `<p class="small" style="margin:6px 0">${esc(String(r.free_text_scrub ?? "").slice(0, 300)) || "<em>No written story.</em>"}</p>`;
+    let a: Record<string,string> = {};
+    try { a = JSON.parse(r.closed_answers); } catch { return "<p>Structured answers unavailable.</p>"; }
+    const set = questionsFor(PORCH_THEFT_TOPIC,"other");
+    return `<ul class="small">${set.qs.map(q=>`<li>${esc(q.q)} <strong>${esc(q.opts.find(([k])=>k===a?.[q.id])?.[1] ?? "Not available")}</strong></li>`).join("")}</ul>`;
+  };
   const stat = (label: string, v: number) => `<div class="card" style="margin:0"><div class="small">${esc(label)}</div><div style="font-size:28px;font-weight:700">${v}</div></div>`;
   return withNoindex(page("Admin", `<h1>Admin</h1><p class="small">Signed in as ${esc(who)} through Cloudflare Access.</p>${msg ? `<p class="warn">${esc(msg)}</p>` : ""}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${stat("Reports counted", live)}${stat("Held for review", held)}${stat("Waiting for outcome", pending)}${stat("New this week", week)}${stat("New topic requests", cands)}${stat("Public records", refs)}</div>
 <h2>Held reports</h2><p class="small">Held by the automatic checks (repeats, bursts, spam, restricted subjects) or because they're on a new topic. Restricted subjects (kids, self-harm, overdose) stay out of public numbers even if kept.</p>
-${heldRows.length ? `<ul class="trows">${heldRows.map((r: any) => `<li><div class="trow" style="display:block"><strong>${esc(r.topic)}</strong> <span class="small">${esc(r.period_month)} · weight ${esc(r.trust_weight)}</span><p class="small" style="margin:6px 0">${esc(String(r.free_text_scrub ?? "").slice(0, 300)) || "<em>No written story.</em>"}</p>${btn("report_live", r.report_id, "Count it", "")} ${btn("report_remove", r.report_id, "Remove")}</div></li>`).join("")}</ul>` : `<p>Nothing held.</p>`}
+${heldRows.length ? `<ul class="trows">${heldRows.map((r: any) => `<li><div class="trow" style="display:block"><strong>${esc(r.topic)}</strong> <span class="small">${esc(r.period_month)} · weight ${esc(r.trust_weight)}</span>${heldContent(r)}${btn("report_live", r.report_id, "Count it", "")} ${btn("report_remove", r.report_id, "Remove")}</div></li>`).join("")}</ul>` : `<p>Nothing held.</p>`}
 <h2>New topic requests</h2>${candRows.length ? `<ul class="trows">${candRows.map((c: any) => { let t = ""; try { t = JSON.parse(c.draft_json ?? "{}").title ?? ""; } catch {} return `<li><div class="trow" style="display:block"><strong>${esc(t || c.proposed_topic)}</strong> <span class="small">${esc(LANES[c.lane] ?? c.lane)} · asked ${esc(c.demand)}×</span><p class="small" style="margin:6px 0">${esc(c.proposed_topic)}</p>${btn("cand_approve", c.candidate_id, "Approve topic", "")} ${btn("cand_reject", c.candidate_id, "Reject")}</div></li>`; }).join("")}</ul>` : `<p>No requests waiting.</p>`}
 <h2>Searches with no topic</h2>${misses.length ? `<ul class="list">${misses.map((m: any) => `<li>${esc(m.phrase_norm)} <span class="small">(${esc(m.hits)})</span></li>`).join("")}</ul>` : `<p>None yet.</p>`}
 <h2>Source checks</h2><p class="small">Set here, or load in bulk from the back-end checker through <code>POST /admin/api/verifications</code>.</p>
@@ -1371,6 +1425,7 @@ function privateContribution(response: Response): Response {
 async function reportForm(req: Request, env: Env, url: URL, review?: { draft: FormData; topic?: Topic }) {
   const slug = url.searchParams.get("topic") ?? "";
   const t = review?.topic ?? (slug ? await findTopicAny(env, slug) : undefined);
+  if (t?.t === PORCH_THEFT_TOPIC) return redirect(`/t/${PORCH_THEFT_TOPIC}#survey`);
   const draft = review?.draft;
   const q = draft ? lim(draft.get("new_title"), 160) : url.searchParams.get("q") ?? "";
   const lane = t?.l ?? (draft ? lim(draft.get("lane"), 20) : url.searchParams.get("lane") ?? "");
@@ -1544,6 +1599,7 @@ async function submitReport(req: Request, env: Env) {
     return new Response(await page("Missing answer", `<div class="card"><p>Please choose how it turned out. Nothing was saved.</p></div>`).text(), { status: 400, headers: { "content-type": "text/html; charset=utf-8" } });
   let slug = lim(f.get("topic"), 240);
   slug = REDIRECTS[slug] ?? slug;
+  if (slug === PORCH_THEFT_TOPIC) return redirect(`/t/${PORCH_THEFT_TOPIC}#survey`);
   const t = slug && !DROPPED[slug] ? await findTopicAny(env, slug) : undefined;
   let lane = t?.l ?? String(f.get("lane") ?? "other");
   if (!LANES[lane]) lane = "other";
@@ -1952,6 +2008,7 @@ async function route(req: Request, env: Env): Promise<Response> {
     const id = REDIRECTS[url.searchParams.get("topic") ?? ""] ?? url.searchParams.get("topic") ?? "";
     const topic = TOPIC_MAP.get(id);
     if (!topic) return new Response(JSON.stringify({ error: "unknown topic" }), { status: 404, headers: { "content-type": "application/json" } });
+    if (topic.t === PORCH_THEFT_TOPIC) return new Response(JSON.stringify({error:"Use the structured form on the topic page."}), {status:409,headers:{"content-type":"application/json","cache-control":"no-store"}});
     const set = questionsFor(topic.t, topic.l);
     const steps = [
       { name: "mode", q: "First, where are you with this?", opts: [["now", "It's happening now, or just happened"], ["done", "It already happened, and I know how it turned out"]] },

@@ -180,7 +180,10 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
   // boxes and sends it themselves. Ed never sends a report or creates a topic.
   var fill = null;
   function startFill(id) {
-    if (busy) return; busy = true; chips.hidden = true;
+    if (busy) return;
+    if (id === "other/delivery/porch-theft-camera-evidence") {
+      ss("ed-open", "0"); location.href = "/t/other/delivery/porch-theft-camera-evidence#survey"; return;
+    } busy = true; chips.hidden = true;
     fetch("/api/ed/questions?topic=" + encodeURIComponent(id)).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
       fill = { topic: d.topic, title: d.title, steps: d.steps, i: 0, answers: {}, labels: {}, t0: Date.now(), st0: d.t0 };
       log.appendChild(el("div", "edm ed", "Let's do it here. I'll ask the same questions as the page, one at a time, about " + d.who + ". Answer exactly as things are, so the result matches. Nothing is sent until you check it and send it yourself."));
