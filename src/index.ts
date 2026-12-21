@@ -1,3 +1,6 @@
+import makeQrCode from "qrcode-generator";
+import { accountTotp, FACTOR_SCHEMA } from "./account-totp";
+import { activeFactor, claimFactorChallenge, debitFactorBudget, debitFactorChallenge, factorKey, FACTOR_FLOW_SCHEMA, startFactorChallenge } from "./account-factor-flow";
 import { ACCOUNT_SCREEN } from "./account-screen";
 import { protectPassword, validPassword, verifyPassword } from "./account-password";
 import { ANKER_RECALL } from "./public-recall";
@@ -44,8 +47,10 @@ export interface Env {
   EMAIL_FALLBACK_API_KEY?: string;
   STRIPE_SECRET_KEY?: string;
   AI?: Ai; // Workers AI, for Ed
+  ACCOUNT_TOTP_KEY?: string;
+  ACCOUNT_TOTP_ENROLL?: string;
   ACCOUNT_OTP_KEY?: string; // dedicated Worker secret for private account challenge verification
-  PASSWORD_AUTH?: string; // enable only after deployment checks and an approved rollout
+  PASSWORD_AUTH?: string; // explicit 0 pauses password UI; keep enrolled factors enforced
   RL_WRITE?: RateLimit; RL_ED?: RateLimit; RL_READ?: RateLimit; // rate limits (wrangler.toml [[ratelimits]])
   ACCESS_TEAM_DOMAIN?: string; ACCESS_AUD?: string; ADMIN_EMAILS?: string; // admin dashboard (Cloudflare Access)
   TURNSTILE_SITE_KEY?: string; TURNSTILE_SECRET_KEY?: string; // human check (Jordan said yes 19 Dec)
@@ -186,6 +191,7 @@ const DDL = [
   `CREATE TABLE IF NOT EXISTS topic_candidates (candidate_id TEXT PRIMARY KEY, proposed_topic TEXT NOT NULL, lane TEXT, source TEXT NOT NULL, demand INTEGER NOT NULL DEFAULT 0, draft_json TEXT, research_json TEXT, confidence REAL, status TEXT NOT NULL DEFAULT 'queued', merged_into TEXT, decided_by TEXT, decided_at INTEGER, reason TEXT, created_at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS topic_flags (candidate_id TEXT NOT NULL, flag TEXT NOT NULL, detail TEXT, cleared_by TEXT, cleared_at INTEGER, PRIMARY KEY (candidate_id, flag))`,
   `CREATE TABLE IF NOT EXISTS accounts (account_id TEXT PRIMARY KEY, email_hash TEXT NOT NULL UNIQUE, created_month TEXT NOT NULL)`,
+  FACTOR_SCHEMA, ...FACTOR_FLOW_SCHEMA,
   `CREATE TABLE IF NOT EXISTS account_credentials (account_id TEXT PRIMARY KEY NOT NULL REFERENCES accounts(account_id) ON DELETE CASCADE, verifier TEXT NOT NULL, changed_at INTEGER NOT NULL, attempt_window INTEGER NOT NULL DEFAULT 0, attempts INTEGER NOT NULL DEFAULT 0)`,
   `CREATE TABLE IF NOT EXISTS account_email_challenges (purpose TEXT NOT NULL, email_hash TEXT NOT NULL, verifier TEXT NOT NULL, expires_at INTEGER NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, used_at INTEGER, PRIMARY KEY (purpose, email_hash))`,
   `CREATE INDEX IF NOT EXISTS idx_account_email_challenge_expiry ON account_email_challenges(expires_at)`,
@@ -1814,8 +1820,12 @@ async function getSession(req: Request, env: Env): Promise<{ acct: string; at: n
   const v = (await env.VAULT.get(key, "json")) as any;
   if (!v?.acct) return null;
   // Toggling the password UI off must not make invalidated sessions valid again.
-  const credentials = await env.CORE.prepare("SELECT changed_at FROM account_credentials WHERE account_id=?").bind(v.acct).first<{ changed_at: number }>();
-  if (credentials && credentials.changed_at > v.at) return null;
+  const security = await env.CORE.prepare(`SELECT
+    (SELECT changed_at FROM account_credentials WHERE account_id=?) AS changed_at,
+    (SELECT id FROM account_totp WHERE account_id=? AND state='active') AS factor`)
+    .bind(v.acct, v.acct).first<{ changed_at: number | null; factor: string | null }>();
+  if (security?.changed_at != null && security.changed_at > v.at) return null;
+  if (security?.factor && security.factor !== v.factor) return null;
   return { acct: v.acct, at: v.at, key };
 }
 function redirect(to: string, setCookie?: string): Response {
@@ -1853,13 +1863,14 @@ async function checkCode(env: Env, eh: string, purpose: AccountIntent | "delete"
   const claimed = await env.CORE.prepare("UPDATE account_email_challenges SET attempts=attempts+1, used_at=CASE WHEN verifier=? THEN ? ELSE used_at END WHERE purpose=? AND email_hash=? AND used_at IS NULL AND expires_at>? AND attempts<? RETURNING used_at").bind(verifier,now,purpose,eh,now,OTP_TRIES).first<{ used_at: number | null }>();
   return !claimed ? "expired" : claimed.used_at === now ? "ok" : "bad";
 }
-async function startSession(env: Env, acct: string, authenticatedAt = Date.now()): Promise<string> {
+async function startSession(env: Env, acct: string, authenticatedAt = Date.now(), factor: string | null = null): Promise<string> {
   const t = rand(32);
-  await env.VAULT.put(`sess:${await sha(t)}`, JSON.stringify({ acct, at: authenticatedAt }), { expirationTtl: SESSION_DAYS * 86400 });
+  await env.VAULT.put(`sess:${await sha(t)}`, JSON.stringify({ acct, at: authenticatedAt, factor }), { expirationTtl: SESSION_DAYS * 86400 });
   return `eds_s=${t}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}`;
 }
 const acctPage = (title: string, body: string) => page(title, `<div class="card" style="max-width:640px">${body}</div>`);
 type AccountIntent = "signin" | "create" | "reset";
+const passwordAuthEnabled = (env: Env) => env.PASSWORD_AUTH !== "0" && (env.ACCOUNT_OTP_KEY?.length ?? 0) >= 32;
 const accountUrl = (i: AccountIntent) => i === "create" ? "/account/create" : i === "reset" ? "/account/recover" : "/account/email";
 const passInput = `<div class="auth-field"><label for="new-password">Set a password</label><input id="new-password" type="password" name="password" autocomplete="new-password" minlength="15" maxlength="256" required aria-describedby="password-help"><p class="auth-help" id="password-help">Use at least 15 characters. A few unrelated words are easier to remember.</p></div>`;
 const authAlert = (msg: string) => msg ? `<p class="auth-alert" role="alert">${esc(msg)}</p>` : "";
@@ -1910,6 +1921,7 @@ async function dashboard(env: Env, s: { acct: string; at: number }, msg = "") {
 ${msg ? `<p role="status"><strong>${msg}</strong></p>` : ""}
 ${del ? `<div class="banner" style="margin-top:0"><h2>Your account is set to be deleted</h2><p>Everything will be erased for good ${days} days after you asked. Changed your mind?</p><form method="post" action="/account"><input type="hidden" name="action" value="undo_delete"><button class="btn">Keep my account</button></form></div>` : ""}
 <p class="small">Signed in as ${esc(v?.email ?? "")}</p>
+${!del && (env.ACCOUNT_TOTP_ENROLL === "1" || await activeFactor(env.CORE,s.acct)) ? `<p><a href="/account/security">Two-step verification</a></p>` : ""}
 ${saveDefault === null ? "" : `<section aria-labelledby="report-preference-title"><h2 id="report-preference-title" style="font-size:21px">New report preference</h2>
 <form method="post" action="/account"><input type="hidden" name="action" value="report_preference">
 <div class="chk"><input type="checkbox" id="report_save_by_default" name="save_by_default" value="1" autocomplete="off"${saveDefault ? " checked" : ""}><label for="report_save_by_default">Save new reports to my account by default</label></div>
@@ -1924,9 +1936,175 @@ ${list ? `<ul class="list">${list}</ul>` : `<p>No reports in your account yet. <
 <div class="btns"><form method="post" action="/account"><input type="hidden" name="action" value="signout"><button class="btn out">Sign out</button></form>
 ${del ? "" : `<form method="post" action="/account"><input type="hidden" name="action" value="delete_start"><button class="btn red">Delete my account and saved reports</button></form>`}</div>`);
 }
+const factorCookie = (value: string, seconds: number) => `__Host-eds_factor=${value}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${seconds}`;
+const factorToken = (req: Request) => (req.headers.get("cookie") ?? "").match(/(?:^|;\s*)__Host-eds_factor=([0-9a-f]{64})(?:;|$)/)?.[1];
+const passwordRecord = async (env: Env, acct: string, verifiedAt: number) => {
+  const window = Math.floor(verifiedAt / (15 * 60_000));
+  return env.CORE.prepare("UPDATE account_credentials SET attempts=CASE WHEN attempt_window=? THEN attempts+1 ELSE 1 END, attempt_window=? WHERE account_id=? AND (attempt_window<>? OR attempts<8) RETURNING verifier, changed_at")
+    .bind(window,window,acct,window).first<{ verifier: string; changed_at: number }>();
+};
+const releasePasswordBudget = (env: Env, acct: string, verifier: string) =>
+  env.CORE.prepare("UPDATE account_credentials SET attempts=0 WHERE account_id=? AND verifier=?").bind(acct,verifier).run();
+const upsertAccountPassword = (env: Env, acct: string, verifier: string, at: number, factor: string | null = null, verifiedAt = at) =>
+  env.CORE.prepare(`INSERT INTO account_credentials (account_id,verifier,changed_at)
+    SELECT account_id,?,? FROM accounts WHERE account_id=?
+    AND COALESCE((SELECT id FROM account_totp WHERE account_id=? AND state='active'),'')=?
+    ON CONFLICT(account_id) DO UPDATE SET verifier=excluded.verifier,changed_at=excluded.changed_at,attempts=0
+    WHERE account_credentials.changed_at<=?`).bind(verifier,at,acct,acct,factor ?? "",verifiedAt).run();
+const factorPage = (msg = "") => accountEntryScreen("Two-step verification", `${authAlert(msg)}
+<p>Enter the six-digit code from your authenticator app, or one of the recovery codes you saved.</p>
+<form method="post" action="/account/verify">
+<div class="auth-field"><label for="factor-code">Verification or recovery code</label>
+<input id="factor-code" name="code" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" maxlength="35" required></div>
+<button class="auth-primary">Verify and continue</button></form><p class="auth-code"><a href="/account">Start sign-in again</a></p>`);
+async function accountFactorVerify(req: Request, env: Env) {
+  if (await getSession(req, env)) return redirect("/account");
+  const raw = factorToken(req);
+  if (!raw) return redirect("/account");
+  if (req.method === "GET" || req.method === "HEAD") return factorPage();
+  if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
+  if (req.headers.get("origin") !== new URL(req.url).origin) return new Response("Bad origin", { status: 403 });
+  const limit = await overLimit(env.RL_WRITE, req, "account-factor");
+  if (limit) return limit;
+  const key = factorKey(env.ACCOUNT_TOTP_KEY);
+  if (!key) return new Response("Two-step verification is temporarily unavailable. Try again later.", { status: 503 });
+  const code = String((await req.formData()).get("code") ?? "").trim();
+  if (!code || code.length > 35) return factorPage("Check the code and try again.");
+  const row = await debitFactorChallenge(env.CORE, raw);
+  if (!row) return redirect("/account", factorCookie("", 0));
+  const totp = accountTotp(env.CORE, key);
+  const ok = /^\d{6}$/.test(code) ? await totp.authenticator(row.account_id, code) : await totp.recovery(row.account_id, code);
+  if (!ok) return factorPage("That code didn’t work. Try a new app code or an unused recovery code.");
+  if (!await claimFactorChallenge(env.CORE, row)) return redirect("/account", factorCookie("", 0));
+  let sessionAt = row.verified_at;
+  if (row.reset_verifier) {
+    sessionAt = Date.now();
+    const saved = await upsertAccountPassword(env, row.account_id, row.reset_verifier, sessionAt, row.factor_id, row.verified_at);
+    if (saved.meta.changes !== 1) return redirect("/account", factorCookie("", 0));
+  }
+  const res = redirect("/account", await startSession(env, row.account_id, sessionAt, row.factor_id));
+  res.headers.append("set-cookie", factorCookie("", 0));
+  return res;
+}
+async function advanceAccount(env: Env, acct: string, at: number, resetVerifier: string | null = null) {
+  const factor = await activeFactor(env.CORE, acct);
+  if (factor) {
+    if (!env.ACCOUNT_TOTP_KEY) return new Response("Two-step verification is temporarily unavailable. Try again later.", { status: 503 });
+    const token = await startFactorChallenge(env.CORE, acct, factor, at, resetVerifier);
+    return redirect("/account/verify", factorCookie(token, 300));
+  }
+  if (resetVerifier) {
+    const saved = await upsertAccountPassword(env, acct, resetVerifier, at);
+    if (saved.meta.changes !== 1) return signInForm("Couldn’t set a password. Please start again.", "", "signin", passwordAuthEnabled(env));
+  }
+  return redirect("/account", await startSession(env, acct, at));
+}
+async function accountFactorSettings(req: Request, env: Env) {
+  const s = await getSession(req, env);
+  if (!s) return redirect("/account");
+  if (await env.VAULT.get(`delacct:${s.acct}`)) return redirect("/account");
+  const active = await activeFactor(env.CORE, s.acct);
+  if (active) {
+    const securityPage = (msg = "") => accountEntryScreen("Two-step verification is on", `${authAlert(msg)}
+<p>You’ll need your authenticator app or a saved recovery code when you sign in.</p>
+<details><summary>Remove this authenticator</summary>
+<p>Use this before switching apps or devices. It signs you out everywhere else. You can then set up a new authenticator.</p>
+<form method="post" action="/account/security">
+<div class="auth-field"><label for="remove-password">Current password</label><input id="remove-password" type="password" name="password" autocomplete="current-password" required maxlength="256"></div>
+<div class="auth-field"><label for="remove-factor-code">Authenticator or unused recovery code</label><input id="remove-factor-code" name="code" autocomplete="one-time-code" maxlength="35" required></div>
+<button class="auth-primary" name="action" value="remove">Turn off two-step verification</button></form></details>
+<p><a href="/account">Back to your account</a></p>`);
+    if (req.method === "GET" || req.method === "HEAD") return securityPage();
+    if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
+    if (req.headers.get("origin") !== new URL(req.url).origin) return new Response("Bad origin", { status: 403 });
+    const limit = await overLimit(env.RL_WRITE, req, "account-factor-settings");
+    if (limit) return limit;
+    const k = factorKey(env.ACCOUNT_TOTP_KEY);
+    if (!k) return new Response("Two-step verification is temporarily unavailable. Try again later.", { status: 503 });
+    const data = await req.formData(), pw = String(data.get("password") ?? ""), now = Date.now();
+    if (data.get("action") !== "remove") return securityPage();
+    const record = validPassword(pw) ? await passwordRecord(env, s.acct, now) : null;
+    if (!record || !await verifyPassword(pw, record.verifier) || record.changed_at > now) return securityPage("That password didn’t match.");
+    if (!await debitFactorBudget(env.CORE, s.acct, now)) return securityPage("Too many attempts. Wait a few minutes and try again.");
+    const t = accountTotp(env.CORE, k), code = String(data.get("code") ?? "").trim();
+    const ok = /^\d{6}$/.test(code) ? await t.authenticator(s.acct, code) : await t.recovery(s.acct, code);
+    if (!ok) return securityPage("That code didn’t work. Try a new app code or unused recovery code.");
+    // Deletion and the credential timestamp advance are one D1 transaction.
+    // Correlate the timestamp transition to the same credential and factor IDs.
+    const stamp = Math.max(Date.now(),record.changed_at+1,s.at+1);
+    const results = await env.CORE.batch([
+      env.CORE.prepare(`UPDATE account_credentials SET changed_at=?,attempts=0 WHERE account_id=? AND changed_at=? AND verifier=?
+        AND EXISTS(SELECT 1 FROM account_totp WHERE account_id=? AND id=? AND state='active')`)
+        .bind(stamp,s.acct,record.changed_at,record.verifier,s.acct,active),
+      env.CORE.prepare(`DELETE FROM account_totp WHERE account_id=? AND id=? AND state='active'
+        AND EXISTS(SELECT 1 FROM account_credentials WHERE account_id=? AND changed_at=? AND verifier=?)`)
+        .bind(s.acct,active,s.acct,stamp,record.verifier),
+    ]);
+    if (results[0].meta.changes !== 1 || results[1].meta.changes !== 1) return securityPage("Couldn’t change your settings. Sign in and try again.");
+    const next = await startSession(env, s.acct, stamp);
+    await env.VAULT.delete(s.key);
+    return redirect("/account", next);
+  }
+  const key = env.ACCOUNT_TOTP_ENROLL === "1" ? factorKey(env.ACCOUNT_TOTP_KEY) : null;
+  if (!key) return notFound();
+  const totp = accountTotp(env.CORE, key);
+  const setup = (msg = "") => accountEntryScreen("Set up two-step verification", `${authAlert(msg)}
+<p>Use an authenticator app to add a second step at sign-in. You’ll also get recovery codes to save offline.</p>
+<form method="post" action="/account/security"><div class="auth-field"><label for="factor-password">Current password</label>
+<input id="factor-password" type="password" name="password" autocomplete="current-password" required maxlength="256"></div>
+<button class="auth-primary" name="action" value="begin">Set up my authenticator</button></form>
+<p class="auth-code"><a href="/account">Back to your account</a></p>`);
+  if (req.method === "GET" || req.method === "HEAD") return setup();
+  if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
+  if (req.headers.get("origin") !== new URL(req.url).origin) return new Response("Bad origin", { status: 403 });
+  const limit = await overLimit(env.RL_WRITE, req, "account-factor-settings");
+  if (limit) return limit;
+  const f = await req.formData(), action = String(f.get("action") ?? "");
+  if (action === "begin") {
+    const pw = String(f.get("password") ?? ""), at = Date.now();
+    if (!validPassword(pw)) return setup("That password didn’t match. If you’ve only used an email code, set a password first.");
+    const record = await passwordRecord(env, s.acct, at);
+    if (!await verifyPassword(pw, record?.verifier ?? null) || !record || record.changed_at > at) return setup("That password didn’t match. If you’ve only used an email code, set a password first.");
+    await releasePasswordBudget(env, s.acct, record.verifier);
+    const contact = await env.VAULT.get(`acct:${s.acct}`, "json") as { email?: string } | null;
+    const entry = await totp.begin(s.acct, s.key, contact?.email || "Ed’s account");
+    if (!entry) return setup("A setup is already in progress. Finish it in the same tab, or wait 10 minutes and start again.");
+    const seed = new URL(entry.uri).searchParams.get("secret");
+    if (!seed) return setup("Couldn’t display the setup key. Please try again later.");
+    const qr = makeQrCode(0, "M");
+    qr.addData(entry.uri); qr.make();
+    return accountEntryScreen("Add Ed’s to your authenticator", `
+<p>Open your authenticator app and scan this code.</p>
+<div style="width:min(224px,100%);margin:0 auto 16px" aria-hidden="true">${qr.createSvgTag({ cellSize:4, margin:16, scalable:true })}</div>
+<details><summary>Can’t scan? Enter a setup key</summary><p>Add a time-based account called Ed’s Ethical Data Source and enter this key:</p>
+<p><code style="overflow-wrap:anywhere">${esc(seed)}</code></p></details>
+<form method="post" action="/account/security"><input type="hidden" name="id" value="${esc(entry.id)}">
+<div class="auth-field"><label for="factor-setup-code">Code from your authenticator</label>
+<input id="factor-setup-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required maxlength="6"></div>
+<button class="auth-primary" name="action" value="confirm">Turn on two-step verification</button></form>
+<form method="post" action="/account/security"><input type="hidden" name="id" value="${esc(entry.id)}"><button class="auth-link" name="action" value="cancel">Cancel setup</button></form>`);
+  }
+  const id = String(f.get("id") ?? "");
+  if (!/^[a-f0-9]{32}$/.test(id)) return setup("Setup expired. Start again.");
+  if (action === "cancel") {
+    await totp.abort(s.acct, s.key, id);
+    return redirect("/account");
+  }
+  if (action !== "confirm") return new Response("Unknown setup action", { status: 400 });
+  const result = await totp.confirm(s.acct, s.key, id, String(f.get("code") ?? "").trim());
+  if (!result) return accountEntryScreen("Check your authenticator code", `<p>That code didn’t work. Try the next code. If setup expired, cancel and start again.</p>
+<form method="post" action="/account/security"><input type="hidden" name="id" value="${esc(id)}"><div class="auth-field"><label for="factor-retry">Code from your authenticator</label><input id="factor-retry" name="code" inputmode="numeric" autocomplete="one-time-code" required maxlength="6" pattern="[0-9]{6}"></div><button class="auth-primary" name="action" value="confirm">Verify code</button></form><form method="post" action="/account/security"><input type="hidden" name="id" value="${esc(id)}"><button class="auth-link" name="action" value="cancel">Cancel setup</button></form>`);
+  const res = accountEntryScreen("Save your recovery codes", `
+<p>Two-step verification is on. Save these codes somewhere safe. Each code works once if you lose access to your authenticator. We won’t show them again.</p>
+<ul>${result.recoveryCodes.map(code => `<li><code>${esc(code)}</code></li>`).join("")}</ul>
+<p><a href="/account">Done, back to your account</a></p>`);
+  res.headers.append("set-cookie", await startSession(env, s.acct, s.at, id));
+  await env.VAULT.delete(s.key);
+  return res;
+}
 async function accountPage(req: Request, env: Env, intent: AccountIntent = "signin"): Promise<Response> {
   const create = intent === "create";
-  const passwords = env.PASSWORD_AUTH === "1";
+  const passwords = passwordAuthEnabled(env);
   if (intent === "reset" && !passwords) return redirect("/account");
   const s = await getSession(req, env);
   const viaCode = new URL(req.url).pathname.replace(/\/+$/, "") === "/account/email";
@@ -1946,13 +2124,10 @@ async function accountPage(req: Request, env: Env, intent: AccountIntent = "sign
       const failed = () => signInForm("Email or password didn’t match. You can also sign in with an email code.", email, intent, passwords);
       if (!validPassword(pw)) return failed();
       const authenticatedAt = Date.now();
-      const window = Math.floor(authenticatedAt / (15 * 60_000));
-      const stored = acct ? await env.CORE.prepare(
-        "UPDATE account_credentials SET attempts=CASE WHEN attempt_window=? THEN attempts+1 ELSE 1 END, attempt_window=? WHERE account_id=? AND (attempt_window<>? OR attempts<8) RETURNING verifier, changed_at"
-      ).bind(window, window, acct, window).first<{ verifier: string; changed_at: number }>() : null;
+      const stored = acct ? await passwordRecord(env, acct, authenticatedAt) : null;
       if (!(await verifyPassword(pw, stored?.verifier ?? null)) || !stored || !acct || stored.changed_at > authenticatedAt) return failed();
-      await env.CORE.prepare("UPDATE account_credentials SET attempts=0 WHERE account_id=? AND verifier=?").bind(acct,stored.verifier).run();
-      return redirect("/account", await startSession(env, acct, authenticatedAt));
+      await releasePasswordBudget(env, acct, stored.verifier);
+      return advanceAccount(env, acct, authenticatedAt);
     }
     if (action === "send") {
       if (create ? !acct : !!acct) {
@@ -1967,6 +2142,7 @@ async function accountPage(req: Request, env: Env, intent: AccountIntent = "sign
     const setPassword = passwords && intent !== "signin";
     const pw = String(f.get("password") ?? "");
     if (setPassword && !validPassword(pw)) return codeForm(email, intent, "Use a password with at least 15 characters and at most 256.", passwords);
+    const authenticatedAt = Date.now();
     const ok = await checkCode(env, eh, intent, String(f.get("code") ?? ""));
     if (ok !== "ok") return codeForm(email, intent, "That code didn’t match or has expired. Check the address and request a new code.", passwords);
     const verifier = setPassword ? await protectPassword(pw) : null;
@@ -1979,12 +2155,7 @@ async function accountPage(req: Request, env: Env, intent: AccountIntent = "sign
       await env.AUDIT.put(`consents/${month()}/acct-${await sha(acct)}.json`, JSON.stringify({ account: await sha(acct), month: month(), consent_text_version: CONSENT_VERSION, age_ok: true, consent_ok: true }));
     }
     if (!acct) return signInForm("Please sign in first.", "", "signin", passwords);
-    const authenticatedAt = Date.now();
-    if (verifier) {
-      const saved = await env.CORE.prepare("INSERT INTO account_credentials (account_id,verifier,changed_at) SELECT account_id,?,? FROM accounts WHERE account_id=? ON CONFLICT(account_id) DO UPDATE SET verifier=excluded.verifier,changed_at=excluded.changed_at,attempts=0").bind(verifier,authenticatedAt,acct).run();
-      if (saved.meta.changes !== 1) return signInForm("Couldn’t set a password. Please start again.", "", intent, passwords);
-    }
-    return redirect("/account", await startSession(env, acct, authenticatedAt));
+    return advanceAccount(env, acct, authenticatedAt, verifier);
   }
   if (!s) return signInForm("Please sign in first.");
   if (action === "signout") {
@@ -2223,6 +2394,8 @@ async function route(req: Request, env: Env): Promise<Response> {
     return privateContribution(direct ? await reportForm(req, env, url) : await reportEntry(req, env));
   }
   if (p === "/my") return withNoindex(await myPage(req, env));
+  if (p === "/account/verify") return privateContribution(withNoindex(await accountFactorVerify(req, env)));
+  if (p === "/account/security") return privateContribution(withNoindex(await accountFactorSettings(req, env)));
   if (p === "/account" || p === "/account/create" || p === "/account/recover" || p === "/account/email") return privateContribution(withNoindex(await accountPage(req, env, p === "/account/create" ? "create" : p === "/account/recover" ? "reset" : "signin")));
   if (p === "/admin" || p.startsWith("/admin/")) {
     const who = await adminIdentity(req, env);
