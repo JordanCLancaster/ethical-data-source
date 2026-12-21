@@ -25,10 +25,12 @@ Rules for answering with these tools:
 - If anyone may be in danger now, give the emergency numbers in the result before anything else.
 - The counts come from people who chose to report. They are not a random sample and are not veterinary, medical or legal advice. Say so.
 - Detailed results depend on details (size, breed, amount, product). The full breakdown is on the website after the person answers the topic questions. Give the teaser and the link; do not guess numbers.
-- Never call reports made through this chat anonymous. They pass through this AI app. For a fully anonymous report, point people to the website.
+- Do not ask for names, contact details, identifying health information, or a report narrative in this chat. Use a short non-identifying topic to search.
+- Reports are made on the website. Do not call in-chat disclosure anonymous or say the handoff removes information already entered here.
 - If nothing matches, offer the "start a new topic" link.`;
 
-const ANON_NOTE = "Anything typed into this chat also goes through this AI app, so reporting here is not anonymous. For a fully anonymous report, use ethicaldatasource.com in a private window and don't sign in.";
+const ANON_NOTE = "This AI service can see what you share in chat. To report without an account, continue on Ethical Data Source. This link does not send your chat messages.";
+const NEW_REPORT_URL = `${ORIGIN}/report?new=1`;
 const NOT_ADVICE = "These are counts of what other people reported, not veterinary, medical or legal advice.";
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -44,7 +46,7 @@ const TOOLS = [
     name: "search_topics",
     title: "Search topics",
     description: "Find topics on Ed's Ethical Data Source that match what happened, for example 'dog swallowed a sock' or 'dryer caught fire'. Use this first when you don't know the exact topic.",
-    inputSchema: { type: "object", properties: { query: { type: "string", description: "What happened, in a few words", maxLength: 120 } }, required: ["query"], additionalProperties: false },
+    inputSchema: { type: "object", properties: { query: { type: "string", description: "A short, non-identifying topic, not the person's story or contact details", maxLength: 120 } }, required: ["query"], additionalProperties: false },
     annotations: { ...READ_ONLY, title: "Search topics" },
     _meta: CARD_META,
   },
@@ -60,8 +62,9 @@ const TOOLS = [
     name: "start_report",
     title: "Start a report",
     description: "Give the person a link to report what happened to them on the website, for an existing topic or a new one. Reports are made on the website, not in this chat.",
-    inputSchema: { type: "object", properties: { topic: { type: "string", description: "Topic id, if one matched", maxLength: 120 }, new_topic: { type: "string", description: "Short description, if no topic matched", maxLength: 120 } }, additionalProperties: false },
+    inputSchema: { type: "object", properties: { topic: { type: "string", description: "Topic id from search_topics, if one matched", maxLength: 120 } }, additionalProperties: false },
     annotations: { ...READ_ONLY, title: "Start a report" },
+    _meta: CARD_META,
   },
 ];
 
@@ -100,11 +103,10 @@ async function callTool(name: string, args: any, d: McpDeps) {
       const t = await d.findTopic(h.topic);
       results.push({ id: h.topic, title: h.title, area: d.lanes[t?.l ?? ""] ?? "", url: topicUrl(h.topic) });
     }
-    const newTopicUrl = `${ORIGIN}/report?new=1&q=${encodeURIComponent(q)}`;
     const text = results.length
-      ? `Topics matching "${q}":\n${results.map((r) => `- ${r.title} (id: ${r.id}) ${r.url}`).join("\n")}\nIf none fit, a new topic can be started at ${newTopicUrl}`
-      : `No topic matches "${q}" yet. A new topic can be started at ${newTopicUrl}`;
-    return { content: [{ type: "text", text }], structuredContent: { kind: "search", query: q, results, newTopicUrl } };
+      ? `Matching topics:\n${results.map((r) => `- ${r.title} (id: ${r.id}) ${r.url}`).join("\n")}\nIf none fit, start a new topic on the website: ${NEW_REPORT_URL}`
+      : `No matching topic yet. Start a new topic on the website: ${NEW_REPORT_URL}`;
+    return { content: [{ type: "text", text }], structuredContent: { kind: "search", results, newTopicUrl: NEW_REPORT_URL, anonNote: ANON_NOTE } };
   }
   if (name === "get_topic_result") {
     const slug = slugOf(args?.topic);
@@ -137,10 +139,12 @@ async function callTool(name: string, args: any, d: McpDeps) {
   if (name === "start_report") {
     const slug = slugOf(args?.topic);
     const t = slug ? await d.findTopic(slug) : undefined;
-    const nt = String(args?.new_topic ?? "").trim().slice(0, 120);
-    const url = t ? `${ORIGIN}/report?topic=${encodeURIComponent(t.t)}` : `${ORIGIN}/report?new=1${nt ? `&q=${encodeURIComponent(nt)}` : ""}`;
-    const text = `${t ? `Report on "${t.ti}"` : "Start a new topic"}: ${url}\nIt takes a few minutes, no account needed. ${ANON_NOTE}`;
-    return { content: [{ type: "text", text }] };
+    const reportUrl = t ? `${ORIGIN}/report?topic=${encodeURIComponent(t.t)}` : NEW_REPORT_URL;
+    const title = t ? `Report on “${t.ti}”` : "Start a new report";
+    return {
+      content: [{ type: "text", text: `${title}: ${reportUrl}\nNo account needed. Nothing has been submitted. ${ANON_NOTE}` }],
+      structuredContent: { kind: "report", title, reportUrl, anonNote: ANON_NOTE },
+    };
   }
   return null;
 }
@@ -183,8 +187,8 @@ async function handle(msg: any, d: McpDeps): Promise<object | null> {
 const RESOURCE_META = {
   ui: { prefersBorder: true, domain: ORIGIN, csp: { connectDomains: [], resourceDomains: [] } },
   "openai/widgetDomain": ORIGIN,
-  "openai/widgetCSP": { connect_domains: [], resource_domains: [] },
-  "openai/widgetDescription": "Shows matching topics, or one topic's emergency numbers, a short teaser and links to the full result on Ed's Ethical Data Source.",
+  "openai/widgetCSP": { connect_domains: [], resource_domains: [], redirect_domains: [ORIGIN] },
+  "openai/widgetDescription": "Shows matching topics, an individual topic result, or a handoff to the Ethical Data Source report form. The card does not collect or submit reports.",
 };
 
 const CORS = {
@@ -242,7 +246,7 @@ li a{display:block;padding:9px 2px;color:var(--navy);font-weight:600;text-decora
 var app=document.getElementById("app"),ed=app.querySelector(".ed").outerHTML,nextId=1,pending={};
 function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function safe(u){u=String(u||"");return /^(https:\\/\\/(www\\.)?(ethicaldatasource\\.com|google\\.com)\\/|tel:\\+?[0-9]+$)/.test(u)?u:"#"}
-function a(href,label,cls){return '<a class="b '+(cls||"")+'" href="'+e(safe(href))+'" target="_blank" rel="noopener">'+e(label)+'</a>'}
+function a(href,label,cls){return '<a class="b '+(cls||"")+'" href="'+e(safe(href))+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a>'}
 function send(m){try{window.parent.postMessage(m,"*")}catch(x){}}
 function req(method,params){var id=nextId++;send({jsonrpc:"2.0",id:id,method:method,params:params});return new Promise(function(r){pending[id]=r;setTimeout(function(){if(pending[id]){delete pending[id];r(null)}},4000)})}
 function head(title,sub){return '<div class="top">'+ed+'<div><div class="brand">Ed\\'s Ethical Data Source'+(sub?' · '+e(sub):'')+'</div><h1>'+e(title)+'</h1></div></div>'}
@@ -250,15 +254,20 @@ function render(d){
  if(!d||!d.kind)return;
  var h="";
  if(d.kind==="search"){
-  h=head(d.results.length?'Topics for "'+d.query+'"':'No topic for "'+d.query+'" yet');
-  if(d.results.length)h+='<ul>'+d.results.map(function(r){return '<li><a href="'+e(safe(r.url))+'" target="_blank" rel="noopener">'+e(r.title)+'<span>'+e(r.area)+'</span></a></li>'}).join("")+'</ul>';
-  h+='<p class="small">Not what happened?</p><div class="acts">'+a(d.newTopicUrl,"Start a new topic")+'</div>';
+  h=head(d.results.length?"Matching topics":"No matching topic yet");
+  if(d.results.length)h+='<ul>'+d.results.map(function(r){return '<li><a href="'+e(safe(r.url))+'" target="_blank" rel="noopener noreferrer">'+e(r.title)+'<span>'+e(r.area)+'</span></a></li>'}).join("")+'</ul>';
+  h+='<p class="small">Not what happened?</p><div class="acts">'+a(d.newTopicUrl,"Start a new topic on the website")+'</div>';
+  h+='<p class="small anon">'+e(d.anonNote)+'</p>';
+ } else if(d.kind==="report"){
+  h=head(d.title)+'<p class="q">No account needed. Nothing has been submitted.</p>';
+  h+='<p class="small">'+e(d.anonNote)+'</p>';
+  h+='<div class="acts">'+a(d.reportUrl,"Continue on Ethical Data Source","pri")+'</div>';
  } else if(d.kind==="topic"){
   h=head(d.title,d.area)+'<p class="q">'+e(d.question)+'</p>';
   if(d.emergency)h+='<div class="em"><strong>'+e(d.emergency.heading)+'</strong><div class="row">'+d.emergency.lines.map(function(l,i){return a(l.href,l.label,i===0?"red":"")}).join("")+'</div>'+(d.emergency.note?'<p class="small">'+e(d.emergency.note)+'</p>':'')+'</div>';
   h+='<div class="tease">'+e(d.enough?d.teaser:d.notEnough)+'</div>';
   h+='<p class="small">'+e(d.warning)+'</p><p class="small">'+e(d.notAdvice)+'</p>';
-  h+='<div class="acts">'+a(d.answerUrl,"Answer the questions for the full result","pri")+a(d.reportUrl,"Add my report")+'</div>';
+  h+='<div class="acts">'+a(d.answerUrl,"Answer the questions for the full result","pri")+a(d.reportUrl,"Report on the website")+'</div>';
   h+='<p class="small anon">'+e(d.anonNote)+'</p>';
  }
  app.innerHTML=h;size();
