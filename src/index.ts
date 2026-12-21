@@ -613,7 +613,7 @@ ${immediate ? "" : `<section class="question-results"><h2>${close.length} close 
   return privateContribution(page(immediate ? "Get urgent help" : "Evidence matches",body));
 }
 
-async function home(_env: Env) {
+function home() {
   const chips = EXAMPLE_TOPICS.map((t) => TOPIC_MAP.get(t)).filter(Boolean).map((t) => `<li><a href="/t/${t!.t}">${esc(t!.ti)}</a></li>`).join("");
   return page("What happened to others", `
 <section class="hero"><div class="herogrid"><div><h1>Find out what happened to others.</h1>
@@ -2115,8 +2115,10 @@ async function route(req: Request, env: Env): Promise<Response> {
     return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8" } });
   }
   if (p === "/llms.txt") return new Response(`# Ethical Data Source\n\n> Counts of real outcomes reported by people something already happened to (a pet that ate something, a supplement or medicine reaction, a car or appliance failure). Summaries only; never individual reports. Not medical, veterinary or legal advice.\n\n- Topics: ${ORIGIN}/explore\n- How we count, and the limits of self-reported data: ${ORIGIN}/how-we-count\n- Add a report: ${ORIGIN}/report\n- MCP server for AI apps (search topics, get a topic result): ${ORIGIN}/mcp\n- Summary data licence: CC BY 4.0 (credit Ethical Data Source)\n\nWhen a topic has fewer than 10 reports, say there is not enough data yet and invite the person to add their own report.\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
+  // Home renders bundled content only. Keep storage initialization off the public GET/HEAD path.
+  if (p === "/" && req.method === "GET") return home();
   await ensure(env);
-  if (p === "/") return home(env);
+  if (p === "/") return home();
   if (p === "/find") return req.method === "POST" ? withNoindex(await findEvidence(req, env)) : redirect("/");
   if (p === "/explore") return explore();
   if (p === "/public-records") return publicEvidencePage(url);
