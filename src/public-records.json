@@ -5859,5 +5859,1599 @@
   "methods": "M4",
   "note": "We counted filings, not apartments, because a few filings hold impossible apartment counts. We left out filings where more apartments were re-infested than infested.",
   "kind": "export"
+ },
+ {
+  "id": "study-pubmed-26220654",
+  "topics": [
+   "pets/dogs/xylitol-gum",
+   "pets/dogs/xylitol-melatonin",
+   "pets/dogs/xylitol-lozenges-mints",
+   "pets/dogs/xylitol-gummy-vitamins"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2015, PubMed 26220654",
+  "source_url": "https://doi.org/10.1111/vec.12350",
+  "title": "Study: 192 dogs that ate xylitol",
+  "lines": [
+   "Teaching hospitals saw 192 dogs that ate xylitol from 2007 to 2012. All of them lived to go home, and 158 were known to be alive 28 days later.",
+   "39 (20%) already had signs when they arrived. Vomiting was the most common, in 25 dogs.",
+   "30 dogs had low blood sugar at some point, and 30 had blood tests that pointed to liver trouble.",
+   "Dogs with signs had eaten more. The authors say more study is needed on bigger doses.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41056358",
+  "topics": [
+   "pets/dogs/xylitol-gum",
+   "pets/dogs/xylitol-melatonin",
+   "pets/dogs/xylitol-lozenges-mints",
+   "pets/dogs/xylitol-gummy-vitamins"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2025, PubMed 41056358",
+  "source_url": "https://doi.org/10.1111/vec.70041",
+  "title": "Study: liver trouble in 95 dogs after xylitol",
+  "lines": [
+   "Of 95 dogs treated after eating xylitol, 47 (49.5%) had blood tests showing a liver injury. None went into liver failure.",
+   "Dogs that already had signs on arrival were 1.95 times as likely to have the liver injury.",
+   "Vets made 77% of the dogs vomit, and those dogs had liver injury less often.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31714003",
+  "topics": [
+   "pets/dogs/raisins",
+   "pets/dogs/single-grape"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2020, PubMed 31714003",
+  "source_url": "https://doi.org/10.1111/vec.12905",
+  "title": "Study: 139 dogs that ate grapes or raisins",
+  "lines": [
+   "Of 139 dogs seen after eating grapes or raisins, 138 lived and 1 died.",
+   "8 of the 120 dogs with blood tests (6.7%) had a kidney injury.",
+   "Vomiting was the most common sign, in 18 dogs. 122 dogs (88%) had treatment to empty the stomach or block the fruit from being absorbed.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-42688043",
+  "topics": [
+   "pets/dogs/raisins",
+   "pets/dogs/single-grape",
+   "pets/cats/grapes-or-raisins"
+  ],
+  "source": "Front Vet Sci, 2026, PubMed 42688043",
+  "source_url": "https://doi.org/10.3389/fvets.2026.1812885",
+  "title": "Study: grapes and raisins in 31,425 dogs and 1,030 cats",
+  "lines": [
+   "Records from many clinics gave 31,425 likely cases in dogs and 1,030 in cats. 0.9% of the dogs and 11.8% of the cats died.",
+   "Fresh grapes went with more deaths than raisins and other processed fruit: 3.47 times the risk in dogs and 3.13 times in cats.",
+   "Cases clustered in December. Emptying the stomach was the treatment most strongly linked to survival.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33128493",
+  "topics": [
+   "pets/dogs/raisins",
+   "pets/dogs/single-grape"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2021, PubMed 33128493",
+  "source_url": "https://doi.org/10.1111/vec.13025",
+  "title": "Study: 606 dogs seen at UK emergency clinics after eating grapes",
+  "lines": [
+   "All 606 dogs lived to go home.",
+   "338 had a kidney blood test, and all of those first results were normal. 33 were tested again, and 1 had a mild kidney injury within 24 hours.",
+   "Fruit was still found in vomit more than 12 hours after it was eaten.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34297883",
+  "topics": [
+   "pets/dogs/ibuprofen"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2021, PubMed 34297883",
+  "source_url": "https://doi.org/10.1111/vec.13096",
+  "title": "Study: 125 dogs that overdosed on ibuprofen-type medicines",
+  "lines": [
+   "120 of 125 dogs (96%) lived to go home. 93 had swallowed a human medicine and 32 a pet medicine, and the results were alike.",
+   "46 dogs (36.8%) vomited, 17 (13.6%) had a kidney injury and 16 (12.8%) had suspected stomach or gut ulcers.",
+   "The more days a dog had gone without eating, the higher its risk of death or being put to sleep.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36453531",
+  "topics": [
+   "pets/dogs/ibuprofen"
+  ],
+  "source": "J Vet Intern Med, 2023, PubMed 36453531",
+  "source_url": "https://doi.org/10.1111/jvim.16603",
+  "title": "Study: treatment of 434 dogs after ibuprofen-type overdoses",
+  "lines": [
+   "99% of the 434 dogs lived. They were treated with IV fluids, fluids plus a fat infusion, or plasma exchange.",
+   "Getting to the vet later, and not having vomiting induced, went with worse illness.",
+   "Ibuprofen caused worse signs than carprofen, a dog pain medicine.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41142969",
+  "topics": [
+   "pets/dogs/acetaminophen",
+   "pets/dogs/blood-pressure-pill",
+   "pets/dogs/metformin-statin",
+   "pets/dogs/birth-control-hormones",
+   "pets/dogs/antacid-digestive"
+  ],
+  "source": "Can Vet J, 2025, PubMed 41142969",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/41142969/",
+  "title": "Study: 223 dogs that swallowed medicines",
+  "lines": [
+   "A Canadian teaching hospital saw 223 dogs from 2018 to 2023 after they got into medicines. 222 (99.6%) lived to go home.",
+   "164 had a normal exam when they arrived.",
+   "The most common were ibuprofen-type pain relievers (86 dogs) and acetaminophen (29). The rest were spread over 30 other kinds, so the number for any one is small.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23110654",
+  "topics": [
+   "pets/dogs/antidepressant"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2012, PubMed 23110654",
+  "source_url": "https://doi.org/10.1111/j.1476-4431.2012.00805.x",
+  "title": "Study: 313 dogs that swallowed an SSRI antidepressant",
+  "lines": [
+   "239 of 313 dogs (76%) had no signs. 74 (24%) did.",
+   "Most of those with signs had nervous system trouble. Being unusually sleepy or dull was the most common.",
+   "All 136 dogs that were followed to the end lived. The average hospital stay was 18.5 hours.",
+   "These cases came from calls to a poison line or from owner reports. They show what callers reported, not every pet this happened to."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22316259",
+  "topics": [
+   "pets/dogs/trazodone-sleep-meds"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2011, PubMed 22316259",
+  "source_url": "https://doi.org/10.1111/j.1476-4431.2011.00694.x",
+  "title": "Study: 317 dogs that swallowed sleeping pills",
+  "lines": [
+   "The pills were zolpidem (240 dogs), eszopiclone (62) and zaleplon (15). Trazodone was not among them.",
+   "202 dogs (64%) had no signs. 115 (36%) did, mostly agitation, sleepiness, drooling, poor appetite or vomiting.",
+   "No deaths were reported.",
+   "These cases came from calls to a poison line or from owner reports. They show what callers reported, not every pet this happened to."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27308885",
+  "topics": [
+   "pets/dogs/cold-flu-medicine"
+  ],
+  "source": "J Am Vet Med Assoc, 2016, PubMed 27308885",
+  "source_url": "https://doi.org/10.2460/javma.249.1.77",
+  "title": "Study: 621 dogs exposed to diphenhydramine (Benadryl)",
+  "lines": [
+   "146 of 621 dogs (23.5%) had signs. 3 died.",
+   "Signs included sleepiness, being overexcited, unsteady walking, tremors and a fast heartbeat. Bigger doses went with worse signs.",
+   "This is one ingredient found in some cold and sleep medicines. Others, such as decongestants, act differently.",
+   "These cases came from calls to a poison line or from owner reports. They show what callers reported, not every pet this happened to."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-21155683",
+  "topics": [
+   "pets/dogs/adderall"
+  ],
+  "source": "J Am Vet Med Assoc, 2010, PubMed 21155683",
+  "source_url": "https://doi.org/10.2460/javma.237.12.1438",
+  "title": "Study: 128 dogs that swallowed methylphenidate (Ritalin type)",
+  "lines": [
+   "107 of 128 dogs (84%) had signs. 42 were hyperactive, 27 had a fast heartbeat and 19 vomited.",
+   "Extended-release pills went with longer, worse signs. 3 dogs that ate them died.",
+   "31 of the 34 dogs with a known outcome (91%) did well.",
+   "Methylphenidate is a different drug from Adderall, though both are stimulants.",
+   "These cases came from calls to a poison line or from owner reports. They show what callers reported, not every pet this happened to."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38608656",
+  "topics": [
+   "pets/dogs/thc-edible",
+   "pets/dogs/marijuana-flower-joint"
+  ],
+  "source": "J Am Vet Med Assoc, 2024, PubMed 38608656",
+  "source_url": "https://doi.org/10.2460/javma.24.02.0092",
+  "title": "Study: 223 dogs with THC poisoning",
+  "lines": [
+   "All 223 dogs lived. 22 were kept in the hospital.",
+   "The most common signs were unsteady walking (197 dogs, 88%), overreacting to touch or sound (168, 75%) and sleepiness (140). 102 leaked urine.",
+   "68% of owners said their dog could not have been exposed.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23216842",
+  "topics": [
+   "pets/dogs/thc-edible",
+   "pets/dogs/marijuana-flower-joint"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2012, PubMed 23216842",
+  "source_url": "https://doi.org/10.1111/j.1476-4431.2012.00818.x",
+  "title": "Study: 125 dogs with marijuana poisoning in a state with medical marijuana",
+  "lines": [
+   "Two hospitals saw 125 dogs from 2005 to 2010. 2 dogs died. Both had eaten baked goods made with medical-grade marijuana butter.",
+   "Cases rose fourfold over those years as medical marijuana licenses grew.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33142049",
+  "topics": [
+   "pets/dogs/rat-poison-bromethalin",
+   "pets/dogs/poisoned-mouse"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2021, PubMed 33142049",
+  "source_url": "https://doi.org/10.1111/vec.13026",
+  "title": "Study: 192 dogs that ate bromethalin rat poison",
+  "lines": [
+   "187 of 192 dogs (97%) lived to go home. 5 arrived with severe nervous system signs and were put to sleep.",
+   "25 dogs (13%) ever showed signs.",
+   "The typical dog got to the vet about 2 hours after eating it, and 179 were made to vomit, given activated charcoal or both. 121 were treated without a hospital stay.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38694735",
+  "topics": [
+   "pets/dogs/rat-poison-anticoagulant",
+   "pets/dogs/poisoned-mouse"
+  ],
+  "source": "Can Vet J, 2024, PubMed 38694735",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/38694735/",
+  "title": "Study: 349 dogs poisoned by blood-thinning rat poison",
+  "lines": [
+   "30% of the 349 dogs had signs. Among those, 86% were sleepy or dull, 55% had trouble breathing and 44% had bleeding you could see.",
+   "86% of the dogs that bled lived to go home.",
+   "92% had eaten a newer, longer-lasting type of the poison.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38412953",
+  "topics": [
+   "pets/dogs/rat-poison-anticoagulant"
+  ],
+  "source": "Tierarztl Prax Ausg K Kleintiere Heimtiere, 2024, PubMed 38412953",
+  "source_url": "https://doi.org/10.1055/a-2226-4348",
+  "title": "Study: 52 dogs treated for blood-thinning rat poison in Germany",
+  "lines": [
+   "94% of the 52 dogs went home, after a typical stay of 3 days (range 1 to 9).",
+   "Only 2 owners had seen their dog eat the poison. Dullness and pale gums were the most common signs, each in 79%.",
+   "All of the dogs got vitamin K through a vein. 10 needed a blood transfusion.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-21879965",
+  "topics": [
+   "pets/dogs/ate-mole-gopher-bait"
+  ],
+  "source": "J Am Vet Med Assoc, 2011, PubMed 21879965",
+  "source_url": "https://doi.org/10.2460/javma.239.5.646",
+  "title": "Study: 362 dogs that may have eaten zinc phosphide bait",
+  "lines": [
+   "Zinc phosphide is used in some mole, gopher and rat baits. 291 of the 296 dogs with a known outcome (98.3%) lived.",
+   "201 of 342 dogs (59%) had no signs. Vomiting and other stomach signs were the most common in the rest.",
+   "Mole and gopher baits don't all use this poison. The label says which one it is.",
+   "These cases came from calls to a poison line or from owner reports. They show what callers reported, not every pet this happened to."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22859414",
+  "topics": [
+   "pets/dogs/ate-slug-snail-bait"
+  ],
+  "source": "Vet Rec, 2012, PubMed 22859414",
+  "source_url": "https://doi.org/10.1136/vr.100734",
+  "title": "Study: 762 dogs that ate metaldehyde slug bait",
+  "lines": [
+   "Of 762 dogs with a known outcome, 61.7% got sick and recovered, 21.7% never had signs, and 16% died or were put to sleep.",
+   "Signs began 2.9 hours after eating it on average. Half of the dogs with signs had them within an hour.",
+   "Seizures and twitching lasted 15.2 hours on average. Recovery took 39.3 hours on average in the 61 dogs where it was recorded.",
+   "These cases came from calls to a poison line or from owner reports. They show what callers reported, not every pet this happened to."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37304610",
+  "topics": [
+   "pets/dogs/ate-slug-snail-bait"
+  ],
+  "source": "Open Vet J, 2023, PubMed 37304610",
+  "source_url": "https://doi.org/10.5455/OVJ.2023.v13.i5.2",
+  "title": "Study: 26 dogs followed after metaldehyde slug bait poisoning",
+  "lines": [
+   "21 of 26 dogs (81%) lived. 17 had seizures, and 12 of those lived.",
+   "Vets followed 9 dogs for at least 3 years. None had another seizure.",
+   "All 11 dogs given activated charcoal and all 4 made to vomit survived.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41104280",
+  "topics": [
+   "pets/dogs/ate-slug-snail-bait",
+   "pets/dogs/ate-organic-fertilizer"
+  ],
+  "source": "Front Vet Sci, 2025, PubMed 41104280",
+  "source_url": "https://doi.org/10.3389/fvets.2025.1622800",
+  "title": "Study: 61 dogs that ate iron-based slug bait or fertilizer",
+  "lines": [
+   "60 of the 61 dogs had eaten iron EDTA slug bait. One had eaten a plant fertilizer that contains it.",
+   "20 dogs (33%) had no signs before they arrived. Vomiting (21), sleepiness (16) and diarrhea (15) were the most common signs.",
+   "19 dogs (31%) went on to serious organ trouble. The authors call the outlook good with prompt treatment.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-8944802",
+  "topics": [
+   "pets/dogs/antifreeze"
+  ],
+  "source": "J Am Vet Med Assoc, 1996, PubMed 8944802",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/8944802/",
+  "title": "Study: 37 dogs with confirmed antifreeze poisoning",
+  "lines": [
+   "All 37 dogs got the antidote fomepizole (4-MP). All 16 whose blood tests never showed kidney trouble lived.",
+   "Of the 21 whose tests did show it, 1 lived.",
+   "Dogs whose kidney tests were normal on arrival had typically been treated 5 hours after drinking it. For the others it was 14.5 hours.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "1996",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26341419",
+  "topics": [
+   "pets/dogs/rattlesnake-bite"
+  ],
+  "source": "Toxicon, 2015, PubMed 26341419",
+  "source_url": "https://doi.org/10.1016/j.toxicon.2015.08.028",
+  "title": "Study: 272 dogs bitten by rattlesnakes in Arizona",
+  "lines": [
+   "8 of 272 dogs (3%) died. All of them were treated at emergency centers, and all got antivenom.",
+   "In dogs over 10 years old, a longer wait before treatment went with a higher chance of dying.",
+   "0.7% had a sudden allergic reaction to the antivenom, and none was life-threatening.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-21827591",
+  "topics": [
+   "pets/dogs/rattlesnake-bite"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2011, PubMed 21827591",
+  "source_url": "https://doi.org/10.1111/j.1476-4431.2011.00643.x",
+  "title": "Trial: antivenom for 115 dogs with rattlesnake bites",
+  "lines": [
+   "9 of 115 dogs (8%) died.",
+   "6 dogs had a sudden reaction to the antivenom.",
+   "95 owners were reached two weeks later. None of those dogs had serum sickness, a delayed reaction to antivenom.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26112434",
+  "topics": [
+   "pets/dogs/snake-bite-swelling-weeks-later",
+   "pets/dogs/rattlesnake-bite"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2015, PubMed 26112434",
+  "source_url": "https://doi.org/10.1111/vec.12337",
+  "title": "Study: infections after rattlesnake bites in 102 dogs",
+  "lines": [
+   "1 of 102 dogs got an infected wound, an abscess.",
+   "The authors advise against giving antibiotics to every bitten dog, and saving them for wounds with dead tissue or an abscess.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25028441",
+  "topics": [
+   "pets/dogs/copperhead-bite",
+   "pets/dogs/snake-bite-no-antivenom"
+  ],
+  "source": "J Am Anim Hosp Assoc, 2014, PubMed 25028441",
+  "source_url": "https://doi.org/10.5326/JAAHA-MS-6131",
+  "title": "Study: 52 dogs bitten by copperheads",
+  "lines": [
+   "All 52 dogs lived to go home. None needed antivenom.",
+   "Swelling, pain and bruising were the most common signs. Changes in blood tests were mild.",
+   "Most were treated with pain medicine, fluids and antibiotics. Rattlesnake bites are more dangerous than this.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32364451",
+  "topics": [
+   "pets/dogs/bee-wasp-sting-face-swelling",
+   "pets/dogs/multiple-stings-ground-nest"
+  ],
+  "source": "J Am Vet Med Assoc, 2020, PubMed 32364451",
+  "source_url": "https://doi.org/10.2460/javma.256.10.1137",
+  "title": "Study: 67 dogs with severe allergic reactions",
+  "lines": [
+   "10 of 67 dogs (15%) with a reaction graded as severe died.",
+   "85% had trouble with blood clotting and 66% had fluid in the belly. Neither one predicted which dogs would live.",
+   "These were the worst reactions, from any cause. A swollen face alone is milder than this.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37578030",
+  "topics": [
+   "pets/dogs/bee-wasp-sting-face-swelling",
+   "pets/dogs/face-swelling-hives-after-vaccine"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2023, PubMed 37578030",
+  "source_url": "https://doi.org/10.1111/vec.13319",
+  "title": "Study: 86 dogs with allergic reactions",
+  "lines": [
+   "Most of the 86 dogs lived. One was put to sleep because of complications.",
+   "74 (86%) had skin signs such as hives or swelling. But 11 of the dogs with the severe kind had none.",
+   "Vaccines were the most common trigger: 58% of severe reactions and 28% of mild ones.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33118683",
+  "topics": [
+   "pets/dogs/multiple-stings-ground-nest"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2021, PubMed 33118683",
+  "source_url": "https://doi.org/10.1111/vec.13017",
+  "title": "Study: 11 dogs that bled inside after a bee sting reaction",
+  "lines": [
+   "10 of 11 dogs (91%) with a severe reaction and bleeding into the belly lived to go home.",
+   "All were treated with medicine. None had surgery.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10863593",
+  "topics": [
+   "pets/dogs/licked-cane-or-colorado-river-toad",
+   "pets/dogs/toad-unsure-if-toxic"
+  ],
+  "source": "J Am Vet Med Assoc, 2000, PubMed 10863593",
+  "source_url": "https://doi.org/10.2460/javma.2000.216.1941",
+  "title": "Study: 94 dogs poisoned by cane toads",
+  "lines": [
+   "89 of 94 dogs (95%) recovered fully. 4 died and 1 was put to sleep.",
+   "Common signs were nervous system trouble, bright red gums, drooling, collapse, fast breathing and vomiting.",
+   "All of the dogs had their mouths rinsed with water. 52 were kept in the hospital.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2000",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32839978",
+  "topics": [
+   "pets/dogs/ate-sago-palm"
+  ],
+  "source": "Aust Vet J, 2020, PubMed 32839978",
+  "source_url": "https://doi.org/10.1111/avj.13007",
+  "title": "Study: 130 dogs that ate sago (cycad) palm",
+  "lines": [
+   "16 of 130 dogs (12.3%) died or were put to sleep.",
+   "107 (82%) had signs when they arrived.",
+   "Dogs given activated charcoal had 82% lower odds of dying.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28291394",
+  "topics": [
+   "pets/dogs/ate-sago-palm"
+  ],
+  "source": "J Am Anim Hosp Assoc, 2017, PubMed 28291394",
+  "source_url": "https://doi.org/10.5326/JAAHA-MS-6517",
+  "title": "Study: 14 dogs that ate sago palm in Texas",
+  "lines": [
+   "9 of 14 dogs (64%) died of the poisoning.",
+   "3 of the 5 survivors still had raised liver tests afterward.",
+   "Dogs stayed sick even after treatment to clear the plant from the stomach.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9656033",
+  "topics": [
+   "pets/dogs/ate-sago-palm"
+  ],
+  "source": "J Am Vet Med Assoc, 1998, PubMed 9656033",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/9656033/",
+  "title": "Study: 60 poison-line cases of sago palm in dogs",
+  "lines": [
+   "About 32% of the dogs died.",
+   "95% had liver and stomach trouble, and 53% had nervous system signs.",
+   "Signs could start within a day, but blood tests didn't change for 24 to 48 hours.",
+   "These cases came from calls to a poison line or from owner reports. They show what callers reported, not every pet this happened to."
+  ],
+  "period": "1998",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32555323",
+  "topics": [
+   "pets/dogs/heat-stroke",
+   "pets/dogs/collapse-overheating-at-groomer"
+  ],
+  "source": "Sci Rep, 2020, PubMed 32555323",
+  "source_url": "https://doi.org/10.1038/s41598-020-66015-8",
+  "title": "Study: heat illness in 905,543 UK dogs",
+  "lines": [
+   "Vets confirmed 395 cases of heat illness in 2016 among 905,543 dogs (0.04%). 14% of the cases were fatal.",
+   "The risk was higher in Chow Chows, Bulldogs and French Bulldogs, in dogs heavier than usual for their breed, and over the age of two.",
+   "This counts problems among all the animals in the records, so it does give a rate. Mild problems that owners never mentioned are missing."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32751913",
+  "topics": [
+   "pets/dogs/heat-stroke"
+  ],
+  "source": "Animals (Basel), 2020, PubMed 32751913",
+  "source_url": "https://doi.org/10.3390/ani10081324",
+  "title": "Study: what set off heat illness in 1,222 UK dogs",
+  "lines": [
+   "Exercise set off 74.2% of 1,259 heat illness events. Hot surroundings caused 12.9% and hot vehicles 5.2%.",
+   "Young male dogs were more likely to get sick from exercise.",
+   "This counts problems among all the animals in the records, so it does give a rate. Mild problems that owners never mentioned are missing."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28273401",
+  "topics": [
+   "pets/dogs/heat-stroke"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2017, PubMed 28273401",
+  "source_url": "https://doi.org/10.1111/vec.12590",
+  "title": "Study: 30 dogs treated for heatstroke at a hospital",
+  "lines": [
+   "18 of 30 dogs (60%) lived.",
+   "Older age, a higher temperature and heart rate on arrival, and a longer delay before treatment all went with dying.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-11491220",
+  "topics": [
+   "pets/dogs/tick-paralysis"
+  ],
+  "source": "Aust Vet J, 2001, PubMed 11491220",
+  "source_url": "https://doi.org/10.1111/j.1751-0813.2001.tb12986.x",
+  "title": "Survey: dogs with tick paralysis in Australia",
+  "lines": [
+   "5% of the dogs died.",
+   "Dogs with mild signs recovered faster, and younger dogs were more likely to live.",
+   "The way the tick was taken off didn't change recovery time or deaths.",
+   "This is the Australian paralysis tick. North American ticks that cause paralysis are different species.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2001",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23718792",
+  "topics": [
+   "pets/dogs/tick-paralysis"
+  ],
+  "source": "Aust Vet J, 2013, PubMed 23718792",
+  "source_url": "https://doi.org/10.1111/avj.12061",
+  "title": "Study: 61 dogs and cats on a ventilator for tick paralysis",
+  "lines": [
+   "64% of animals that needed a breathing machine lived to go home. The typical time on it was 23 hours, and the typical hospital stay was 84 hours.",
+   "These were the most severe cases, all caused by the Australian paralysis tick.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35389875",
+  "topics": [
+   "pets/dogs/pyometra-surgery-vs-medical",
+   "pets/dogs/after-pyometra-surgery-problems"
+  ],
+  "source": "J Am Vet Med Assoc, 2022, PubMed 35389875",
+  "source_url": "https://doi.org/10.2460/javma.21.06.0320",
+  "title": "Study: surgery for pyometra in 133 dogs",
+  "lines": [
+   "129 of 133 dogs (97%) lived to go home after surgery for an infected uterus.",
+   "Survival was the same at referral hospitals (83 dogs) and community clinics (50 dogs).",
+   "The typical wait for surgery was under a day at hospitals and one day at community clinics.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36879277",
+  "topics": [
+   "pets/dogs/after-pyometra-surgery-problems"
+  ],
+  "source": "Acta Vet Scand, 2023, PubMed 36879277",
+  "source_url": "https://doi.org/10.1186/s13028-023-00670-5",
+  "title": "Study: problems after pyometra surgery in 140 dogs",
+  "lines": [
+   "27 of 140 dogs (19%) had a complication. An infected incision was the most common, then a reaction to the stitches.",
+   "3 dogs died or were put to sleep soon after surgery.",
+   "Infected incisions only happened in dogs that got no antibiotics before or during surgery.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31364324",
+  "topics": [
+   "pets/dogs/pyometra-surgery-vs-medical"
+  ],
+  "source": "J Vet Sci, 2019, PubMed 31364324",
+  "source_url": "https://doi.org/10.4142/jvs.2019.20.e39",
+  "title": "Study: medicine instead of surgery for pyometra in 174 dogs",
+  "lines": [
+   "All 174 dogs got better on medicines (aglepristone and cloprostenol).",
+   "15 (8.6%) had the infection come back.",
+   "The study was about whether dogs could still have puppies afterward. It didn't compare them with dogs that had surgery.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17173533",
+  "topics": [
+   "pets/dogs/bloat-gdv-surgery"
+  ],
+  "source": "J Am Vet Med Assoc, 2006, PubMed 17173533",
+  "source_url": "https://doi.org/10.2460/javma.229.12.1934",
+  "title": "Study: 166 dogs that had surgery for bloat (GDV)",
+  "lines": [
+   "27 of 166 dogs (16.2%) died before their stitches came out.",
+   "Having signs for more than 6 hours before seeing a vet went with a higher risk of dying. So did low blood pressure and needing part of the stomach and the spleen removed.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40003061",
+  "topics": [
+   "pets/dogs/bloat-gdv-surgery"
+  ],
+  "source": "Animals (Basel), 2025, PubMed 40003061",
+  "source_url": "https://doi.org/10.3390/ani15040579",
+  "title": "Study: 130 dogs that had surgery for bloat (GDV) in Italy",
+  "lines": [
+   "86.4% of the 130 dogs lived.",
+   "A quarter were German Shepherds. The most common age was 5 to 10 years.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34989433",
+  "topics": [
+   "pets/dogs/bloat-gdv-surgery"
+  ],
+  "source": "Vet Surg, 2022, PubMed 34989433",
+  "source_url": "https://doi.org/10.1111/vsu.13763",
+  "title": "Study: bloat (GDV) surgery right away or after a night of care",
+  "lines": [
+   "130 of 162 dogs (80%) lived to go home.",
+   "Survival was about the same for the 89 dogs operated on about 2 hours after arrival (70 lived) and the 73 operated on about 10 hours after (60 lived).",
+   "Every dog was stabilized in a hospital first. This is not a reason to wait at home.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16220670",
+  "topics": [
+   "pets/dogs/small-breed-vaccine-reaction",
+   "pets/dogs/sick-after-multiple-vaccines-same-day",
+   "pets/dogs/puppy-lethargic-after-vaccines",
+   "pets/dogs/face-swelling-hives-after-vaccine"
+  ],
+  "source": "J Am Vet Med Assoc, 2005, PubMed 16220670",
+  "source_url": "https://doi.org/10.2460/javma.2005.227.1102",
+  "title": "Study: vaccine reactions in 1.2 million dogs",
+  "lines": [
+   "Vets recorded 4,678 reactions within 3 days of vaccines given to 1,226,159 dogs. That is 38 per 10,000 dogs.",
+   "Smaller dogs had more reactions. Each extra vaccine at the same visit raised the risk by 27% in dogs up to 22 pounds and by 12% in bigger dogs.",
+   "Dogs aged 1 to 3 had more reactions than puppies 2 to 9 months old.",
+   "This counts problems among all the animals in the records, so it does give a rate. Mild problems that owners never mentioned are missing."
+  ],
+  "period": "2005",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26517617",
+  "topics": [
+   "pets/dogs/lepto-vaccine-reaction"
+  ],
+  "source": "J Am Vet Med Assoc, 2015, PubMed 26517617",
+  "source_url": "https://doi.org/10.2460/javma.247.10.1139",
+  "title": "Study: reactions after leptospirosis vaccines",
+  "lines": [
+   "Owners reported reactions in 53 per 10,000 dogs that got a lepto vaccine, alone or with others. The figure for all vaccinated dogs was 26 per 10,000.",
+   "Allergic reactions were rare, 6.5 per 10,000 dogs, and no more common with lepto vaccines than without.",
+   "Dogs under 10 pounds had the most reactions.",
+   "This counts problems among all the animals in the records, so it does give a rate. Mild problems that owners never mentioned are missing."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34108336",
+  "topics": [
+   "pets/dogs/vomiting-after-rabies-vaccine"
+  ],
+  "source": "J Vet Med Sci, 2021, PubMed 34108336",
+  "source_url": "https://doi.org/10.1292/jvms.21-0090",
+  "title": "Study: severe reactions to rabies vaccines in Japan",
+  "lines": [
+   "Over 15 years Japan's government got 317 reports of severe reactions after rabies vaccines in dogs.",
+   "109 were severe allergic reactions, about 0.15 per 100,000 vaccinated dogs. 71 of those dogs died.",
+   "Only severe reactions were reported, so vomiting and other mild reactions aren't counted here.",
+   "This counts problems among all the animals in the records, so it does give a rate. Mild problems that owners never mentioned are missing."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28263113",
+  "topics": [
+   "pets/dogs/senior-dog-dental-anesthesia-outcome",
+   "pets/dogs/tiny-dog-slow-anesthesia-recovery",
+   "pets/dogs/groggy-after-dental-anesthesia"
+  ],
+  "source": "J Am Vet Med Assoc, 2017, PubMed 28263113",
+  "source_url": "https://doi.org/10.2460/javma.250.6.655",
+  "title": "Study: anesthesia deaths at 822 animal hospitals",
+  "lines": [
+   "5 in 10,000 anesthesia visits for dogs (0.05%) and 11 in 10,000 for cats (0.11%) ended in a death tied to the anesthesia.",
+   "The risk rose with age and with surgery that wasn't planned ahead. Underweight dogs had almost 15 times the odds.",
+   "This counts problems among all the animals in the records, so it does give a rate. Mild problems that owners never mentioned are missing."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-12830866",
+  "topics": [
+   "pets/dogs/tplo-cruciate-surgery"
+  ],
+  "source": "J Am Vet Med Assoc, 2003, PubMed 12830866",
+  "source_url": "https://doi.org/10.2460/javma.2003.222.1726",
+  "title": "Study: owners rate TPLO knee surgery in 193 dogs",
+  "lines": [
+   "47 of 193 dogs (24%) had a complication.",
+   "141 of the 151 owners who answered a survey (93%) were satisfied with how the surgery turned out.",
+   "Dogs that had both knees done at once had more complications.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2003",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20345526",
+  "topics": [
+   "pets/dogs/tplo-cruciate-surgery"
+  ],
+  "source": "Vet Surg, 2010, PubMed 20345526",
+  "source_url": "https://doi.org/10.1111/j.1532-950X.2010.00663.x",
+  "title": "Study: complications in 1,000 dogs after TPLO knee surgery",
+  "lines": [
+   "14.8% had a complication, and 6.6% had a major one.",
+   "6.6% got an infection. 2.8% later tore the cartilage pad in the knee (the meniscus).",
+   "Heavier dogs had more problems.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37487534",
+  "topics": [
+   "pets/dogs/second-leg-cruciate-tear"
+  ],
+  "source": "Vet Comp Orthop Traumatol, 2024, PubMed 37487534",
+  "source_url": "https://doi.org/10.1055/s-0043-1771350",
+  "title": "Study: how often the second knee goes, in 831 older dogs",
+  "lines": [
+   "159 of 831 dogs (19%) that tore a knee ligament at age 8 or older later tore the other one.",
+   "It happened a typical 12.9 months after the first.",
+   "The dogs weighed at least 33 pounds. The authors say this is lower than earlier studies found, and that the risk falls with age.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24432965",
+  "topics": [
+   "pets/dogs/second-leg-cruciate-tear"
+  ],
+  "source": "J Am Vet Med Assoc, 2014, PubMed 24432965",
+  "source_url": "https://doi.org/10.2460/javma.244.3.328",
+  "title": "Study: X-ray signs and the second knee in 96 dogs",
+  "lines": [
+   "Among dogs whose other knee felt normal but had swelling on an X-ray, 85% tore it within 3 years. Without that sign it was 25%.",
+   "The typical time to the second tear was 421 days with the sign and 1,688 days without it.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25323211",
+  "topics": [
+   "pets/dogs/spay-incision-licked-or-opened",
+   "pets/dogs/incontinence-after-spay"
+  ],
+  "source": "Tierarztl Prax Ausg K Kleintiere Heimtiere, 2014, PubMed 25323211",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/25323211/",
+  "title": "Study: complications in 1,880 dogs after a spay",
+  "lines": [
+   "141 of 1,880 dogs (7.5%) had a complication, 21 during surgery and 120 afterward.",
+   "They included bleeding, trouble with healing, leaking urine and ovary tissue left behind.",
+   "The risk rose with a dog's weight and with time under anesthesia.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41615767",
+  "topics": [
+   "pets/dogs/dog-fight-puncture-wounds",
+   "pets/dogs/coyote-attack"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2026, PubMed 41615767",
+  "source_url": "https://doi.org/10.1111/vec.70092",
+  "title": "Study: 12,412 dogs treated for bite wounds",
+  "lines": [
+   "11,799 of 12,412 dogs (95%) lived to go home. 125 (1%) died and 488 (4%) were put to sleep.",
+   "Head or spine injuries went with worse outcomes.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36701222",
+  "topics": [
+   "pets/dogs/quills-surfacing-days-later",
+   "pets/dogs/porcupine-quills"
+  ],
+  "source": "J Am Vet Med Assoc, 2023, PubMed 36701222",
+  "source_url": "https://doi.org/10.2460/javma.22.10.0451",
+  "title": "Study: 25 dogs whose porcupine quills reached the chest",
+  "lines": [
+   "All 25 dogs with a collapsed lung after a porcupine encounter lived to go home. 21 had chest surgery.",
+   "5 needed more quills taken out later as they kept moving.",
+   "These are rare, serious cases. Most dogs that meet a porcupine never get this.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37340777",
+  "topics": [
+   "pets/dogs/swallowed-stick-or-stick-injury"
+  ],
+  "source": "J Small Anim Pract, 2023, PubMed 37340777",
+  "source_url": "https://doi.org/10.1111/jsap.13642",
+  "title": "Study: 46 dogs with a stick injury in the throat",
+  "lines": [
+   "Vets cleaned out the wounds with a small camera. 38 of the 40 dogs followed long term (95%) had no major problems later.",
+   "The other 2 got neck abscesses.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37846884",
+  "topics": [
+   "pets/dogs/small-metal-object"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2023, PubMed 37846884",
+  "source_url": "https://doi.org/10.1111/vec.13330",
+  "title": "Study: 55 dogs poisoned by zinc from swallowed metal",
+  "lines": [
+   "45 of 55 dogs (82%) lived. 10 died or were put to sleep.",
+   "U.S. pennies made after 1982 were the source in 67%.",
+   "87% became anemic, and 67% needed blood products. The typical hospital stay was 3 days.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17501656",
+  "topics": [
+   "pets/dogs/small-metal-object"
+  ],
+  "source": "J Am Vet Med Assoc, 2007, PubMed 17501656",
+  "source_url": "https://doi.org/10.2460/javma.230.8.1174",
+  "title": "Study: 19 dogs with zinc poisoning",
+  "lines": [
+   "17 of 19 dogs (89%) lived, after a typical stay of 2 days.",
+   "All 19 were anemic. 14 vomited, and 12 had discolored urine.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33620242",
+  "topics": [
+   "pets/dogs/wild-mushroom-yard"
+  ],
+  "source": "J Am Vet Med Assoc, 2021, PubMed 33620242",
+  "source_url": "https://doi.org/10.2460/javma.258.5.502",
+  "title": "Study: 59 dogs poisoned by death cap-type mushrooms",
+  "lines": [
+   "13 of 59 dogs (22%) lived and recovered fully.",
+   "97% had raised liver tests, 78% had low blood sugar and 91% had blood that was slow to clot.",
+   "Few owners saw their dog eat a mushroom. These are the deadliest kind. Many yard mushrooms are not.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28146341",
+  "topics": [
+   "pets/dogs/wild-mushroom-yard"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2017, PubMed 28146341",
+  "source_url": "https://doi.org/10.1111/vec.12567",
+  "title": "Study: 5 dogs that ate Inocybe mushrooms",
+  "lines": [
+   "All 5 dogs recovered fully with supportive care.",
+   "They had vomiting, drooling, diarrhea and a fast heartbeat. An expert identified the mushrooms.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-19814770",
+  "topics": [
+   "pets/dogs/foreign-body-surgery",
+   "pets/dogs/ate-rope-toy-strings",
+   "pets/dogs/swallowed-rock",
+   "pets/dogs/corn-cob",
+   "pets/dogs/rubber-ball",
+   "pets/cats/string-or-thread-swallowed",
+   "pets/cats/string-hanging-from-mouth-or-bottom",
+   "pets/cats/small-rubber-toy",
+   "pets/cats/hair-tie-swallowed"
+  ],
+  "source": "J Small Anim Pract, 2009, PubMed 19814770",
+  "source_url": "https://doi.org/10.1111/j.1748-5827.2009.00783.x",
+  "title": "Study: 208 dogs and cats with something stuck in the gut",
+  "lines": [
+   "91% recovered.",
+   "Single objects went better than string-like ones. Survival was 94% in dogs and 100% in cats for single objects, and 80% in dogs and 63% in cats for string-like ones.",
+   "Being sick for longer before treatment went with more deaths.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2009",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25352109",
+  "topics": [
+   "pets/dogs/foreign-body-surgery",
+   "pets/dogs/ate-rope-toy-strings",
+   "pets/dogs/sock"
+  ],
+  "source": "J Small Anim Pract, 2014, PubMed 25352109",
+  "source_url": "https://doi.org/10.1111/jsap.12271",
+  "title": "Study: string-like and single objects in 499 dogs",
+  "lines": [
+   "96% of dogs lived to go home, whether the object was string-like (176 dogs) or not (323).",
+   "Dogs with a string-like object stayed longer (3 days against 2), needed more gut removed, and their care cost 10% more.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38823414",
+  "topics": [
+   "pets/dogs/foreign-body-surgery",
+   "pets/dogs/sock",
+   "pets/dogs/rubber-ball",
+   "pets/dogs/plastic-toy-pieces",
+   "pets/dogs/corn-cob"
+  ],
+  "source": "J Am Vet Med Assoc, 2024, PubMed 38823414",
+  "source_url": "https://doi.org/10.2460/javma.24.01.0050",
+  "title": "Study: waiting instead of surgery for 68 dogs with a blockage",
+  "lines": [
+   "Care without surgery worked in 32 of 68 dogs (47%).",
+   "29 dogs (43%) went on to have surgery.",
+   "It worked less often when the object was string-like: 1 of the 8 string-like cases passed.",
+   "All of the dogs were watched by vets with repeat X-rays or scans.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35681840",
+  "topics": [
+   "pets/dogs/sock",
+   "pets/dogs/rubber-ball",
+   "pets/dogs/plastic-toy-pieces",
+   "pets/dogs/stuffed-toy",
+   "pets/dogs/swallowed-piece-of-chew-toy"
+  ],
+  "source": "Animals (Basel), 2022, PubMed 35681840",
+  "source_url": "https://doi.org/10.3390/ani12111376",
+  "title": "Study: what vets took out of 72 dogs",
+  "lines": [
+   "Children's toys were the most common object (14%), then metal or coins (13%), cloth (13%), socks (8%), balls (8%) and plastic (8%).",
+   "56% of the objects came out with a camera through the mouth. 44% of the dogs had surgery.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40179970",
+  "topics": [
+   "pets/dogs/foreign-body-surgery",
+   "pets/cats/sock-or-fabric-fuzz",
+   "pets/cats/hair-tie-swallowed",
+   "pets/cats/small-rubber-toy"
+  ],
+  "source": "J Am Vet Med Assoc, 2025, PubMed 40179970",
+  "source_url": "https://doi.org/10.2460/javma.25.02.0067",
+  "title": "Study: same-day surgery for swallowed objects in 142 pets",
+  "lines": [
+   "Two weeks later, 80 of 84 dogs (95%) and 29 of 32 cats (91%) that could be followed were alive.",
+   "11 dogs and 2 cats were put to sleep during surgery and aren't in those numbers.",
+   "All 20 owners surveyed said they would choose going home the same day again.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36211212",
+  "topics": [
+   "pets/dogs/foreign-body-surgery"
+  ],
+  "source": "Can J Vet Res, 2022, PubMed 36211212",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/36211212/",
+  "title": "Study: 72 pets with something stuck for a week or more",
+  "lines": [
+   "68 of 72 dogs and cats (94%) lived.",
+   "22 needed part of the gut removed, and all 4 that died were in that group.",
+   "11 (15%) had a major complication.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25029309",
+  "topics": [
+   "pets/cats/sewing-needle-and-thread"
+  ],
+  "source": "J Am Vet Med Assoc, 2014, PubMed 25029309",
+  "source_url": "https://doi.org/10.2460/javma.245.3.302",
+  "title": "Study: sewing needles swallowed by 65 dogs and cats",
+  "lines": [
+   "51 of the 52 animals that were treated (98%) lived.",
+   "A camera through the mouth got the needle out in 18 of 19 cats and 8 of 9 dogs when it was in the food pipe or stomach.",
+   "The needle had poked through the gut in 5 of 37 cats and 5 of 21 dogs.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32484841",
+  "topics": [
+   "pets/cats/sewing-needle-and-thread"
+  ],
+  "source": "PLoS One, 2020, PubMed 32484841",
+  "source_url": "https://doi.org/10.1371/journal.pone.0233983",
+  "title": "Study: objects stuck in the food pipe of 30 cats",
+  "lines": [
+   "25 of 30 were sewing needles, and 5 were bones. X-rays found every one.",
+   "Vets took out 17 with forceps, 8 with surgery and 5 with a camera.",
+   "6 of the 30 cats had a complication.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39419082",
+  "topics": [
+   "pets/cats/lily-petal-or-flower-eaten",
+   "pets/cats/lily-pollen-on-fur-or-nose",
+   "pets/cats/lily-bouquet-in-home-not-seen-eating",
+   "pets/cats/lily-vase-water"
+  ],
+  "source": "J Am Vet Med Assoc, 2025, PubMed 39419082",
+  "source_url": "https://doi.org/10.2460/javma.24.05.0355",
+  "title": "Study: 112 cats treated after contact with lilies",
+  "lines": [
+   "45 of 96 cats kept in the hospital (47%) and 7 of 16 treated at home (44%) had a kidney injury.",
+   "All of the hospital cats lived. Survival was 86.5% in cats treated at home.",
+   "Most cats with a kidney injury were stable or better at their last test.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23547675",
+  "topics": [
+   "pets/cats/lily-petal-or-flower-eaten",
+   "pets/cats/lily-pollen-on-fur-or-nose",
+   "pets/cats/lily-bouquet-in-home-not-seen-eating",
+   "pets/cats/lily-vase-water"
+  ],
+  "source": "J Am Vet Med Assoc, 2013, PubMed 23547675",
+  "source_url": "https://doi.org/10.2460/javma.242.8.1110",
+  "title": "Study: 25 cats treated within 48 hours of eating lilies",
+  "lines": [
+   "All 25 cats lived to go home.",
+   "17 of the 23 kept on IV fluids (74%) had normal kidney tests the whole time. 2 still had raised tests when they left.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22058344",
+  "topics": [
+   "pets/cats/lily-petal-or-flower-eaten",
+   "pets/cats/lily-pollen-on-fur-or-nose",
+   "pets/cats/lily-bouquet-in-home-not-seen-eating",
+   "pets/cats/lily-vase-water"
+  ],
+  "source": "J Am Anim Hosp Assoc, 2011, PubMed 22058344",
+  "source_url": "https://doi.org/10.5326/JAAHA-MS-5629",
+  "title": "Study: 57 cats exposed to lilies at home",
+  "lines": [
+   "87% had no signs or brief signs that went away. 5% still had weak kidneys at the last check, and 5% were put to sleep for kidney failure.",
+   "93% got veterinary care quickly.",
+   "27% of owners knew beforehand that lilies are poisonous to cats.",
+   "These cases came from calls to a poison line or from owner reports. They show what callers reported, not every pet this happened to."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24344857",
+  "topics": [
+   "pets/cats/tea-tree-oil-on-skin",
+   "pets/cats/essential-oil-licked-or-spilled"
+  ],
+  "source": "J Am Vet Med Assoc, 2014, PubMed 24344857",
+  "source_url": "https://doi.org/10.2460/javma.244.1.95",
+  "title": "Study: pure tea tree oil in 443 dogs and cats",
+  "lines": [
+   "In 89% of cases someone had put the oil on the pet on purpose.",
+   "Signs began 2 to 12 hours later and lasted up to 3 days. The most common were drooling, sleepiness, weakness, unsteady walking and tremors.",
+   "Younger and smaller cats got the sickest.",
+   "This was 100% oil. Products with a small amount of it are different.",
+   "These cases came from calls to a poison line or from owner reports. They show what callers reported, not every pet this happened to."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24016243",
+  "topics": [
+   "pets/cats/antidepressant-pill"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2013, PubMed 24016243",
+  "source_url": "https://doi.org/10.1111/vec.12091",
+  "title": "Study: 33 cats that swallowed an antidepressant",
+  "lines": [
+   "25 of 33 cats (76%) had no signs. All 8 that got sick recovered.",
+   "The pills were venlafaxine (12 cats), fluoxetine (12), citalopram (6) and escitalopram (3).",
+   "Sleepiness was the most common sign.",
+   "These cases came from calls to a poison line or from owner reports. They show what callers reported, not every pet this happened to."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34370845",
+  "topics": [
+   "pets/cats/minoxidil-hair-product-exposure"
+  ],
+  "source": "J Am Anim Hosp Assoc, 2021, PubMed 34370845",
+  "source_url": "https://doi.org/10.5326/JAAHA-MS-7154",
+  "title": "Study: minoxidil hair products and pets",
+  "lines": [
+   "A poison line had 211 cases in dogs and cats. 62 cats got sick, and 8 of them (13%) died.",
+   "60% of the cats with signs had moderate or major illness, some after only a drop or a lick.",
+   "Many had licked their owner's skin or pillowcase, or were splashed.",
+   "These cases came from calls to a poison line or from owner reports. They show what callers reported, not every pet this happened to."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25217381",
+  "topics": [
+   "pets/cats/toilet-bowl-cleaner-water"
+  ],
+  "source": "Vet Rec, 2015, PubMed 25217381",
+  "source_url": "https://doi.org/10.1136/vr.102653",
+  "title": "Study: 245 cats exposed to a common disinfectant",
+  "lines": [
+   "The cats got into cleaners with benzalkonium chloride. 230 of 245 (94%) got sick and recovered, 12 never had signs and 3 (1%) died.",
+   "Drooling (54%), mouth or tongue sores and fever were the most common signs. They began 6.4 hours later on average.",
+   "Not every toilet cleaner has this ingredient. Check the label.",
+   "These cases came from calls to a poison line or from owner reports. They show what callers reported, not every pet this happened to."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17605670",
+  "topics": [
+   "pets/cats/lethargic-after-vaccines",
+   "pets/cats/vaccine-site-lump-cat"
+  ],
+  "source": "J Am Vet Med Assoc, 2007, PubMed 17605670",
+  "source_url": "https://doi.org/10.2460/javma.231.1.94",
+  "title": "Study: vaccine reactions in 496,189 cats",
+  "lines": [
+   "Vets recorded 2,560 reactions within 30 days of vaccines given to 496,189 cats. That is about 52 per 10,000 cats.",
+   "Sleepiness, with or without a fever, was the most common.",
+   "Risk rose with each extra vaccine at the same visit.",
+   "None of the local lumps turned out to be cancer in the 1 to 2 years that followed.",
+   "This counts problems among all the animals in the records, so it does give a rate. Mild problems that owners never mentioned are missing."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-12018373",
+  "topics": [
+   "pets/cats/vaccine-site-lump-cat"
+  ],
+  "source": "J Am Vet Med Assoc, 2002, PubMed 12018373",
+  "source_url": "https://doi.org/10.2460/javma.2002.220.1477",
+  "title": "Survey: lumps after vaccines in 31,671 cats",
+  "lines": [
+   "Lumps or swelling formed after about 12 in 10,000 vaccine doses (73 cats).",
+   "2 cats got a cancer at the vaccine site, less than 1 in 10,000 cats.",
+   "The authors advise a closer look at a lump that lasts more than 4 months.",
+   "This counts problems among all the animals in the records, so it does give a rate. Mild problems that owners never mentioned are missing."
+  ],
+  "period": "2002",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
  }
 ]

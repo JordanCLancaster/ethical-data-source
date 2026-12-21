@@ -16,7 +16,11 @@ test("homepage, search, topic, and report share the site design and preserve Ed 
 });
 test("the approved topic layout keeps safety, outcomes and report choices independent", async()=>{
   const r=await request("/t/pets/dogs/single-grape",{n:9,o:{fine:9}});const html=await r.text();
-  assert.equal(r.headers.get("x-robots-tag"),"noindex, follow");
+  // Topics with a public record can be indexed. Below the threshold and with no record, a topic stays "noindex".
+  const covered=new Set(JSON.parse(readFileSync("src/public-records.json","utf8")).flatMap(x=>x.topics));
+  assert.equal(r.headers.get("x-robots-tag"),covered.has("pets/dogs/single-grape")?null:"noindex, follow");
+  const empty=JSON.parse(readFileSync("src/topics.json","utf8")).find(t=>t.t.startsWith("pets/dogs/")&&!covered.has(t.t));
+  if(empty)assert.equal((await request("/t/"+empty.t,{n:9,o:{fine:9}})).headers.get("x-robots-tag"),"noindex, follow",empty.t);
   assert.ok(html.indexOf("Grapes can be toxic to dogs")< html.indexOf("tel:+18884264435"));
   assert.match(html,/ASPCA source/); assert.match(html,/Call local clinics to confirm availability/);
   assert.match(html,/Alternative: <a href="tel:\+18557647661">Pet Poison Helpline/);

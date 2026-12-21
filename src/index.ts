@@ -1308,7 +1308,7 @@ const study = s.kind === "study";
     const how = study
       ? `<strong>Read ${esc(s.counted)}.</strong> These numbers come from the paper's ${s.read === "paper" ? "full text" : "abstract, its published summary"}. We checked that the link opens this paper, that it isn't marked as retracted, and that the numbers we use add up. We haven't run our full fraud checks on it yet.`
       : `<strong>Counted ${esc(s.counted)}.</strong> We read these counts straight from the source database, not from an article, and checked that the yearly counts add up to the total.`;
-    const link = study ? "The source link opens the paper's own page." : s.kind === "export" ? "The source link opens the agency's public database, where anyone can download the same file." : "The source link opens the exact search we ran.";
+    const link = study ? "The source link opens the paper's own page or its PubMed record." : s.kind === "export" ? "The source link opens the agency's public database, where anyone can download the same file." : "The source link opens the exact search we ran.";
     const mark = `<details class="verif vpend"><summary aria-label="${pending}" title="${pending}">${icon("clock")}</summary><span class="small">${how}${methodsLine(s.methods)}${s.note ? ` ${esc(s.note)}` : ""} A person hasn't confirmed this entry yet, so this record is marked pending. ${link} <a href="/how-we-check">How we check</a>.</span></details>`;
     return `<li>${mark} ${body(s.title, s.period, s.lines, s.source_url, s.source)}</li>`;
   };

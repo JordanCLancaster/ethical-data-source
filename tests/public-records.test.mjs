@@ -14,7 +14,7 @@ test("every public record names a real topic, an official source, a date and a c
     for (const t of r.topics) assert.ok(topics.has(t), `${r.id}: unknown topic ${t}`);
     if (r.kind === "study") {
       // A study links to its own DOI, names its PubMed number and says how much of it we read.
-      assert.match(r.source_url, /^https:\/\/doi\.org\/10\.\d{4,}\/\S+$/, r.id);
+      assert.match(r.source_url, /^https:\/\/(doi\.org\/10\.\d{4,}\/\S+|pubmed\.ncbi\.nlm\.nih\.gov\/\d+\/)$/, r.id);
       assert.match(r.source, /, (19|20)\d\d, PubMed \d+$/, r.id);
       assert.ok(r.read === "abstract" || r.read === "paper", r.id);
     } else assert.match(r.source, SOURCES, r.id);
@@ -44,4 +44,8 @@ test("each agency's records carry that agency's name, and downloaded files aren'
   assert.match(tundra, /Official recall notice/);
   assert.match(tundra, /NHTSA recall notice/);
   assert.doesNotMatch(tundra, /U\.S\. CPSC/);
+  const grape = await get("/t/pets/dogs/single-grape");
+  assert.match(grape, /abstract, its published summary/);
+  assert.match(grape, /haven't run our full fraud checks/);
+  assert.doesNotMatch(grape, /straight from the source database/);
 });
