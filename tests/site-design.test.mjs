@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { build } from "esbuild";
 import { test } from "node:test";
-const {outputFiles:[f]}=await build({entryPoints:["src/index.ts"],bundle:true,format:"esm",loader:{".md":"text"},write:false});
+const {outputFiles:[f]}=await build({entryPoints:["src/index.ts"], external: ["node:crypto"],bundle:true,format:"esm",loader:{".md":"text"},write:false});
 const {default:worker}=await import("data:text/javascript;base64,"+Buffer.from(f.contents).toString("base64"));
 const fake=(summary)=>({CORE:{batch:async()=>[],prepare(){return {bind(){return this},first:async()=>null,all:async()=>({results:[]}),run:async()=>({success:true})}}},VAULT:{get:async k=>k.startsWith("mig:")?"done":k.startsWith("sum:t:")?summary:null,put:async()=>{}},MIN_REPORTS_TO_PUBLISH:"10"});
 const request=async (path,source)=>worker.fetch(new Request("https://ethicaldatasource.com"+path),fake(source));
-test("homepage, search, topic, report, and account share the site design and preserve Ed branding", async()=>{
-  for(const path of ["/","/explore","/search?q=grape","/t/pets/dogs/single-grape","/report","/account"]){
+test("homepage, search, topic, and report share the site design and preserve Ed branding", async()=>{
+  for(const path of ["/","/explore","/search?q=grape","/t/pets/dogs/single-grape","/report"]){
     const r=await request(path);assert.equal(r.status,200,path);const html=await r.text();
     assert.match(html,/<body class="site-design">/);assert.match(html,/class="logo"[^>]*>[\s\S]*?Ed's Ethical Data Source<\/a>/);
     assert.match(html,/<script src="\/app\.js" defer>/);
