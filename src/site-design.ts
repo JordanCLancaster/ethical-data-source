@@ -110,7 +110,10 @@ html.lx .site-design h1,html.lx .site-design h2,html.lx .site-design h3{font-fam
 .site-design .evidence-metrics dd{margin:0;font-weight:800;font-size:clamp(1.19rem,2.6vw,1.67rem);color:var(--ink)}
 .site-design .evidence-find label{display:block;margin-bottom:4px}
 .site-design .evidence-group>summary{padding:10px 3px;border-bottom:1px solid var(--line);cursor:pointer;font-weight:750;min-height:44px}
-.site-design .evidence-group>summary>span{margin-left:9px}
+.site-design .evidence-group>summary{display:flex;align-items:center;gap:8px}
+.site-design .evidence-group>summary::before{content:'›';margin-right:2px}
+.site-design .evidence-group[open]>summary::before{transform:rotate(90deg)}
+.site-design .evidence-group>summary>span{margin-left:auto;font-weight:400}
 .site-design .evidence-page .fontopt{min-height:44px;padding-inline:12px}
 
 .site-design .question-finder{max-width:680px;margin:8px 0 0}
@@ -179,4 +182,15 @@ html.lx .site-design h1,html.lx .site-design h2,html.lx .site-design h3{font-fam
 .site-design .account-disclosure>summary::before{content:'›';display:inline-block;margin-right:7px}
 .site-design .account-disclosure[open]>summary::before{transform:rotate(90deg)}
 .site-design .account-disclosure>form label{display:block;margin:6px 0}
+.site-design .browse-filter{max-width:680px;margin:8px 0 12px}
+.site-design .browse-filter>label{display:block;font-weight:750;margin-bottom:4px}
+.site-design .browse-filter .evidence-category{display:flex;align-items:center;gap:8px;margin-top:8px}
+.site-design .evidence-category select{min-width:0;width:auto;max-width:100%;min-height:44px;margin:0}
+.site-design .browse-context{font-size:.94rem;margin-block:5px 9px;color:var(--muted)}
+.site-design .browse-context a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+.site-design .row-evidence{display:block;font-size:.84rem;color:var(--muted);margin-top:3px}
+.site-design #public-records{scroll-margin-top:12px}
+.site-design .source-check summary{min-height:44px;cursor:pointer;color:var(--slate);font-weight:650;display:flex;align-items:center;gap:6px}
+.site-design .source-check summary::before{content:'›'}
+.site-design .source-check[open] summary::before{transform:rotate(90deg)}
 `;

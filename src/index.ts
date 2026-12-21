@@ -80,13 +80,6 @@ const LANE_META: Record<string, { icon: string; bg: string; fg: string; blurb: s
 const EXAMPLE_TOPICS = ["pets/dogs/single-grape", "appliances/charger/power-bank-overheated", "other/delivery/porch-theft-camera-evidence"];
 const TITLE_MAP = new Map(TOPIC_LIST.map((x) => [x.ti, x]));
 const laneCount = (k: string) => TOPIC_LIST.filter((x) => x.l === k).length;
-// Find-as-you-type box (Jordan, 19 Dec: search right above the topics, not only at the top). Suggestions come from
-// /api/topics; with data-filter it also hides non-matching rows already on the page, instantly.
-function findBox(id: string, label: string, placeholder: string, filter = ""): string {
-  return `<form action="/search" role="search" class="find" data-find${filter ? ` data-filter="${esc(filter)}"` : ""}><label for="${id}" class="small"><strong>${esc(label)}</strong></label>
-<div class="searchbox">${icon("search")}<input id="${id}" type="search" name="q" placeholder="${esc(placeholder)}" autocomplete="off" required aria-controls="${id}-list" aria-autocomplete="list"><button class="btn">Search</button></div>
-<ul class="findlist" id="${id}-list" hidden></ul></form>`;
-}
 // Compact category tiles: icon, name and count, two per row on phones (density pass, 19 Dec).
 function laneTiles(): string {
   return `<ul class="tiles">${Object.entries(LANES).map(([k, v]) => { const m = LANE_META[k]; return `<li><a class="tile" href="/${k}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon(m.icon, "ic")}</span><span class="tt"><span class="ttl">${esc(v)}</span><span class="tq">${laneCount(k)} topics</span></span></a></li>`; }).join("")}</ul>`;
@@ -106,13 +99,13 @@ type TRow = { topic: string; title: string; question?: string; lane?: string };
 async function reportCounts(env: Env): Promise<Record<string, number>> {
   return ((await env.VAULT.get("sum:counts", "json")) as Record<string, number> | null) ?? {};
 }
-function topicRows(list: TRow[], counts: Record<string, number>, min: number, showArea = false): string {
-  return `<ul class="trows">${list.map((r) => {
+function topicRows(list: TRow[], counts: Record<string, number>, min: number, showArea = false, records?: Set<string>): string {
+  return `<ul class="trows">${list.map(r => {
     const lane = r.lane ?? r.topic.split("/")[0];
-    const m = LANE_META[lane] ?? LANE_META.other;
-    const n = counts[r.topic] ?? 0;
-    const badge = n >= min ? `<span class="tb ok">${icon("bar-chart-3", "ic ic-sm")}Has a result</span>` : n > 0 ? `<span class="tb grow">${icon("users", "ic ic-sm")}Growing</span>` : ""; // no badge on empty topics: it was on every row and cost a line each
-    return `<li><a class="trow" href="/t/${r.topic}" style="--bg:${m.bg};--fg:${m.fg}"><span class="tt"><span class="ttl">${esc(r.title)}</span>${r.question ? `<span class="tq">${esc(r.question)}</span>` : ""}<span class="tbs">${showArea ? `<span class="tb area">${esc(LANES[lane] ?? lane)}</span>` : ""}${n ? `<span class="tb">${n} report${n === 1 ? "" : "s"}</span>` : ""}${badge}</span></span>${icon("chevron-right", "ic chev")}</a></li>`;
+    const n = counts[r.topic] ?? 0, showRecords = records ? records.has(r.topic) : SEED_BY_TOPIC.has(r.topic);
+    const labels = [showArea ? LANES[lane] ?? lane : "", showRecords ? "Public records" : "", n >= min ? `${n} published reports` : ""].filter(Boolean);
+    const meta = labels.length ? `<span class="row-evidence">${labels.map(esc).join(" · ")}</span>` : "";
+    return `<li><a class="trow" href="/t/${esc(r.topic.split("/").map(encodeURIComponent).join("/"))}"><span class="tt"><span class="ttl">${esc(r.title)}</span>${r.question && r.question !== r.title ? `<span class="tq">${esc(r.question)}</span>` : ""}${meta}</span>${icon("chevron-right","ic chev")}</a></li>`;
   }).join("")}</ul>`;
 }
 const GROUP_NAMES: Record<string, string> = { dogs: "Dogs", cats: "Cats", birds: "Birds", small: "Small pets", reptiles: "Reptiles", horses: "Horses", fish: "Fish" };
@@ -552,9 +545,10 @@ function questionUrgentHelp(): string {
   return `<details class="question-help"><summary><strong>Get urgent help</strong> without waiting for a result.</summary>
 <div class="question-help-links"><a href="tel:911">U.S. emergency: Call 911</a><a href="tel:+18002221222">Poison Control for people</a><a href="tel:+18884264435">ASPCA Poison Control for pets</a></div></details>`;
 }
-function startTopicNotice(missing = false, question = ""): string {
-  if (!missing) return `<a class="start-topic-link" href="/report?new=1"><span><strong>Start a new topic</strong><span>Don’t see yours?</span></span>${icon("arrow-right")}</a>`;
-  const action = question ? `<form method="post" action="/report/start"><input type="hidden" name="title" value="${esc(question)}"><button type="submit">Start a new topic ${icon("arrow-right")}</button></form>` : `<a href="/report?new=1">Start a new topic ${icon("arrow-right")}</a>`;
+function startTopicNotice(missing = false, question = "", lane = ""): string {
+  const category = Object.hasOwn(LANES,lane) ? `&amp;lane=${esc(lane)}` : "";
+  if (!missing) return `<a class="start-topic-link" href="/report?new=1${category}"><span><strong>Start a new topic</strong><span>Don’t see yours?</span></span>${icon("arrow-right")}</a>`;
+  const action = question ? `<form method="post" action="/report/start"><input type="hidden" name="title" value="${esc(question)}">${category ? `<input type="hidden" name="lane" value="${esc(lane)}">` : ""}<button type="submit">Start a new topic ${icon("arrow-right")}</button></form>` : `<a href="/report?new=1${category}">Start a new topic ${icon("arrow-right")}</a>`;
   return `<section class="start-topic-notice" aria-labelledby="missing-topic-title"><div><h2 id="missing-topic-title">No close match</h2><p>Tell us what happened. We’ll review it before adding a topic.</p></div>${action}</section>`;
 }
 function evidenceUrgency(question: string): string {
@@ -618,7 +612,7 @@ ${immediate ? "" : `<section class="question-results"><h2>${close.length} close 
   return privateContribution(page(immediate ? "Get urgent help" : "Evidence matches",body));
 }
 
-async function home(_env: Env) {
+async function home(env: Env) {
   const chips = EXAMPLE_TOPICS.map((t) => TOPIC_MAP.get(t)).filter(Boolean).map((t) => `<li><a href="/t/${t!.t}">${esc(t!.ti)}</a></li>`).join("");
   return page("What happened to others", `
 <section class="hero"><div class="herogrid"><div><h1>Find out what happened to others.</h1>
@@ -627,7 +621,7 @@ ${questionFinder("",true)}
 ${startTopicNotice()}
 ${chips ? `<p class="small" style="margin:14px 0 0">Example topics</p><ul class="chips">${chips}</ul>` : ""}</div></div></section>
 ${questionUrgentHelp()}
-${publicEvidenceIntro()}
+${await publicEvidenceIntro(env)}
 <div class="sechead"><h2>Pick a topic</h2><a href="/explore">${icon("compass")} Explore everything</a></div>
 ${laneTiles()}
 
@@ -644,26 +638,39 @@ ${RESEARCH_PUBLIC ? `<div class="sechead"><h2>Checked research</h2><a href="/res
   ]).replace(/</g, "\\u003c")}</script>`);
 }
 
-async function lanePage(env: Env, lane: string) {
+function browseTerms(q: string): string[] { return q.toLowerCase().match(/[\p{L}\p{N}]+/gu)?.filter(t=>t.length>1).slice(0,12) ?? []; }
+function browseMatch(terms: string[], values: (string | undefined)[]): boolean {
+  const words = values.join(" ").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  return terms.every(t => words.some(w => w.startsWith(t)));
+}
+async function lanePage(env: Env, lane: string, url: URL) {
+  const q = scrub((url.searchParams.get("q") ?? "").trim().slice(0,120));
+  const terms = browseTerms(q);
   const rows = await env.CORE.prepare("SELECT topic,title,question FROM topics WHERE lane=? AND status='live' ORDER BY title").bind(lane).all<TRow>();
-  const counts = await reportCounts(env), min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
+  const [counts, records] = await Promise.all([reportCounts(env),publicEvidenceTopics(env)]), min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
+  const relevant = new Set(records.map(t=>t.t));
+  const listed = (rows.results ?? []).filter(r=>!DROPPED[r.topic] && !REDIRECTS[r.topic] && browseMatch(terms,[r.topic,r.title,r.question]));
   const groups = new Map<string, TRow[]>();
-  for (const r of rows.results ?? []) { const parts = r.topic.split("/"); const g = parts.length > 2 ? parts[1] : ""; (groups.get(g) ?? groups.set(g, []).get(g)!).push({ ...r, question: (r.question ?? "").replace(/^["\u201c]|["\u201d]$/g, ""), lane }); }
+  for (const r of listed) { const parts = r.topic.split("/"); const g = parts.length > 2 ? parts[1] : ""; (groups.get(g) ?? groups.set(g, []).get(g)!).push({ ...r, question: (r.question ?? "").replace(/^["\u201c]|["\u201d]$/g, ""), lane }); }
   const gname = (g: string) => GROUP_NAMES[g] ?? (g ? g[0].toUpperCase() + g.slice(1).replace(/-/g, " ") : "General");
   const sorted = [...groups.entries()].sort((a, b) => b[1].length - a[1].length);
-  const items = sorted.map(([g, l]) => `<section class="tgrp"${g ? ` id="g-${esc(g)}"` : ""}>${groups.size > 1 ? `<h2 class="tgroup">${esc(gname(g))} <span class="small">${l.length}</span></h2>` : ""}${topicRows(l, counts, min)}</section>`).join("");
+  const items = sorted.map(([g, l]) => `<section class="tgrp"${g ? ` id="g-${esc(g)}"` : ""}>${groups.size > 1 ? `<h2 class="tgroup">${esc(gname(g))} <span class="small">${l.length}</span></h2>` : ""}${topicRows(l, counts, min, false, relevant)}</section>`).join("");
   const jump = groups.size > 1 ? `<nav class="jump" aria-label="Jump to a group">${sorted.map(([g, l]) => `<a href="#g-${esc(g)}">${esc(gname(g))} <span>${l.length}</span></a>`).join("")}</nav>` : "";
   const sos = banner(undefined, lane) ? slimBanner(lane === "pets" ? "pets" : "people") : "";
   return page(LANES[lane], `${sos}<div class="pagehead" style="--bg:${LANE_META[lane]?.bg};--fg:${LANE_META[lane]?.fg}"><span class="lic">${icon(LANE_META[lane]?.icon ?? "sparkles", "ic ic-lg")}</span><h1>${esc(LANES[lane])}</h1></div>
-${findBox("lq", `Find it in ${LANES[lane]}`, "Type to narrow this list", ".tgrp .trows li")}${jump}${items}
-<a class="lcard newtopic" href="/report?new=1&lane=${lane}" style="--bg:#FEF3C7;--fg:#92400E;text-decoration:none;color:inherit;margin-top:18px;max-width:560px"><span class="lhead"><span class="lic">${icon("plus", "ic ic-lg")}</span><span><span class="ltitle">Don't see yours? Start a new topic</span><span class="lcount">Tell us what happened and we'll add it</span></span>${icon("chevron-right", "ic chev")}</span></a>`);
+<p class="browse-context"><a href="/explore">Explore all topics</a> · <a href="/public-records?lane=${lane}">Public records in ${esc(LANES[lane])}</a></p>
+<form class="browse-filter" method="get" action="/${lane}" role="search"><label for="lane-search">Find it in ${esc(LANES[lane])}</label><div class="question-entry"><input id="lane-search" name="q" type="search" value="${esc(q)}" maxlength="120" placeholder="Enter a few words"><button class="btn">Filter topics</button></div></form>
+${q ? `<p class="browse-context">${listed.length} matching topic${listed.length === 1 ? "" : "s"} · <a href="/${lane}">Clear filter</a></p>` : ""}
+${!listed.length ? startTopicNotice(true,q,lane) : startTopicNotice(false,"",lane)}${jump}${items}`);
 }
 
 function explore() {
   return page("Explore all topics", `<div class="pagehead" style="--bg:#E0F2FE;--fg:#075985"><span class="lic">${icon("compass", "ic ic-lg")}</span><h1>Explore all topics</h1></div>
-${findBox("q", "Search all topics", "For example: dryer caught fire")}
+<p class="lede">Ask a question or browse by category.</p>
+${questionFinder("",true)}
+${startTopicNotice()}
 ${laneTiles()}
-${startTopicNotice()}`);
+<p class="browse-context"><a href="/public-records">Browse public records only</a></p>`);
 }
 
 async function search(env: Env, q: string) {
@@ -758,12 +765,12 @@ function topicAside(topic: Topic) {
 <div class="card"><strong>Go deeper</strong><p class="small">Free summary data under CC BY. Report-level data is for approved researchers.</p>
 <a class="btn out" style="padding:6px 12px;font-size:.9375rem" href="mailto:hello@ethicaldatasource.com?subject=${encodeURIComponent(`Data access: ${topic.ti}`)}">${icon("message-circle-question", "ic ic-sm")} Email us about data access</a></div></aside>`;
 }
-function topicLd(topic: Topic, n: number) {
+function topicLd(topic: Topic, n: number, min: number) {
   return `<link rel="canonical" href="${ORIGIN}/t/${topic.t}"><script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "WebPage", name: topic.ti, description: topic.q, url: `${ORIGIN}/t/${topic.t}`,
     isPartOf: { "@type": "WebSite", name: "Ed's Ethical Data Source", url: ORIGIN },
     about: { "@type": "Question", name: topic.q },
-    mainEntity: { "@type": "Dataset", name: `Reported outcomes: ${topic.ti}`, description: `Counts of outcomes reported by people this happened to. ${n} reports so far.`, license: "https://creativecommons.org/licenses/by/4.0/", creator: { "@type": "Organization", name: "Global Panopticon LLC" } },
+    ...(n >= min ? {mainEntity: { "@type": "Dataset", name: `Reported outcomes: ${topic.ti}`, description: `Counts of outcomes reported by people this happened to. ${n} reports so far.`, license: "https://creativecommons.org/licenses/by/4.0/", creator: { "@type": "Organization", name: "Global Panopticon LLC" } }} : {}),
   }).replace(/</g, "\\u003c")}</script>`;
 }
 
@@ -859,13 +866,13 @@ ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`,
   // One rule for search engines (SEO brief, approved by Jordan 2026-12-19): a topic page is indexable, and listed in the
   // sitemap, only when it shows real data: a public-record entry, or enough reports to publish numbers
   // (MIN_REPORTS_TO_PUBLISH). Empty topic pages stay live and linked from hubs and search, with "noindex, follow".
-  const pub = await refRecordsBox(env, topic.t);
+  const pub = await refRecordsBox(env, topic.t, url.searchParams.get("via") === "records" ? topic.l : undefined);
   const res = page(topic.ti, `<article class="site-topic"><p class="topic-tag"><a href="/${esc(topic.l)}">${esc(LANES[topic.l] ?? topic.l)}</a></p>
 <h1>${esc(topic.t === "pets/dogs/single-grape" ? "Dog ate grapes" : topic.ti)}</h1>${topicAnswer(topic)}
 ${topicHelp(topic)}${firstSteps(topic)}${pub}${topicEditorial(sum, min, topic.t)}
-<details class="report-accordion" id="survey"${url.hash === "#survey" || url.searchParams.has("from") ? " open" : ""}><summary><strong>Start a report</strong><span class="small">No account needed</span></summary>${answer}</details>
+<details class="report-accordion" id="survey"${url.hash === "#survey" || url.searchParams.get("from") === "ed" ? " open" : ""}><summary><strong>Start a report</strong><span class="small">No account needed</span></summary>${answer}</details>
 ${topicShare(topic)}
-<p class="small">${topic.t === PORCH_THEFT_TOPIC ? "" : `<a href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a> · `}<a href="/report?new=1&lane=${esc(topic.l)}">Start a different topic</a></p></article>`, topic.q, topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
+<p class="small">${topic.t === PORCH_THEFT_TOPIC ? "" : `<a href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a> · `}<a href="/report?new=1&lane=${esc(topic.l)}">Start a different topic</a></p></article>`, topic.q, topicLd(topic, sum.n, min) + (humanOn(env) ? TS_SCRIPT : ""));
   return privateContribution(pub || sum.n >= min ? res : withRobots(res, "noindex, follow"));
 }
 
@@ -1000,9 +1007,8 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
     result = `<h2 style="margin-top:0">${res.use.length ? `Cases like yours: ${esc(whoLike)}` : "Everyone who reported this topic"}</h2>
 <p class="small">From ${res.n} reports.${dropped.length ? ` Not enough reports match all your answers yet, so this leaves out: ${esc(dropped.join(", "))}.` : ""} Bars count rushed or contradictory answers at half weight.</p>${bars}`;
   } else {
-    const tsum = await topicSum(env, topic.t);
     result = `<h2 style="margin-top:0">We don't have enough reports from cases like yours yet</h2>
-<p>You're one of the first. So far on this topic: ${tsum.n} report${tsum.n === 1 ? "" : "s"}, too few to show a result safely. Your answers just brought it closer for the next person.</p>`;
+<p>Your answers help the next person. We show an outcome breakdown once enough reports are available.</p>`;
   }
   const yours = `<details class="yours"><summary>Your answers</summary><ul class="list">${set.qs.map((q) => `<li>${esc(q.q)} <strong>${esc(label(q.id))}</strong></li>`).join("")}</ul></details>`;
   const optin = `<form method="post" action="/f/${tok}" class="card followup"><h2 style="margin-top:0">${mode === "now" ? "Tell us how it turns out" : "Can we check back later?"}</h2>
@@ -1265,7 +1271,7 @@ async function adminApi(req: Request, env: Env, who: string, which: string): Pro
 type SeedRecord = { id: string; kind?: "agency-notice"; topics: readonly string[]; source: string; source_url: string; title: string; lines: readonly string[]; period?: string; counted: string; methods?: string; note?: string };
 const SEED_BY_TOPIC = new Map<string, SeedRecord[]>();
 for (const r of [...PUBLIC_RECORDS as SeedRecord[], ANKER_RECALL] as SeedRecord[]) for (const t of r.topics) { const a = SEED_BY_TOPIC.get(t); if (a) a.push(r); else SEED_BY_TOPIC.set(t, [r]); }
-async function refRecordsBox(env: Env, topic: string): Promise<string> {
+async function refRecordsBox(env: Env, topic: string, returnLane?: string): Promise<string> {
   const rows = (await env.CORE.prepare("SELECT * FROM ref_records WHERE topic=? AND verdict IN ('supported','partly') ORDER BY imported_at DESC LIMIT 5").bind(topic).all<any>()).results ?? [];
   const seeds = (SEED_BY_TOPIC.get(topic) ?? []).filter((s) => !rows.some((r: any) => r.id === s.id));
   if (!rows.length && !seeds.length) return "";
@@ -1275,49 +1281,62 @@ async function refRecordsBox(env: Env, topic: string): Promise<string> {
     let sum: any = {}; try { sum = JSON.parse(r.summary_json); } catch {}
     const lines: string[] = Array.isArray(sum.lines) ? sum.lines.map(String) : [];
     const when = r.checked_at ? new Date(r.checked_at).toISOString().slice(0, 10) : "";
-    const mark = `<details class="verif ${r.verdict === "supported" ? "vok" : "vpart"}"><summary aria-label="${r.verdict === "supported" ? "Green check: checked, no problems found" : "Yellow check: checked, some problems found"}" title="${r.verdict === "supported" ? "Green check: checked, no problems found" : "Yellow check: checked, some problems found"}">✓</summary><span class="small">${when ? `<strong>Checked ${esc(when)}.</strong> ` : ""}${r.verdict === "supported" ? "No problems found" : "Some problems found; see the note"}${r.model ? `, by ${esc(r.model)}, confirmed by our team` : ""}.${methodsLine(r.methods)}${r.note ? ` ${esc(r.note)}` : ""} <a href="/how-we-check">How we check</a>.</span></details>`;
-    return `<li>${mark} ${body(r.title, r.period, lines, r.source_url, r.source)}</li>`;
+    const mark = `<details class="source-check"><summary>${r.verdict === "supported" ? "How this source was checked" : "Source check: some details need context"}</summary><span class="small">${when ? `<strong>Checked ${esc(when)}.</strong> ` : ""}${r.verdict === "supported" ? "No problems found" : "Some problems found; see the note"}${r.model ? `, by ${esc(r.model)}, confirmed by our team` : ""}.${methodsLine(r.methods)}${r.note ? ` ${esc(r.note)}` : ""} <a href="/how-we-check">How we check</a>.</span></details>`;
+    return `<li>${body(r.title, r.period, lines, r.source_url, r.source)}${mark}</li>`;
   };
   const seedItem = (s: SeedRecord) => {
     if (s.kind === "agency-notice") return `<li><span class="small"><strong>Official recall notice</strong></span> · ${body(s.title, s.period, s.lines, s.source_url, s.source)}</li>`;
-    const mark = `<details class="verif vpend"><summary aria-label="Grey check: counted from the source, not yet confirmed by a person" title="Grey check: counted from the source, not yet confirmed by a person">✓</summary><span class="small"><strong>Counted ${esc(s.counted)}.</strong> We read these counts straight from the source database, not from an article, and checked that the yearly counts add up to the total.${methodsLine(s.methods)}${s.note ? ` ${esc(s.note)}` : ""} A person hasn't confirmed this entry yet, so the check is grey. The source link opens the exact search we ran. <a href="/how-we-check">How we check</a>.</span></details>`;
-    return `<li>${mark} ${body(s.title, s.period, s.lines, s.source_url, s.source)}</li>`;
+    const mark = `<details class="source-check"><summary>How these counts were gathered</summary><span class="small"><strong>Counted ${esc(s.counted)}.</strong> We read these counts straight from the source database, not from an article, and checked that the yearly counts add up to the total.${methodsLine(s.methods)}${s.note ? ` ${esc(s.note)}` : ""} A person hasn't independently confirmed this entry yet. The source link opens the exact search we ran. <a href="/how-we-check">How we check</a>.</span></details>`;
+    return `<li>${body(s.title, s.period, s.lines, s.source_url, s.source)}${mark}</li>`;
   };
-  return `<section class="card" id="public-records" data-nosnippet><h2 style="margin-top:0;font-size:20px">Public records</h2><p class="small">From government and published sources, not from our reporters. They count different things in different ways, so they're shown apart from our numbers.</p><ul class="list">${rows.map(item).join("")}${seeds.slice(0, Math.max(0, 5 - rows.length)).map(seedItem).join("")}</ul></section>`;
+  const back = returnLane && Object.hasOwn(LANES,returnLane) ? `<p class="browse-context"><a href="/public-records?lane=${esc(returnLane)}">Back to public records in ${esc(LANES[returnLane])}</a></p>` : "";
+  return `<section class="card" id="public-records" data-nosnippet><h2 style="margin-top:0;font-size:20px">Public records</h2>${back}<p class="small">From government and published sources, not from our reporters. They count different things in different ways, so they're shown apart from our numbers.</p><ul class="list">${rows.map(item).join("")}${seeds.slice(0, Math.max(0, 5 - rows.length)).map(seedItem).join("")}</ul></section>`;
 }
 
-function publicEvidenceTopics(): Topic[] {
-  return [...SEED_BY_TOPIC.keys()].filter(id => !REDIRECTS[id] && !DROPPED[id])
-    .flatMap(id => { const t = TOPIC_MAP.get(id); return t ? [t] : []; });
+async function publicEvidenceTopics(env: Env): Promise<Topic[]> {
+  const known = new Map<string,Topic>();
+  const add = (t: Topic) => { if (Object.hasOwn(LANES,t.l) && !REDIRECTS[t.t] && !DROPPED[t.t]) known.set(t.t,t); };
+  for (const id of SEED_BY_TOPIC.keys()) { const t=TOPIC_MAP.get(id); if (t) add(t); }
+  try {
+    const imports = (await env.CORE.prepare("SELECT DISTINCT t.topic,t.lane,t.title,t.question FROM ref_records r JOIN topics t ON r.topic=t.topic WHERE r.verdict IN ('supported','partly') AND t.status='live'").all<{topic:string;lane:string;title:string;question:string}>()).results ?? [];
+    for (const r of imports) add(TOPIC_MAP.get(r.topic) ?? {t:r.topic,l:r.lane,ti:r.title,q:r.question,f:[]});
+  } catch { /* The curated records still work if the imported index is unavailable. */ }
+  return [...known.values()];
 }
-function publicEvidenceIntro(): string {
-  const total = publicEvidenceTopics().length;
+async function publicEvidenceIntro(env: Env): Promise<string> {
+  const total = (await publicEvidenceTopics(env)).length;
   return `<section class="evidence-intro" aria-label="Official sources"><div><h2>Start with public records</h2>
-  <p>Browse ${total} topics with summaries from government sources. These are separate from reports people submit here.</p></div>
+  <p>Browse ${total} topics with source-linked records. These are separate from reports people submit here.</p></div>
   <a href="/public-records">Explore published data ${icon("arrow-right")}</a></section>`;
 }
-function publicEvidencePage(url: URL): Response {
-  const all = publicEvidenceTopics();
-  const q = (url.searchParams.get("q") ?? "").trim().slice(0, 100);
-  const terms = q.toLowerCase().match(/[a-z0-9]{2,}/g)?.slice(0, 8) ?? [];
-  const list = all.filter(t => !terms.length || terms.every(w => `${t.t} ${t.ti} ${t.q}`.toLowerCase().includes(w)));
+async function publicEvidencePage(env: Env, url: URL): Promise<Response> {
+  const all = await publicEvidenceTopics(env);
+  const q = scrub((url.searchParams.get("q") ?? "").trim().slice(0,100));
+  const wanted = url.searchParams.get("lane") ?? "";
+  const lane = Object.hasOwn(LANES,wanted) ? wanted : "";
+  const terms = browseTerms(q);
+  const list = all.filter(t => (!lane || t.l === lane) && browseMatch(terms,[t.t,t.ti,t.q]));
   const detail = Object.entries(LANES).map(([key,name]) => {
     const rows = list.filter(t => t.l === key).sort((a,b) => a.ti.localeCompare(b.ti));
     if (!rows.length) return "";
-    return `<details class="evidence-group"${terms.length ? " open" : ""}><summary>${esc(name)} <span class="small">${rows.length} topics</span></summary>
-    <ul class="trows">${rows.map(t => `<li><a class="trow" href="/t/${esc(t.t)}#public-records"><span class="tt">${esc(t.ti)}</span>${icon("chevron-right")}</a></li>`).join("")}</ul></details>`;
+    return `<details class="evidence-group"${lane || terms.length ? " open" : ""}><summary>${esc(name)} <span class="small">${rows.length} topic${rows.length === 1 ? "" : "s"}</span></summary>
+    <ul class="trows">${rows.map(t => `<li><a class="trow" href="/t/${esc(t.t.split("/").map(encodeURIComponent).join("/"))}?via=records#public-records"><span class="tt">${esc(t.ti)}</span>${icon("chevron-right","ic chev")}</a></li>`).join("")}</ul></details>`;
   }).join("");
   const models = ANKER_RECALL.models.join(", ");
-  return page("Public records", `<article class="evidence-page"><h1>Public records</h1><p class="lede">Government data, with the source and what it measures. These are not community submissions.</p>
-  ${!q ? `<section class="evidence-example" aria-labelledby="example-recall"><p class="topic-tag">U.S. Consumer Product Safety Commission · September 18, 2025</p>
-  <h2 id="example-recall">Anker power bank recall</h2><dl class="evidence-metrics"><div><dt>Units covered by the recall</dt><dd>About ${ANKER_RECALL.units.toLocaleString("en-US")}</dd></div><div><dt>Fire or explosion reports received by Anker</dt><dd>${ANKER_RECALL.incidentReports}</dd></div></dl>
-  <p>Five models: ${esc(models)}. Units recalled are not units that failed; these figures do not give a failure rate.</p><p><a href="${ANKER_RECALL.source_url}" rel="noopener">See the original recall notice</a> · <a href="/t/appliances/charger/power-bank-overheated#public-records">See the related topic</a></p></section>` : ""}
+  const options = Object.entries(LANES).map(([key,name]) => `<option value="${key}"${key===lane?" selected":""}>${esc(name)}</option>`).join("");
+  const html = page("Public records", `<article class="evidence-page"><h1>Public records</h1><p class="lede">See where the information came from and what it measures. These are not community submissions.</p>
   <h2>Browse ${all.length} topics with public records</h2>
-  <form class="evidence-find" action="/public-records" method="get" role="search"><label for="evidence-query">Find a topic with public records</label><div class="searchbox"><input id="evidence-query" name="q" type="search" maxlength="100" value="${esc(q)}"><button class="btn">Search records</button></div></form>
-  ${q ? `<p>${list.length} matching topics for “${esc(q)}”. <a href="/public-records">Clear search</a></p>` : ""}
-  ${detail || "<p>No matching public records in this directory.</p>"}
+  <form class="evidence-find browse-filter" action="/public-records" method="get" role="search"><label for="evidence-query">Find a topic with public records</label><div class="question-entry"><input id="evidence-query" name="q" type="search" maxlength="100" value="${esc(q)}" placeholder="e.g. Power bank"><button class="btn">Search records</button></div>
+  <label class="evidence-category">Category <select name="lane"><option value="">All categories</option>${options}</select></label></form>
+  ${q || lane ? `<p class="browse-context">${list.length} matching topic${list.length === 1 ? "" : "s"}${lane ? ` in ${esc(LANES[lane])}` : ""} · <a href="/public-records">Clear filters</a></p>` : ""}
+  ${detail || "<p>No public records match these filters. Try fewer words or choose another category.</p>"}
+  <p class="browse-context"><a href="/explore">Browse all topics, including those without public records</a></p>
+  ${!q && !lane ? `<section class="evidence-example" aria-labelledby="example-recall"><p class="topic-tag">U.S. Consumer Product Safety Commission · September 18, 2025</p>
+  <h2 id="example-recall">Anker power bank recall</h2><dl class="evidence-metrics"><div><dt>Units covered by the recall</dt><dd>About ${ANKER_RECALL.units.toLocaleString("en-US")}</dd></div><div><dt>Fire or explosion reports received by Anker</dt><dd>${ANKER_RECALL.incidentReports}</dd></div></dl>
+  <p>Five models: ${esc(models)}. Units recalled are not units that failed; these figures do not give a failure rate.</p><p><a href="${ANKER_RECALL.source_url}" rel="noopener">See the original recall notice</a> · <a href="/t/appliances/charger/power-bank-overheated?via=records#public-records">See the related topic</a></p></section>` : ""}
   <p class="small">FDA reports are records submitted to the agency. They don’t establish what caused an event or how common it is. Recall notices measure something different from adverse-event reports. We do not combine those counts.</p>
-  </article>`, "Browse source-linked government records and notices, separate from community reports.", `<link rel="canonical" href="${ORIGIN}/public-records">`);
+  </article>`, "Browse source-linked public records and notices, separate from community reports.", `<link rel="canonical" href="${ORIGIN}/public-records">`);
+  return q || lane ? withNoindex(html) : html;
 }
 function accessibilityPage(): Response {
   return page("Accessibility", `<article class="evidence-page"><h1>Accessibility</h1><p class="lede">Make the site easier for you to read.</p>
@@ -2125,7 +2144,7 @@ const HOW_WE_COUNT = `# How we count
 - Every number is a count of reports from people who chose to tell us. It is not a random sample, so it can't show the true rate or risk of anything.
 - People who had a scare and searched afterwards are more likely to report. News stories, recalls and viral posts can push reports up.
 - New reports are added in batches a few times a day, so no report can be matched to the moment it was sent.
-- Until a topic has 10 reports, we show the raw count and outcome split, labelled as too few to draw conclusions. Breakdowns by breed, size and so on appear only once there are enough reports.
+- A topic needs at least 10 eligible reports before its total and outcome breakdown are shown. Breakdowns by breed, size and so on are only shown when there are enough matching reports.
 - We keep each report's own words, so details lost in the tap answers can be re-read later.
 - We check for duplicate, automated and coordinated reports, but we can't catch everything.`;
 
@@ -2223,7 +2242,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/") return home(env);
   if (p === "/find") return req.method === "POST" ? withNoindex(await findEvidence(req, env)) : redirect("/");
   if (p === "/explore") return explore();
-  if (p === "/public-records") return publicEvidencePage(url);
+  if (p === "/public-records") return publicEvidencePage(env,url);
   if (p === "/accessibility") return accessibilityPage();
   if (p === "/search") { const rl = await overLimit(env.RL_READ, req, "search"); if (rl) return rl; return withNoindex(await search(env, url.searchParams.get("q") ?? "")); }
   if (p === "/report/start") {
@@ -2232,6 +2251,8 @@ async function route(req: Request, env: Env): Promise<Response> {
     const value = form?.getAll("title") ?? [];
     const draft = new FormData();
     if (value.length === 1 && typeof value[0] === "string") draft.set("new_title",scrub(lim(value[0],120)).trim());
+    const lane = form?.get("lane");
+    if (typeof lane === "string" && Object.hasOwn(LANES,lane)) draft.set("lane",lane);
     return privateContribution(withNoindex(await reportForm(req,env,url,{draft,prefilled:true})));
   }
   if (p === "/report") return privateContribution(req.method === "POST" ? withNoindex(await submitReport(req, env)) : await reportForm(req, env, url));
@@ -2270,7 +2291,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   }
   if (p.startsWith("/f/")) return withNoindex(await followupPage(req, env, p.slice(3)));
   const lane = p.slice(1);
-  if (LANES[lane]) return lanePage(env, lane);
+  if (Object.hasOwn(LANES,lane)) { const r = await lanePage(env,lane,url); return url.searchParams.has("q") ? withNoindex(r) : r; }
   return notFound();
 }
 

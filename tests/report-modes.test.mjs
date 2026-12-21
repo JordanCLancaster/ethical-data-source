@@ -97,3 +97,32 @@ test("account shows saved-report status, without links to unpublished or deleted
  assert.match(after,/Deleted, waiting to be erased/);
  assert.doesNotMatch(after,new RegExp('href="/t/'+topic+'"'));
 });
+
+test("category filtering stays in its category and carries an unmatched query into an unsent draft",async()=>{
+ const hit=await request("/pets?q=grape"), h=await hit.text();
+ assert.match(h,/<form class="browse-filter" method="get" action="\/pets"/);
+ assert.match(h,/href="\/t\/pets\/dogs\/single-grape"/);
+ assert.doesNotMatch(h,/href="\/t\/appliances\/charger\/power-bank-overheated"/);
+ assert.equal(hit.headers.get("x-robots-tag"),"noindex");
+ const empty=await (await request("/pets?q=fixtureunmatched")).text();
+ assert.match(empty,/0 matching topics/);assert.match(empty,/name="lane" value="pets"/);
+ const prefill=await (await request("/report/start",new URLSearchParams({title:"fixture unmatched",lane:"pets"}))).text();
+ assert.match(prefill,/<option value="pets" selected>Pets/);
+ assert.match(prefill,/name="new_title" value="fixture unmatched"/);
+});
+
+test("public records directory indexes vetted imports but not unchecked or unpublished topics",async()=>{
+ const put=db.prepare("INSERT INTO topics(topic,lane,title,question,status) VALUES(?,'cars',?,? ,?)");
+ const ref=db.prepare("INSERT INTO ref_records(id,topic,source,source_url,title,summary_json,verdict,imported_at) VALUES(?,?,'Fixture source','https://example.invalid','Fixture record','{}',?,1)");
+ for(const [name,status,verdict] of [["verified","live","supported"],["unchecked","live","unchecked"],["unpublished","hidden","supported"]]){
+   const topic="cars/fixture/"+name;put.run(topic,"Fixture "+name,"Fixture "+name,status);ref.run(name,topic,verdict);
+ }
+ const h=await (await request("/public-records?lane=cars&q=fixture")).text();
+ assert.match(h,/1 matching topic in Cars/);
+ assert.match(h,/href="\/t\/cars\/fixture\/verified\?via=records#public-records"/);
+ assert.doesNotMatch(h,/cars\/fixture\/(unchecked|unpublished)/);
+ const front=await (await request("/")).text();assert.match(front,/172 topics with source-linked records/);
+ contacts.set("sum:counts",{"cars/fixture/verified":1});
+ const browse=await (await request("/cars?q=verified")).text();
+ assert.match(browse,/class="row-evidence">Public records/);assert.doesNotMatch(browse,/1 published report|Growing/);
+});

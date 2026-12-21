@@ -35,7 +35,7 @@ test("public outcomes still observe the configured threshold; non-urgent applian
 test("home features public evidence, not a misleading community-only metric or hazardous search examples", async()=>{
   const html=await (await request("/")).text();
   assert.match(html,/Find out what happened to others/);
-  assert.match(html,/171 topics with summaries from government sources/);
+  assert.match(html,/171 topics with source-linked records/);
   assert.match(html,/href="\/public-records"/);
   assert.doesNotMatch(html,/Across the whole site:|Mixed bleach and ammonia|Reading font:/);
   assert.match(html,/href="\/accessibility"/);
@@ -51,8 +51,8 @@ test("official directory exposes source, date and units without treating recall 
   assert.match(html,/www\.cpsc\.gov\/Recalls\/2025\//);
   assert.match(html,/not units that failed/);
   const result=await (await request("/public-records?q=power+bank")).text();
-  assert.match(result,/1 matching topics/);
-  assert.match(result,/href="\/t\/appliances\/charger\/power-bank-overheated#public-records"/);
+  assert.match(result,/1 matching topic/);
+  assert.match(result,/href="\/t\/appliances\/charger\/power-bank-overheated\?via=records#public-records"/);
   const h=await (await request("/t/appliances/charger/power-bank-overheated")).text();
   assert.match(h,/Official recall notice/);
   assert.match(h,/Not enough firsthand reports/);
@@ -77,4 +77,22 @@ test("package theft shows reporting rather than unrelated poison-control actions
   assert.doesNotMatch(h,/class="paths-help care-contact"|<h2>Emergency services<\/h2>/);
   assert.match(h,/class="report-accordion" id="survey"><summary><strong>Start a report/);
   assert.match(h,/Send report for review/);
+});
+
+test("only public report totals enter structured topic metadata", async () => {
+  const low=await (await request("/t/appliances/washer/front-load-mold-smell",{n:6,o:{fine:6}})).text();
+  assert.doesNotMatch(low,/6 reports so far|6 published reports/);
+  const high=await (await request("/t/appliances/washer/front-load-mold-smell",{n:10,o:{fine:10}})).text();
+  assert.match(high,/10 reports so far/);
+});
+test("records open the source on the topic and offer a category return without opening the report", async () => {
+  const directory=await request("/public-records?lane=appliances");
+  const h=await directory.text();
+  assert.equal(directory.headers.get("x-robots-tag"),"noindex");
+  assert.match(h,/1 matching topic in Appliances and electronics/);
+  assert.doesNotMatch(h,/<details class="evidence-group"[^>]*><summary>Pets/);
+  assert.match(h,/power-bank-overheated\?via=records#public-records/);
+  const topic=await (await request("/t/appliances/charger/power-bank-overheated?via=records")).text();
+  assert.match(topic,/href="\/public-records\?lane=appliances">Back to public records in Appliances and electronics/);
+  assert.match(topic,/<details class="report-accordion" id="survey">/);
 });
