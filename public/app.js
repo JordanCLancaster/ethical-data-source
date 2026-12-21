@@ -105,23 +105,37 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
   }
 })();
 
-// Ed side chat (19 Dec): launcher bottom-right, panel slides in from the right (ModderBot side-chat pattern).
+// Ask Ed uses a desktop side panel and a mobile bottom sheet.
 // The conversation lives only in this tab (sessionStorage); the server doesn't save it.
 (function () {
   if (!window.fetch || !document.body) return;
+  var skin = document.createElement("link"); skin.rel = "stylesheet"; skin.href = "/ask-ed-panel.css"; document.head.appendChild(skin);
   var path = location.pathname, tm = path.match(/^\/t\/(.+)$/), topic = tm ? decodeURIComponent(tm[1]) : "";
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
   var hist = []; try { hist = JSON.parse(ss("ed-chat") || "[]") || []; } catch (e) { hist = []; }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
-  var fab = el("button", "edfab"); fab.type = "button"; fab.setAttribute("aria-haspopup", "dialog"); fab.setAttribute("aria-controls", "edpanel");
+  var fab = el("button", "edfab"); fab.type = "button"; fab.setAttribute("aria-haspopup", "dialog"); fab.setAttribute("aria-controls", "edpanel"); fab.setAttribute("aria-expanded", "false");
   fab.innerHTML = '<img src="/brand/ed.svg" alt=""><span class="edlbl">Ask Ed</span>'; fab.setAttribute("aria-label", "Ask Ed, the site's helper");
-  var panel = el("aside", "edpanel"); panel.id = "edpanel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Ask Ed"); panel.setAttribute("aria-modal", "false");
-  panel.innerHTML = '<div class="edhead"><img src="/brand/ed.svg" alt=""><div><strong>Ed</strong><small>I help you find your topic or add a report</small></div><button type="button" class="edx" aria-label="Close">&times;</button></div>' +
+  var panel = el("aside", "edpanel"); panel.id = "edpanel"; panel.hidden = true; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Ask Ed"); panel.setAttribute("aria-modal", "false");
+  panel.innerHTML = '<div class="edhead"><img src="/brand/ed.svg" alt=""><div><strong tabindex="-1">Ask Ed</strong><small>Topic search and reporting help</small></div><button type="button" class="edx" aria-label="Close">&times;</button></div>' +
     '<div class="edlog" aria-live="polite"></div><div class="edchips"></div>' +
-    '<form class="edform"><label class="skip" for="edin">Message Ed</label><textarea id="edin" rows="1" maxlength="600" placeholder="What happened?"></textarea><button class="btn" type="submit">Send</button></form>' +
+    '<form class="edform"><label for="edin">Your message<textarea id="edin" rows="1" maxlength="600" placeholder="Ask Ed a question…"></textarea></label><button class="btn" type="submit">Send</button></form>' +
     '<p class="ednote">Ed is an AI on our own servers. It isn\'t a vet, doctor or lawyer, and can get things wrong. Chats aren\'t saved; please leave out names, phone numbers and addresses. In an emergency, call 911.</p>';
-  document.body.appendChild(fab); document.body.appendChild(panel);
+  var emergency = document.querySelector('main [aria-label="Emergency help"]');
+  if (emergency) {
+    var help = el("div", "eds-help");
+    help.appendChild(el("strong", null, "Urgent help · U.S."));
+    [].forEach.call(emergency.querySelectorAll('a[href^="tel:"]'), function (source) {
+      var labels = { "tel:911": "Call 911", "tel:+18002221222": "Poison Control", "tel:+18884264435": "Call ASPCA", "tel:+18557647661": "Pet Poison Helpline" };
+      var href = source.getAttribute("href");
+      if (!labels[href]) return;
+      var call = el("a", "eds-call", labels[href]); call.href = href; help.appendChild(call);
+    });
+    if (help.children.length > 1) panel.insertBefore(help, panel.querySelector(".edlog"));
+  }
+  var shade = el("div", "eds-shade"); shade.hidden = true; shade.setAttribute("aria-hidden", "true");
+  document.body.appendChild(fab); document.body.appendChild(shade); document.body.appendChild(panel);
   var log = panel.querySelector(".edlog"), chips = panel.querySelector(".edchips"), form = panel.querySelector(".edform"), input = panel.querySelector("textarea"), busy = false;
 
   function card(href, title, sub, cls) { var a = el("a", "edcard" + (cls ? " " + cls : "")); a.href = href; a.appendChild(el("b", null, title)); if (sub) a.appendChild(el("span", null, sub)); return a; }
@@ -226,11 +240,47 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
       .catch(function () { var m = { role: "assistant", content: "I can't reach the site right now. Try again in a moment, or use Search at the top." }; hist.push(m); render(m); })
       .then(function () { typing.remove(); busy = false; save(); log.scrollTop = Math.max(0, mine.offsetTop - log.offsetTop - 8); });
   }
-  function open() { panel.classList.add("open"); fab.hidden = true; fab.setAttribute("aria-expanded", "true"); if (!log.childNodes.length) greet(); ss("ed-open", "1"); setTimeout(function () { input.focus(); }, 260); }
-  function close() { panel.classList.remove("open"); fab.hidden = false; fab.setAttribute("aria-expanded", "false"); ss("ed-open", "0"); fab.focus(); }
+  var compact = window.matchMedia("(max-width: 860px)"), obscured = [];
+  function updateMode() {
+    var modal = compact.matches && !panel.hidden;
+    while (obscured.length) obscured.pop().inert = false;
+    panel.setAttribute("aria-modal", String(modal));
+    if (modal) {
+      [].forEach.call(document.body.children, function (node) {
+        if (node !== panel && node !== shade && !node.inert && !/^(SCRIPT|STYLE|LINK)$/.test(node.tagName)) { node.inert = true; obscured.push(node); }
+      });
+    }
+  }
+  function open() {
+    panel.hidden = false; shade.hidden = false; panel.classList.add("open"); document.body.classList.add("eds-chat-open");
+    fab.hidden = true; fab.setAttribute("aria-expanded", "true"); updateMode();
+    if (!log.childNodes.length) greet(); ss("ed-open", "1"); panel.querySelector(".edhead strong").focus({ preventScroll: true });
+  }
+  function close() {
+    panel.classList.remove("open"); panel.hidden = true; shade.hidden = true; document.body.classList.remove("eds-chat-open");
+    updateMode(); fab.hidden = false; fab.setAttribute("aria-expanded", "false"); ss("ed-open", "0"); fab.focus({ preventScroll: true });
+  }
   fab.addEventListener("click", open);
+  shade.addEventListener("click", close);
   panel.querySelector(".edx").addEventListener("click", close);
-  panel.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  compact.addEventListener("change", updateMode);
+  if (window.visualViewport) {
+    var fit = function () {
+      var vv = window.visualViewport;
+      panel.style.setProperty("--eds-viewport", vv.height + "px");
+      panel.style.setProperty("--eds-keyboard", Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + "px");
+    };
+    window.visualViewport.addEventListener("resize", fit);
+    window.visualViewport.addEventListener("scroll", fit);
+    fit();
+  }
+  panel.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key !== "Tab" || !compact.matches) return;
+    var controls = [].filter.call(panel.querySelectorAll("a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled])"), function (node) { return node.getClientRects().length; });
+    if (e.shiftKey && (document.activeElement === controls[0] || document.activeElement === panel.querySelector(".edhead strong"))) { e.preventDefault(); controls[controls.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === controls[controls.length - 1]) { e.preventDefault(); controls[0].focus(); }
+  });
   form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });
   input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input.value); } });
   input.addEventListener("input", function () { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 140) + "px"; });
