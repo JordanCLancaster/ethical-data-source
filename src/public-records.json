@@ -6161,7 +6161,8 @@
   "id": "study-pubmed-33142049",
   "topics": [
    "pets/dogs/rat-poison-bromethalin",
-   "pets/dogs/poisoned-mouse"
+   "pets/dogs/poisoned-mouse",
+   "pets/dogs/ate-rodent-bait"
   ],
   "source": "J Vet Emerg Crit Care (San Antonio), 2021, PubMed 33142049",
   "source_url": "https://doi.org/10.1111/vec.13026",
@@ -6182,7 +6183,8 @@
   "id": "study-pubmed-38694735",
   "topics": [
    "pets/dogs/rat-poison-anticoagulant",
-   "pets/dogs/poisoned-mouse"
+   "pets/dogs/poisoned-mouse",
+   "pets/dogs/ate-rodent-bait"
   ],
   "source": "Can Vet J, 2024, PubMed 38694735",
   "source_url": "https://pubmed.ncbi.nlm.nih.gov/38694735/",
@@ -6222,7 +6224,8 @@
  {
   "id": "study-pubmed-21879965",
   "topics": [
-   "pets/dogs/ate-mole-gopher-bait"
+   "pets/dogs/ate-mole-gopher-bait",
+   "pets/dogs/ate-rodent-bait"
   ],
   "source": "J Am Vet Med Assoc, 2011, PubMed 21879965",
   "source_url": "https://doi.org/10.2460/javma.239.5.646",
@@ -7480,29 +7483,6 @@
   "methods": "M4 M8 M9",
   "kind": "study",
   "read": "paper"
- },
- {
-  "id": "study-pubmed-39263698",
-  "topics": [
-   "diy/exposure/bleach-ammonia-fumes",
-   "diy/exposure/bleach-vinegar-fumes",
-   "diy/exposure/mixed-cleaners-unknown",
-   "diy/exposure/pool-chlorine-tablet-fumes"
-  ],
-  "source": "Clin Toxicol (Phila), 2024, PubMed 39263698",
-  "source_url": "https://doi.org/10.1080/15563650.2024.2390139",
-  "title": "Study: 85,104 poison center cases of chlorine or chloramine gas",
-  "lines": [
-   "These gases can form when household cleaners are mixed. U.S. poison centers recorded 85,104 cases from 2015 to 2022, and 85% happened at home.",
-   "1,030 people (1.2%) were admitted to a regular hospital unit and 619 (0.7%) to intensive care. 26 (0.03%) died.",
-   "Yearly cases rose 61%, from 8,385 in 2015 to 13,503 in 2022.",
-   "Only cases that someone called a poison center about are counted. The study doesn't split the results by which cleaners were mixed."
-  ],
-  "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
-  "kind": "study",
-  "read": "abstract"
  },
  {
   "id": "study-pubmed-32324720",
@@ -10942,6 +10922,1657 @@
    "All of the horses had been taken to large animal hospitals in the southeastern U.S. Milder cases that stayed home would be missing."
   ],
   "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10670081",
+  "topics": [
+   "pets/dogs/macadamia-nuts"
+  ],
+  "source": "Vet Hum Toxicol, 2000, PubMed 10670081",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/10670081/",
+  "title": "Poison line study: 29 dogs that ate macadamia nuts",
+  "lines": [
+   "The most common sign was weakness, then low energy, vomiting, wobbly walking and shaking.",
+   "In 79% of the cases signs started within 12 hours. Most dogs were better in under 24 hours.",
+   "When the researchers fed 4 dogs the nuts on purpose, all became too weak to stand by 12 hours.",
+   "These cases came from calls to a poison line or from owner reports. They show what callers reported, not every pet this happened to."
+  ],
+  "period": "2000",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35156732",
+  "topics": [
+   "pets/dogs/cooked-chicken-bone",
+   "pets/dogs/cooked-bone-treat-splinter"
+  ],
+  "source": "J Vet Intern Med, 2022, PubMed 35156732",
+  "source_url": "https://doi.org/10.1111/jvim.16383",
+  "title": "Study: 129 dogs with a bone stuck in the throat or stomach",
+  "lines": [
+   "45 dogs had a bone stuck in the food pipe. Vets freed 42 of them without surgery, and 3 needed an operation.",
+   "84 had a bone in the stomach. Vets left 62 of those in place to dissolve, and no problems were reported.",
+   "Scopes removed the stomach bone in 20 of 22 tries.",
+   "The longer a bone was stuck in the food pipe, the more likely it was to damage the lining.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34986116",
+  "topics": [
+   "pets/dogs/cooked-chicken-bone",
+   "pets/dogs/rawhide-dental-chew"
+  ],
+  "source": "J Am Vet Med Assoc, 2022, PubMed 34986116",
+  "source_url": "https://doi.org/10.2460/javma.21.01.0060",
+  "title": "Study: 63 dogs that needed surgery for something stuck in the throat",
+  "lines": [
+   "47 of the 63 dogs (75%) lived to go home.",
+   "Two-thirds (42) already had a hole in the food pipe by the time of surgery.",
+   "Most (54) were operated on only after other ways to remove the object failed or a hole was found.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-18380620",
+  "topics": [
+   "pets/dogs/rawhide-dental-chew"
+  ],
+  "source": "J Am Vet Med Assoc, 2008, PubMed 18380620",
+  "source_url": "https://doi.org/10.2460/javma.232.7.1021",
+  "title": "Study: 31 dogs with a dental chew stuck in the throat",
+  "lines": [
+   "26 of the 31 were small dogs.",
+   "About a quarter (25.8%) died.",
+   "26 of the 30 checked had moderate or severe damage to the food pipe. In 6 of 25 survivors it later narrowed from scarring.",
+   "The usual signs were gagging, bringing food back up, and not eating.",
+   "Vets sent in these cases from 2000 to 2006, and all were bad enough to need care. The product may have changed since."
+  ],
+  "period": "2008",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31448848",
+  "topics": [
+   "pets/dogs/rawhide-dental-chew",
+   "pets/dogs/cooked-chicken-bone"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2019, PubMed 31448848",
+  "source_url": "https://doi.org/10.1111/vec.12875",
+  "title": "Study: 114 dogs with something stuck in the throat",
+  "lines": [
+   "Vets got the object out with a scope in 95% of the dogs.",
+   "22% had a problem afterward.",
+   "Dogs whose object was stuck for more than 24 hours had worse damage and more serious problems.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31355726",
+  "topics": [
+   "pets/dogs/tampon",
+   "pets/dogs/foam-earplugs",
+   "pets/dogs/earbuds"
+  ],
+  "source": "J Am Vet Med Assoc, 2019, PubMed 31355726",
+  "source_url": "https://doi.org/10.2460/javma.255.4.459",
+  "title": "Study: making 495 dogs vomit up something they swallowed",
+  "lines": [
+   "A vet's injection brought the object back up in 374 of the 495 dogs (76%).",
+   "It worked more often in young dogs, and when the object was cloth, leather or bathroom trash.",
+   "It worked less often the longer the owner waited.",
+   "4 dogs had minor side effects.",
+   "A vet gave the injection after checking each dog. Some objects are dangerous to vomit up, so this isn't something to try at home."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32077200",
+  "topics": [
+   "pets/dogs/tampon",
+   "pets/dogs/foam-earplugs",
+   "pets/dogs/earbuds"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2020, PubMed 32077200",
+  "source_url": "https://doi.org/10.1111/vec.12942",
+  "title": "Study: 61 dogs given a shot to vomit up an object",
+  "lines": [
+   "59 of the 61 dogs vomited, and 46 of those 59 (78%) brought up the object.",
+   "None of the dogs that vomited had a reported problem from it.",
+   "Vets did this in a clinic between 2010 and 2014. The summary doesn't list each kind of object."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9682401",
+  "topics": [
+   "pets/dogs/button-battery"
+  ],
+  "source": "Vet Hum Toxicol, 1998, PubMed 9682401",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/9682401/",
+  "title": "Lab study: how fast a button battery burns a dog's throat",
+  "lines": [
+   "A 3-volt lithium coin battery had already killed tissue after 15 minutes in the food pipe.",
+   "By 30 minutes the lining was gone. After 1 hour the damage had reached the windpipe.",
+   "The researchers judged lithium coin batteries more dangerous than the older alkaline kind.",
+   "Researchers placed the batteries in 5 lab dogs. It shows how fast harm can start, not how pets at home did."
+  ],
+  "period": "1998",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40789670",
+  "topics": [
+   "pets/dogs/vape-pod"
+  ],
+  "source": "J Small Anim Pract, 2026, PubMed 40789670",
+  "source_url": "https://doi.org/10.1111/jsap.70014",
+  "title": "Poison line study: 321 dogs exposed to vapes or vape liquid",
+  "lines": [
+   "170 of the 321 dogs (53%) never got sick.",
+   "The most common signs were vomiting (23%), drooling (13%) and a fast heartbeat (9%).",
+   "Of the 151 that got sick, 149 recovered, usually in about 3 hours. One died. One was put to sleep because the owner couldn't pay for care.",
+   "These cases came from calls to a poison line or from owner reports. They show what callers reported, not every pet this happened to."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41056068",
+  "topics": [
+   "pets/dogs/opioid-pill"
+  ],
+  "source": "J Addict Med, 2025, PubMed 41056068",
+  "source_url": "https://doi.org/10.1097/ADM.0000000000001593",
+  "title": "Poison line study: 117 pets exposed to illegal fentanyl",
+  "lines": [
+   "113 were dogs and 4 were cats, reported from 2019 to 2023.",
+   "The most common signs in dogs were low energy (35%), whining or barking (33%) and wobbly walking (24%).",
+   "The authors say to get emergency care right away, because vets can reverse the drug.",
+   "This is about illegal fentanyl, not prescribed pain pills, and the summary doesn't say how many pets lived."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39173649",
+  "topics": [
+   "pets/dogs/trash-spoiled-food"
+  ],
+  "source": "Tierarztl Prax Ausg K Kleintiere Heimtiere, 2024, PubMed 39173649",
+  "source_url": "https://doi.org/10.1055/a-2344-6146",
+  "title": "Study: 54 dogs poisoned by moldy walnuts",
+  "lines": [
+   "Dogs came in shaking, wobbly and overheated, mostly in winter and spring.",
+   "53 of the 54 stayed in the hospital, usually for 2 days.",
+   "No lasting problems were recorded in any of them.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38701803",
+  "topics": [
+   "pets/dogs/trash-spoiled-food"
+  ],
+  "source": "Tierarztl Prax Ausg K Kleintiere Heimtiere, 2024, PubMed 38701803",
+  "source_url": "https://doi.org/10.1055/a-2290-2393",
+  "title": "Study: 634 poisoned dogs at one emergency hospital",
+  "lines": [
+   "Food scraps caused 18% of the cases and mold toxins that cause shaking caused 8%. In a third, nobody found out what the dog ate.",
+   "97% of the dogs lived.",
+   "56% had nerve signs such as shaking or wobbling.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-15882003",
+  "topics": [
+   "pets/dogs/skunk-sprayed-in-face"
+  ],
+  "source": "J Am Vet Med Assoc, 2005, PubMed 15882003",
+  "source_url": "https://doi.org/10.2460/javma.2005.226.1516",
+  "title": "Case report: a dog with severe anemia after a skunk spray",
+  "lines": [
+   "A 5-year-old dog became weak the day after coming home smelling of skunk. Its gums turned brown, and 3 days later it had severe anemia.",
+   "The authors think chemicals in the spray damaged its red blood cells.",
+   "They say most dogs only end up smelly, and cases like this are rare.",
+   "This is one dog. The authors couldn't prove the spray caused it."
+  ],
+  "period": "2005",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34583207",
+  "topics": [
+   "pets/dogs/foxtail-in-ear",
+   "pets/dogs/foxtail-between-toes",
+   "pets/dogs/foxtail-in-nose",
+   "pets/dogs/swallowed-foxtail-gagging"
+  ],
+  "source": "Prev Vet Med, 2021, PubMed 34583207",
+  "source_url": "https://doi.org/10.1016/j.prevetmed.2021.105499",
+  "title": "Study: 1,037 dogs with a grass seed stuck in them",
+  "lines": [
+   "940 of the 1,037 cases (91%) were between June and September. July was the worst month.",
+   "Spaniels were 7.7 times as likely as retrievers to have one.",
+   "Dogs in cities had it a little less often.",
+   "These come from about 4.6 million vet visits in the U.K. The seeds there may differ from foxtails in the western U.S."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-6345495",
+  "topics": [
+   "pets/dogs/foxtail-in-ear",
+   "pets/dogs/foxtail-between-toes"
+  ],
+  "source": "J Am Vet Med Assoc, 1983, PubMed 6345495",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/6345495/",
+  "title": "Study: where grass seeds ended up in 182 pets",
+  "lines": [
+   "The ear was the most common place, in 51% of the cases.",
+   "Between the toes, the eye, the nose, the lower back and the chest were the other common places.",
+   "Only 8 of the 182 were cats, and 7 of those 8 had one in the eye.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "1983",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26914952",
+  "topics": [
+   "pets/dogs/foxtail-in-ear"
+  ],
+  "source": "Aust Vet J, 2016, PubMed 26914952",
+  "source_url": "https://doi.org/10.1111/avj.12414",
+  "title": "Study: 473 Australian dogs with grass seed problems",
+  "lines": [
+   "At the regular vet clinic, an ear infection was the most common result (47%).",
+   "At the specialty hospital, pus in the chest was the most common (34%).",
+   "Dogs groomed often had fewer grass seed problems. Clipping or checking the coat without grooming didn't help.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32989749",
+  "topics": [
+   "pets/dogs/foxtail-in-nose"
+  ],
+  "source": "J Small Anim Pract, 2020, PubMed 32989749",
+  "source_url": "https://doi.org/10.1111/jsap.13220",
+  "title": "Study: 42 dogs with something stuck in the nose",
+  "lines": [
+   "38 of the 42 objects were grass seeds.",
+   "33 of the 42 dogs (79%) were sneezing.",
+   "A vet got the object out with a scope in every dog. Of 35 checked later, 34 were back to normal.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37438676",
+  "topics": [
+   "pets/dogs/foxtail-between-toes"
+  ],
+  "source": "Vet Radiol Ultrasound, 2023, PubMed 37438676",
+  "source_url": "https://doi.org/10.1111/vru.13273",
+  "title": "Study: 32 dogs with a grass seed abscess between the toes",
+  "lines": [
+   "Most of them (70%) licked or scratched at the foot, and 63% had a draining sore.",
+   "Infected hair follicles look almost the same, so the vets used ultrasound to tell them apart.",
+   "In 75% of these dogs it was a front foot.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26829274",
+  "topics": [
+   "pets/dogs/swallowed-foxtail-gagging"
+  ],
+  "source": "J Am Vet Med Assoc, 2016, PubMed 26829274",
+  "source_url": "https://doi.org/10.2460/javma.248.4.413",
+  "title": "Study: 43 dogs thought to have a grass seed in the chest",
+  "lines": [
+   "An ultrasound found the seed in 23 dogs. Surgery got it out on the first try in 21 and on the second try in the other 2.",
+   "Of the 20 with no seed found at first, 16 later had it come out through a draining sore on the back or side.",
+   "All 43 dogs recovered.",
+   "These seeds reached the chest, often after being breathed in. Dogs that only swallowed one aren't in this study."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-8731140",
+  "topics": [
+   "pets/dogs/torn-acl-no-surgery"
+  ],
+  "source": "J Am Anim Hosp Assoc, 1996, PubMed 8731140",
+  "source_url": "https://doi.org/10.5326/15473317-32-3-247",
+  "title": "Study: surgery or rest for torn cruciates in 61 large dogs",
+  "lines": [
+   "Owners rated dogs treated with rest and aspirin lower than dogs that had one kind of surgery, and about the same as dogs that had another.",
+   "When vets measured the dogs, they found no difference in limping.",
+   "Arthritis in the knee got worse or stayed severe no matter which treatment the dog had.",
+   "Only 11 of the knees were treated without surgery, so small differences could be missed. The study is from 1996."
+  ],
+  "period": "1996",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38503655",
+  "topics": [
+   "pets/dogs/torn-acl-no-surgery"
+  ],
+  "source": "Prev Vet Med, 2024, PubMed 38503655",
+  "source_url": "https://doi.org/10.1016/j.prevetmed.2024.106165",
+  "title": "Study: limping after a torn cruciate, with and without surgery",
+  "lines": [
+   "The study compared 615 dogs that had surgery with 200 that didn't.",
+   "Surgery dogs were less likely to be limping soon after, by about 26 percentage points.",
+   "Later on the gap was about 32 points, also in favor of surgery.",
+   "Vets and owners chose the treatment, so the groups weren't the same to begin with. The researchers adjusted for age, weight and other illness."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27479283",
+  "topics": [
+   "pets/dogs/torn-acl-no-surgery"
+  ],
+  "source": "J Am Vet Med Assoc, 2016, PubMed 27479283",
+  "source_url": "https://doi.org/10.2460/javma.249.4.391",
+  "title": "Survey: a knee brace or surgery for a torn cruciate",
+  "lines": [
+   "Owners of dogs that had surgery reported little or no limping more often than owners who used a custom brace.",
+   "At least 85% of both groups said they would pick the same treatment again.",
+   "Of 151 brace owners, 46% saw skin sores from it, 11% later paid for surgery, and 7% said the dog never got used to it.",
+   "Only 25% of the brace owners and 37% of the surgery owners answered, so the rest may feel differently."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23822081",
+  "topics": [
+   "pets/dogs/weight-gain-after-spay-neuter"
+  ],
+  "source": "J Am Vet Med Assoc, 2013, PubMed 23822081",
+  "source_url": "https://doi.org/10.2460/javma.243.2.236",
+  "title": "Study: weight after spay or neuter in 3,599 dogs",
+  "lines": [
+   "The study compared 1,930 fixed dogs with 1,669 that weren't, for 10 years or more or until they were overweight.",
+   "Fixed dogs were more likely to become overweight, but only during the first 2 years after surgery.",
+   "The age at surgery made no difference.",
+   "This counts problems among all the animals in the records, so it does give a rate. Mild problems that owners never mentioned are missing."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25671284",
+  "topics": [
+   "pets/dogs/clipper-burn-after-grooming"
+  ],
+  "source": "J Am Vet Med Assoc, 2015, PubMed 25671284",
+  "source_url": "https://doi.org/10.2460/javma.246.5.522",
+  "title": "Study: 22 dogs with a sudden skin infection after a bath or grooming",
+  "lines": [
+   "Pus-filled bumps and scabs showed up along the back, usually 2 days later (1 to 7 days).",
+   "Many dogs also had low energy, back or neck pain, and a fever.",
+   "Antibiotic pills worked very well in 16 of the 22 (73%).",
+   "This is a deep skin infection and not the same as clipper burn. It can look like a grooming rash at first."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38817954",
+  "topics": [
+   "pets/dogs/pig-ear-treat-salmonella"
+  ],
+  "source": "Lancet Reg Health Am, 2024, PubMed 38817954",
+  "source_url": "https://doi.org/10.1016/j.lana.2024.100769",
+  "title": "Study: Salmonella from pig ear dog treats, 2015 to 2019",
+  "lines": [
+   "154 people in 34 states got sick.",
+   "Of 97 asked, 65 (67%) had touched pig ear treats.",
+   "Testing found Salmonella in 137 pig ear treats and in 4 dogs.",
+   "Most of the germs from sick people (77%) could resist three or more kinds of antibiotics.",
+   "It counts sick people with a lab test. The study doesn't say how many dogs got sick."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-18631234",
+  "topics": [
+   "pets/dogs/pig-ear-treat-salmonella"
+  ],
+  "source": "Zoonoses Public Health, 2008, PubMed 18631234",
+  "source_url": "https://doi.org/10.1111/j.1863-2378.2008.01144.x",
+  "title": "Study: Salmonella on 245 pig ear treats from pet stores",
+  "lines": [
+   "4% of the pig ears had Salmonella.",
+   "Some of the germs could resist up to seven antibiotics.",
+   "The share was lower than in a 1999 check.",
+   "The treats came from stores in two Canadian cities. The study tested treats, not dogs."
+  ],
+  "period": "2008",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35191029",
+  "topics": [
+   "pets/dogs/raw-food-salmonella-recall"
+  ],
+  "source": "J Small Anim Pract, 2022, PubMed 35191029",
+  "source_url": "https://doi.org/10.1111/jsap.13488",
+  "title": "Study: germs in 190 dogs fed raw or cooked food",
+  "lines": [
+   "Salmonella turned up in the stool of 8 raw-fed dogs and in none of the others.",
+   "E. coli that resists antibiotics was in 54% of the raw-fed dogs and 17% of the others.",
+   "The authors warn that small children, older people and people with weak immune systems in the home could be at risk.",
+   "The study checked for germs and not for sickness. The dogs were in the U.K. in 2015."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16478425",
+  "topics": [
+   "pets/dogs/raw-food-salmonella-recall"
+  ],
+  "source": "J Am Vet Med Assoc, 2006, PubMed 16478425",
+  "source_url": "https://doi.org/10.2460/javma.228.4.537",
+  "title": "Study: germs in 288 samples of dog food sold in stores",
+  "lines": [
+   "Salmonella was in 17 samples (5.9%), and all 17 were raw meat.",
+   "E. coli was in 153 samples (53%), including some cooked food.",
+   "The study tested food and not dogs. It is from 2006, and brands and rules have changed."
+  ],
+  "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28140638",
+  "topics": [
+   "pets/dogs/regurgitation-after-anesthesia"
+  ],
+  "source": "Am J Vet Res, 2017, PubMed 28140638",
+  "source_url": "https://doi.org/10.2460/ajvr.78.2.144",
+  "title": "Study: stomach acid coming up in 82 dogs under anesthesia",
+  "lines": [
+   "A probe found acid in the food pipe in 43 of the 82 dogs, and 14 brought up stomach contents.",
+   "Dogs given a small meal 3 hours before had this more often (61%) than dogs kept off food overnight (44%).",
+   "All were healthy dogs having bone or joint surgery. The study watched them during the anesthesia, not after they went home."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34432514",
+  "topics": [
+   "pets/dogs/regurgitation-after-anesthesia"
+  ],
+  "source": "Am J Vet Res, 2021, PubMed 34432514",
+  "source_url": "https://doi.org/10.2460/ajvr.82.9.695",
+  "title": "Study: acid reflux in 39 dogs given different sedatives",
+  "lines": [
+   "16 of the 39 dogs (41%) had acid come up during surgery, and 6 brought up stomach contents.",
+   "It happened in 9 of 13 dogs given one opioid alone, and in 1 of 13 given a second sedative with it.",
+   "These were healthy dogs having bone or joint surgery, watched during the anesthesia."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-15156996",
+  "topics": [
+   "pets/dogs/bordetella-vaccine-sneezing-cough"
+  ],
+  "source": "Prev Vet Med, 2004, PubMed 15156996",
+  "source_url": "https://doi.org/10.1016/j.prevetmed.2003.10.001",
+  "title": "Study: 972 shelter dogs given a kennel cough vaccine in the nose",
+  "lines": [
+   "Dogs given either kennel cough vaccine didn't sneeze, cough or have a runny nose more than dogs given the comparison vaccine.",
+   "Within 30 days, 10.7% and 10.2% of those dogs coughed, against 13.5% in the comparison group.",
+   "Each extra day in the shelter raised the chance of coughing by 3%.",
+   "Shelter dogs meet more germs than most pets. The comparison group also got drops in the nose."
+  ],
+  "period": "2004",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20123482",
+  "topics": [
+   "pets/cats/dog-flea-spot-on-applied-to-cat",
+   "pets/cats/contact-with-recently-treated-dog"
+  ],
+  "source": "J Feline Med Surg, 2010, PubMed 20123482",
+  "source_url": "https://doi.org/10.1016/j.jfms.2009.12.002",
+  "title": "Vet survey: 750 cats poisoned by dog flea drops",
+  "lines": [
+   "Vets who answered saw 750 cats poisoned over 2 years, and 166 of them died.",
+   "39 of those were put to sleep because the owner couldn't pay for treatment.",
+   "81% of the vets had seen at least one case.",
+   "Some cats were never treated. They touched a dog that had been.",
+   "The survey is from Australia and counts only what the vets who answered reported. The drug is permethrin, which is also in some U.S. dog flea drops."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-18498556",
+  "topics": [
+   "pets/cats/dog-flea-spot-on-applied-to-cat"
+  ],
+  "source": "Aust Vet J, 2008, PubMed 18498556",
+  "source_url": "https://doi.org/10.1111/j.1751-0813.2008.00298.x",
+  "title": "Study: 20 cats treated for dog flea drop poisoning",
+  "lines": [
+   "19 of the 20 cats lived.",
+   "The one that died was a kitten that didn't get care for 24 hours.",
+   "4 months later, owners reported no lasting problems.",
+   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+  ],
+  "period": "2008",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26783020",
+  "topics": [
+   "pets/cats/low-thiamine-food-recall"
+  ],
+  "source": "J Feline Med Surg, 2017, PubMed 26783020",
+  "source_url": "https://doi.org/10.1177/1098612X15625353",
+  "title": "Study: 17 cats sick from dry food low in vitamin B1",
+  "lines": [
+   "16 of the 17 cats lost their balance. More than half went blind or had seizures (59% each).",
+   "Many first ate less, slept more or vomited.",
+   "Most of the cats that lived got better within 2 weeks of treatment. One took 6 months.",
+   "These cats were sick enough to see a specialist. The summary doesn't say how many died."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-3824875",
+  "topics": [
+   "pets/cats/antifreeze"
+  ],
+  "source": "Vet Hum Toxicol, 1987, PubMed 3824875",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/3824875/",
+  "title": "Study: poisoned pets at a Colorado animal hospital",
+  "lines": [
+   "Antifreeze caused 30 of the 104 poisonings seen from 1979 to 1986.",
+   "43% of the pets poisoned by antifreeze died, against 11% of those that ate rat poison.",
+   "Between 1968 and 1986, 25 of the 60 antifreeze cases were cats.",
+   "The death rate mixes dogs and cats. Treatment has improved since the 1980s."
+  ],
+  "period": "1987",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-6698834",
+  "topics": [
+   "pets/cats/antifreeze"
+  ],
+  "source": "J Am Vet Med Assoc, 1984, PubMed 6698834",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/6698834/",
+  "title": "Study: 26 cats and 24 dogs poisoned by antifreeze",
+  "lines": [
+   "78% of the pets died.",
+   "The usual signs were wobbly walking, low energy, vomiting and a low body temperature.",
+   "The authors blamed the deaths on late arrival, late diagnosis and late treatment.",
+   "The death rate mixes dogs and cats, and the study is from 1984."
+  ],
+  "period": "1984",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41754452",
+  "topics": [
+   "pets/cats/raw-food-bird-flu"
+  ],
+  "source": "Pathogens, 2026, PubMed 41754452",
+  "source_url": "https://doi.org/10.3390/pathogens15020200",
+  "title": "Study: 22 cats with bird flu in Poland",
+  "lines": [
+   "All 22 cats died or were put to sleep, usually within 3 days of the first signs.",
+   "6 of them never went outside and had been fed raw poultry.",
+   "They started with fever, low energy and not eating. Trouble breathing and seizures came next.",
+   "Only cats with a lab test are counted, so milder cases could have been missed. The outbreak was in 2023."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9569166",
+  "topics": [
+   "pets/cats/onion-or-garlic"
+  ],
+  "source": "J Am Vet Med Assoc, 1998, PubMed 9569166",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/9569166/",
+  "title": "Lab study: cats fed baby food with onion powder",
+  "lines": [
+   "Damaged red blood cells climbed to between 33% and 53% of the total in cats that ate it.",
+   "The cats ate normally and didn't become anemic on the baby food.",
+   "In a second test, food that was 2.5% onion powder did cause anemia.",
+   "The cats were healthy and ate it every day for weeks. One bite is a different situation."
+  ],
+  "period": "1998",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29430681",
+  "topics": [
+   "pets/cats/xylitol-gum"
+  ],
+  "source": "J Vet Pharmacol Ther, 2018, PubMed 29430681",
+  "source_url": "https://doi.org/10.1111/jvp.12479",
+  "title": "Lab study: 6 cats given xylitol",
+  "lines": [
+   "The cats got amounts that can cause liver failure or death in dogs.",
+   "None had low blood sugar, and their liver tests stayed normal.",
+   "Only 6 healthy cats were tested. Gum can hold other harmful things, such as caffeine."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35756855",
+  "topics": [
+   "pets/cats/ibuprofen"
+  ],
+  "source": "JFMS Open Rep, 2022, PubMed 35756855",
+  "source_url": "https://doi.org/10.1177/20551169221104551",
+  "title": "Case report: two cats that swallowed ibuprofen",
+  "lines": [
+   "Both cats, who were siblings, had severe kidney failure 3 days after eating it.",
+   "After 5 days of hospital care their kidney tests were normal, and both recovered fully.",
+   "This is only two cats, both treated in a hospital."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-8585668",
+  "topics": [
+   "pets/cats/acetaminophen-tylenol"
+  ],
+  "source": "Am J Vet Res, 1995, PubMed 8585668",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/8585668/",
+  "title": "Lab study: three treatments for cats given acetaminophen",
+  "lines": [
+   "3 of the 18 cats died of liver failure, even with treatment. All 3 were male.",
+   "The standard antidote, used alone, worked best.",
+   "Researchers gave a set amount and treated every cat. Without treatment, more would likely have died."
+  ],
+  "period": "1995",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40135768",
+  "topics": [
+   "pets/cats/rat-or-mouse-poison"
+  ],
+  "source": "J Vet Intern Med, 2025, PubMed 40135768",
+  "source_url": "https://doi.org/10.1111/jvim.70057",
+  "title": "Lab study: bromethalin rat poison in 100 cats and 123 dogs",
+  "lines": [
+   "Tests confirmed the poison in 60% of the cats, against 25% of the dogs.",
+   "24 of the 25 cats examined after death had brain damage that fit it.",
+   "Cases sent to the lab went from 59 in 2010 to 2016 up to 164 in 2017 to 2023.",
+   "These samples came from pets already thought to be poisoned, all sent to one California lab."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-1119084",
+  "topics": [
+   "pets/birds/nonstick-pan-overheated",
+   "diy/exposure/nonstick-pan-overheated-fumes"
+  ],
+  "source": "Vet Rec, 1975, PubMed 1119084",
+  "source_url": "https://doi.org/10.1136/vr.96.8.175",
+  "title": "Case report: five pet birds and an overheated nonstick pan",
+  "lines": [
+   "Five cockatiels died within 30 minutes of breathing fumes from a nonstick frying pan that overheated by accident.",
+   "Their owner felt sick within an hour and was well again in a day.",
+   "This is one home, reported in 1975. The authors say small parrots are unusually sensitive to these fumes."
+  ],
+  "period": "1975",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2768058",
+  "topics": [
+   "pets/horses/black-walnut-shavings"
+  ],
+  "source": "J Am Vet Med Assoc, 1989, PubMed 2768058",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/2768058/",
+  "title": "Study: ten horses bedded on black walnut shavings",
+  "lines": [
+   "Signs started 8 to 12 hours after the horses stood on the shavings.",
+   "Most had painful hooves, swollen lower legs and fast breathing.",
+   "All 10 recovered.",
+   "All of the horses were at one stable. The report is from 1989."
+  ],
+  "period": "1989",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38396567",
+  "topics": [
+   "pets/horses/oak-acorns"
+  ],
+  "source": "Animals (Basel), 2024, PubMed 38396567",
+  "source_url": "https://doi.org/10.3390/ani14040599",
+  "title": "Study: 25 horses poisoned by acorns",
+  "lines": [
+   "11 of the 25 horses (44%) lived.",
+   "13 of the 14 that died did so in the first 48 hours.",
+   "Signs included low energy, diarrhea and colic. Bloody diarrhea was a bad sign.",
+   "All of the horses were sick enough to go to a hospital in France. The number of cases changes a lot from year to year."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24917312",
+  "topics": [
+   "pets/horses/oak-acorns"
+  ],
+  "source": "Equine Vet J, 2015, PubMed 24917312",
+  "source_url": "https://doi.org/10.1111/evj.12306",
+  "title": "Study: nine horses thought to be poisoned by acorns",
+  "lines": [
+   "3 of the 9 horses lived.",
+   "5 came in with bloody diarrhea, and all 5 got worse fast and died or were put to sleep.",
+   "The authors say only a small share of horses around acorns get sick.",
+   "These horses were sick enough to go to one of two hospitals."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30753321",
+  "topics": [
+   "other/food/hangover-by-drink-type",
+   "other/food/mixing-beer-and-liquor"
+  ],
+  "source": "Am J Clin Nutr, 2019, PubMed 30753321",
+  "source_url": "https://doi.org/10.1093/ajcn/nqy309",
+  "title": "Study: beer before wine or wine before beer, in 90 people",
+  "lines": [
+   "Beer, wine, both, or either order: the hangovers were equally bad.",
+   "Feeling very drunk and vomiting were the best signs that a bad hangover was coming.",
+   "The 90 people were aged 19 to 40 and drank only beer and wine, no liquor."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20028364",
+  "topics": [
+   "other/food/hangover-by-drink-type"
+  ],
+  "source": "Alcohol Clin Exp Res, 2010, PubMed 20028364",
+  "source_url": "https://doi.org/10.1111/j.1530-0277.2009.01116.x",
+  "title": "Study: bourbon or vodka hangovers",
+  "lines": [
+   "People felt worse the next morning after bourbon than after the same level of vodka.",
+   "Both drinks slowed their reactions and hurt their sleep about equally.",
+   "Bourbon has far more congeners, the extra compounds made while alcohol ages.",
+   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-18412754",
+  "topics": [
+   "other/food/hangover-by-drink-type"
+  ],
+  "source": "Addiction, 2008, PubMed 18412754",
+  "source_url": "https://doi.org/10.1111/j.1360-0443.2008.02181.x",
+  "title": "Study: how many of 172 people got a hangover",
+  "lines": [
+   "76% had a hangover the morning after drinking to a breath alcohol level of about 0.115%.",
+   "The kind of drink made no difference to who got one.",
+   "The authors think 25% to 30% of drinkers may not get hangovers.",
+   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+  ],
+  "period": "2008",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-7635722",
+  "topics": [
+   "other/food/red-wine-headache"
+  ],
+  "source": "Headache, 1995, PubMed 7635722",
+  "source_url": "https://doi.org/10.1111/j.1526-4610.1995.hed3506355.x",
+  "title": "Survey: drinks that set off headaches in 429 people with migraine",
+  "lines": [
+   "11.8% said red wine gave them a headache and white wine didn't.",
+   "Another 18.4% said every kind of alcohol did.",
+   "28% named beer.",
+   "Of 40 people with ordinary tension headaches, one said alcohol was a trigger.",
+   "Everyone was a patient at a migraine clinic, so other people would likely report less. They answered from memory."
+  ],
+  "period": "1995",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30572580",
+  "topics": [
+   "other/food/allulose-stomach"
+  ],
+  "source": "Nutrients, 2018, PubMed 30572580",
+  "source_url": "https://doi.org/10.3390/nu10122010",
+  "title": "Study: how much allulose healthy adults could take",
+  "lines": [
+   "Diarrhea, bloating and stomach pain were more common with allulose than with the same amount of sugar.",
+   "Bad diarrhea started at 0.5 grams for each kilogram of body weight in one sitting. That is about 34 grams for a 150-pound person.",
+   "The adults were young and healthy, and the study wasn't randomized. Your own limit may be lower."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38099623",
+  "topics": [
+   "other/food/allulose-stomach"
+  ],
+  "source": "Food Funct, 2024, PubMed 38099623",
+  "source_url": "https://doi.org/10.1039/d3fo04210c",
+  "title": "Study: small amounts of allulose in children",
+  "lines": [
+   "Children drank 2.5 or 4.3 grams of allulose in a small drink.",
+   "One child had loose stool after the lower amount, and none did after the higher one.",
+   "No serious problems happened.",
+   "These are small amounts, and the study only covered one day after each drink."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20497775",
+  "topics": [
+   "other/food/adding-fiber-quickly"
+  ],
+  "source": "J Am Diet Assoc, 2010, PubMed 20497775",
+  "source_url": "https://doi.org/10.1016/j.jada.2010.03.025",
+  "title": "Study: chicory fiber and stomach trouble in 26 adults",
+  "lines": [
+   "Gas was the most common complaint, then bloating.",
+   "10 grams of the short-chain kind (oligofructose) caused clearly more trouble than a fake dose.",
+   "10 grams of regular inulin or 5 grams of the short kind caused little trouble.",
+   "Each person had one test breakfast at a time, so this doesn't show what happens after weeks."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9663831",
+  "topics": [
+   "other/food/adding-fiber-quickly"
+  ],
+  "source": "Aliment Pharmacol Ther, 1997, PubMed 9663831",
+  "source_url": "https://doi.org/10.1046/j.1365-2036.1997.00250.x",
+  "title": "Study: does fiber really cause gas?",
+  "lines": [
+   "Everyone in the study believed fiber had given them gas before.",
+   "For a week they took psyllium, methylcellulose or a fake powder without knowing which. The two fibers caused no more gas trouble than the fake.",
+   "The authors say people often blame the wrong food for gas.",
+   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+  ],
+  "period": "1997",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2249712",
+  "topics": [
+   "other/food/undercooked-kidney-beans"
+  ],
+  "source": "Epidemiol Infect, 1990, PubMed 2249712",
+  "source_url": "https://doi.org/10.1017/s095026880004810x",
+  "title": "Study: 50 suspected red kidney bean poisonings in the U.K.",
+  "lines": [
+   "Nausea, vomiting and diarrhea started 1 to 7 hours after eating.",
+   "Lab tests on the beans confirmed 9 of the 50. Another 23 fit the pattern.",
+   "In many of them the beans were raw or not cooked enough.",
+   "The cases were reported from 1976 to 1989. Mild cases usually aren't reported."
+  ],
+  "period": "1990",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25117222",
+  "topics": [
+   "other/food/undercooked-kidney-beans"
+  ],
+  "source": "Methods Mol Biol, 2014, PubMed 25117222",
+  "source_url": "https://doi.org/10.1007/978-1-4939-1292-6_3",
+  "title": "Study: a TV diet that made more than 1,000 people sick",
+  "lines": [
+   "A 2006 TV show in Japan told viewers to eat powder made from toasted white kidney beans.",
+   "More than 1,000 of them had stomach trouble, and 100 went to the hospital.",
+   "Tests showed the short toasting didn't destroy the toxin in the beans.",
+   "It isn't known how many people tried the diet and were fine."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-15649828",
+  "topics": [
+   "other/food/green-potatoes"
+  ],
+  "source": "Regul Toxicol Pharmacol, 2005, PubMed 15649828",
+  "source_url": "https://doi.org/10.1016/j.yrtph.2004.09.004",
+  "title": "Study: volunteers given the toxin found in green potatoes",
+  "lines": [
+   "Each person got one of six amounts, in a drink or in mashed potatoes.",
+   "One person, on the highest amount, felt sick and vomited about 4 hours later.",
+   "The toxin took more than a day to leave the body, so eating it daily could let it build up.",
+   "Only 2 or 3 people got each amount. Very green or sprouted potatoes can hold more than this."
+  ],
+  "period": "2005",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22157169",
+  "topics": [
+   "other/food/raw-cookie-dough"
+  ],
+  "source": "Clin Infect Dis, 2012, PubMed 22157169",
+  "source_url": "https://doi.org/10.1093/cid/cir831",
+  "title": "Outbreak study: E. coli from raw cookie dough, 2009",
+  "lines": [
+   "77 people in 30 states got sick.",
+   "35 went to the hospital and 10 had kidney failure. Nobody died.",
+   "33 of 35 sick people asked had eaten store-bought raw dough, against 4 of 36 who weren't sick.",
+   "3.6 million packages were recalled.",
+   "An outbreak study counts people who got sick and were tested. It doesn't show how often raw dough is safe."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23360171",
+  "topics": [
+   "other/food/raw-cake-batter-or-flour",
+   "other/food/raw-cookie-dough"
+  ],
+  "source": "Foodborne Pathog Dis, 2013, PubMed 23360171",
+  "source_url": "https://doi.org/10.1089/fpd.2012.1282",
+  "title": "Outbreak study: Salmonella from raw flour in New Zealand",
+  "lines": [
+   "Sick people were 4.5 times as likely to have eaten uncooked baking mix as people who weren't sick.",
+   "The flour was the cause, not the eggs.",
+   "The same germ was found in unopened bags from stores.",
+   "The study compared 39 sick people with 66 others in 2008. It doesn't show how often raw batter is safe."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25006230",
+  "topics": [
+   "other/food/moldy-soft-cheese-or-yogurt"
+  ],
+  "source": "mBio, 2014, PubMed 25006230",
+  "source_url": "https://doi.org/10.1128/mBio.01390-14",
+  "title": "Study: the mold behind a yogurt recall",
+  "lines": [
+   "More than 200 people told FDA they got sick after eating yogurt with this mold.",
+   "They reported vomiting, nausea and diarrhea.",
+   "The mold also made mice sick. The authors say people with weak immune systems could be at special risk.",
+   "People reported these cases themselves, and the study couldn't prove the mold caused each one."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39738317",
+  "topics": [
+   "other/food/coffee-empty-stomach"
+  ],
+  "source": "Sci Rep, 2024, PubMed 39738317",
+  "source_url": "https://doi.org/10.1038/s41598-024-81670-x",
+  "title": "Study: coffee and stomach trouble in 3,362 adults",
+  "lines": [
+   "14.5% had regular indigestion, such as fullness or stomach pain.",
+   "People who drank more coffee or had more caffeine were no more likely to have it.",
+   "The study is from Iran, and the authors say heavy coffee drinkers still need studying. It didn't ask about an empty stomach."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38987755",
+  "topics": [
+   "other/food/intermittent-fasting-first-weeks"
+  ],
+  "source": "Nutr J, 2024, PubMed 38987755",
+  "source_url": "https://doi.org/10.1186/s12937-024-00975-9",
+  "title": "Review: side effects of fasting diets in 1,365 adults",
+  "lines": [
+   "Across 15 trials, people on fasting diets had no more headaches or tiredness than the comparison groups.",
+   "They quit about as often too.",
+   "One kind, eating only later in the day, showed slightly more dizziness, but that could be chance.",
+   "Everyone was overweight and signed up for a trial. People with diabetes or a past eating disorder should ask a doctor before fasting."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24456909",
+  "topics": [
+   "supplements/stress-blends/lavender-capsules"
+  ],
+  "source": "Int J Neuropsychopharmacol, 2014, PubMed 24456909",
+  "source_url": "https://doi.org/10.1017/S1461145714000017",
+  "title": "Study: lavender capsules for anxiety in 539 adults",
+  "lines": [
+   "After 10 weeks, anxiety scores fell by at least half in 60% of people on the higher dose, 52% on the lower dose and 38% on a fake pill.",
+   "A common anxiety drug (paroxetine) got 43%.",
+   "Side effects were about as common as with the fake pill.",
+   "All had been diagnosed with an anxiety disorder. The study used one brand, Silexan, and store capsules may differ."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-12763985",
+  "topics": [
+   "supplements/iron/how-long-until-energy"
+  ],
+  "source": "BMJ, 2003, PubMed 12763985",
+  "source_url": "https://doi.org/10.1136/bmj.326.7399.1124",
+  "title": "Study: iron pills for tired women, after 4 weeks",
+  "lines": [
+   "Tiredness fell 29% with iron and 13% with a fake pill.",
+   "Only women with low iron stores (ferritin of 50 or less) got better.",
+   "144 women took part, and none of them had anemia.",
+   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+  ],
+  "period": "2003",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22777991",
+  "topics": [
+   "supplements/iron/how-long-until-energy"
+  ],
+  "source": "CMAJ, 2012, PubMed 22777991",
+  "source_url": "https://doi.org/10.1503/cmaj.110950",
+  "title": "Study: iron pills for tired women, after 12 weeks",
+  "lines": [
+   "Tiredness scores fell 48% with iron and 29% with a fake pill.",
+   "Mood, worry and quality of life didn't change.",
+   "All 198 women had low iron stores without anemia.",
+   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28486271",
+  "topics": [
+   "prescriptions/blood-pressure/amlodipine-stopped-bp"
+  ],
+  "source": "J Hypertens, 2017, PubMed 28486271",
+  "source_url": "https://doi.org/10.1097/HJH.0000000000001405",
+  "title": "Review: what happened after people stopped blood pressure pills",
+  "lines": [
+   "Blood pressure stayed below the treatment cutoff in 38% of people at 6 months, 40% at 1 year and 26% at 2 years or later.",
+   "People on a single drug, or with lower blood pressure to begin with, did better.",
+   "Side effects after stopping were mostly minor, such as headache or a pounding heart.",
+   "A doctor picked and watched the people in these studies. They took many different drugs, not only amlodipine."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-11836774",
+  "topics": [
+   "other/tattoo/mri-with-tattoo"
+  ],
+  "source": "J Magn Reson Imaging, 2002, PubMed 11836774",
+  "source_url": "https://doi.org/10.1002/jmri.10049",
+  "title": "Survey: MRI scans in 135 people with tattooed makeup",
+  "lines": [
+   "2 of the 135 people (1.5%) had a problem during the scan.",
+   "One felt slight tingling and the other felt burning. Both went away.",
+   "This covers cosmetic tattoos such as eyeliner and brows. Large or dark body tattoos may act differently."
+  ],
+  "period": "2002",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32216450",
+  "topics": [
+   "other/tattoo/mri-with-tattoo"
+  ],
+  "source": "Acta Radiol, 2020, PubMed 32216450",
+  "source_url": "https://doi.org/10.1177/0284185120910427",
+  "title": "Review: every published tattoo problem during an MRI",
+  "lines": [
+   "The authors found 17 cases in all the published reports. 5 were cosmetic tattoos.",
+   "The pain came on fast and sometimes the scan had to stop.",
+   "No actual burns were found, and everyone recovered quickly.",
+   "Published cases are only the ones doctors wrote up. The review can't say how often it happens."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39263698",
+  "topics": [
+   "diy/exposure/bleach-ammonia-fumes",
+   "diy/exposure/mixed-cleaners-unknown"
+  ],
+  "source": "Clin Toxicol (Phila), 2024, PubMed 39263698",
+  "source_url": "https://doi.org/10.1080/15563650.2024.2390139",
+  "title": "Poison center study: 85,104 people exposed to chlorine or chloramine gas",
+  "lines": [
+   "Poison centers took 8,385 of these calls in 2015 and 13,503 in 2022.",
+   "85% happened at home.",
+   "About 2% went into the hospital. 26 people died.",
+   "Chlorine and chloramine gas form when some cleaners are mixed. People who never called a poison center aren't counted."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22357403",
+  "topics": [
+   "diy/exposure/bathtub-refinishing-fumes"
+  ],
+  "source": "MMWR Morb Mortal Wkly Rep, 2012, PubMed 22357403",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/22357403/",
+  "title": "CDC study: 13 workers who died refinishing bathtubs",
+  "lines": [
+   "13 bathtub refinishers in the U.S. died from 2000 to 2011 after using paint stripper with methylene chloride.",
+   "Every death was in a home bathroom without enough fresh air.",
+   "The workers had no breathing mask, or one that couldn't stop these fumes.",
+   "These were workers in the room, not people in other parts of the home. Rules on this chemical have changed since."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33871539",
+  "topics": [
+   "diy/exposure/bathtub-refinishing-fumes"
+  ],
+  "source": "JAMA Intern Med, 2021, PubMed 33871539",
+  "source_url": "https://doi.org/10.1001/jamainternmed.2021.1063",
+  "title": "Study: U.S. deaths from methylene chloride, 1980 to 2018",
+  "lines": [
+   "60 deaths were tied to paint strippers.",
+   "Bathtub or bathroom stripping made up 5% of the work deaths before 2000 and 62% after.",
+   "Poison centers logged 37,201 people who were exposed and lived.",
+   "The deaths come from public reports, so some may be missing. Rules on this chemical have changed since."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36631840",
+  "topics": [
+   "diy/exposure/scented-candle-headache"
+  ],
+  "source": "BMC Public Health, 2023, PubMed 36631840",
+  "source_url": "https://doi.org/10.1186/s12889-023-15001-6",
+  "title": "Survey: scented candles and health in 472 users",
+  "lines": [
+   "72 of the 472 people who burned scented candles (15%) said they got headaches.",
+   "8.9% had shortness of breath and 7.8% had a cough.",
+   "Burning one for more than an hour didn't clearly raise the chance of a headache.",
+   "All were university students in Saudi Arabia, reporting on themselves."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27896043",
+  "topics": [
+   "diy/exposure/scented-candle-headache"
+  ],
+  "source": "Prev Med Rep, 2017, PubMed 27896043",
+  "source_url": "https://doi.org/10.1016/j.pmedr.2016.11.011",
+  "title": "Survey: scented products and health in 1,098 adults",
+  "lines": [
+   "33% said scented products had given them a health problem, such as a migraine or an asthma attack.",
+   "16.4% said this of air fresheners.",
+   "The survey is from Australia, and people reported on themselves. It covers all scented products and not candles alone."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17563494",
+  "topics": [
+   "diy/exposure/radon-retest-differs"
+  ],
+  "source": "Health Phys, 2007, PubMed 17563494",
+  "source_url": "https://doi.org/10.1097/01.HP.0000255651.41147.1e",
+  "title": "Study: 186 homes tested for radon in summer and again in winter",
+  "lines": [
+   "Every home had passed a short summer test, with a result under 4 pCi/L, the level where EPA says to fix it.",
+   "In winter, 27% of them tested at 4 or higher.",
+   "In the parts of the state known for high radon, it was 41%.",
+   "The homes were in Alabama and were closed up with air conditioning in summer. Other climates may differ."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22809737",
+  "topics": [
+   "diy/exposure/radon-retest-differs"
+  ],
+  "source": "J Radiol Prot, 2012, PubMed 22809737",
+  "source_url": "https://doi.org/10.1088/0952-4746/32/3/275",
+  "title": "Study: how radon changes with the seasons in 91 homes",
+  "lines": [
+   "Two-thirds of the homes had more radon in winter and less in summer.",
+   "Most of the others hardly changed, and a few were the other way around.",
+   "The size of the change varied a lot from home to home.",
+   "The homes were in the U.K. and were measured for two years."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32674408",
+  "topics": [
+   "diy/pest/bed-bug-silica-dust-cimexa"
+  ],
+  "source": "Insects, 2020, PubMed 32674408",
+  "source_url": "https://doi.org/10.3390/insects11070443",
+  "title": "Study: adding silica dust to bed bug treatment in 21 apartments",
+  "lines": [
+   "With silica dust and non-chemical steps, bed bug counts fell 99% in 6 months. With the non-chemical steps alone they fell 89%.",
+   "Bed bugs were gone completely from 40% of the dusted apartments and 36% of the others.",
+   "Trained people did the work and came back every month."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39052011",
+  "topics": [
+   "diy/pest/bed-bug-diatomaceous-earth",
+   "diy/pest/bed-bug-silica-dust-cimexa"
+  ],
+  "source": "Parasite, 2024, PubMed 39052011",
+  "source_url": "https://doi.org/10.1051/parasite/2024040",
+  "title": "Lab study: which dusts kill bed bugs",
+  "lines": [
+   "Diatomaceous earth from a pest company worked. The kind sold in a supermarket or for cat litter didn't.",
+   "Talc and baking soda didn't work either.",
+   "The authors warn that breathing in diatomaceous earth can hurt the lungs.",
+   "This was done in a lab in Europe. Bugs in a home can hide from the dust."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28217039",
+  "topics": [
+   "diy/pest/bed-bug-diatomaceous-earth",
+   "diy/pest/bed-bug-silica-dust-cimexa"
+  ],
+  "source": "J Pest Sci (2004), 2017, PubMed 28217039",
+  "source_url": "https://doi.org/10.1007/s10340-016-0784-1",
+  "title": "Study: drying dust against bed bugs in 11 dorm rooms",
+  "lines": [
+   "Silica dust worked better than diatomaceous earth in the lab.",
+   "In real rooms, dust alone cleared none of 6.",
+   "Dust plus carbon dioxide gas, which draws the bugs out, cleared all 5.",
+   "Researchers did the work in student rooms. Releasing carbon dioxide indoors can be dangerous."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30010998",
+  "topics": [
+   "diy/pest/termite-liquid-trench-diy",
+   "diy/pest/termite-diy-bait-stakes"
+  ],
+  "source": "J Econ Entomol, 2018, PubMed 30010998",
+  "source_url": "https://doi.org/10.1093/jee/toy210",
+  "title": "Lab study: termite bait or liquid treatment",
+  "lines": [
+   "With bait, every colony was dead by 95 days, no matter where the bait was.",
+   "Liquid (fipronil) killed the termites near it within 2 weeks. The rest of the colony moved away and stayed about the same size.",
+   "So the liquid protected one area, and the bait killed the colony but took about 40 days to start.",
+   "These were lab colonies of a tropical termite. The products are the kinds professionals use, and store versions may differ."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9158040",
+  "topics": [
+   "diy/pest/mice-steel-wool-sealing"
+  ],
+  "source": "Am J Trop Med Hyg, 1997, PubMed 9158040",
+  "source_url": "https://doi.org/10.4269/ajtmh.1997.56.359",
+  "title": "Study: sealing gaps to keep mice out of 64 houses",
+  "lines": [
+   "Mice got into 3 of 28 sealed houses and 13 of 36 that weren't sealed.",
+   "The gaps were closed with wire mesh and insulation, around pipes, eaves and attics.",
+   "Mice marked outside were later caught inside, which shows how easily they get in.",
+   "The houses were in national parks, where deer mice are common. Trained staff did the sealing."
+  ],
+  "period": "1997",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-12653299",
+  "topics": [
+   "diy/pest/mice-steel-wool-sealing"
+  ],
+  "source": "Vector Borne Zoonotic Dis, 2002, PubMed 12653299",
+  "source_url": "https://doi.org/10.1089/153036602321131850",
+  "title": "Study: mouse-proofing homes for $500 or less",
+  "lines": [
+   "Traps caught 1 mouse in the sealed homes and 20 in the homes left alone.",
+   "Openings around foundations, doors, roofs and pipes were closed, and screens were fixed.",
+   "The homes were in rural New Mexico, in a season with few mice. Prices are from 2000."
+  ],
+  "period": "2002",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23016564",
+  "topics": [
+   "diy/mold/basement-mold-returns-after-bleach"
+  ],
+  "source": "J Occup Environ Hyg, 2012, PubMed 23016564",
+  "source_url": "https://doi.org/10.1080/15459624.2012.724650",
+  "title": "Study: mold in 160 homes, and what bleach does to it",
+  "lines": [
+   "All 160 homes had some mold. So did 73% of the surfaces checked.",
+   "In the lab, diluted bleach killed the mold within 5 to 10 minutes.",
+   "The authors say it is likely to grow back wherever the surface stays damp.",
+   "The bleach was tested on hard lab tiles, not on real basement walls, wood or drywall."
+  ],
+  "period": "2012",
   "counted": "2026-12-21",
   "methods": "M4 M8 M9",
   "kind": "study",
