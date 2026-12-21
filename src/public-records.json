@@ -8306,5 +8306,1327 @@
   "methods": "M4 M8 M9",
   "kind": "study",
   "read": "abstract"
+ },
+ {
+  "id": "neiss-bleach-amm",
+  "topics": [
+   "diy/exposure/bleach-ammonia-fumes"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: mixing bleach and ammonia",
+  "lines": [
+   "203 emergency room visits from 2016 to 2025 mention both bleach and ammonia. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "183 people (90%) were treated and sent home. 11 (5%) were admitted, kept for observation or moved to another hospital. 9 left before being seen or against advice.",
+   "Per year: about 16 a year over 2021 to 2025; about 20 a year over 2016 to 2025.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-bleach-vin",
+  "topics": [
+   "diy/exposure/bleach-vinegar-fumes"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: mixing bleach and vinegar",
+  "lines": [
+   "55 emergency room visits from 2016 to 2025 mention both bleach and vinegar. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "46 people (84%) were treated and sent home. 6 (11%) were admitted, kept for observation or moved to another hospital. 3 left before being seen or against advice.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-mixed",
+  "topics": [
+   "diy/exposure/mixed-cleaners-unknown"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: mixed cleaning products",
+  "lines": [
+   "436 emergency room visits from 2016 to 2025 describe mixing cleaning products. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "383 people (88%) were treated and sent home. 39 (9%) were admitted, kept for observation or moved to another hospital. 14 left before being seen or against advice.",
+   "Per year: about 47 a year over 2021 to 2025; about 44 a year over 2016 to 2025. That is up 19% from 2016 to 2020.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-bleach-only",
+  "topics": [
+   "diy/exposure/bleach-small-room-no-mixing",
+   "diy/exposure/cleaner-fumes-cough-next-day"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: bleach fumes on their own",
+  "lines": [
+   "734 emergency room visits from 2016 to 2025 are about bleach fumes, with no mention of mixing. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "642 people (87%) were treated and sent home. 63 (9%) were admitted, kept for observation or moved to another hospital. 29 left before being seen or against advice.",
+   "Per year: about 69 a year over 2021 to 2025; about 73 a year over 2016 to 2025. The yearly counts of 2021 to 2025 and 2016 to 2020 were close.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-pool",
+  "topics": [
+   "diy/exposure/pool-chlorine-tablet-fumes"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: pool chemical fumes",
+  "lines": [
+   "164 emergency room visits from 2016 to 2025 are about breathing in pool chemicals or chlorine. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "131 people (80%) were treated and sent home. 29 (18%) were admitted, kept for observation or moved to another hospital. 4 left before being seen or against advice.",
+   "Per year: about 18 a year over 2021 to 2025; about 16 a year over 2016 to 2025.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-spraypaint",
+  "topics": [
+   "diy/exposure/spray-paint-indoors"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: feeling ill from spray paint",
+  "lines": [
+   "43 emergency room visits from 2016 to 2025 describe feeling ill around spray paint, indoors or out. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "37 people (86%) were treated and sent home. 6 (14%) were admitted, kept for observation or moved to another hospital.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-paintfume",
+  "topics": [
+   "diy/exposure/neighbor-paint-fumes-apartment",
+   "diy/exposure/slept-in-freshly-painted-room",
+   "diy/exposure/primer-fumes-headache"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: paint fumes",
+  "lines": [
+   "94 emergency room visits from 2016 to 2025 are about paint fumes. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "81 people (86%) were treated and sent home. 9 (10%) were admitted, kept for observation or moved to another hospital. 4 left before being seen or against advice.",
+   "Per year: about 9 a year over 2021 to 2025; about 9 a year over 2016 to 2025.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-thinner",
+  "topics": [
+   "diy/exposure/paint-thinner-indoors"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: paint thinner and solvent fumes",
+  "lines": [
+   "28 emergency room visits from 2016 to 2025 are about fumes from paint thinner, stripper, turpentine or acetone. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "21 people (75%) were treated and sent home. 4 (14%) were admitted, kept for observation or moved to another hospital. 3 left before being seen or against advice.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-floorfin",
+  "topics": [
+   "diy/exposure/floor-finish-fumes"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: varnish and floor finish fumes",
+  "lines": [
+   "29 emergency room visits from 2016 to 2025 are about fumes from varnish, polyurethane, epoxy or floor finish. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "27 people (93%) were treated and sent home. 2 (7%) were admitted, kept for observation or moved to another hospital.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-mold",
+  "topics": [
+   "diy/exposure/mold-cleanup-symptoms",
+   "diy/exposure/mold-after-leak-flood",
+   "diy/exposure/mold-in-wall-long-term",
+   "diy/exposure/mold-apartment-air-test",
+   "diy/exposure/mycotoxin-test-mold-illness"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: mold in a building",
+  "lines": [
+   "105 emergency room visits from 2016 to 2025 mention mold in a home or other building, including from cleaning it. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "99 people (94%) were treated and sent home. 2 (2%) were admitted, kept for observation or moved to another hospital. 4 left before being seen or against advice.",
+   "Per year: about 12 a year over 2021 to 2025; about 10 a year over 2016 to 2025.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-insul",
+  "topics": [
+   "diy/exposure/fiberglass-itch-insulation",
+   "diy/exposure/fiberglass-hot-vs-cold-shower",
+   "diy/exposure/fiberglass-rash-despite-cover",
+   "diy/exposure/fiberglass-dust-cough"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: itching, rash or irritation from insulation",
+  "lines": [
+   "178 emergency room visits from 2016 to 2025 describe a rash, itching, cough or sore eyes after contact with insulation. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "173 people (97%) were treated and sent home. 1 (under 1%) was admitted, kept for observation or moved to another hospital. 3 left before being seen or against advice.",
+   "Per year: about 19 a year over 2021 to 2025; about 18 a year over 2016 to 2025.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-insect",
+  "topics": [
+   "diy/exposure/home-pesticide-spray-indoors"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: bug sprays and pesticides",
+  "lines": [
+   "46 emergency room visits from 2016 to 2025 describe feeling ill around bug spray or pesticide, not counting foggers. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "38 people (83%) were treated and sent home. 6 (13%) were admitted, kept for observation or moved to another hospital. 2 left before being seen or against advice.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-garage",
+  "topics": [
+   "diy/exposure/car-running-attached-garage"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: a car running in a garage",
+  "lines": [
+   "43 emergency room visits from 2016 to 2025 describe carbon monoxide from a vehicle in a garage. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "35 people (81%) were treated and sent home. 7 (16%) were admitted, kept for observation or moved to another hospital.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-gasunlit",
+  "topics": [
+   "diy/exposure/gas-burner-on-no-flame-1h",
+   "diy/exposure/pot-boiled-over-flame-out"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: gas left on at the stove",
+  "lines": [
+   "86 emergency room visits from 2016 to 2025 describe a gas stove or oven left on or unlit, with no fire. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "70 people (81%) were treated and sent home. 9 (10%) were admitted, kept for observation or moved to another hospital. 7 left before being seen or against advice.",
+   "Per year: about 10 a year over 2021 to 2025; about 9 a year over 2016 to 2025.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-gasstove-co",
+  "topics": [
+   "diy/exposure/gas-burner-on-low-hours",
+   "diy/exposure/gas-stove-air-quality-worry"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: carbon monoxide and stoves",
+  "lines": [
+   "325 emergency room visits from 2016 to 2025 mention carbon monoxide and a stove or oven. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "295 people (91%) were treated and sent home. 21 (6%) were admitted, kept for observation or moved to another hospital. 9 left before being seen or against advice.",
+   "Per year: about 40 a year over 2021 to 2025; about 32 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 1.6 times that of 2016 to 2020.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-co-furnace",
+  "topics": [
+   "diy/exposure/co-symptoms-furnace-water-heater",
+   "appliances/furnace/co-alarm-went-off"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: carbon monoxide from furnaces and water heaters",
+  "lines": [
+   "491 emergency room visits from 2016 to 2025 mention carbon monoxide and a furnace, boiler or water heater. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "451 people (92%) were treated and sent home. 32 (7%) were admitted, kept for observation or moved to another hospital. 8 left before being seen or against advice.",
+   "Per year: about 42 a year over 2021 to 2025; about 49 a year over 2016 to 2025. That is down 24% from 2016 to 2020.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-co-heater",
+  "topics": [
+   "diy/exposure/co-alarm-space-heater-woodstove"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: carbon monoxide from space heaters and fireplaces",
+  "lines": [
+   "101 emergency room visits from 2016 to 2025 mention carbon monoxide and a space heater, wood stove or fireplace. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "85 people (84%) were treated and sent home. 15 (15%) were admitted, kept for observation or moved to another hospital.",
+   "Per year: about 11 a year over 2021 to 2025; about 10 a year over 2016 to 2025.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-co-gen",
+  "topics": [
+   "diy/exposure/generator-indoors-garage"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: carbon monoxide from generators",
+  "lines": [
+   "231 emergency room visits from 2016 to 2025 mention carbon monoxide and a generator. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "153 people (66%) were treated and sent home. 72 (31%) were admitted, kept for observation or moved to another hospital. 3 left before being seen or against advice. 3 died.",
+   "Per year: about 25 a year over 2021 to 2025; about 23 a year over 2016 to 2025. That is up 20% from 2016 to 2020.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-co-nosym",
+  "topics": [
+   "diy/exposure/co-alarm-no-symptoms"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: a carbon monoxide alarm and no symptoms",
+  "lines": [
+   "25 emergency room visits from 2016 to 2025 mention a carbon monoxide alarm and say the person had no symptoms. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "24 people (96%) were treated and sent home. None were admitted or moved to another hospital.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-co-alarm",
+  "topics": [
+   "diy/exposure/co-alarm-night-battery-expired",
+   "diy/exposure/co-alarm-no-symptoms"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: after a carbon monoxide alarm went off",
+  "lines": [
+   "560 emergency room visits from 2016 to 2025 say a carbon monoxide alarm had gone off. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "522 people (93%) were treated and sent home. 24 (4%) were admitted, kept for observation or moved to another hospital. 14 left before being seen or against advice.",
+   "Per year: about 64 a year over 2021 to 2025; about 56 a year over 2016 to 2025. That is up 33% from 2016 to 2020.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-dryerfire",
+  "topics": [
+   "appliances/dryer/dryer-fire"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: clothes dryer fires",
+  "lines": [
+   "72 emergency room visits from 2016 to 2025 are about fire or smoke from a clothes dryer. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "58 people (81%) were treated and sent home. 14 (19%) were admitted, kept for observation or moved to another hospital.",
+   "Per year: about 7 a year over 2021 to 2025; about 7 a year over 2016 to 2025.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-hairdye",
+  "topics": [
+   "other/hair-dye/scalp-reaction-permanent-dye",
+   "other/hair-dye/face-eye-swelling",
+   "other/hair-dye/patch-test-negative-still-reacted"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: hair dye",
+  "lines": [
+   "64 emergency room visits from 2016 to 2025 are about a reaction or injury after dyeing hair. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "61 people (95%) were treated and sent home. 3 (5%) were admitted, kept for observation or moved to another hospital.",
+   "Per year: about 6 a year over 2021 to 2025; about 6 a year over 2016 to 2025.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-nailglue-eye",
+  "topics": [
+   "other/nails/acrylic-nail-glue-reaction"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: nail glue in the eye",
+  "lines": [
+   "178 emergency room visits from 2016 to 2025 say nail glue got in someone's eye, often because the bottle was mistaken for eye drops. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "172 people (97%) were treated and sent home. 1 (under 1%) was admitted, kept for observation or moved to another hospital. 5 left before being seen or against advice.",
+   "Per year: about 19 a year over 2021 to 2025; about 18 a year over 2016 to 2025.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-acrylic-inf",
+  "topics": [
+   "other/nails/gel-nail-lifting-blisters-under-nail",
+   "other/nails/acrylic-removal-thin-nails",
+   "other/nails/home-gel-kit-vs-salon"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: infection or swelling with artificial nails",
+  "lines": [
+   "43 emergency room visits from 2016 to 2025 describe an infection, swelling or rash around gel, acrylic or press-on nails. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "42 people (98%) were treated and sent home. None were admitted or moved to another hospital.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-lash",
+  "topics": [
+   "other/lashes/extension-glue-swollen-eyelids",
+   "other/lashes/diy-lash-clusters-home",
+   "other/lashes/lash-lift-reaction"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: false lashes, lash glue and extensions",
+  "lines": [
+   "124 emergency room visits from 2016 to 2025 are about eye trouble from false lashes, lash glue or extensions. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "121 people (98%) were treated and sent home. None were admitted or moved to another hospital. 3 left before being seen or against advice.",
+   "Per year: about 14 a year over 2021 to 2025; about 12 a year over 2016 to 2025.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-newprod",
+  "topics": [
+   "other/skincare/new-product-breakout-vs-reaction",
+   "other/cosmetics/reported-to-fda"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: reactions to face products and makeup",
+  "lines": [
+   "225 emergency room visits from 2016 to 2025 describe a rash, swelling or burn after a face product, moisturizer or makeup. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "213 people (95%) were treated and sent home. 8 (4%) were admitted, kept for observation or moved to another hospital. 4 left before being seen or against advice.",
+   "Per year: about 21 a year over 2021 to 2025; about 22 a year over 2016 to 2025. The yearly counts of 2021 to 2025 and 2016 to 2020 were close.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-sunscreen-rash",
+  "topics": [
+   "other/sunscreen/rash-after-sunscreen"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: a rash after sunscreen",
+  "lines": [
+   "58 emergency room visits from 2016 to 2025 describe a rash, hives or itching after sunscreen. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "58 people (100%) were treated and sent home. None were admitted or moved to another hospital.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-sunscreen-eye",
+  "topics": [
+   "other/sunscreen/eye-stinging"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: sunscreen in the eyes",
+  "lines": [
+   "25 emergency room visits from 2016 to 2025 mention sunscreen getting in or near the eyes. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "25 people (100%) were treated and sent home. None were admitted or moved to another hospital.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-deodorant",
+  "topics": [
+   "other/deodorant/natural-deodorant-rash"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: a rash or lump after deodorant",
+  "lines": [
+   "53 emergency room visits from 2016 to 2025 describe a rash, swelling or infection after using deodorant. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "52 people (98%) were treated and sent home. None were admitted or moved to another hospital.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-tattoo-inf",
+  "topics": [
+   "other/tattoo/infection-after-tattoo",
+   "other/tattoo/healing-raised-itchy"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: infected or irritated tattoos",
+  "lines": [
+   "49 emergency room visits from 2016 to 2025 describe an infection, swelling or rash around a tattoo. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "49 people (100%) were treated and sent home. None were admitted or moved to another hospital.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-cartilage",
+  "topics": [
+   "other/piercing/ear-cartilage-bump"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: ear cartilage piercings",
+  "lines": [
+   "360 emergency room visits from 2016 to 2025 are about a piercing through ear cartilage. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "331 people (92%) were treated and sent home. 23 (6%) were admitted, kept for observation or moved to another hospital. 6 left before being seen or against advice.",
+   "Per year: about 50 a year over 2021 to 2025; about 36 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 2.2 times that of 2016 to 2020.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "neiss-piercing-nose",
+  "topics": [
+   "other/piercing/nose-bump"
+  ],
+  "by": "U.S. CPSC",
+  "source": "CPSC National Electronic Injury Surveillance System (NEISS)",
+  "source_url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+  "title": "Emergency room visits: nose piercings",
+  "lines": [
+   "389 emergency room visits from 2016 to 2025 are about a nose piercing. The records come from about 80 U.S. hospitals that report to the safety agency.",
+   "369 people (95%) were treated and sent home. None were admitted or moved to another hospital. 20 left before being seen or against advice.",
+   "Per year: about 48 a year over 2021 to 2025; about 39 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 1.6 times that of 2016 to 2020.",
+   "Only a sample of hospitals reports, and people who never went to one are missing. It can't show how often this happens."
+  ],
+  "period": "2016 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We searched the short notes hospitals write for each visit. A few visits may not fit, and some are missed.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-home-warranty",
+  "topics": [
+   "appliances/warranty/home-warranty-appliance-claim",
+   "other/warranty/home-warranty-claim-denied",
+   "other/warranty/home-warranty-service-fee-and-cap",
+   "appliances/water-heater/home-warranty-claim"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: home warranty companies",
+  "lines": [
+   "662 complaints to Washington State's attorney general since 2013 are about home warranty companies.",
+   "In 223 of them (34%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $544.",
+   "Per year: about 77 a year over 2021 to 2025; about 56 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 2.2 times that of 2016 to 2020.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-protection-plan",
+  "topics": [
+   "appliances/warranty/retailer-protection-plan-outcome",
+   "other/warranty/extended-warranty-laptop-phone",
+   "other/warranty/extended-warranty-accidental-damage-denied",
+   "other/warranty/extended-warranty-appliance-claim"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: phone, gadget and furniture protection plans",
+  "lines": [
+   "113 complaints to Washington State's attorney general since 2013 are about companies that run protection plans for phones, electronics and furniture.",
+   "In 39 of them (35%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $199.",
+   "Per year: about 9 a year over 2021 to 2025; about 9 a year over 2016 to 2025.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-car-contract",
+  "topics": [
+   "cars/warranty/service-contract-claim-denied",
+   "cars/warranty/shop-wont-accept-contract",
+   "cars/warranty/diagnostic-fee-not-covered",
+   "cars/warranty/third-party-extended-warranty-claim",
+   "cars/warranty/cancel-service-contract-refund"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: extended car warranties",
+  "lines": [
+   "367 complaints to Washington State's attorney general since 2013 are about companies that sell or run extended car warranties.",
+   "In 59 of them (16%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $941.",
+   "Per year: about 38 a year over 2021 to 2025; about 26 a year over 2016 to 2025.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-carshield",
+  "topics": [
+   "cars/warranty/carshield-claim"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: CarShield",
+  "lines": [
+   "28 complaints to Washington State's attorney general since 2013 are about CarShield.",
+   "In 13 of them (46%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $2,000.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-service-contract",
+  "topics": [
+   "appliances/warranty/extended-warranty-paid-out",
+   "other/warranty/extended-warranty-was-it-ever-used",
+   "other/warranty/extended-warranty-cash-out-instead-of-repair",
+   "appliances/warranty/claim-denied-reason"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: extended warranty companies",
+  "lines": [
+   "1,146 complaints to Washington State's attorney general since 2013 are about extended warranty and service contract companies of every kind.",
+   "In 319 of them (28%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $500.",
+   "Per year: about 110 a year over 2021 to 2025; about 86 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 1.8 times that of 2016 to 2020.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-movers",
+  "topics": [
+   "other/moving/hostage-load",
+   "other/moving/broker-vs-carrier",
+   "other/moving/damage-claim",
+   "other/moving/estimate-price-jump",
+   "other/moving/goods-never-delivered"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: moving companies",
+  "lines": [
+   "1,286 complaints to Washington State's attorney general since 2013 are about moving companies.",
+   "In 178 of them (14%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $650.",
+   "Per year: about 125 a year over 2021 to 2025; about 98 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 1.7 times that of 2016 to 2020.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-gyms",
+  "topics": [
+   "other/subscriptions/hard-to-cancel-gym"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: gyms",
+  "lines": [
+   "2,614 complaints to Washington State's attorney general since 2013 are about gyms and other fitness businesses.",
+   "In 544 of them (21%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $177.",
+   "Per year: about 199 a year over 2021 to 2025; about 191 a year over 2016 to 2025. The yearly counts of 2021 to 2025 and 2016 to 2020 were close.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-carriers",
+  "topics": [
+   "other/delivery/carrier-damage-claim",
+   "other/delivery/delivered-to-wrong-address",
+   "other/delivery/tracking-conflict-delivered-vs-refused",
+   "other/delivery/package-delivered-not-received",
+   "other/delivery/porch-theft-camera-evidence"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: package carriers",
+  "lines": [
+   "1,385 complaints to Washington State's attorney general since 2013 are about FedEx, UPS, the Postal Service and other package carriers.",
+   "In 161 of them (12%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $174.",
+   "Per year: about 144 a year over 2021 to 2025; about 114 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 1.7 times that of 2016 to 2020.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-landlords",
+  "topics": [
+   "other/housing/security-deposit-partial-return",
+   "other/housing/security-deposit-late-no-itemization",
+   "other/housing/security-deposit-small-claims",
+   "other/housing/security-deposit-wear-and-tear",
+   "other/housing/deposit-move-in-photos-mattered"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: landlords and property managers",
+  "lines": [
+   "8,224 complaints to Washington State's attorney general since 2013 are about landlords and property managers. They can be about a deposit or anything else.",
+   "In 250 of them (3%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $350.",
+   "Per year: about 803 a year over 2021 to 2025; about 599 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 2.0 times that of 2016 to 2020.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-pest",
+  "topics": [
+   "diy/pest/termite-bond-renewal-cost"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: pest control companies",
+  "lines": [
+   "636 complaints to Washington State's attorney general since 2013 are about pest control companies.",
+   "In 143 of them (22%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $219.",
+   "Per year: about 61 a year over 2021 to 2025; about 46 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 2.0 times that of 2016 to 2020.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-hvac",
+  "topics": [
+   "appliances/hvac/replacement-quote-pressure"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: heating, cooling and duct companies",
+  "lines": [
+   "385 complaints to Washington State's attorney general since 2013 are about heating, air conditioning and duct cleaning companies.",
+   "In 52 of them (14%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $599.",
+   "Per year: about 30 a year over 2021 to 2025; about 25 a year over 2016 to 2025. That is up 41% from 2016 to 2020.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-roofers",
+  "topics": [
+   "diy/roofing/shingle-warranty-claim",
+   "diy/roofing/premature-shingle-failure"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: roofing companies",
+  "lines": [
+   "393 complaints to Washington State's attorney general since 2013 are about companies with \"roof\" in their name.",
+   "In 25 of them (6%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $3,650.",
+   "Per year: about 38 a year over 2021 to 2025; about 29 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 1.8 times that of 2016 to 2020.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-contractors",
+  "topics": [
+   "diy/contractor/manager-hired-contractor-no-show",
+   "diy/cost/hidden-problem-found-during-reno",
+   "diy/cost/remodel-over-budget",
+   "diy/contractor/deposit-taken-no-work",
+   "diy/contractor/abandoned-job-midway"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: builders, plumbers and other contractors",
+  "lines": [
+   "10,830 complaints to Washington State's attorney general since 2013 are about building and trade contractors.",
+   "In 1,001 of them (9%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $1,642.",
+   "Per year: about 979 a year over 2021 to 2025; about 815 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 1.5 times that of 2016 to 2020.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-car-dealers",
+  "topics": [
+   "cars/used/pre-purchase-inspection-missed",
+   "cars/used/failed-state-inspection-after-purchase",
+   "cars/used/as-is-broke-down-soon-after",
+   "cars/used/verbal-promise-not-honored"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: car dealers",
+  "lines": [
+   "16,791 complaints to Washington State's attorney general since 2013 are about car dealers, for new or used cars.",
+   "In 2,102 of them (13%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $2,000.",
+   "Per year: about 1,332 a year over 2021 to 2025; about 1,170 a year over 2016 to 2025. That is up 32% from 2016 to 2020.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-appliance-makers",
+  "topics": [
+   "other/warranty/manufacturer-warranty-repair-vs-replace",
+   "appliances/warranty/goodwill-repair-out-of-warranty",
+   "appliances/warranty/discount-on-new-instead-of-repair"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: big appliance and electronics makers",
+  "lines": [
+   "1,128 complaints to Washington State's attorney general since 2013 are about makers such as Samsung, LG, Whirlpool, Electrolux and GE.",
+   "In 304 of them (27%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $889.",
+   "Per year: about 108 a year over 2021 to 2025; about 88 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 1.6 times that of 2016 to 2020.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-marketplaces",
+  "topics": [
+   "other/payments/marketplace-dispute-vs-card-chargeback",
+   "other/delivery/seller-side-buyer-claims-not-received"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: eBay, OfferUp, Etsy and other marketplaces",
+  "lines": [
+   "1,003 complaints to Washington State's attorney general since 2013 are about eBay, OfferUp, Etsy, Mercari and Poshmark.",
+   "In 192 of them (19%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $103.",
+   "Per year: about 98 a year over 2021 to 2025; about 82 a year over 2016 to 2025. That is up 45% from 2016 to 2020.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-spot-delivery",
+  "topics": [
+   "cars/used/spot-delivery-financing-fell-through"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: car deals changed after the buyer drove home",
+  "lines": [
+   "50 complaints to Oregon's Department of Justice from 2017 to 2019 are about \"bushing,\" when a dealer lets a buyer take the car home and later changes the deal or its financing.",
+   "19 (38%) were resolved by agreement and 5 more were partly resolved. In 4, the business never answered.",
+   "The next most common endings: a private lawsuit (7), reviewed and closed (6), the person stopped replying (3).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-emissions",
+  "topics": [
+   "cars/used/failed-state-inspection-after-purchase"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: used cars that failed emissions rules",
+  "lines": [
+   "27 complaints to Oregon's Department of Justice from 2017 to 2019 say a dealer sold a used car that doesn't meet state emissions standards.",
+   "4 (15%) were resolved by agreement and 2 more were partly resolved. In 2, the business never answered.",
+   "The next most common endings: reviewed and closed (7), the person stopped replying (5), a private lawsuit (2).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-auto-renew",
+  "topics": [
+   "other/subscriptions/free-trial-charged",
+   "other/subscriptions/enrolled-without-consent",
+   "other/subscriptions/hard-to-cancel-online-membership",
+   "other/payments/chargeback-subscription-after-cancel"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: free offers and automatic renewals",
+  "lines": [
+   "216 complaints to Oregon's Department of Justice from 2017 to 2019 are about \"free\" offers, automatic renewals or being billed unless you say no.",
+   "85 (39%) were resolved by agreement and 9 more were partly resolved. In 16, the business never answered.",
+   "The next most common endings: sent to another office (26), reviewed and closed (17), the person stopped replying (13).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-car-contract",
+  "topics": [
+   "cars/warranty/warranty-robocall-scam",
+   "cars/warranty/service-contract-claim-denied",
+   "cars/warranty/shop-wont-accept-contract"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: extended car warranties",
+  "lines": [
+   "141 complaints to Oregon's Department of Justice from 2017 to 2019 are about companies that sell extended car warranties.",
+   "17 (12%) were resolved by agreement and 7 more were partly resolved.",
+   "The next most common endings: filed as information only (71), reviewed and closed (12), settled by someone else (9).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-product-contract",
+  "topics": [
+   "other/warranty/extended-warranty-appliance-claim",
+   "appliances/warranty/extended-warranty-paid-out",
+   "other/warranty/home-warranty-claim-denied"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: extended warranties on home products",
+  "lines": [
+   "72 complaints to Oregon's Department of Justice from 2017 to 2019 are about companies that sell extended warranties on household products.",
+   "35 (49%) were resolved by agreement and 6 more were partly resolved. In 3, the business never answered.",
+   "The next most common endings: reviewed and closed (10), the person stopped replying (8), sent to another office (4).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-warranty",
+  "topics": [
+   "other/warranty/manufacturer-warranty-repair-vs-replace",
+   "appliances/warranty/claim-denied-reason"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: warranties that weren't honored",
+  "lines": [
+   "295 complaints to Oregon's Department of Justice from 2017 to 2019 say a business wouldn't honor a warranty.",
+   "101 (34%) were resolved by agreement and 31 more were partly resolved. In 14, the business never answered.",
+   "The next most common endings: reviewed and closed (62), the person stopped replying (25), sent to another office (14).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-movers",
+  "topics": [
+   "other/moving/hostage-load",
+   "other/moving/broker-vs-carrier"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: moving companies",
+  "lines": [
+   "80 complaints to Oregon's Department of Justice from 2017 to 2019 are about moving companies.",
+   "7 (9%) were resolved by agreement and 2 more were partly resolved. In 3, the business never answered.",
+   "The next most common endings: sent to another office (32), reviewed and closed (11), the person stopped replying (5).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-gyms",
+  "topics": [
+   "other/subscriptions/hard-to-cancel-gym"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: gyms and health clubs",
+  "lines": [
+   "122 complaints to Oregon's Department of Justice from 2017 to 2019 are about gyms and health clubs.",
+   "37 (30%) were resolved by agreement and 7 more were partly resolved. In 15, the business never answered.",
+   "The next most common endings: reviewed and closed (21), the company had gone out of business (10), filed as information only (4).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "ct-cid-application",
+  "topics": [
+   "other/insurance/false-application-answer-claim"
+  ],
+  "by": "Connecticut insurance regulator",
+  "source": "Connecticut Insurance Department, complaints open data",
+  "source_url": "https://data.ct.gov/d/t64r-mt64",
+  "title": "Connecticut complaints: policies canceled over application answers",
+  "lines": [
+   "58 complaints to Connecticut's insurance regulator are about an insurer canceling a policy or a claim because of something on the application.",
+   "In 20 of them (34%), the state recorded money going back to the person. The middle amount was about $4,484.",
+   "In 19 (33%), the state backed the company's position.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result."
+  ],
+  "period": "2022 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "ct-cid-renters",
+  "topics": [
+   "other/insurance/renters-liability-damage-to-landlord-unit",
+   "other/insurance/renters-water-damage-tenant-installed-fixture",
+   "other/insurance/renters-roommate-belongings"
+  ],
+  "by": "Connecticut insurance regulator",
+  "source": "Connecticut Insurance Department, complaints open data",
+  "source_url": "https://data.ct.gov/d/t64r-mt64",
+  "title": "Connecticut complaints: renters insurance",
+  "lines": [
+   "281 complaints to Connecticut's insurance regulator are about renters insurance.",
+   "In 48 of them (17%), the state recorded money going back to the person. The middle amount was about $1,692.",
+   "In 107 (38%), the state backed the company's position.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result."
+  ],
+  "period": "2019 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "ct-cid-service-contract",
+  "topics": [
+   "appliances/warranty/claim-denied-reason",
+   "other/warranty/extended-warranty-was-it-ever-used",
+   "appliances/warranty/retailer-protection-plan-outcome"
+  ],
+  "by": "Connecticut insurance regulator",
+  "source": "Connecticut Insurance Department, complaints open data",
+  "source_url": "https://data.ct.gov/d/t64r-mt64",
+  "title": "Connecticut complaints: extended warranties and service contracts",
+  "lines": [
+   "166 complaints to Connecticut's insurance regulator are about extended warranties and service contracts.",
+   "In 36 of them (22%), the state recorded money going back to the person. The middle amount was about $750.",
+   "In 59 (36%), the state backed the company's position.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result."
+  ],
+  "period": "2020 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "pa-dep-radon",
+  "topics": [
+   "diy/exposure/radon-short-term-above-4",
+   "diy/exposure/radon-2-to-4",
+   "diy/exposure/radon-home-purchase",
+   "diy/exposure/radon-lived-years-high",
+   "diy/exposure/radon-diy-mitigation"
+  ],
+  "by": "Pennsylvania environmental agency",
+  "source": "Pennsylvania Department of Environmental Protection, radon tests open data",
+  "source_url": "https://data.pa.gov/d/vkjb-sx3k",
+  "title": "Pennsylvania: 1.8 million home radon tests",
+  "lines": [
+   "Pennsylvania's public file holds 1,804,827 radon test results from home basements since 1986. 36% were 4 pCi/L or higher, the level where the EPA says to fix a home.",
+   "29% were between 2 and 4 pCi/L, and 35% were under 2. 5% were 20 or higher.",
+   "From 2016 to 2025, 34% of 701,782 results were 4 or higher.",
+   "Pennsylvania has one of the country's worst radon problems, so other states may look very different. Homes can be in the file more than once, and it doesn't say which tests came after a fix."
+  ],
+  "period": "1986 to October 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counts results labeled \"Residential\" and \"Basement.\" About a third of the file has no building type and is left out.",
+  "kind": "export"
  }
 ]
