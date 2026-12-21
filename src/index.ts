@@ -1,3 +1,4 @@
+import { FOLLOW_UP_STATUS, PET_DEATH_INTERVALS, PET_TIMELINE_FIELDS, petTimeline } from "./report-timeline";
 import makeQrCode from "qrcode-generator";
 import { accountTotp, FACTOR_SCHEMA } from "./account-totp";
 import { activeFactor, claimFactorChallenge, debitFactorBudget, debitFactorChallenge, factorKey, FACTOR_FLOW_SCHEMA, startFactorChallenge } from "./account-factor-flow";
@@ -325,6 +326,7 @@ ul.list{padding-left:20px}ul.list li{margin:8px 0}
 .stat{display:flex;align-items:center;gap:14px;background:#0C4A6E;color:#FFFEFA;border-radius:14px;padding:18px;margin:28px 0}.stat .ic{width:36px;height:36px}.stat strong{font-size:1.5rem}
 .stat p{margin:0;max-width:none}.stat a{color:#FFFEFA}
 .pagehead{display:flex;align-items:center;gap:14px;margin:20px 0 4px}.pagehead h1{margin:0}
+.report-categorized .pet-timeline{display:none}.report-categorized:has(select[name=lane] option[value=pets]:checked) .pet-timeline{display:block}.pet-timeline summary{cursor:pointer}
 footer{background:#13202E;color:#D7DEE6;margin-top:48px;padding:32px 0 64px}footer a{color:#EEF2F6;margin-right:16px;display:inline-block;margin-bottom:6px}footer p.small a{margin-right:0}
 .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.5rem;letter-spacing:3px;background:#EEF2F6;padding:12px;border-radius:10px;word-break:break-all}
 .md h1{font-size:1.625rem}.md h2{font-size:1.3125rem;margin-top:28px}.md h3{font-size:1.1875rem}
@@ -1533,7 +1535,21 @@ ${immediate ? evidenceUrgency(q) : urgentTopic ? topicHelp(urgentTopic) : ""}
 ${results}${immediate ? "" : q && !matches.length ? startTopicNotice(true) : startTopicNotice()}</div>`));
 }
 
-async function reportForm(req: Request, env: Env, url: URL, review?: { draft: FormData; topic?: Topic }) {
+const petTimelineMarkup = (draft?: FormData) => {
+  const select = (name: string, options: readonly (readonly [string, string])[]) =>
+    `<select name="${name}"><option value="">Leave blank</option>${options.map(([key,label]) =>
+      `<option value="${key}"${draft?.get(name) === key ? " selected" : ""}>${esc(label)}</option>`).join("")}</select>`;
+  const date = draft?.get("pet_death_date");
+  const dateValue = typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : "";
+  return `<details class="card pet-timeline"${PET_TIMELINE_FIELDS.some(k => draft?.get(k)) ? " open" : ""}>
+<summary>What happened later? <span class="small">(optional)</span></summary>
+<label style="display:block;margin-top:12px"><strong>How was your pet at follow-up?</strong>${select("pet_follow_up",FOLLOW_UP_STATUS)}</label>
+<p class="small">If your pet passed away later, you can record that separately. You can still choose “Fine” above. A date doesn’t mean the incident caused their death.</p>
+<label style="display:block"><strong>Date your pet passed away</strong> <span class="small">(if known)</span><input type="date" name="pet_death_date" value="${dateValue}" min="1900-01-01" max="${new Date().toISOString().slice(0,10)}"></label>
+<label style="display:block;margin-top:10px"><strong>About how long after the incident?</strong> <span class="small">(if known)</span>${select("pet_death_interval",PET_DEATH_INTERVALS)}</label>
+<p class="small">Leave either blank if you don’t remember. The exact date isn’t published.</p></details>`;
+};
+async function reportForm(req: Request, env: Env, url: URL, review?: { draft: FormData; topic?: Topic; error?: string }) {
   const slug = url.searchParams.get("topic") ?? "";
   const t = review?.topic ?? (slug ? await findTopicAny(env, slug) : undefined);
   if (t?.t === PORCH_THEFT_TOPIC) return redirect(`/t/${PORCH_THEFT_TOPIC}#survey`);
@@ -1541,22 +1557,23 @@ async function reportForm(req: Request, env: Env, url: URL, review?: { draft: Fo
   const q = draft ? lim(draft.get("new_title"), 160) : url.searchParams.get("q") ?? "";
   const lane = t?.l ?? (draft ? lim(draft.get("lane"), 20) : url.searchParams.get("lane") ?? "");
   const checked = (name: string) => draft?.get(name) === "1" ? " checked" : "";
-  const laneOpts = Object.entries(LANES).map(([k, v]) => `<option value="${k}"${k === lane ? " selected" : ""}>${esc(v)}</option>`).join("");
-  const outcomes = OUTCOMES.map(([k, v], i) => `<label><input type="radio" name="outcome" value="${k}"${i === 0 ? " required" : ""}${draft?.get("outcome") === k ? " checked" : ""}> ${esc(v)}</label>`).join("");
+  const laneOpts = `<option value="" disabled${!lane ? " selected" : ""}>Choose a category</option>` + Object.entries(LANES).map(([k, v]) => `<option value="${k}"${k === lane ? " selected" : ""}>${esc(v)}</option>`).join("");
+  const outcomes = OUTCOMES.map(([k, v], i) => `<label><input type="radio" name="outcome" value="${k}"${i === 0 ? " required" : ""}${draft?.get("outcome") === k ? " checked" : ""}> ${esc(k === "fine" ? "No problems noticed at the time" : v)}</label>`).join("");
   const found = FOUND.map(([k, v]) => `<option value="${k}"${draft?.get("found") === k ? " selected" : ""}>${esc(v)}</option>`).join("");
   const accountChoice = reportAccountChoice(await reportAccountDefault(req, env), draft ? choseReportAccount(draft) : url.searchParams.get("anonymous") === "1" ? false : undefined);
   return page("Add your report", `${banner(t, lane || "pets")}
 <h1>${t ? `Your report: ${esc(t.ti)}` : "Start a new topic"}</h1>
-<p class="muted">No account needed. We publish summaries, not your individual report or identity. If you’re signed in, your account setting chooses the starting value for “Save this report to my account.” You can change it below. Nothing is saved until you agree to the required boxes and press Send.</p>
-${review ? `<p class="small" role="status">${t ? "Review your answers for this topic, then press Send when you’re ready. Nothing has been saved." : "That topic is no longer available. Your answers are still here; nothing was saved."}</p>` : ""}
-<form method="post" action="/report" class="grid2"><div>
+<p class="muted">No account needed. A few words are enough. We publish summaries, not your individual report or identity.</p>
+${review?.error ? `<p class="small" role="alert">${esc(review.error)}</p>` : review ? `<p class="small" role="status">${t ? "Review your answers for this topic, then press Send when you’re ready. Nothing has been saved." : "That topic is no longer available. Your answers are still here; nothing was saved."}</p>` : ""}
+<form method="post" action="/report" class="grid2 ${t ? "report-known" : "report-categorized"}"><div>
 ${t ? `<input type="hidden" name="topic" value="${esc(t.t)}">${draft && q ? `<input type="hidden" name="new_title" value="${esc(q)}">` : ""}` : `<div class="card"><label><strong>What kind of thing is it?</strong><select name="lane" required>${laneOpts}</select></label>
 <label style="display:block;margin-top:10px"><strong>In a few words, what happened?</strong><input type="text" name="new_title" value="${esc(q)}" placeholder="For example: my cat ate a hair tie" required maxlength="160"></label></div>`}
-<fieldset class="card opts" style="border:1px solid #E2E8F0"><legend><strong>How did it turn out?</strong></legend>${outcomes}</fieldset>
-<div class="card"><label><strong>Tell us what happened</strong><br><span class="small">As much as you're comfortable with: what, how much, how long ago, what you did.</span><textarea name="story" maxlength="8000">${esc(lim(draft?.get("story") ?? null))}</textarea></label>
-<p class="small">Please leave out names, phone numbers and addresses. We remove any we spot.</p></div>
-<div class="card"><label><strong>What do you think made the difference?</strong> <span class="small">(optional)</span><textarea name="difference" maxlength="2000">${esc(lim(draft?.get("difference") ?? null, 2000))}</textarea></label></div>
-<div class="card"><label><strong>How did you find us?</strong><select name="found">${found}</select></label></div>
+<fieldset class="card opts" style="border:1px solid #E2E8F0"><legend><strong>How did it turn out at the time?</strong></legend>${outcomes}</fieldset>
+${(!t || t.l === "pets") ? petTimelineMarkup(draft) : ""}
+<details class="card"${draft?.get("story") || draft?.get("difference") ? " open" : ""}><summary>Add more detail <span class="small">(optional)</span></summary>
+<label style="display:block;margin-top:10px"><strong>Anything else you noticed?</strong><br><span class="small">Share only what you’re comfortable with. Please leave out names, phone numbers, addresses and exact dates.</span><textarea name="story" maxlength="8000">${esc(lim(draft?.get("story") ?? null))}</textarea></label>
+${draft?.get("difference") ? `<label><strong>Additional note from your draft</strong><textarea name="difference" maxlength="2000">${esc(lim(draft.get("difference"),2000))}</textarea></label>` : ""}
+<label><strong>How did you find us?</strong> <span class="small">(optional)</span><select name="found">${found}</select></label></details>
 </div><aside><div class="card"><h2 style="margin-top:0;font-size:20px">Before you send</h2>
 <div id="consent-box" tabindex="0" role="region" aria-label="Consent statement">${consentStatement(env)}</div>
 <p id="consent-hint" class="small" aria-live="polite">Please read to the end of the statement to unlock both boxes.</p>
@@ -1714,6 +1731,8 @@ async function submitReport(req: Request, env: Env) {
   const t = slug && !DROPPED[slug] ? await findTopicAny(env, slug) : undefined;
   let lane = t?.l ?? String(f.get("lane") ?? "other");
   if (!LANES[lane]) lane = "other";
+  const timeline = lane === "pets" ? petTimeline(f) : null;
+  if (timeline?.invalidDate) return reportForm(req, env, new URL(req.url), { draft:f, topic:t, error:"Use a valid past date, or leave the date blank. Nothing was saved." });
   const id = rand(26);
   const m = month();
   let candidate: string | null = null;
@@ -1726,7 +1745,7 @@ async function submitReport(req: Request, env: Env) {
     if (terms.length) hits = (await env.CORE.prepare("SELECT topic,title FROM topics_fts WHERE topics_fts MATCH ? ORDER BY rank LIMIT 6").bind(terms.map((w) => `"${w}"*`).join(" OR ")).all<{ topic: string; title: string }>()).results ?? [];
     hits = hits.filter((h) => !DROPPED[h.topic] && isCloseTopic(lim(f.get("new_title"), 160), h, true));
     if (hits.length) {
-      const keep = ["lane", "new_title", "outcome", "story", "difference", "found", "research_ok", "age_ok", "consent_ok"].map((k) => `<input type="hidden" name="${k}" value="${esc(String(f.get(k) ?? ""))}">`).join("") + keepReportAccountChoice(f) + (typeof hv === "string" ? `<input type="hidden" name="hv" value="${esc(hv)}">` : "");
+      const keep = ["lane", "new_title", "outcome", "story", "difference", "found", "research_ok", "age_ok", "consent_ok", ...PET_TIMELINE_FIELDS].map((k) => `<input type="hidden" name="${k}" value="${esc(String(f.get(k) ?? ""))}">`).join("") + keepReportAccountChoice(f) + (typeof hv === "string" ? `<input type="hidden" name="hv" value="${esc(hv)}">` : "");
       return page("Is it one of these?", `<div class="card" style="max-width:760px"><h1>Before we add a new topic</h1>
 <p>Does one of these match what happened? Choosing it keeps your answers and lets you review them before sending. Nothing is saved just by switching topics.</p>
 <form method="post" action="/report">${keep}
@@ -1747,18 +1766,21 @@ async function submitReport(req: Request, env: Env) {
   const research = f.get("research_ok") === "1";
   const found = lim(f.get("found"), 20);
   const rawKey = `reports/${m}/${id}.json`;
-  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: slug, lane, outcome, story: scrub(story), difference: scrub(diff), found, month: m, research_ok: research, candidate }));
+  const later = timeline?.status || timeline?.deathInterval ? { status:timeline.status, death_interval:timeline.deathInterval } : undefined;
+  const exactDate = timeline?.deathDate ? { death_date:timeline.deathDate } : undefined;
+  const status = t && !(await restrictedHold(env, slug, lane, story)) ? "live" : "held";
+  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: slug, lane, outcome, story: scrub(story), difference: scrub(diff), found, month: m, research_ok: research, candidate, pet_follow_up:later, private_pet_timeline:exactDate }));
   await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,outcome,extra_json,free_text_scrub,status) VALUES (?,?,?,?,'generic.v1',1,'web',1,1,?,?,?,?,?)`)
-    .bind(id, rawKey, lane, slug, m, outcome, JSON.stringify({ difference: scrub(diff), found, research_ok: research }), scrub(story), t && !(await restrictedHold(env, slug, lane, story)) ? "live" : "held").run();
+    .bind(id, rawKey, lane, slug, m, outcome, JSON.stringify({ difference: scrub(diff), found, research_ok: research, pet_follow_up:later }), scrub(story), status).run();
   await env.AUDIT.put(`consents/${m}/${id}.json`, JSON.stringify({ report_id: id, month: m, consent_text_version: REPORT_CONSENT_VERSION, age_ok: true, consent_ok: true, research_ok: research }));
   const code = rand(20);
   await tokPut(env, `code:${await sha(code)}`, id);
   const accountLink = await linkReportIfChosen(req, env, f, id);
-  return page("Thank you", `<div class="card"><h1>Thank you. Your report counts.</h1>
+  return page("Thank you", `<div class="card"><h1>${status === "held" ? "Thank you. Your report is in review." : "Thank you. Your report was submitted."}</h1>
 <p>This is your private code. Save it now. You can use it to update or delete your report. We can't show it again.</p>
 <div class="code">${code}</div>
 <p class="small">Use it at <a href="/my">ethicaldatasource.com/my</a>. ${reportAccountReceipt(accountLink)}</p>
-${t ? `<p>New reports are added to the counts in batches a few times a day, so no report can be matched to the moment it was sent.</p><p><a class="btn" href="/t/${t.t}">Back to the topic</a></p>`
+${t ? `${status === "held" ? "<p>This report isn’t in the public counts while it’s in review.</p>" : "<p>New reports are added to the counts in batches a few times a day.</p>"}<p><a class="btn" href="/t/${t.t}">Back to the topic</a></p>`
      : `<p>This is a new topic. It goes to review, and your report is kept with it.</p>`}
 <p class="small">Your experience helps the next person in the same spot.</p></div>`);
 }

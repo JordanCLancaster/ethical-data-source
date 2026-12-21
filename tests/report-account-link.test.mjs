@@ -314,3 +314,52 @@ test("public homepage GET and HEAD render without touching storage or exposing s
   assert.equal(await head.text(), "");
   assert.deepEqual(accessed, []);
 });
+
+test("a pet can be fine at follow-up and have a separate private death date", async () => {
+  const x=fixture();
+  const start=await x.fetch("/report?new=1&lane=pets");
+  const html=await start.text();
+  assert.match(html,/No problems noticed at the time/);
+  assert.match(html,/name="pet_follow_up"/);
+  assert.match(html,/Fine, no problems noticed/);
+  assert.match(html,/type="date" name="pet_death_date"/);
+  assert.match(html,/A date doesn’t mean the incident caused their death/);
+  const data=new URLSearchParams({lane:"pets",new_title:"Cat ate chicken with bones",outcome:"fine",pet_follow_up:"fine",pet_death_date:"2024-05-19",pet_death_interval:"within_year",age_ok:"1",consent_ok:"1",confirm_new:"1"});
+  const receipt=await x.fetch("/report",data);
+  const body=await receipt.text();
+  assert.match(body,/Your report is in review/);
+  assert.doesNotMatch(body,/2024-05-19|Your report counts/);
+  assert.equal(x.raw.length,1);
+  assert.equal(x.raw[0].outcome,"fine");
+  assert.deepEqual(x.raw[0].pet_follow_up,{status:"fine",death_interval:"within_year"});
+  assert.deepEqual(x.raw[0].private_pet_timeline,{death_date:"2024-05-19"});
+  const right=x.writes.find(w=>w.sql.includes("INSERT INTO reports"));
+  assert.ok(right);
+  assert.ok(right.args.includes("held"));
+  assert.equal(JSON.stringify(right.args).includes("2024-05-19"),false);
+  const stored=right.args.find(a=>typeof a==="string"&&a.startsWith("{")&&a.includes("pet_follow_up"));
+  assert.equal(JSON.parse(stored).pet_follow_up.status,"fine");
+  assert.ok(right.args.includes("fine"));
+});
+
+test("optional later information does not cause non-pet reports to collect pet data", async () => {
+  const x=fixture();
+  const fields=new URLSearchParams({lane:"appliances",new_title:"Kettle stopped switching off",outcome:"fine",pet_follow_up:"fine",pet_death_date:"2024-05-19",pet_death_interval:"within_year",age_ok:"1",consent_ok:"1",confirm_new:"1"});
+  await x.fetch("/report",fields);
+  assert.equal(x.raw.length,1);
+  assert.equal(x.raw[0].pet_follow_up,undefined);
+  assert.equal(x.raw[0].private_pet_timeline,undefined);
+});
+
+test("missing exact date is allowed and an invalid date preserves the draft before writing", async () => {
+  const x=fixture();
+  const fields=new URLSearchParams({lane:"pets",new_title:"Cat ate chicken with bones",outcome:"fine",pet_follow_up:"fine",pet_death_date:"2024-02-31",pet_death_interval:"within_year",age_ok:"1",consent_ok:"1",confirm_new:"1"});
+  const r=await x.fetch("/report",fields);
+  assert.match(await r.text(),/Use a valid past date/);
+  assert.equal(x.raw.length,0);
+  assert.equal(x.writes.length,0);
+  fields.delete("pet_death_date");
+  await x.fetch("/report",fields);
+  assert.deepEqual(x.raw[0].pet_follow_up,{status:"fine",death_interval:"within_year"});
+  assert.equal(x.raw[0].private_pet_timeline,undefined);
+});
