@@ -108,7 +108,7 @@ function privateResponse(response) {
 }
 
 test("both contribution pages default signed-in profiles on and omit saving while signed out", async () => {
-  for (const path of ["/report", topicUrl]) {
+  for (const path of ["/report?new=1", topicUrl]) {
     const fake = fixture();
     for (const cookie of [undefined, "eds_s=InvalidSession", sessionCookie]) {
       const response = await fake.fetch(path, null, cookie);
@@ -220,7 +220,7 @@ test("profile preference is persistent, scoped to the account, and does not chan
   assert.equal(fake.preferences.get("fixture-account"), 0);
   assert.equal(fake.preferences.has("fixture-second"), false);
   assert.equal(fake.links().length, 1);
-  for (const path of ["/report", topicUrl]) {
+  for (const path of ["/report?new=1", topicUrl]) {
     const first = checkbox(await (await fake.fetch(path, null, sessionCookie)).text(), field);
     const second = checkbox(await (await fake.fetch(path, null, secondCookie)).text(), field);
     assert.ok(first && second);
@@ -234,7 +234,7 @@ test("profile preference is persistent, scoped to the account, and does not chan
   const on = new URLSearchParams({ action: "report_preference", save_by_default: "1" });
   await fake.fetch("/account", on, sessionCookie);
   assert.equal(fake.preferences.get("fixture-account"), 1);
-  const defaultReport = checkbox(await (await fake.fetch("/report", null, sessionCookie)).text(), field);
+  const defaultReport = checkbox(await (await fake.fetch("/report?new=1", null, sessionCookie)).text(), field);
   const unlinkedReport = checkbox(await (await fake.fetch("/report?anonymous=1", null, sessionCookie)).text(), field);
   assert.match(defaultReport, /\bchecked\b/);
   assert.doesNotMatch(unlinkedReport, /\bchecked\b/);

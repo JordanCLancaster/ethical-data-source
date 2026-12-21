@@ -1496,6 +1496,29 @@ function privateContribution(response: Response): Response {
   return new Response(response.body, { status: response.status, headers });
 }
 
+async function reportEntry(req: Request, env: Env, searching = false): Promise<Response> {
+  const fields = searching ? await req.formData().catch(() => null) : null;
+  const values = fields?.getAll("q") ?? [];
+  const q = values.length === 1 && typeof values[0] === "string" ? scrub(values[0].slice(0, 120)).trim() : "";
+  const immediate = !!q && edNeedsUrgentHelp(q);
+  const matches = q && !immediate
+    ? (await rankTopics(env, edSearchWords(q).join(" "), 12))
+      .filter(r => isCloseTopic(q, { ...r, question: TOPIC_MAP.get(r.topic)?.q })).slice(0, 5)
+    : [];
+  const urgentTopic = matches.map(r => TOPIC_MAP.get(r.topic)).find(t => t?.f?.includes("emergency"));
+  const results = matches.length ? `<section aria-labelledby="report-matches"><h2 id="report-matches">Matching topics</h2>
+<p>Open a topic to see its evidence and report what happened.</p><ul class="list">${matches.map(r =>
+    `<li><a href="/t/${r.topic.split("/").map(encodeURIComponent).join("/")}">${esc(r.title)}</a></li>`).join("")}</ul></section>` : "";
+  return withNoindex(page("Add a report", `<div class="evidence-finder-page"><h1>Add a report</h1>
+<p class="lede">Find the topic that fits what happened. You don’t need an account.</p>
+${immediate ? evidenceUrgency(q) : urgentTopic ? topicHelp(urgentTopic) : ""}
+<form method="post" action="/report/search" role="search" class="find">
+<label for="report-topic-query"><strong>What happened?</strong></label>
+<div class="searchbox">${icon("search")}<input id="report-topic-query" type="search" name="q" value="${esc(q)}" maxlength="120" placeholder="For example: package stolen from porch" required><button class="btn">Find a topic</button></div>
+<p class="small">A few words are enough. Leave out names and addresses.</p></form>
+${results}${immediate ? "" : q && !matches.length ? startTopicNotice(true) : startTopicNotice()}</div>`));
+}
+
 async function reportForm(req: Request, env: Env, url: URL, review?: { draft: FormData; topic?: Topic }) {
   const slug = url.searchParams.get("topic") ?? "";
   const t = review?.topic ?? (slug ? await findTopicAny(env, slug) : undefined);
@@ -2122,7 +2145,16 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/public-records") return publicEvidencePage(url);
   if (p === "/accessibility") return accessibilityPage();
   if (p === "/search") { const rl = await overLimit(env.RL_READ, req, "search"); if (rl) return rl; return withNoindex(await search(env, url.searchParams.get("q") ?? "")); }
-  if (p === "/report") return privateContribution(req.method === "POST" ? withNoindex(await submitReport(req, env)) : await reportForm(req, env, url));
+  if (p === "/report/search") {
+    if (req.method !== "POST") return redirect("/report");
+    const rl = await overLimit(env.RL_READ, req, "report-search"); if (rl) return rl;
+    return privateContribution(await reportEntry(req, env, true));
+  }
+  if (p === "/report") {
+    if (req.method === "POST") return privateContribution(withNoindex(await submitReport(req, env)));
+    const direct = url.searchParams.get("new") === "1" || url.searchParams.has("topic") || url.searchParams.get("anonymous") === "1";
+    return privateContribution(direct ? await reportForm(req, env, url) : await reportEntry(req, env));
+  }
   if (p === "/my") return withNoindex(await myPage(req, env));
   if (p === "/account") return privateContribution(withNoindex(await accountPage(req, env)));
   if (p === "/admin" || p.startsWith("/admin/")) {
