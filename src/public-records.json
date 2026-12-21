@@ -7314,7 +7314,8 @@
   "id": "study-pubmed-24344857",
   "topics": [
    "pets/cats/tea-tree-oil-on-skin",
-   "pets/cats/essential-oil-licked-or-spilled"
+   "pets/cats/essential-oil-licked-or-spilled",
+   "pets/cats/peppermint-oil"
   ],
   "source": "J Am Vet Med Assoc, 2014, PubMed 24344857",
   "source_url": "https://doi.org/10.2460/javma.244.1.95",
@@ -12993,7 +12994,8 @@
  {
   "id": "study-pubmed-17534419",
   "topics": [
-   "pets/birds/chocolate"
+   "pets/birds/chocolate",
+   "pets/birds/caffeine"
   ],
   "source": "N Z Vet J, 2007, PubMed 17534419",
   "source_url": "https://doi.org/10.1080/00480169.2007.36759",
@@ -13540,418 +13542,6 @@
   "read": "abstract"
  },
  {
-  "id": "report-doe-ev-cold-range-2024",
-  "topics": [
-   "cars/ev/cold-weather-range-loss"
-  ],
-  "source": "U.S. Department of Energy, program record on electric cars in cold weather",
-  "source_url": "https://www.energy.gov/sites/default/files/2024-10/Impact_of_Cold_Ambient_Temperature_on_BEV_Performance_v15_TechEditFinal_12Sep2024__0.pdf",
-  "title": "Lab test: how much range electric cars lost in the cold",
-  "lines": [
-   "At 20°F, electric cars lost 41% of their range on average with the cabin kept at 72°F.",
-   "A gas car in the same test lost 10%.",
-   "At 0°F, the loss was about half. It ran from 39% on steady highway drives to 59% in city driving with a lot of idling.",
-   "Warming up the car while it was plugged in saved 9% to 20% of the energy on a short city trip at 20°F.",
-   "This was a small set of 2019 and 2020 cars on indoor rollers. Newer cars with a heat pump may lose less."
-  ],
-  "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "U.S. Department of Energy",
-  "read": "paper"
- },
- {
-  "id": "report-caa-ev-winter-2025",
-  "topics": [
-   "cars/ev/cold-weather-range-loss",
-   "cars/ev/cold-weather-range-loss-ford-mach-e-vw-id4",
-   "cars/ev/cold-weather-charging-slow"
-  ],
-  "source": "CAA, winter test of electric cars, February 2025",
-  "source_url": "https://www.caa.ca/news/caa-conducts-road-test-of-ev-range-charge-in-winter-conditions/",
-  "title": "Road test: 13 electric cars driven until empty in a Canadian winter",
-  "lines": [
-   "It was 5°F to 19°F. The cars went 14% to 39% less far than their official range.",
-   "Ford Mustang Mach-E: 208 miles, 31% less than official.",
-   "Volkswagen ID.4: 210 miles, 20% less than official.",
-   "At a fast charger, 15 minutes added as little as 12 miles for one car and as much as 127 miles for another.",
-   "Only one car of each model was tested. The official range is the Canadian one. Some news stories gave 28% for the ID.4, but the club's own page says 20%."
-  ],
-  "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "Canadian Automobile Association",
-  "read": "paper"
- },
- {
-  "id": "report-inl-ev-cold-charging-2018",
-  "topics": [
-   "cars/ev/cold-weather-charging-slow"
-  ],
-  "source": "Idaho National Laboratory, study of fast charging in cold weather",
-  "source_url": "https://inl.gov/feature-story/ev-charging-in-cold-temperatures-could-pose-challenges-for-drivers/",
-  "title": "Study: about 500 fast charges of electric taxis in New York City",
-  "lines": [
-   "It covered charges from 15°F to 103°F.",
-   "After 30 minutes, a battery at 32°F held 36% less charge than one at 77°F.",
-   "In the coldest weather, charging was about three times slower.",
-   "All the cars were Nissan Leafs. Many newer cars can warm the battery before a fast charge, and this study didn't test that."
-  ],
-  "period": "2020",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "Idaho National Laboratory",
-  "read": "paper"
- },
- {
-  "id": "report-geotab-ev-battery-2025",
-  "topics": [
-   "cars/ev/battery-range-loss-by-age",
-   "cars/ev/battery-range-loss-first-year"
-  ],
-  "source": "Geotab, electric car battery health study",
-  "source_url": "https://www.geotab.com/blog/ev-battery-health/",
-  "title": "Company study: battery loss in more than 22,700 electric cars and vans",
-  "lines": [
-   "Batteries lost 2.3% of their capacity a year on average, across 21 models.",
-   "At that pace, a battery has about 82% left after 8 years.",
-   "Many lost more in the first year or two, then slowed down.",
-   "Those that used powerful fast chargers often lost 3.0% a year. Those that rarely fast charged lost 1.5%.",
-   "Geotab sells tracking for company fleets, so these are mostly work vehicles. It doesn't say how the car's battery health number was worked out."
-  ],
-  "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "Geotab",
-  "read": "paper"
- },
- {
-  "id": "report-p3-ev-battery-2024",
-  "topics": [
-   "cars/ev/battery-health-high-mileage",
-   "cars/ev/battery-range-loss-first-year"
-  ],
-  "source": "P3 Group and Aviloo, battery aging in practice",
-  "source_url": "https://www.p3-group.com/wp-content/uploads/2024/11/241125_Whitepaper_SOH_EN.pdf",
-  "title": "Company study: battery tests of more than 7,000 electric cars",
-  "lines": [
-   "Most batteries still held over 80% of their charge after 200,000 kilometers (about 124,000 miles).",
-   "The loss was steepest in the first 30,000 kilometers (about 19,000 miles), then slowed down.",
-   "Battery health varied a lot between cars with the same mileage.",
-   "Few cars had gone past 124,000 miles, and cars whose battery had already died aren't in the data. Aviloo sells battery tests."
-  ],
-  "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "P3 Group",
-  "read": "paper"
- },
- {
-  "id": "report-arxiv-ev-battery-readout-2026",
-  "topics": [
-   "cars/ev/used-ev-battery-health-check",
-   "cars/ev/battery-warranty-claim-capacity"
-  ],
-  "source": "arXiv 2603.21592, March 2026",
-  "source_url": "https://arxiv.org/abs/2603.21592",
-  "title": "Study: does the car's own battery health number match the real battery?",
-  "lines": [
-   "The team followed 1,114 electric cars from five makers for 375 days.",
-   "Cars of the same model differed by 12% to 25% in real capacity.",
-   "On most cars, the health number the car reports barely matched the real capacity.",
-   "Of the worst 10% of batteries, 93% were not flagged by the car.",
-   "The cars were all in South Korea, and their owners chose to take part. Other makers may report better numbers."
-  ],
-  "period": "2026",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "Published study",
-  "read": "paper"
- },
- {
-  "id": "report-adac-phev-battery-2025",
-  "topics": [
-   "cars/phev/battery-range-loss"
-  ],
-  "source": "ADAC, plug-in hybrid battery study with Aviloo",
-  "source_url": "https://presse.adac.de/meldungen/adac-ev/technik/adac-studie-zu-plug-in-hybriden-batterien-altern-sehr-unterschiedlich.html",
-  "title": "Motoring club study: 28,500 battery tests of plug-in hybrids",
-  "lines": [
-   "The more a car was driven on electricity, the faster its battery aged.",
-   "Mercedes batteries aged little on average. Many Mitsubishi batteries lost a lot early, then slowed down.",
-   "The club says a used one should still have at least 88% at 62,000 miles and 80% at 124,000 miles.",
-   "Those figures are the club's advice for buyers, not averages. The cars were tested in Europe, and Aviloo sells battery tests."
-  ],
-  "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "ADAC",
-  "read": "paper"
- },
- {
-  "note": "The second car has its own report from the same test program (car 0462).",
-  "id": "report-inl-prius-battery-2012",
-  "topics": [
-   "cars/hybrid/battery-lifespan-miles"
-  ],
-  "source": "U.S. Department of Energy, 2010 Toyota Prius battery test results",
-  "source_url": "https://www.energy.gov/sites/default/files/2014/02/f8/batterygenIIIprius6063.pdf",
-  "title": "Government test: two 2010 Prius batteries after 160,000 miles",
-  "lines": [
-   "One battery had lost 19% of its capacity. The other had lost 20%.",
-   "Both cars reached 160,000 miles in under 3 years, on their first battery.",
-   "Only two cars were tested. Batteries also wear out with age, and these were only about 3 years old."
-  ],
-  "period": "2013",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "U.S. Department of Energy",
-  "read": "paper"
- },
- {
-  "id": "report-nrel-hpwh-cost-2016",
-  "topics": [
-   "appliances/water-heater/heat-pump-running-cost",
-   "appliances/water-heater/heat-pump-cold-basement"
-  ],
-  "source": "National Renewable Energy Laboratory, heat pump water heaters in the Northeast",
-  "source_url": "https://doi.org/10.2172/1239736",
-  "title": "Field study: 14 heat pump water heaters in Massachusetts and Rhode Island",
-  "lines": [
-   "They cost $84 to $423 a year to run, or $181 on average.",
-   "A plain electric heater in the same homes would have cost $396 on average.",
-   "One basement was below 50°F from December to April. That heater ran mostly on plain electric heat and saved much less.",
-   "The costs use the U.S. electricity price from 2011, 11.7 cents a unit, so yours will be higher. Newer models may do better in the cold."
-  ],
-  "period": "2016",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "National Renewable Energy Laboratory",
-  "read": "paper"
- },
- {
-  "id": "report-nrel-hpwh-noise-2016",
-  "topics": [
-   "appliances/water-heater/heat-pump-noise"
-  ],
-  "source": "National Renewable Energy Laboratory, owner survey on heat pump water heaters",
-  "source_url": "https://doi.org/10.2172/1239736",
-  "title": "Field study: what 11 owners said about heat pump water heater noise",
-  "lines": [
-   "2 of 11 owners said the noise had been a problem.",
-   "4 of 11 had run out of hot water at some point.",
-   "8 of 11 had noticed lower energy bills, and all of them were happy with the heater.",
-   "This is a small survey, and the heaters were models from about 2010 to 2012."
-  ],
-  "period": "2016",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "National Renewable Energy Laboratory",
-  "read": "paper"
- },
- {
-  "id": "report-asu-salt-free-2014",
-  "topics": [
-   "appliances/water-softener/salt-free-results"
-  ],
-  "source": "WateReuse Research Foundation, alternatives to salt water softeners",
-  "source_url": "https://waterboards.ca.gov/water_issues/programs/grants_loans/water_recycling/research/ion_exchange_water_softeners.pdf",
-  "title": "Lab test: how much scale salt-free systems stopped",
-  "lines": [
-   "The crystal type, called TAC, cut scale by 89% to 97%.",
-   "Magnetic and electric types cut it by about 43% to 51%.",
-   "A regular salt softener cut it by 94%.",
-   "Each test ran for 21 days with real water from Arizona. It measured scale on a heater, not how soft the water felt or how long the system lasted."
-  ],
-  "period": "2014",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "WateReuse Research Foundation",
-  "read": "paper"
- },
- {
-  "id": "report-fpl-deck-finish-2001",
-  "topics": [
-   "diy/deck/deck-stain-peeling-first-year",
-   "diy/deck/deck-stain-brand-durability",
-   "diy/deck/deck-stain-guarantee-claim",
-   "diy/deck/deck-stain-cedar-vs-pt"
-  ],
-  "source": "U.S. Forest Service, test of deck finishes",
-  "source_url": "https://research.fs.usda.gov/treesearch/5862",
-  "title": "Outdoor test: 32 deck finishes left in the weather in Oregon",
-  "lines": [
-   "By 21 months, the finishes no longer kept water out well.",
-   "By 39 months, all 32 were in poor shape.",
-   "The authors say 2 to 3 years should be seen as excellent for a finish like this on an open deck.",
-   "These were clear and lightly tinted finishes on cedar and Douglas fir. Solid stains and pressure-treated pine weren't tested, and products have changed since 2001."
-  ],
-  "period": "2001",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "U.S. Forest Service",
-  "read": "paper"
- },
- {
-  "id": "report-ibhs-shingle-age-2023",
-  "topics": [
-   "diy/roofing/shingle-actual-lifespan"
-  ],
-  "source": "IBHS, shingle roofs after the 2020 Midwest windstorm",
-  "source_url": "https://www.lcc.mn.gov/hcpi/background/1.%20Risk%20Mitigation%20and%20Property%20Resilience%20to%20Natural%20Hazards,%20and%20the%20Effect%20on%20Insurance/1%20-%20IBHS%20ShinglePerformanceMidwestDerecho_Report.pdf",
-  "title": "Storm study: shingle roof age and wind damage on 669 Iowa homes",
-  "lines": [
-   "A roof more than 10 years old had about a 25% chance of visible damage.",
-   "A roof 3 to 6 years old had about a 5% chance.",
-   "The biggest jumps came at 7 to 8 years and at 9 to 10 years.",
-   "This was one storm with gusts of 85 to 120 miles an hour. It shows how age weakens shingles, not how many years a roof lasts in normal weather."
-  ],
-  "period": "2023",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "Insurance Institute for Business & Home Safety",
-  "read": "paper"
- },
- {
-  "id": "report-nist-shingle-age-2026",
-  "topics": [
-   "diy/roofing/shingle-actual-lifespan"
-  ],
-  "source": "NIST, roof age and shingle damage in Hurricane Laura",
-  "source_url": "https://www.nist.gov/publications/effects-roof-age-asphalt-shingle-performance-during-high-wind-events",
-  "title": "Storm study: shingle roof age and damage in Hurricane Laura",
-  "lines": [
-   "Older roofs had more damage where the wind was about the same.",
-   "Damage went up clearly at around 8 years.",
-   "Older roofs that slope on all four sides did worse than other shapes of the same age.",
-   "The authors say 8 years fits this one storm and isn't a general rule. Damage was judged from photos taken from the air."
-  ],
-  "period": "2026",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "National Institute of Standards and Technology",
-  "read": "paper"
- },
- {
-  "id": "report-bsc-unvented-roof-2015",
-  "topics": [
-   "diy/roofing/poor-ventilation-roof-mold"
-  ],
-  "source": "U.S. Department of Energy, field test of roofs without vents",
-  "source_url": "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/unvented-roofs-asphalt-shingles-cold-hothumid.pdf",
-  "title": "Field test: seven roof sections near Chicago over one winter",
-  "lines": [
-   "The section with normal vents stayed dry enough to be safe.",
-   "All the other sections got wet enough in spring for mold to grow.",
-   "When they were opened up, the ones with fiberglass had wet wood and mold. The ones with cellulose had only small problems.",
-   "These were test sections over a garage, watched for one winter. A real attic can be damp for other reasons, such as a bath fan that blows into it."
-  ],
-  "period": "2015",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "U.S. Department of Energy",
-  "read": "paper"
- },
- {
-  "id": "report-ornl-sealed-attic-2016",
-  "topics": [
-   "diy/insulation/spray-foam-roof-leak-trapped-water"
-  ],
-  "source": "Oak Ridge National Laboratory, spray foam attics in Charleston",
-  "source_url": "https://doi.org/10.2172/1344250",
-  "title": "Field test: attics sealed with spray foam in a hot, humid climate",
-  "lines": [
-   "The air in the sealed attics got very damp on hot afternoons, over 80% to 90% humidity.",
-   "In the attic with open-cell foam, the roof wood was slightly wet and had water marks.",
-   "The attic with closed-cell foam was drier. The normal vented attic dried out as it warmed up.",
-   "This was one test building in Charleston, South Carolina. No roof leak was tested, so it doesn't show whether foam hides one."
-  ],
-  "period": "2016",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "Oak Ridge National Laboratory",
-  "read": "paper"
- },
- {
-  "id": "report-ftc-ultrasonic-2001",
-  "topics": [
-   "diy/pest/mice-ultrasonic-repeller"
-  ],
-  "source": "FTC, warning to sellers of ultrasonic pest devices",
-  "source_url": "https://www.ftc.gov/news-events/news/press-releases/2001/05/ftc-warns-manufacturers-retailers-ultrasonic-pest-control-devices",
-  "title": "Government warning to makers of plug-in pest repellers",
-  "lines": [
-   "The agency sent letters to more than 60 makers and sellers.",
-   "It said claims to get rid of mice or bugs must be backed by scientific evidence.",
-   "It had already acted against six companies over such claims from 1985 to 1997.",
-   "This is about what sellers claimed. The agency didn't test the devices, and it is from 2001."
-  ],
-  "period": "2001",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "U.S. Federal Trade Commission",
-  "read": "paper"
- },
- {
-  "id": "report-whitford-ultrasonic-2018",
-  "topics": [
-   "diy/pest/mice-ultrasonic-repeller"
-  ],
-  "source": "Vertebrate Pest Conference, 2018",
-  "source_url": "https://escholarship.org/uc/item/3239b3cj",
-  "title": "Home test: one ultrasonic repeller in an old farmhouse",
-  "lines": [
-   "With the device on, 11 mice were caught over three seasons.",
-   "With it off, 91 were caught over three matching seasons.",
-   "The author notes that earlier studies found such devices did little or nothing.",
-   "This was one house, the author's own, with one brand and snap traps set the whole time. The maker promotes this author's work on its website."
-  ],
-  "period": "2018",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "Published study",
-  "read": "paper"
- },
- {
-  "id": "report-fsec-oversized-2014",
-  "topics": [
-   "appliances/heat-pump/oversized-unit"
-  ],
-  "source": "Florida Solar Energy Center, test of heat pump size",
-  "source_url": "https://www.aceee.org/files/proceedings/2014/data/papers/1-371.pdf",
-  "title": "Lab house test: a right-sized heat pump against one that was too big",
-  "lines": [
-   "With a basic one-speed heat pump, the right size used about 10% less power for cooling.",
-   "With a variable-speed one, the bigger unit used about 7% less.",
-   "Humidity stayed about the same: 50% with the right size and 49% with the big one-speed unit.",
-   "This was one test house in Florida with no family living in it. The bigger unit was about 55% too large."
-  ],
-  "period": "2014",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "Florida Solar Energy Center",
-  "read": "paper"
- },
- {
   "id": "study-pubmed-18307506",
   "topics": [
    "pets/dogs/onion"
@@ -14298,7 +13888,8 @@
  {
   "id": "study-pubmed-42384617",
   "topics": [
-   "pets/dogs/weed-killer-sprayed-area"
+   "pets/dogs/weed-killer-sprayed-area",
+   "pets/dogs/sprayed-plant-pesticide"
   ],
   "source": "Environ Toxicol Chem, 2026, PubMed 42384617",
   "source_url": "https://doi.org/10.1093/etojnl/vgag142",
@@ -14376,6 +13967,10 @@
  {
   "id": "study-pubmed-16220670",
   "topics": [
+   "pets/dogs/small-breed-vaccine-reaction",
+   "pets/dogs/sick-after-multiple-vaccines-same-day",
+   "pets/dogs/puppy-lethargic-after-vaccines",
+   "pets/dogs/face-swelling-hives-after-vaccine",
    "pets/dogs/sick-a-week-after-vaccine",
    "pets/dogs/lump-at-vaccine-site"
   ],
@@ -14772,8 +14367,8 @@
  {
   "id": "study-pubmed-25217381",
   "topics": [
-   "pets/cats/liquid-potpourri",
-   "pets/cats/toilet-bowl-cleaner-water"
+   "pets/cats/toilet-bowl-cleaner-water",
+   "pets/cats/liquid-potpourri"
   ],
   "source": "Vet Rec, 2015, PubMed 25217381",
   "source_url": "https://doi.org/10.1136/vr.102653",
@@ -15575,6 +15170,7 @@
  {
   "id": "study-pubmed-25006230",
   "topics": [
+   "other/food/moldy-soft-cheese-or-yogurt",
    "other/food/expired-yogurt"
   ],
   "source": "mBio, 2014, PubMed 25006230",
@@ -15656,6 +15252,7 @@
  {
   "id": "study-pubmed-32232045",
   "topics": [
+   "other/food/keto-flu",
    "other/food/keto-digestion"
   ],
   "source": "Front Nutr, 2020, PubMed 32232045",
@@ -16071,5 +15668,1555 @@
   "methods": "M4 M8 M9",
   "kind": "study",
   "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9888112",
+  "topics": [
+   "pets/cats/psoriasis-or-vitamin-d-cream"
+  ],
+  "source": "J Small Anim Pract, 1998, PubMed 9888112",
+  "source_url": "https://doi.org/10.1111/j.1748-5827.1998.tb03712.x",
+  "title": "Case report: a dog that ate a tube of psoriasis cream",
+  "lines": [
+   "The puppy was drinking and peeing a lot and vomiting blood within 6 hours.",
+   "Its calcium went very high, and its kidneys and heart were hurt.",
+   "It was put to sleep after 13 days of intensive care.",
+   "This was one dog, not a cat, and it ate a whole tube. The cream was calcipotriol, a form of vitamin D."
+  ],
+  "period": "1998",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2777690",
+  "topics": [
+   "pets/cats/lily-of-the-valley"
+  ],
+  "source": "J Am Vet Med Assoc, 1989, PubMed 2777690",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/2777690/",
+  "title": "Case report: a dog that died after eating lily of the valley",
+  "lines": [
+   "The one-year-old dog collapsed and died suddenly.",
+   "Pieces of the leaves were found in its gut.",
+   "The plant has chemicals that act on the heart.",
+   "This was one dog, not a cat. The plant was the likely cause, but no test proved it."
+  ],
+  "period": "1989",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-8906768",
+  "topics": [
+   "pets/cats/poinsettia-chewed"
+  ],
+  "source": "Am J Emerg Med, 1996, PubMed 8906768",
+  "source_url": "https://doi.org/10.1016/S0735-6757(96)90086-8",
+  "title": "Poison center study: 22,793 people exposed to poinsettias",
+  "lines": [
+   "Nobody died.",
+   "92.4% had no symptoms at all.",
+   "96.1% were never treated at a clinic or hospital.",
+   "These were people, mostly children, not cats."
+  ],
+  "period": "1996",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26665312",
+  "topics": [
+   "pets/dogs/silica-gel"
+  ],
+  "source": "Isr Med Assoc J, 2015, PubMed 26665312",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/26665312/",
+  "title": "Poison center study: 546 people who swallowed silica gel",
+  "lines": [
+   "2.7% had symptoms, mostly mild mouth and throat discomfort.",
+   "Most were children under 6.",
+   "These were people in Israel, not dogs. It also doesn't cover a packet getting stuck in a dog's gut."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9857422",
+  "topics": [
+   "pets/dogs/dumbcane-alocasia",
+   "pets/cats/pothos-philodendron-chewed"
+  ],
+  "source": "Tierarztl Prax Ausg K Kleintiere Heimtiere, 1998, PubMed 9857422",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/9857422/",
+  "title": "Case report: a cat with stomach ulcers after chewing dumb cane",
+  "lines": [
+   "The cat vomited blood, stopped eating and was badly dehydrated.",
+   "A camera check found large ulcers in its stomach.",
+   "It got better quickly with fluids, stomach medicine and a feeding tube.",
+   "This was one cat, and it is unusually severe. Dumb cane has sharp crystals in its leaves. Pothos and philodendron have them too."
+  ],
+  "period": "1998",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37451674",
+  "topics": [
+   "pets/dogs/small-breed-vaccine-reaction",
+   "pets/dogs/sick-after-multiple-vaccines-same-day",
+   "pets/dogs/puppy-lethargic-after-vaccines"
+  ],
+  "source": "J Am Vet Med Assoc, 2023, PubMed 37451674",
+  "source_url": "https://doi.org/10.2460/javma.23.03.0181",
+  "title": "Study: 4.7 million dogs, problems within 3 days of a vaccine",
+  "lines": [
+   "Problems were recorded after 31,197 vaccine visits. That is 0.19% of visits, or 19 in 10,000.",
+   "The smallest dogs, 11 pounds or less, had the highest rate.",
+   "The rate went up with each extra vaccine, from one to four.",
+   "French bulldogs and dachshunds had the highest rates of any breed.",
+   "It counts problems that a vet wrote down. Mild tiredness that owners never mentioned is missing."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-42984630",
+  "topics": [
+   "pets/dogs/not-eating-after-tooth-extractions"
+  ],
+  "source": "Front Vet Sci, 2026, PubMed 42984630",
+  "source_url": "https://doi.org/10.3389/fvets.2026.1962193",
+  "title": "Study: healing after 404 teeth were pulled from 87 dogs",
+  "lines": [
+   "Wounds came open in 17 of the 87 dogs (19.5%) within 10 days.",
+   "Most of those were mild, and none needed more surgery.",
+   "All of them healed within a month.",
+   "4 of the 17 dogs needed extra medicine.",
+   "The dogs were healthy adults. The summary doesn't say how long it took them to eat normally."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17265903",
+  "topics": [
+   "pets/dogs/black-widow-bite"
+  ],
+  "source": "Clin Tech Small Anim Pract, 2006, PubMed 17265903",
+  "source_url": "https://doi.org/10.1053/j.ctsap.2006.10.003",
+  "title": "Review: black widow bites in dogs and cats",
+  "lines": [
+   "Signs usually start within 8 hours.",
+   "Dogs get very sick but hold up better than cats, which often die.",
+   "Antivenom usually brings relief within 30 minutes.",
+   "Full recovery can take weeks.",
+   "This is a vet's overview, not a count of cases."
+  ],
+  "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39781408",
+  "topics": [
+   "pets/dogs/frostbite"
+  ],
+  "source": "Can Vet J, 2025, PubMed 39781408",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/39781408/",
+  "title": "Case report: a cat that lost parts of all four paws to frostbite",
+  "lines": [
+   "Its ears and tail were badly frostbitten too.",
+   "Surgeons used its own paw pads to rebuild feet it could walk on.",
+   "All four legs healed, and it walked again.",
+   "This was one cat, not a dog, and a very severe case."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22529134",
+  "topics": [
+   "pets/guinea-pigs/grass-clippings"
+  ],
+  "source": "J Vet Diagn Invest, 2012, PubMed 22529134",
+  "source_url": "https://doi.org/10.1177/1040638712440987",
+  "title": "Case report: four horses fed grass clippings from a park",
+  "lines": [
+   "All four got weak within 48 hours and couldn't raise their heads.",
+   "All four died or were put to sleep within 4 days.",
+   "The clippings tested positive for botulism toxin.",
+   "These were horses, not guinea pigs. The danger came from clippings that had spoiled, not from fresh grass."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30946913",
+  "topics": [
+   "pets/guinea-pigs/avocado"
+  ],
+  "source": "Toxicon, 2019, PubMed 30946913",
+  "source_url": "https://doi.org/10.1016/j.toxicon.2019.03.024",
+  "title": "Case report: 14 rabbits that ate avocado leaves",
+  "lines": [
+   "All 14 died of heart failure within 30 hours.",
+   "They had trouble breathing first.",
+   "These rabbits ate a lot of fresh leaves from pruned trees. It says nothing about a bite of the fruit."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-8019373",
+  "topics": [
+   "pets/dogs/yard-insecticide-exposure",
+   "pets/dogs/sprayed-plant-pesticide"
+  ],
+  "source": "Cancer Epidemiol Biomarkers Prev, 1994, PubMed 8019373",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/8019373/",
+  "title": "Study: lawn weed killer in the urine of pet dogs",
+  "lines": [
+   "Weed killer showed up in 33 of 44 dogs (75%) whose lawn had been treated.",
+   "It also showed up in 4 of 15 dogs (27%) with no known treated lawn.",
+   "Levels were highest in dogs tested within 2 days of the spraying.",
+   "It tested for one weed killer, 2,4-D, not bug killers. Finding it in urine doesn't show that it made the dogs sick."
+  ],
+  "period": "1994",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22805458",
+  "topics": [
+   "pets/cats/peppermint-oil",
+   "pets/dogs/topical-flea-skin-burn-hair-loss",
+   "pets/cats/household-flea-spray"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2012, PubMed 22805458",
+  "source_url": "https://doi.org/10.1111/j.1476-4431.2012.00780.x",
+  "title": "Poison center study: 48 pets treated with \"natural\" flea products",
+  "lines": [
+   "36 of 39 cats (92%) and 8 of 9 dogs (89%) had a bad reaction.",
+   "Most reactions started within a day and lasted from half an hour to 6 days.",
+   "77% of the time, the owner had followed the label.",
+   "Of 28 pets with a known outcome, 3 died or were put to sleep. Half got better with just a bath.",
+   "These were pets whose owners called a poison line, so pets that did fine are missing. The products were mixes of plant oils, and the summary doesn't name each oil."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25758668",
+  "topics": [
+   "pets/dogs/topical-flea-skin-burn-hair-loss"
+  ],
+  "source": "Vet Dermatol, 2015, PubMed 25758668",
+  "source_url": "https://doi.org/10.1111/vde.12202",
+  "title": "Case report: three dogs with crusts and sores after flea drops",
+  "lines": [
+   "Bumps and crusts came up fast where the drops were put on.",
+   "In two dogs, it spread over the body.",
+   "Two got better, but it took 10 months to a year of treatment.",
+   "One was put to sleep because of side effects from its treatment.",
+   "These were three rare cases. The drops had dinotefuran, pyriproxyfen and permethrin in them."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38631075",
+  "topics": [
+   "pets/dogs/heartworm-flea-chew-extra"
+  ],
+  "source": "Res Vet Sci, 2024, PubMed 38631075",
+  "source_url": "https://doi.org/10.1016/j.rvsc.2024.105271",
+  "title": "Company study: dogs given 3 and 5 times the dose of NexGard Plus",
+  "lines": [
+   "Puppies were given up to 5 times the top dose, six times over.",
+   "Collies with a gene that makes some worm medicines risky got up to 5 times the dose once.",
+   "A few dogs had mild vomiting or diarrhea that went away on its own.",
+   "The researchers saw no serious effect.",
+   "It covers one chew only. Others have different drugs in them. The company that makes it ran the study."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29089043",
+  "topics": [
+   "pets/dogs/heartworm-flea-chew-extra",
+   "pets/dogs/puppy-first-flea-dose-reaction"
+  ],
+  "source": "Parasit Vectors, 2017, PubMed 29089043",
+  "source_url": "https://doi.org/10.1186/s13071-017-2468-y",
+  "title": "Company study: puppies given up to 5 times the dose of Credelio",
+  "lines": [
+   "The 32 beagle puppies were 8 weeks old at the start.",
+   "They got it once a month for 8 months, at 1, 3 or 5 times the top dose.",
+   "It had no effect on growth, eating, blood tests or nerve checks.",
+   "It covers one flea chew and one breed. The company that makes it ran the study."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-42509053",
+  "topics": [
+   "pets/reptiles/bearded-dragon-firefly",
+   "pets/reptiles/other-lizard-firefly",
+   "pets/guinea-pigs/avocado"
+  ],
+  "source": "Vet Clin North Am Exot Anim Pract, 2027, PubMed 42509053",
+  "source_url": "https://doi.org/10.1016/j.cvex.2026.06.005",
+  "title": "Review: foods that poison exotic pets",
+  "lines": [
+   "Fireflies are highly toxic to bearded dragons and other lizards. They cause deadly heart damage.",
+   "Avocado can cause deadly heart damage in rabbits, parrots and some other animals.",
+   "There is no known cure for these poisonings, so vets can only support the animal.",
+   "This is a vet's overview, not a count of cases. The summary doesn't say how many animals lived."
+  ],
+  "period": "2027",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40746969",
+  "topics": [
+   "pets/dogs/diarrhea-after-food-switch"
+  ],
+  "source": "Front Vet Sci, 2025, PubMed 40746969",
+  "source_url": "https://doi.org/10.3389/fvets.2025.1617072",
+  "title": "Trial: 12 dogs switched to rich canned food overnight",
+  "lines": [
+   "The switch didn't change how firm their stool scored on average.",
+   "Their stool did have more water in it.",
+   "Their gut bacteria shifted to a less healthy mix.",
+   "A probiotic didn't prevent that.",
+   "These were healthy lab beagles. A pet with a sensitive stomach may do worse."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41304148",
+  "topics": [
+   "pets/dogs/diarrhea-after-food-switch"
+  ],
+  "source": "Microorganisms, 2025, PubMed 41304148",
+  "source_url": "https://doi.org/10.3390/microorganisms13112462",
+  "title": "Trial: a second test of switching dogs to canned food overnight",
+  "lines": [
+   "After the switch, the dogs' stools got softer and wetter.",
+   "A probiotic made only a small difference.",
+   "These were healthy lab dogs. The summary doesn't say if any had real diarrhea."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9472582",
+  "topics": [
+   "diy/exposure/bleach-fumes-lost-taste-smell"
+  ],
+  "source": "J Laryngol Otol, 1997, PubMed 9472582",
+  "source_url": "https://doi.org/10.1017/s0022215100139386",
+  "title": "Case report: a person who lost their sense of smell after breathing chlorine",
+  "lines": [
+   "The authors found no earlier report of this in medical papers.",
+   "They point out that chlorine is known to irritate the nose badly.",
+   "This was one person, and it was chlorine gas, not normal bleach fumes. The summary doesn't say if the smell came back."
+  ],
+  "period": "1997",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-19958605",
+  "topics": [
+   "diy/exposure/bleach-fumes-lost-taste-smell"
+  ],
+  "source": "Am J Rhinol Allergy, 2009, PubMed 19958605",
+  "source_url": "https://doi.org/10.2500/ajra.2009.23.3368",
+  "title": "Study: seven people who lost smell or taste after a chemical",
+  "lines": [
+   "Ammonia, gasoline and hair salon chemicals were among the causes.",
+   "5 of the 7 had lost most or all of their smell.",
+   "2 of the 7 had trouble with taste.",
+   "These were the worst cases, seen at a special clinic over 23 years. None of the listed causes is bleach."
+  ],
+  "period": "2009",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-18441786",
+  "topics": [
+   "diy/exposure/bleach-small-room-no-mixing",
+   "diy/exposure/cleaner-fumes-cough-next-day"
+  ],
+  "source": "Environ Sci Technol, 2008, PubMed 18441786",
+  "source_url": "https://doi.org/10.1021/es702355u",
+  "title": "Study: what bleach cleaners put in the air at home",
+  "lines": [
+   "Bleach reacts with soap in cleaners and gives off chloroform and similar gases.",
+   "Chloroform in the air went up 8 to 52 times while cleaning a bathroom, kitchen or floor.",
+   "It measured the air, not how people felt. It doesn't say if these amounts made anyone sick."
+  ],
+  "period": "2008",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30553178",
+  "topics": [
+   "other/food/expired-jam-condiments"
+  ],
+  "source": "Int J Food Microbiol, 2019, PubMed 30553178",
+  "source_url": "https://doi.org/10.1016/j.ijfoodmicro.2018.12.003",
+  "title": "Lab study: how far mold poison spreads in apple jam",
+  "lines": [
+   "At a cool room temperature, a mold poison called patulin reached every layer of the jar.",
+   "The upper two layers had more than the safe limit in one normal serving.",
+   "The authors say taking off the moldy part isn't enough.",
+   "Mold still grew in the fridge, but more slowly.",
+   "It was one kind of mold, put on the jam on purpose. It doesn't show how often people get sick."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30795145",
+  "topics": [
+   "other/food/expired-jam-condiments"
+  ],
+  "source": "J Food Prot, 1978, PubMed 30795145",
+  "source_url": "https://doi.org/10.4315/0362-028X-41.5.344",
+  "title": "Lab study: mold poison in berry jams",
+  "lines": [
+   "Mold made its poison in black currant and strawberry jam kept at room temperature or warmer.",
+   "None was found in blueberry jam, or in jams with added sugar.",
+   "Mold grew much more slowly in the fridge.",
+   "It used one kind of mold in a lab in the 1970s."
+  ],
+  "period": "1978",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36718930",
+  "topics": [
+   "other/food/mold-in-drink"
+  ],
+  "source": "Cent Eur J Public Health, 2022, PubMed 36718930",
+  "source_url": "https://doi.org/10.21101/cejph.a7388",
+  "title": "Case report: a person taken to the hospital after a moldy soft drink",
+  "lines": [
+   "Mold had grown in the bottle and made a chemical that smelled bad.",
+   "The authors think it was an allergic reaction to something the mold made, such as penicillin.",
+   "This was one person. The exact cause was never proved."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33821768",
+  "topics": [
+   "prescriptions/otc/mucinex-multisymptom-plus-ibuprofen"
+  ],
+  "source": "Postgrad Med, 2021, PubMed 33821768",
+  "source_url": "https://doi.org/10.1080/00325481.2021.1912466",
+  "title": "Company trials: ibuprofen and acetaminophen taken together",
+  "lines": [
+   "715 of 1,477 people in seven trials took both in one pill.",
+   "Side effects were no more common than with either one alone.",
+   "They were less common than with a dummy pill, probably because the pill eased pain and fever.",
+   "People took a set dose for a short time. It doesn't cover the other drugs in a cold medicine, or taking too much acetaminophen by mistake."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24319320",
+  "topics": [
+   "diy/exposure/mothball-smell-indoors"
+  ],
+  "source": "Curr Top Toxicol, 2011, PubMed 24319320",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/24319320/",
+  "title": "Review: health risks of mothballs in the home",
+  "lines": [
+   "Naphthalene, a chemical in many mothballs, gets into the air indoors.",
+   "The authors say misuse in homes keeps coming up.",
+   "This is an overview, not a count of people who got sick."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "report-doe-ev-cold-range-2024",
+  "topics": [
+   "cars/ev/cold-weather-range-loss"
+  ],
+  "source": "U.S. Department of Energy, program record on electric cars in cold weather",
+  "source_url": "https://www.energy.gov/sites/default/files/2024-10/Impact_of_Cold_Ambient_Temperature_on_BEV_Performance_v15_TechEditFinal_12Sep2024__0.pdf",
+  "title": "Lab test: how much range electric cars lost in the cold",
+  "lines": [
+   "At 20°F, electric cars lost 41% of their range on average with the cabin kept at 72°F.",
+   "A gas car in the same test lost 10%.",
+   "At 0°F, the loss was about half. It ran from 39% on steady highway drives to 59% in city driving with a lot of idling.",
+   "Warming up the car while it was plugged in saved 9% to 20% of the energy on a short city trip at 20°F.",
+   "This was a small set of 2019 and 2020 cars on indoor rollers. Newer cars with a heat pump may lose less."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Department of Energy",
+  "read": "paper"
+ },
+ {
+  "id": "report-caa-ev-winter-2025",
+  "topics": [
+   "cars/ev/cold-weather-range-loss",
+   "cars/ev/cold-weather-range-loss-ford-mach-e-vw-id4",
+   "cars/ev/cold-weather-charging-slow"
+  ],
+  "source": "CAA, winter test of electric cars, February 2025",
+  "source_url": "https://www.caa.ca/news/caa-conducts-road-test-of-ev-range-charge-in-winter-conditions/",
+  "title": "Road test: 13 electric cars driven until empty in a Canadian winter",
+  "lines": [
+   "It was 5°F to 19°F. The cars went 14% to 39% less far than their official range.",
+   "Ford Mustang Mach-E: 208 miles, 31% less than official.",
+   "Volkswagen ID.4: 210 miles, 20% less than official.",
+   "At a fast charger, 15 minutes added as little as 12 miles for one car and as much as 127 miles for another.",
+   "Only one car of each model was tested. The official range is the Canadian one. Some news stories gave 28% for the ID.4, but the club's own page says 20%."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Canadian Automobile Association",
+  "read": "paper"
+ },
+ {
+  "id": "report-inl-ev-cold-charging-2018",
+  "topics": [
+   "cars/ev/cold-weather-charging-slow"
+  ],
+  "source": "Idaho National Laboratory, study of fast charging in cold weather",
+  "source_url": "https://inl.gov/feature-story/ev-charging-in-cold-temperatures-could-pose-challenges-for-drivers/",
+  "title": "Study: about 500 fast charges of electric taxis in New York City",
+  "lines": [
+   "It covered charges from 15°F to 103°F.",
+   "After 30 minutes, a battery at 32°F held 36% less charge than one at 77°F.",
+   "In the coldest weather, charging was about three times slower.",
+   "All the cars were Nissan Leafs. Many newer cars can warm the battery before a fast charge, and this study didn't test that."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Idaho National Laboratory",
+  "read": "paper"
+ },
+ {
+  "id": "report-geotab-ev-battery-2025",
+  "topics": [
+   "cars/ev/battery-range-loss-by-age",
+   "cars/ev/battery-range-loss-first-year"
+  ],
+  "source": "Geotab, electric car battery health study",
+  "source_url": "https://www.geotab.com/blog/ev-battery-health/",
+  "title": "Company study: battery loss in more than 22,700 electric cars and vans",
+  "lines": [
+   "Batteries lost 2.3% of their capacity a year on average, across 21 models.",
+   "At that pace, a battery has about 82% left after 8 years.",
+   "Many lost more in the first year or two, then slowed down.",
+   "Those that used powerful fast chargers often lost 3.0% a year. Those that rarely fast charged lost 1.5%.",
+   "Geotab sells tracking for company fleets, so these are mostly work vehicles. It doesn't say how the car's battery health number was worked out."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Geotab",
+  "read": "paper"
+ },
+ {
+  "id": "report-p3-ev-battery-2024",
+  "topics": [
+   "cars/ev/battery-health-high-mileage",
+   "cars/ev/battery-range-loss-first-year"
+  ],
+  "source": "P3 Group and Aviloo, battery aging in practice",
+  "source_url": "https://www.p3-group.com/wp-content/uploads/2024/11/241125_Whitepaper_SOH_EN.pdf",
+  "title": "Company study: battery tests of more than 7,000 electric cars",
+  "lines": [
+   "Most batteries still held over 80% of their charge after 200,000 kilometers (about 124,000 miles).",
+   "The loss was steepest in the first 30,000 kilometers (about 19,000 miles), then slowed down.",
+   "Battery health varied a lot between cars with the same mileage.",
+   "Few cars had gone past 124,000 miles, and cars whose battery had already died aren't in the data. Aviloo sells battery tests."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "P3 Group",
+  "read": "paper"
+ },
+ {
+  "id": "report-arxiv-ev-battery-readout-2026",
+  "topics": [
+   "cars/ev/used-ev-battery-health-check",
+   "cars/ev/battery-warranty-claim-capacity"
+  ],
+  "source": "arXiv 2603.21592, March 2026",
+  "source_url": "https://arxiv.org/abs/2603.21592",
+  "title": "Study: does the car's own battery health number match the real battery?",
+  "lines": [
+   "The team followed 1,114 electric cars from five makers for 375 days.",
+   "Cars of the same model differed by 12% to 25% in real capacity.",
+   "On most cars, the health number the car reports barely matched the real capacity.",
+   "Of the worst 10% of batteries, 93% were not flagged by the car.",
+   "The cars were all in South Korea, and their owners chose to take part. Other makers may report better numbers."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Published study",
+  "read": "paper"
+ },
+ {
+  "id": "report-adac-phev-battery-2025",
+  "topics": [
+   "cars/phev/battery-range-loss"
+  ],
+  "source": "ADAC, plug-in hybrid battery study with Aviloo",
+  "source_url": "https://presse.adac.de/meldungen/adac-ev/technik/adac-studie-zu-plug-in-hybriden-batterien-altern-sehr-unterschiedlich.html",
+  "title": "Motoring club study: 28,500 battery tests of plug-in hybrids",
+  "lines": [
+   "The more a car was driven on electricity, the faster its battery aged.",
+   "Mercedes batteries aged little on average. Many Mitsubishi batteries lost a lot early, then slowed down.",
+   "The club says a used one should still have at least 88% at 62,000 miles and 80% at 124,000 miles.",
+   "Those figures are the club's advice for buyers, not averages. The cars were tested in Europe, and Aviloo sells battery tests."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ADAC",
+  "read": "paper"
+ },
+ {
+  "note": "The second car has its own report from the same test program (car 0462).",
+  "id": "report-inl-prius-battery-2012",
+  "topics": [
+   "cars/hybrid/battery-lifespan-miles"
+  ],
+  "source": "U.S. Department of Energy, 2010 Toyota Prius battery test results",
+  "source_url": "https://www.energy.gov/sites/default/files/2014/02/f8/batterygenIIIprius6063.pdf",
+  "title": "Government test: two 2010 Prius batteries after 160,000 miles",
+  "lines": [
+   "One battery had lost 19% of its capacity. The other had lost 20%.",
+   "Both cars reached 160,000 miles in under 3 years, on their first battery.",
+   "Only two cars were tested. Batteries also wear out with age, and these were only about 3 years old."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Department of Energy",
+  "read": "paper"
+ },
+ {
+  "id": "report-nrel-hpwh-cost-2016",
+  "topics": [
+   "appliances/water-heater/heat-pump-running-cost",
+   "appliances/water-heater/heat-pump-cold-basement"
+  ],
+  "source": "National Renewable Energy Laboratory, heat pump water heaters in the Northeast",
+  "source_url": "https://doi.org/10.2172/1239736",
+  "title": "Field study: 14 heat pump water heaters in Massachusetts and Rhode Island",
+  "lines": [
+   "They cost $84 to $423 a year to run, or $181 on average.",
+   "A plain electric heater in the same homes would have cost $396 on average.",
+   "One basement was below 50°F from December to April. That heater ran mostly on plain electric heat and saved much less.",
+   "The costs use the U.S. electricity price from 2011, 11.7 cents a unit, so yours will be higher. Newer models may do better in the cold."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "National Renewable Energy Laboratory",
+  "read": "paper"
+ },
+ {
+  "id": "report-nrel-hpwh-noise-2016",
+  "topics": [
+   "appliances/water-heater/heat-pump-noise"
+  ],
+  "source": "National Renewable Energy Laboratory, owner survey on heat pump water heaters",
+  "source_url": "https://doi.org/10.2172/1239736",
+  "title": "Field study: what 11 owners said about heat pump water heater noise",
+  "lines": [
+   "2 of 11 owners said the noise had been a problem.",
+   "4 of 11 had run out of hot water at some point.",
+   "8 of 11 had noticed lower energy bills, and all of them were happy with the heater.",
+   "This is a small survey, and the heaters were models from about 2010 to 2012."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "National Renewable Energy Laboratory",
+  "read": "paper"
+ },
+ {
+  "id": "report-asu-salt-free-2014",
+  "topics": [
+   "appliances/water-softener/salt-free-results"
+  ],
+  "source": "WateReuse Research Foundation, alternatives to salt water softeners",
+  "source_url": "https://waterboards.ca.gov/water_issues/programs/grants_loans/water_recycling/research/ion_exchange_water_softeners.pdf",
+  "title": "Lab test: how much scale salt-free systems stopped",
+  "lines": [
+   "The crystal type, called TAC, cut scale by 89% to 97%.",
+   "Magnetic and electric types cut it by about 43% to 51%.",
+   "A regular salt softener cut it by 94%.",
+   "Each test ran for 21 days with real water from Arizona. It measured scale on a heater, not how soft the water felt or how long the system lasted."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "WateReuse Research Foundation",
+  "read": "paper"
+ },
+ {
+  "id": "report-fpl-deck-finish-2001",
+  "topics": [
+   "diy/deck/deck-stain-peeling-first-year",
+   "diy/deck/deck-stain-brand-durability",
+   "diy/deck/deck-stain-guarantee-claim",
+   "diy/deck/deck-stain-cedar-vs-pt"
+  ],
+  "source": "U.S. Forest Service, test of deck finishes",
+  "source_url": "https://research.fs.usda.gov/treesearch/5862",
+  "title": "Outdoor test: 32 deck finishes left in the weather in Oregon",
+  "lines": [
+   "By 21 months, the finishes no longer kept water out well.",
+   "By 39 months, all 32 were in poor shape.",
+   "The authors say 2 to 3 years should be seen as excellent for a finish like this on an open deck.",
+   "These were clear and lightly tinted finishes on cedar and Douglas fir. Solid stains and pressure-treated pine weren't tested, and products have changed since 2001."
+  ],
+  "period": "2001",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Forest Service",
+  "read": "paper"
+ },
+ {
+  "id": "report-ibhs-shingle-age-2023",
+  "topics": [
+   "diy/roofing/shingle-actual-lifespan"
+  ],
+  "source": "IBHS, shingle roofs after the 2020 Midwest windstorm",
+  "source_url": "https://www.lcc.mn.gov/hcpi/background/1.%20Risk%20Mitigation%20and%20Property%20Resilience%20to%20Natural%20Hazards,%20and%20the%20Effect%20on%20Insurance/1%20-%20IBHS%20ShinglePerformanceMidwestDerecho_Report.pdf",
+  "title": "Storm study: shingle roof age and wind damage on 669 Iowa homes",
+  "lines": [
+   "A roof more than 10 years old had about a 25% chance of visible damage.",
+   "A roof 3 to 6 years old had about a 5% chance.",
+   "The biggest jumps came at 7 to 8 years and at 9 to 10 years.",
+   "This was one storm with gusts of 85 to 120 miles an hour. It shows how age weakens shingles, not how many years a roof lasts in normal weather."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Insurance Institute for Business & Home Safety",
+  "read": "paper"
+ },
+ {
+  "id": "report-nist-shingle-age-2026",
+  "topics": [
+   "diy/roofing/shingle-actual-lifespan"
+  ],
+  "source": "NIST, roof age and shingle damage in Hurricane Laura",
+  "source_url": "https://www.nist.gov/publications/effects-roof-age-asphalt-shingle-performance-during-high-wind-events",
+  "title": "Storm study: shingle roof age and damage in Hurricane Laura",
+  "lines": [
+   "Older roofs had more damage where the wind was about the same.",
+   "Damage went up clearly at around 8 years.",
+   "Older roofs that slope on all four sides did worse than other shapes of the same age.",
+   "The authors say 8 years fits this one storm and isn't a general rule. Damage was judged from photos taken from the air."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "National Institute of Standards and Technology",
+  "read": "paper"
+ },
+ {
+  "id": "report-bsc-unvented-roof-2015",
+  "topics": [
+   "diy/roofing/poor-ventilation-roof-mold"
+  ],
+  "source": "U.S. Department of Energy, field test of roofs without vents",
+  "source_url": "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/unvented-roofs-asphalt-shingles-cold-hothumid.pdf",
+  "title": "Field test: seven roof sections near Chicago over one winter",
+  "lines": [
+   "The section with normal vents stayed dry enough to be safe.",
+   "All the other sections got wet enough in spring for mold to grow.",
+   "When they were opened up, the ones with fiberglass had wet wood and mold. The ones with cellulose had only small problems.",
+   "These were test sections over a garage, watched for one winter. A real attic can be damp for other reasons, such as a bath fan that blows into it."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Department of Energy",
+  "read": "paper"
+ },
+ {
+  "id": "report-ornl-sealed-attic-2016",
+  "topics": [
+   "diy/insulation/spray-foam-roof-leak-trapped-water"
+  ],
+  "source": "Oak Ridge National Laboratory, spray foam attics in Charleston",
+  "source_url": "https://doi.org/10.2172/1344250",
+  "title": "Field test: attics sealed with spray foam in a hot, humid climate",
+  "lines": [
+   "The air in the sealed attics got very damp on hot afternoons, over 80% to 90% humidity.",
+   "In the attic with open-cell foam, the roof wood was slightly wet and had water marks.",
+   "The attic with closed-cell foam was drier. The normal vented attic dried out as it warmed up.",
+   "This was one test building in Charleston, South Carolina. No roof leak was tested, so it doesn't show whether foam hides one."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Oak Ridge National Laboratory",
+  "read": "paper"
+ },
+ {
+  "id": "report-ftc-ultrasonic-2001",
+  "topics": [
+   "diy/pest/mice-ultrasonic-repeller"
+  ],
+  "source": "FTC, warning to sellers of ultrasonic pest devices",
+  "source_url": "https://www.ftc.gov/news-events/news/press-releases/2001/05/ftc-warns-manufacturers-retailers-ultrasonic-pest-control-devices",
+  "title": "Government warning to makers of plug-in pest repellers",
+  "lines": [
+   "The agency sent letters to more than 60 makers and sellers.",
+   "It said claims to get rid of mice or bugs must be backed by scientific evidence.",
+   "It had already acted against six companies over such claims from 1985 to 1997.",
+   "This is about what sellers claimed. The agency didn't test the devices, and it is from 2001."
+  ],
+  "period": "2001",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Federal Trade Commission",
+  "read": "paper"
+ },
+ {
+  "id": "report-whitford-ultrasonic-2018",
+  "topics": [
+   "diy/pest/mice-ultrasonic-repeller"
+  ],
+  "source": "Vertebrate Pest Conference, 2018",
+  "source_url": "https://escholarship.org/uc/item/3239b3cj",
+  "title": "Home test: one ultrasonic repeller in an old farmhouse",
+  "lines": [
+   "With the device on, 11 mice were caught over three seasons.",
+   "With it off, 91 were caught over three matching seasons.",
+   "The author notes that earlier studies found such devices did little or nothing.",
+   "This was one house, the author's own, with one brand and snap traps set the whole time. The maker promotes this author's work on its website."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Published study",
+  "read": "paper"
+ },
+ {
+  "id": "report-epa-seresto-review-2023",
+  "topics": [
+   "pets/dogs/seresto-collar-reaction",
+   "pets/dogs/flea-collar-caught-strangulation",
+   "pets/cats/flea-collar-neck-hair-loss"
+  ],
+  "source": "EPA, review of Seresto collar reports, July 2023",
+  "source_url": "https://downloads.regulations.gov/EPA-HQ-OPP-2021-0625-0013/content.pdf",
+  "title": "Government review: what EPA found when it read Seresto collar reports",
+  "lines": [
+   "EPA checked 1,477 reports for a cause. In 13 deaths, 4 dogs and 9 cats, it said the collar was probably or definitely to blame.",
+   "All 13 were strangled or injured by the collar, often because it didn't release when it should have.",
+   "Itching was the most common problem in dogs, in 54% of about 49,000 reports.",
+   "In cats, hair changes under the collar came up in 32% of about 16,000 reports.",
+   "Many death reports had too little detail to judge. In 2024, EPA's own watchdog said the review didn't prove the collar is safe enough."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Environmental Protection Agency",
+  "read": "paper"
+ },
+ {
+  "id": "report-epa-spot-on-2010",
+  "topics": [
+   "pets/dogs/topical-flea-skin-burn-hair-loss",
+   "pets/dogs/advantage-advantix-reaction"
+  ],
+  "source": "EPA, review of flea and tick drops for pets, 2010",
+  "source_url": "https://19january2025snapshot.epa.gov/pets/epa-evaluation-pet-spot-products-analysis-and-plans-reducing-harmful-effects",
+  "title": "Government review: problems reported after flea and tick drops",
+  "lines": [
+   "Skin, stomach and nerve problems were the most common.",
+   "Small breeds were hit harder than big ones with some products.",
+   "Most cases were minor, but some pets died.",
+   "Cats getting dog drops by mistake was a big part of the problem.",
+   "It looked at reports from 2008, and labels have changed since. The page gives no counts."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Environmental Protection Agency",
+  "read": "paper"
+ },
+ {
+  "id": "report-fsec-oversized-2014",
+  "topics": [
+   "appliances/heat-pump/oversized-unit"
+  ],
+  "source": "Florida Solar Energy Center, test of heat pump size",
+  "source_url": "https://www.aceee.org/files/proceedings/2014/data/papers/1-371.pdf",
+  "title": "Lab house test: a right-sized heat pump against one that was too big",
+  "lines": [
+   "With a basic one-speed heat pump, the right size used about 10% less power for cooling.",
+   "With a variable-speed one, the bigger unit used about 7% less.",
+   "Humidity stayed about the same: 50% with the right size and 49% with the big one-speed unit.",
+   "This was one test house in Florida with no family living in it. The bigger unit was about 55% too large."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Florida Solar Energy Center",
+  "read": "paper"
+ },
+ {
+  "id": "epa-ids-seresto",
+  "topics": [
+   "pets/dogs/seresto-collar-reaction",
+   "pets/cats/flea-collar-neck-hair-loss"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: pets and the Seresto collar",
+  "lines": [
+   "EPA has 117,662 reports of a pet with a problem after wearing a Seresto collar.",
+   "3,667 of them (3%) say the animal died. 4,520 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 8,554 a year over 2021 to 2025; about 10,058 a year over 2016 to 2025. That is down 26% from 2016 to 2020.",
+   "Most reports don't say if it was a dog or a cat. Counts jumped in 2021, the year news stories about the collar came out.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-advantix",
+  "topics": [
+   "pets/dogs/advantage-advantix-reaction"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: K9 Advantix",
+  "lines": [
+   "EPA has 48,682 reports of a pet with a problem after K9 Advantix drops.",
+   "1,424 of them (3%) say the animal died. 1,799 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 2,383 a year over 2021 to 2025; about 3,192 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 40% lower than in 2016 to 2020.",
+   "Some of these may be cats. K9 Advantix is made for dogs only and can poison cats.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-advantage-dog",
+  "topics": [
+   "pets/dogs/advantage-advantix-reaction"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: Advantage II for dogs",
+  "lines": [
+   "EPA has 9,962 reports of a pet with a problem after Advantage drops for dogs.",
+   "426 of them (4%) say the animal died. 596 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 469 a year over 2021 to 2025; about 666 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 46% lower than in 2016 to 2020.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-dog-drops",
+  "topics": [
+   "pets/dogs/topical-flea-skin-burn-hair-loss",
+   "pets/dogs/puppy-first-flea-dose-reaction",
+   "pets/dogs/off-for-days-after-flea-med"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: flea and tick drops for dogs",
+  "lines": [
+   "EPA has 124,830 reports of a pet with a problem after flea and tick drops made for dogs, all brands together.",
+   "3,808 of them (3%) say the animal died. 3,625 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 9,877 a year over 2021 to 2025; about 8,745 a year over 2016 to 2025. That is up 30% from 2016 to 2020.",
+   "The totals don't say what the problem was, or how old the dog was.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-cat-collar",
+  "topics": [
+   "pets/cats/flea-collar-neck-hair-loss"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: flea collars for cats",
+  "lines": [
+   "EPA has 1,954 reports of a pet with a problem after a flea collar sold for cats.",
+   "154 of them (8%) say the animal died. 60 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 219 a year over 2021 to 2025; about 167 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 1.9 times that of 2016 to 2020.",
+   "Most Seresto reports aren't in this count, because they don't say if the pet was a cat.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-ant-bait",
+  "topics": [
+   "pets/dogs/ant-bait"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: pets and ant baits",
+  "lines": [
+   "EPA has 3,513 reports of a pet with a problem after getting into ant bait.",
+   "53 of them (2%) say the animal died. 22 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 134 a year over 2021 to 2025; about 202 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 51% lower than in 2016 to 2020.",
+   "The data doesn't say what kind of pet it was.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-cleaner-pets",
+  "topics": [
+   "pets/dogs/cleaning-product"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: pets and household cleaners",
+  "lines": [
+   "EPA has 1,642 reports of a pet with a problem after contact with a germ-killing cleaner, such as Lysol, Clorox or Pine-Sol.",
+   "46 of them (3%) say the animal died. 24 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 98 a year over 2021 to 2025; about 114 a year over 2016 to 2025. That is down 24% from 2016 to 2020.",
+   "The data doesn't say what kind of pet it was. Cleaners that don't claim to kill germs aren't in EPA's files.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-bleach-pets",
+  "topics": [
+   "pets/cats/chewed-bleach-soaked-item",
+   "pets/dogs/cleaning-product"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: pets and bleach",
+  "lines": [
+   "EPA has 396 reports of a pet with a problem after contact with bleach or a cleaner with bleach in it.",
+   "9 of them (2%) say the animal died. 4 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 23 a year over 2021 to 2025; about 30 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 39% lower than in 2016 to 2020.",
+   "The data doesn't say what kind of pet it was.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-toilet-pets",
+  "topics": [
+   "pets/cats/toilet-bowl-cleaner-water"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: pets and toilet bowl cleaners",
+  "lines": [
+   "EPA has 220 reports of a pet with a problem after contact with a toilet bowl cleaner.",
+   "3 of them (1%) say the animal died. 2 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 15 a year over 2021 to 2025; about 14 a year over 2016 to 2025.",
+   "The data doesn't say what kind of pet it was.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-laundry-pets",
+  "topics": [
+   "pets/cats/laundry-detergent-or-pod"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: pets and laundry sanitizers",
+  "lines": [
+   "EPA has 51 reports of a pet with a problem after contact with a laundry sanitizer.",
+   "1 of them (2%) says the animal died. 1 more lists severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 8 a year over 2021 to 2025; about 5 a year over 2016 to 2025.",
+   "The data doesn't say what kind of pet it was. These are germ-killing rinses. Normal detergents and pods aren't in EPA's files.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-weed-pets",
+  "topics": [
+   "pets/dogs/weed-killer-sprayed-area",
+   "pets/dogs/sprayed-plant-pesticide",
+   "pets/dogs/walked-on-fertilized-lawn"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: pets and weed killers",
+  "lines": [
+   "EPA has 7,261 reports of a pet with a problem after contact with a common weed killer, such as Roundup or 2,4-D.",
+   "259 of them (4%) say the animal died. 265 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 294 a year over 2021 to 2025; about 461 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 53% lower than in 2016 to 2020.",
+   "The data doesn't say what kind of pet it was.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-yard-pets",
+  "topics": [
+   "pets/dogs/yard-insecticide-exposure",
+   "pets/dogs/sprayed-plant-pesticide"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: pets and yard bug killers",
+  "lines": [
+   "EPA has 4,238 reports of a pet with a problem after contact with a bug killer for lawns or gardens.",
+   "163 of them (4%) say the animal died. 168 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 202 a year over 2021 to 2025; about 276 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 43% lower than in 2016 to 2020.",
+   "The data doesn't say what kind of pet it was.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-fert-pets",
+  "topics": [
+   "pets/dogs/fertilizer-plant-food",
+   "pets/dogs/walked-on-fertilized-lawn"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: pets and plant food with bug or weed killer",
+  "lines": [
+   "EPA has 1,429 reports of a pet with a problem after contact with fertilizer or plant food that has bug or weed killer in it.",
+   "34 of them (2%) say the animal died. 46 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 65 a year over 2021 to 2025; about 90 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 43% lower than in 2016 to 2020.",
+   "The data doesn't say what kind of pet it was. Plain fertilizer isn't in EPA's files.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-home-flea-pets",
+  "topics": [
+   "pets/cats/household-flea-spray"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: pets and flea sprays for the home",
+  "lines": [
+   "EPA has 1,630 reports of a pet with a problem after a flea spray, powder or fogger made for the home.",
+   "54 of them (3%) say the animal died. 30 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 39 a year over 2021 to 2025; about 90 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 72% lower than in 2016 to 2020.",
+   "The data doesn't say what kind of pet it was.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-bromethalin-pets",
+  "topics": [
+   "pets/dogs/rat-poison-bromethalin",
+   "pets/cats/rat-or-mouse-poison"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: pets and bromethalin rodent bait",
+  "lines": [
+   "EPA has 8,526 reports of a pet with a problem after getting into a rat or mouse bait with bromethalin in it, such as Tomcat.",
+   "318 of them (4%) say the animal died. 193 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 798 a year over 2021 to 2025; about 701 a year over 2016 to 2025. That is up 32% from 2016 to 2020.",
+   "The data doesn't say what kind of pet it was.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-anticoag-pets",
+  "topics": [
+   "pets/dogs/rat-poison-anticoagulant",
+   "pets/cats/rat-or-mouse-poison"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: pets and blood-thinner rodent bait",
+  "lines": [
+   "EPA has 8,910 reports of a pet with a problem after getting into a rat or mouse bait that stops blood from clotting.",
+   "419 of them (5%) say the animal died. 231 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 549 a year over 2021 to 2025; about 709 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 37% lower than in 2016 to 2020.",
+   "The data doesn't say what kind of pet it was.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-mole-pets",
+  "topics": [
+   "pets/dogs/ate-mole-gopher-bait"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: pets and mole or gopher bait",
+  "lines": [
+   "EPA has 394 reports of a pet with a problem after getting into mole or gopher bait.",
+   "16 of them (4%) say the animal died. 8 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 25 a year over 2021 to 2025; about 28 a year over 2016 to 2025. That is down 21% from 2016 to 2020.",
+   "The data doesn't say what kind of pet it was.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-metaldehyde-pets",
+  "topics": [
+   "pets/dogs/ate-slug-snail-bait",
+   "pets/cats/slug-or-snail-bait"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: pets and metaldehyde slug bait",
+  "lines": [
+   "EPA has 349 reports of a pet with a problem after getting into slug bait with metaldehyde in it.",
+   "59 of them (17%) say the animal died. 12 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 7 a year over 2021 to 2025; about 15 a year over 2016 to 2025.",
+   "The data doesn't say what kind of pet it was.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-iron-slug-pets",
+  "topics": [
+   "pets/cats/slug-or-snail-bait"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: pets and iron slug bait",
+  "lines": [
+   "EPA has 748 reports of a pet with a problem after getting into slug bait with iron in it.",
+   "12 of them (2%) say the animal died. 45 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 55 a year over 2021 to 2025; about 61 a year over 2016 to 2025. That is down 20% from 2016 to 2020.",
+   "The data doesn't say what kind of pet it was.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-horse-fly",
+  "topics": [
+   "pets/horses/insecticide-fly-spray"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: horses and fly spray",
+  "lines": [
+   "EPA has 676 reports of an animal with a problem after a fly spray or fly drops made for horses.",
+   "13 of them (2%) say the animal died. 10 more list severe signs. The rest were milder, or the report doesn't say.",
+   "Per year: about 35 a year over 2021 to 2025; about 57 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 55% lower than in 2016 to 2020.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-fogger-people",
+  "topics": [
+   "diy/exposure/stayed-home-during-fogger",
+   "diy/exposure/fogger-sprayed-in-face",
+   "diy/exposure/too-many-foggers-fire",
+   "diy/exposure/fogger-with-asthma",
+   "diy/pest/bed-bug-fogger"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: people and bug foggers",
+  "lines": [
+   "EPA has 3,946 reports of a person with a problem after using a bug fogger or bug bomb.",
+   "247 describe symptoms that would usually need treatment. 45 were severe. 6 say the person died. The rest were mild, or the report doesn't say.",
+   "Per year: about 113 a year over 2021 to 2025; about 264 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 73% lower than in 2016 to 2020.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-homespray-people",
+  "topics": [
+   "diy/exposure/home-pesticide-spray-indoors"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: people and indoor bug sprays",
+  "lines": [
+   "EPA has 16,762 reports of a person with a problem after using a bug spray sold for the home.",
+   "619 describe symptoms that would usually need treatment. 61 were severe. The rest were mild, or the report doesn't say.",
+   "Per year: about 843 a year over 2021 to 2025; about 1,111 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 39% lower than in 2016 to 2020.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-bleach-people",
+  "topics": [
+   "diy/exposure/bleach-small-room-no-mixing",
+   "diy/exposure/cleaner-fumes-cough-next-day"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: people and bleach",
+  "lines": [
+   "EPA has 9,336 reports of a person with a problem after using bleach or a cleaner with bleach in it.",
+   "327 describe symptoms that would usually need treatment. 31 were severe. 4 say the person died. The rest were mild, or the report doesn't say.",
+   "Per year: about 607 a year over 2021 to 2025; about 740 a year over 2016 to 2025. That is down 31% from 2016 to 2020.",
+   "The totals don't say if it was fumes, a splash or a swallow.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "epa-ids-pool-people",
+  "topics": [
+   "diy/exposure/pool-chlorine-tablet-fumes"
+  ],
+  "by": "U.S. EPA",
+  "source": "EPA Incident Data System (IDS), both files downloaded from epa.gov",
+  "source_url": "https://www.epa.gov/pesticide-incidents/about-incident-data-system-ids",
+  "title": "EPA reports: people and pool chlorine",
+  "lines": [
+   "EPA has 3,300 reports of a person with a problem after using dry pool chlorine, such as tablets or shock.",
+   "99 describe symptoms that would usually need treatment. 13 were severe. The rest were mild, or the report doesn't say.",
+   "Per year: about 149 a year over 2021 to 2025; about 196 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 39% lower than in 2016 to 2020.",
+   "The totals don't say if it was fumes, a splash or something else.",
+   "A report doesn't prove the product was the cause. Most come from the makers, who have to pass on what callers tell them, and EPA doesn't check each one."
+  ],
+  "period": "July 2013 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
  }
 ]

@@ -5,7 +5,7 @@ import { build } from "esbuild";
 const json = (p) => JSON.parse(readFileSync(p, "utf8"));
 const records = json("src/public-records.json");
 const topics = new Set(json("src/topics.json").map((t) => t.t));
-const SOURCES = /^(FDA|CPSC|NHTSA|CFPB|CDC|FCC|Texas Department of Insurance|NYC (Department|Housing)|(Washington State Attorney General|Oregon Department of Justice|Connecticut Insurance Department|Pennsylvania Department of Environmental Protection|U\.S\. Census Bureau|U\.S\. Energy Information Administration))\b/;
+const SOURCES = /^(FDA|EPA|CPSC|NHTSA|CFPB|CDC|FCC|Texas Department of Insurance|NYC (Department|Housing)|(Washington State Attorney General|Oregon Department of Justice|Connecticut Insurance Department|Pennsylvania Department of Environmental Protection|U\.S\. Census Bureau|U\.S\. Energy Information Administration))\b/;
 test("every public record names a real topic, an official source, a date and a caveat", () => {
   const ids = new Set();
   for (const r of records) {
@@ -20,9 +20,9 @@ test("every public record names a real topic, an official source, a date and a c
     } else if (r.kind === "report") {
       // A report names who published it and links to the publisher's own site or the report's DOI.
       assert.ok(r.by, `${r.id}: needs the publisher's name`);
-      assert.match(r.source_url, /^https:\/\/(doi\.org\/10\.\d{4,}\/\S+|([a-z0-9-]+\.)*(energy\.gov|inl\.gov|usda\.gov|nist\.gov|ftc\.gov|ca\.gov|mn\.gov|caa\.ca|adac\.de|geotab\.com|p3-group\.com|arxiv\.org|escholarship\.org|aceee\.org)\/\S+)$/, r.id);
+      assert.match(r.source_url, /^https:\/\/(doi\.org\/10\.\d{4,}\/\S+|([a-z0-9-]+\.)*(energy\.gov|epa\.gov|regulations\.gov|inl\.gov|usda\.gov|nist\.gov|ftc\.gov|ca\.gov|mn\.gov|caa\.ca|adac\.de|geotab\.com|p3-group\.com|arxiv\.org|escholarship\.org|aceee\.org)\/\S+)$/, r.id);
     } else assert.match(r.source, SOURCES, r.id);
-    if (r.kind !== "study" && r.kind !== "report") assert.match(r.source_url, /^https:\/\/([a-z0-9-]+\.)*(fda\.gov|saferproducts\.gov|cpsc\.gov|nhtsa\.gov|consumerfinance\.gov|cdc\.gov|fcc\.gov|data\.texas\.gov|data\.cityofnewyork\.us|data\.wa\.gov|data\.oregon\.gov|data\.ct\.gov|data\.pa\.gov|census\.gov|eia\.gov)\//, r.id);
+    if (r.kind !== "study" && r.kind !== "report") assert.match(r.source_url, /^https:\/\/([a-z0-9-]+\.)*(fda\.gov|epa\.gov|saferproducts\.gov|cpsc\.gov|nhtsa\.gov|consumerfinance\.gov|cdc\.gov|fcc\.gov|data\.texas\.gov|data\.cityofnewyork\.us|data\.wa\.gov|data\.oregon\.gov|data\.ct\.gov|data\.pa\.gov|census\.gov|eia\.gov)\//, r.id);
     if (/^(CDC|FCC|Texas|NYC|Washington|Oregon|Connecticut|Pennsylvania|U\.S\. (Census|Energy))/.test(r.source)) assert.ok(r.by, `${r.id}: needs the publisher's name`);
     assert.match(r.counted, /^20\d\d-\d\d-\d\d$/, r.id);
     assert.ok(r.lines.length >= 2 && r.lines.length <= 8, `${r.id}: the page shows at most 8 lines`);
