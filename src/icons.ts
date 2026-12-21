@@ -1,6 +1,18 @@
 // Icons: Lucide (lucide.dev), ISC License, Copyright (c) Lucide Icons and Contributors.
 // Inlined as SVG so the site makes no outside requests (privacy) and icons inherit text colour.
 const ICONS: Record<string, string> = {
+ "pen-line": '<path d="m16 3 5 5L9 20H4v-5Z"/><path d="m13 6 5 5"/>',
+ "files": '<path d="M8 7H4v14h12v-4M8 3h8l4 4v10H8Z"/><path d="M16 3v4h4M11 11h6m-6 3h4"/>',
+ "check": '<path d="m5 12 4 4L19 6"/>',
+ "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ "attention": '<path d="m12 3 10 18H2Z"/><path d="M12 9v4m0 4h.01"/>',
+ "x": '<path d="m6 6 12 12M18 6 6 18"/>',
+ "send": '<path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/>',
+  "link": '<path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2"/><path d="M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/>',
+ "map-pin": '<path d="M20 10c0 5-8 10-8 10s-8-5-8-10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+ "locate": '<line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/>',
+ "phone": '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.11 4.2 2 2 0 0 1 4.1 2.02h3a2 2 0 0 1 2 1.72c.12.96.35 1.91.69 2.82a2 2 0 0 1-.45 2.11L8.07 9.94a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.86.57 2.82.69A2 2 0 0 1 22 16.92z"/>',
+
  "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />",
  "package": "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /> <path d=\"M12 22V12\" /> <polyline points=\"3.29 7 12 12 20.71 7\" /> <path d=\"m7.5 4.27 9 5.15\" />",
  "shield-alert": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"M12 8v4\" /> <path d=\"M12 16h.01\" />",
@@ -27,8 +39,18 @@ const ICONS: Record<string, string> = {
  "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />"
 };
 
+function attribute(value: string): string {
+  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
 export function icon(name: string, cls = "ic", label = ""): string {
-  const body = ICONS[name] ?? "";
-  const a11y = label ? `role="img" aria-label="${label.replace(/"/g, "")}"` : `aria-hidden="true" focusable="false"`;
-  return `<svg class="${cls}" ${a11y} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+  if (!Object.hasOwn(ICONS, name)) return "";
+  const body = ICONS[name];
+  const a11y = label ? `role="img" aria-label="${attribute(label)}" focusable="false"` : `aria-hidden="true" focusable="false"`;
+  return `<svg data-ui-icon="${attribute(name)}" class="${attribute(cls)}" ${a11y} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+}
+
+// Toolbar controls inserted by the chat client share the same drawings without extra requests.
+export function iconMask(name: string): string {
+  return `url("data:image/svg+xml,${encodeURIComponent(icon(name))}")`;
 }

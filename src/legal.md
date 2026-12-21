@@ -99,7 +99,9 @@ We do not show when any report was submitted. Public summaries are released in b
 ## 4. How reports are checked
 Reports go live after automated checks. Reports that look unusual are held back or can be flagged by users. AI reviews flagged reports first, and only those that remain unresolved go to a person.
 
-## 5. Anonymous follow-up and recovery
+## 5. Report accounts, follow-up, and recovery
+Signed-out reports are not linked to an account. If you’re signed in, your account preference sets the starting choice for saving a new report privately to your profile. You can change that choice on each report. This does not change what’s public or import anything from your chat history. Unlinked reports are managed using their private code.
+
 You do not need an account to submit. If you ask for a follow-up, we email you a private link and a code that let you update or delete your report. The link and code are long, random, and expire, and repeated wrong guesses are blocked.
 
 If you lose your code, you can use "Lost my code." You enter your email and the approximate date of the event, and we send a fresh link to that email address. We store your email only as a one-way scrambled value (a hash) using encryption keys that rotate on a set schedule. The approximate date tells us which key to check. We also check the periods on either side of it in case the date is slightly off. The "Lost my code" page always gives the same response, so it cannot be used to find out who submitted what.
@@ -108,7 +110,7 @@ If you lose your code, you can use "Lost my code." You enter your email and the 
 
 
 ## 5a. Consent
-We ask for your consent separately for each use. Boxes are never pre-ticked.
+We ask for your consent separately for each use. We don’t tick consent boxes for you. If you switch to a suggested topic, the form keeps choices you already made, and you still decide whether to send it.
 - **To collect** your report, including any health information in it (required to submit).
 - **To share** your report, with personal details removed, with approved researchers (optional, and off unless you turn it on).
 - **Optional profile questions** (such as religion or prayer): a separate optional consent. Answers are stored encrypted and separately, and never shown publicly in groups under 10.
@@ -120,7 +122,7 @@ We keep a record of which consent you gave and which version of the wording you 
 
 ## 6. Your choices
 - **Withdraw a report:** use your private link or code, or the delete option in your account settings. No support ticket is needed.
-- **Delete your account and all your data:** go to Account Settings. To protect you from someone who has broken into your account, deletion requires a fresh sign-in and a one-time code sent to your email. Deleted data disappears from your view and from future summaries straight away. It is permanently erased after 14 days, and during that time you can undo it from the link we email you. Unusual deletion activity is paused until the account owner confirms it. Copies in backups expire on a rolling schedule.
+- **Delete your account and reports saved to it:** go to Account Settings. To protect you from someone who has broken into your account, deletion requires a fresh sign-in and a one-time code sent to your email. Deleted data disappears from your view and from future summaries straight away. It is permanently erased after 14 days, and during that time you can undo it from the link we email you. Unusual deletion activity is paused until the account owner confirms it. Copies in backups expire on a rolling schedule.
 - Data already published in a summary or released under a research agreement before you withdrew cannot be recalled, but it is left out of all future releases.
 
 ## 7. Who receives data

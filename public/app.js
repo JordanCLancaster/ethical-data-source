@@ -25,7 +25,9 @@
     box.disabled = true; if (ageBox) ageBox.disabled = true;
     var unlock = function () {
       box.disabled = false; if (ageBox) ageBox.disabled = false;
-      if (hint) hint.textContent = "You've reached the end. You can tick the box now.";
+      if (hint) hint.textContent = box.checked && (!ageBox || ageBox.checked)
+        ? "You've reached the end. Review your choices before sending."
+        : "You've reached the end. You can tick the box now.";
     };
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (es) {
@@ -37,7 +39,7 @@
     // A disabled box is skipped by browser validation, so block sending until both are ticked.
     var form = box.form, age = document.getElementById("age_ok");
     if (form) form.addEventListener("submit", function (ev) {
-      if (!box.checked || (age && !age.checked)) {
+      if (box.disabled || !box.checked || (age && (age.disabled || !age.checked))) {
         ev.preventDefault();
         if (hint) hint.textContent = box.disabled ? "Please read to the end of the statement, then tick both boxes." : "Please tick both boxes before sending.";
         (box.disabled ? document.getElementById("consent-box") : (age && !age.checked ? age : box)).focus();
@@ -103,23 +105,37 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
   }
 })();
 
-// Ed side chat (19 Dec): launcher bottom-right, panel slides in from the right (ModderBot side-chat pattern).
+// Ask Ed uses a desktop side panel and a mobile bottom sheet.
 // The conversation lives only in this tab (sessionStorage); the server doesn't save it.
 (function () {
   if (!window.fetch || !document.body) return;
+  var skin = document.createElement("link"); skin.rel = "stylesheet"; skin.href = "/ask-ed-panel.css"; document.head.appendChild(skin);
   var path = location.pathname, tm = path.match(/^\/t\/(.+)$/), topic = tm ? decodeURIComponent(tm[1]) : "";
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
   var hist = []; try { hist = JSON.parse(ss("ed-chat") || "[]") || []; } catch (e) { hist = []; }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
-  var fab = el("button", "edfab"); fab.type = "button"; fab.setAttribute("aria-haspopup", "dialog"); fab.setAttribute("aria-controls", "edpanel");
+  var fab = el("button", "edfab"); fab.type = "button"; fab.setAttribute("aria-haspopup", "dialog"); fab.setAttribute("aria-controls", "edpanel"); fab.setAttribute("aria-expanded", "false");
   fab.innerHTML = '<img src="/brand/ed.svg" alt=""><span class="edlbl">Ask Ed</span>'; fab.setAttribute("aria-label", "Ask Ed, the site's helper");
-  var panel = el("aside", "edpanel"); panel.id = "edpanel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Ask Ed"); panel.setAttribute("aria-modal", "false");
-  panel.innerHTML = '<div class="edhead"><img src="/brand/ed.svg" alt=""><div><strong>Ed</strong><small>I help you find your topic or add a report</small></div><button type="button" class="edx" aria-label="Close">&times;</button></div>' +
+  var panel = el("aside", "edpanel"); panel.id = "edpanel"; panel.hidden = true; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Ask Ed"); panel.setAttribute("aria-modal", "false");
+  panel.innerHTML = '<div class="edhead"><img src="/brand/ed.svg" alt=""><div><strong tabindex="-1">Ask Ed</strong><small>Topic search and reporting help</small></div><button type="button" class="edx" aria-label="Close">&times;</button></div>' +
     '<div class="edlog" aria-live="polite"></div><div class="edchips"></div>' +
-    '<form class="edform"><label class="skip" for="edin">Message Ed</label><textarea id="edin" rows="1" maxlength="600" placeholder="What happened?"></textarea><button class="btn" type="submit">Send</button></form>' +
+    '<form class="edform"><label for="edin">Your message<textarea id="edin" rows="1" maxlength="600" placeholder="Ask Ed a question…"></textarea></label><button class="btn" type="submit">Send</button></form>' +
     '<p class="ednote">Ed is an AI on our own servers. It isn\'t a vet, doctor or lawyer, and can get things wrong. Chats aren\'t saved; please leave out names, phone numbers and addresses. In an emergency, call 911.</p>';
-  document.body.appendChild(fab); document.body.appendChild(panel);
+  var emergency = document.querySelector('main [aria-label="Emergency help"]');
+  if (emergency) {
+    var help = el("div", "eds-help");
+    help.appendChild(el("strong", null, "Urgent help · U.S."));
+    [].forEach.call(emergency.querySelectorAll('a[href^="tel:"]'), function (source) {
+      var labels = { "tel:911": "Call 911", "tel:+18002221222": "Poison Control", "tel:+18884264435": "Call ASPCA", "tel:+18557647661": "Pet Poison Helpline" };
+      var href = source.getAttribute("href");
+      if (!labels[href]) return;
+      var call = el("a", "eds-call", labels[href]); call.href = href; help.appendChild(call);
+    });
+    if (help.children.length > 1) panel.insertBefore(help, panel.querySelector(".edlog"));
+  }
+  var shade = el("div", "eds-shade"); shade.hidden = true; shade.setAttribute("aria-hidden", "true");
+  document.body.appendChild(fab); document.body.appendChild(shade); document.body.appendChild(panel);
   var log = panel.querySelector(".edlog"), chips = panel.querySelector(".edchips"), form = panel.querySelector(".edform"), input = panel.querySelector("textarea"), busy = false;
 
   function card(href, title, sub, cls) { var a = el("a", "edcard" + (cls ? " " + cls : "")); a.href = href; a.appendChild(el("b", null, title)); if (sub) a.appendChild(el("span", null, sub)); return a; }
@@ -142,9 +158,21 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
     if (!hist.length) log.appendChild(el("div", "edm ed", topic ? "Hi, I'm Ed. Answer the questions on this page for the result that matches your case. Ask me if you're stuck, or if this isn't quite what happened." : "Hi, I'm Ed. Tell me what happened, like \"my dog swallowed a sock\", and I'll find the topic for it."));
     hist.forEach(render); log.scrollTop = log.scrollHeight; chips.hidden = hist.length > 0;
   }
-  var CHIPS = [["Find my topic", "Help me find the right topic for what happened."], ["Add a report", "I want to add a report about something that happened."], ["Start a new topic", null]];
-  if (topic) CHIPS.unshift(["Answer this page's questions with Ed", "fill"]);
-  CHIPS.forEach(function (c) { var b = el("button", null, c[0]); b.type = "button"; b.addEventListener("click", function () { if (c[1] === "fill") { startFill(topic); return; } if (!c[1]) { location.href = "/report?new=1"; return; } send(c[1]); }); chips.appendChild(b); });
+  var CHIPS = [
+    { label: "Find my topic", message: "Help me find the right topic for what happened." },
+    { label: "Add a report", href: topic ? "/report?topic=" + encodeURIComponent(topic) : "/report" },
+    { label: "Start a new topic", href: "/report?new=1" }
+  ];
+  if (topic) CHIPS.unshift({ label: "Answer this page's questions with Ed", fill: true });
+  CHIPS.forEach(function (c) {
+    var b = el("button", null, c.label); b.type = "button";
+    b.addEventListener("click", function () {
+      if (c.fill) { startFill(topic); return; }
+      if (c.href) { ss("ed-open", "0"); location.href = c.href; return; }
+      send(c.message);
+    });
+    chips.appendChild(b);
+  });
 
   // Guided answers: Ed asks the topic's own questions one at a time, as tap buttons (no AI in this part, so
   // every answer maps exactly to the report's fields). At the end Ed shows every answer and asks the visitor to
@@ -152,7 +180,10 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
   // boxes and sends it themselves. Ed never sends a report or creates a topic.
   var fill = null;
   function startFill(id) {
-    if (busy) return; busy = true; chips.hidden = true;
+    if (busy) return;
+    if (id === "other/delivery/porch-theft-camera-evidence") {
+      ss("ed-open", "0"); location.href = "/t/other/delivery/porch-theft-camera-evidence#survey"; return;
+    } busy = true; chips.hidden = true;
     fetch("/api/ed/questions?topic=" + encodeURIComponent(id)).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
       fill = { topic: d.topic, title: d.title, steps: d.steps, i: 0, answers: {}, labels: {}, t0: Date.now(), st0: d.t0 };
       log.appendChild(el("div", "edm ed", "Let's do it here. I'll ask the same questions as the page, one at a time, about " + d.who + ". Answer exactly as things are, so the result matches. Nothing is sent until you check it and send it yourself."));
@@ -212,15 +243,57 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
       .catch(function () { var m = { role: "assistant", content: "I can't reach the site right now. Try again in a moment, or use Search at the top." }; hist.push(m); render(m); })
       .then(function () { typing.remove(); busy = false; save(); log.scrollTop = Math.max(0, mine.offsetTop - log.offsetTop - 8); });
   }
-  function open() { panel.classList.add("open"); fab.hidden = true; fab.setAttribute("aria-expanded", "true"); if (!log.childNodes.length) greet(); ss("ed-open", "1"); setTimeout(function () { input.focus(); }, 260); }
-  function close() { panel.classList.remove("open"); fab.hidden = false; fab.setAttribute("aria-expanded", "false"); ss("ed-open", "0"); fab.focus(); }
+  var compact = window.matchMedia("(max-width: 860px)"), obscured = [];
+  function updateMode() {
+    var modal = compact.matches && !panel.hidden;
+    while (obscured.length) obscured.pop().inert = false;
+    panel.setAttribute("aria-modal", String(modal));
+    if (modal) {
+      [].forEach.call(document.body.children, function (node) {
+        if (node !== panel && node !== shade && !node.inert && !/^(SCRIPT|STYLE|LINK)$/.test(node.tagName)) { node.inert = true; obscured.push(node); }
+      });
+    }
+  }
+  var returnTo = null;
+  function open() {
+    panel.hidden = false; shade.hidden = false; panel.classList.add("open"); document.body.classList.add("eds-chat-open");
+    fab.hidden = true; fab.setAttribute("aria-expanded", "true"); updateMode();
+    if (!log.childNodes.length) greet(); ss("ed-open", "1"); panel.querySelector(".edhead strong").focus({ preventScroll: true });
+  }
+  function close() {
+    panel.classList.remove("open"); panel.hidden = true; shade.hidden = true; document.body.classList.remove("eds-chat-open");
+    updateMode(); fab.hidden = false; fab.setAttribute("aria-expanded", "false"); ss("ed-open", "0"); (returnTo && returnTo.isConnected ? returnTo : fab).focus({ preventScroll: true }); returnTo = null;
+  }
   fab.addEventListener("click", open);
+  document.querySelectorAll("[data-ed-refine]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      returnTo = button; open(); var field = document.getElementById("what-happened"); if (field && !input.value) input.value = field.value;
+    });
+  });
+  shade.addEventListener("click", close);
   panel.querySelector(".edx").addEventListener("click", close);
-  panel.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  compact.addEventListener("change", updateMode);
+  if (window.visualViewport) {
+    var fit = function () {
+      var vv = window.visualViewport;
+      panel.style.setProperty("--eds-viewport", vv.height + "px");
+      panel.style.setProperty("--eds-keyboard", Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + "px");
+    };
+    window.visualViewport.addEventListener("resize", fit);
+    window.visualViewport.addEventListener("scroll", fit);
+    fit();
+  }
+  panel.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key !== "Tab" || !compact.matches) return;
+    var controls = [].filter.call(panel.querySelectorAll("a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled])"), function (node) { return node.getClientRects().length; });
+    if (e.shiftKey && (document.activeElement === controls[0] || document.activeElement === panel.querySelector(".edhead strong"))) { e.preventDefault(); controls[controls.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === controls[controls.length - 1]) { e.preventDefault(); controls[0].focus(); }
+  });
   form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });
   input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input.value); } });
   input.addEventListener("input", function () { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 140) + "px"; });
-  if (ss("ed-open") === "1") open();
+  if (!document.querySelector("[data-home-results]") && ss("ed-open") === "1") open();
 })();
 
 // Find-as-you-type (density pass, 19 Dec): suggestions under every find box; on list pages, also narrows the list.
@@ -268,5 +341,36 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
       if (e.key === "Escape") { list.hidden = true; input.focus(); }
     });
     document.addEventListener("click", function (e) { if (!form.contains(e.target)) list.hidden = true; });
+  });
+})();
+
+// The topic actions work on the published page, without location or report data collection here.
+(function () {
+  var survey = document.querySelector('details#survey');
+  if (survey) {
+    function showSurvey() { if (location.hash === "#survey") survey.open = true; }
+    document.querySelectorAll('a[href="#survey"]').forEach(function (a) {
+      a.addEventListener("click", function () { survey.open = true; });
+    });
+    window.addEventListener("hashchange", showSurvey); showSurvey();
+  }
+  document.querySelectorAll("details[data-eds-map]").forEach(function (area) {
+    var input = area.querySelector("input"), button = area.querySelector("button"), status = area.querySelector("[role=status]");
+    function maps() {
+      var value = input.value.trim();
+      if (!/^\d{5}$/.test(value)) { status.textContent = "Enter a 5-digit U.S. ZIP code."; input.focus(); return; }
+      var url = new URL("https://www.google.com/maps/search/");
+      url.searchParams.set("api", "1"); url.searchParams.set("query", area.dataset.edsMap + " near " + value);
+      location.assign(url.href);
+    }
+    button.addEventListener("click", maps);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); maps(); } });
+  });
+  document.querySelectorAll("[data-topic-share]").forEach(function (button) {
+    button.addEventListener("click", async function () {
+      var status = button.parentElement.querySelector(".share-status"), url = button.dataset.topicShare;
+      try { await navigator.clipboard.writeText(url); status.replaceChildren("Link copied."); }
+      catch (e) { var input = document.createElement("input"); input.setAttribute("aria-label", "Public topic link"); input.readOnly = true; input.value = url; status.replaceChildren(input); input.select(); }
+    });
   });
 })();

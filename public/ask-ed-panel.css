@@ -1,0 +1,31 @@
+/* Keep a usable desktop page beside Ask Ed. Only compact screens use a modal sheet. */
+.edfab[hidden],.edpanel[hidden],.eds-shade[hidden]{display:none}
+.edfab .edlbl{display:inline}
+.edfab{min-height:46px}
+.eds-shade{display:none}
+.edpanel{position:fixed;top:16px;right:16px;bottom:auto;width:368px;max-width:calc(100vw - 32px);height:min(570px,calc(100dvh - 32px));overflow:hidden;background:#fff;border:1px solid #adbfba;border-radius:12px;box-shadow:0 9px 26px #173d3529}
+.edpanel .edhead{padding:10px 12px;background:#edf4ef;color:#163c32;border-bottom:1px solid #d5e2db;flex:none}
+.edpanel .edhead strong{font-size:1.2rem}
+.edpanel .edhead small{color:#416058}
+.edpanel .edx{flex:none;border:1px solid #bdcfc5;color:#214940;background:#fff}
+.edpanel .edlog{min-height:0;overscroll-behavior:contain}
+.edpanel .edm.ed{background:#eef4ef;border-color:#dce7df}
+.edpanel .edm.me{background:#e2eaf2;color:#203a4f}
+.eds-help{display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap;padding:7px 10px;background:#fff3ed;color:#70271f;border-bottom:1px solid #efd6cf;font-size:.84rem}
+.eds-call{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 8px;background:#8f261b;color:#fff;border-radius:6px;font-weight:800;text-decoration:none}
+.eds-call:hover,.eds-call:focus-visible{background:#70271f;color:#fff}
+.edpanel .edchips{padding-bottom:7px;max-height:92px;overflow:auto}
+.edpanel .edform{background:#fff;border-color:#dce5df;align-items:end;padding:8px 10px}
+.edpanel .edform label{display:block;min-width:0;flex:1;font-size:.85rem;color:#31574b;font-weight:750}
+.edpanel .edform textarea{display:block;width:100%;min-height:46px;margin-top:3px;padding:8px 9px;border:1px solid #749087;border-radius:8px;font-size:1rem;font-weight:400;background:#fff}
+.edpanel .edform .btn{min-height:46px;background:#234e45;color:#fff;border:1px solid #234e45;border-radius:8px;box-shadow:none}
+.edpanel .ednote{font-size:.75rem;padding:0 10px 7px;margin:0;line-height:1.25}
+@media(min-width:861px){body.eds-chat-open{margin-right:396px}}
+@media(max-width:860px){
+  body.eds-chat-open{overflow:hidden}
+  .eds-shade{display:block;position:fixed;inset:0;background:#14272355;z-index:69}
+  .edpanel{top:auto;right:0;bottom:var(--eds-keyboard,0px);width:100%;max-width:none;height:min(550px,79dvh);height:min(550px,79dvh,calc(var(--eds-viewport,100dvh) - 8px));border-radius:16px 16px 0 0;box-shadow:0 -10px 36px #132d2840;transform:translateY(105%)}
+  .edpanel.open{transform:none}
+  .edpanel .ednote{padding-bottom:max(7px,env(safe-area-inset-bottom))}
+}
+@media(max-height:500px) and (max-width:860px){.edpanel .edchips{max-height:44px}.edpanel .ednote{max-height:2.6em;overflow:auto}}
