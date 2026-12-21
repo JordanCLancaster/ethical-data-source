@@ -1498,7 +1498,7 @@ function reportModeChoice(selected: ReportMode, signedIn: boolean, newTopic: boo
   ];
   return `<fieldset class="report-modes"><legend>How would you like to send this?</legend>
 ${modes.map(([value,title,detail]) => `<label class="report-mode"><input type="radio" name="${REPORT_MODE_FIELD}" value="${value}"${selected === value ? " checked" : ""} required><span><strong>${title}</strong><small>${detail}</small></span></label>`).join("")}
-${signedIn ? "" : '<p class="report-signin small"><a href="/account" target="_blank" rel="noopener noreferrer">Create an account or sign in</a> (opens a new tab). Then return here and send. Your answers stay in this tab.</p>'}</fieldset>`;
+${signedIn ? "" : '<p class="report-signin small"><a href="/account" target="_blank" rel="noopener noreferrer">Open account setup</a> (new tab). Your answers stay here.</p>'}</fieldset>`;
 }
 
 function choseReportAccount(form: FormData): boolean {
@@ -1565,7 +1565,7 @@ ${t ? `<input type="hidden" name="topic" value="${esc(t.t)}">${draft && q ? `<in
 <fieldset class="card opts" style="border:1px solid #E2E8F0"><legend><strong>At the time, how did it turn out?</strong></legend>${outcomes}</fieldset>
 <div class="card"><label><strong>Anything else about what happened?</strong> <span class="small">(optional)</span><br><span class="small">For example: when it happened or what you did.</span><textarea name="story" maxlength="8000">${esc(lim(draft?.get("story") ?? null))}</textarea></label>
 <p class="small">Please leave out names, phone numbers and addresses. We remove any we spot.</p></div>
-<details class="report-extra"${draft?.get("later_note") || draft?.get("later_when") || draft?.get("difference") || (draft?.get("found") && draft.get("found") !== "other") ? " open" : ""}><summary>More details <span class="small">(optional)</span></summary>
+<details class="report-extra"${draft?.get("later_note") || draft?.get("later_when") || draft?.get("difference") || (draft?.get("found") && draft.get("found") !== "other") ? " open" : ""}><summary>Add details or a later outcome <span class="small">(optional)</span></summary>
 <label><strong>Anything you’d like to add about what happened later?</strong><span class="small"> You don’t need to say whether the two were related.</span><textarea name="later_note" maxlength="1200">${esc(lim(draft?.get("later_note") ?? null,1200))}</textarea></label>
 <label><strong>About how much later?</strong><select name="later_when">${laterOptions}</select></label>
 <label><strong>What do you think made the difference?</strong><textarea name="difference" maxlength="2000">${esc(lim(draft?.get("difference") ?? null, 2000))}</textarea></label>
