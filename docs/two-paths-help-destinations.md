@@ -1,0 +1,11 @@
+# Two Paths: help destinations
+
+This is isolated resolver work. It does not wire up or publish a new page, check facility hours, or verify a location. The selected page should put the urgent instruction and U.S.-labeled phone links before optional maps, with the outside-U.S. fallback visible. The animal emergency path directs people to their vet or an emergency veterinary hospital; its national phone choices are identified specifically as animal poison services, not general emergency-vet dispatch. Show a brief fee notice for any phone option marked `feeMayApply`.
+
+- Use `getHelpDestinations(kind)` from `public/help-destinations.mjs` for the default place-free search and phone options. Only `human-emergency`, `animal-emergency`, `human-poison`, and `animal-poison` resolve.
+- For manual lookup, offer a separate input that is not part of a report form and is never persisted. Pass `{ mapChoice: "manual", area }` on an explicit action. If invalid, show the error and keep the place-free link.
+- Offer **Use my location in Google Maps** as an explicit outbound action. For it, pass `{ mapChoice: "provider-location" }`; this only adds the words “near me.” Browser/provider settings control location permission once on Maps. Keep EDS geolocation disabled; do not request coordinates or pass them in a Maps URL. If permission is denied there, EDS has no callback; users can still return to the manual or place-free option.
+- Render map URLs as outbound anchor links with `rel="noreferrer noopener"`. Show the disclosure before the link, and do not prefetch, auto-open or embed Maps. Display “call the facility to confirm its hours and that it can help”; do not promise that results are open, nearby or suitable.
+- Test with `node --test tests/help-destinations.test.mjs`. It makes no network requests and uses no bindings or keys.
+
+Official sources checked December 21, 2026: [National 911 Program](https://www.911.gov/calling-911/), [HRSA Poison Help](https://poisonhelp.hrsa.gov/faq/calling-poison-help), [ASPCA Poison Control](https://www.aspca.org/pet-care/aspca-poison-control), [Pet Poison Helpline](https://www.petpoisonhelpline.com/faq/), and [Google Maps URL documentation](https://developers.google.com/maps/documentation/urls/get-started).
