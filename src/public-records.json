@@ -9628,5 +9628,1323 @@
   "methods": "M4",
   "note": "Counts results labeled \"Residential\" and \"Basement.\" About a third of the file has no building type and is left out.",
   "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-wen",
+  "topics": [
+   "other/hair/cleansing-conditioner-hair-loss"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: Wen cleansing conditioners",
+  "lines": [
+   "1,915 reports to FDA name a Wen hair product. 1,401 of these reports came in 2016.",
+   "Most often: hair loss or breakage (1,759, 92%), itching (414, 22%), a rash, hives or redness (260, 14%), dry or peeling skin (109, 6%). One report can list several.",
+   "2 (under 1%) say the person was hospitalized or their life was at risk. 1 lists a death.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2007 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-devacurl",
+  "topics": [
+   "other/hair/cleansing-conditioner-hair-loss"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: DevaCurl and other no-lather conditioners",
+  "lines": [
+   "585 reports to FDA name DevaCurl or another cleansing conditioner, not counting Wen. 457 of these reports came in 2020.",
+   "Most often: hair loss or breakage (516, 88%), itching (197, 34%), a rash, hives or redness (65, 11%), dry or peeling skin (63, 11%). One report can list several.",
+   "1 says the person was hospitalized or their life was at risk.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2013 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-dry-shampoo",
+  "topics": [
+   "other/hair/dry-shampoo-recall-used-it",
+   "other/hair/dry-shampoo-scalp-itch-flaking"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: dry shampoo",
+  "lines": [
+   "188 reports to FDA name a dry shampoo. 125 of these reports came in 2022.",
+   "Most often: hair loss or breakage (56, 30%), itching (41, 22%), a rash, hives or redness (34, 18%), headache, dizziness or nausea (21, 11%). One report can list several.",
+   "9 (5%) say the person was hospitalized or their life was at risk. 2 list a death.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2011 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-keratin",
+  "topics": [
+   "other/hair/keratin-smoothing-fumes-symptoms",
+   "other/hair/keratin-hair-breakage-shedding",
+   "other/hair/keratin-neck-rash"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: keratin and smoothing hair treatments",
+  "lines": [
+   "227 reports to FDA name a keratin, Brazilian blowout or other hair-straightening treatment.",
+   "Most often: eye trouble (90, 40%), headache, dizziness or nausea (86, 38%), trouble breathing, a cough or a sore throat (75, 33%), hair loss or breakage (54, 24%). One report can list several.",
+   "27 (12%) say the person was hospitalized or their life was at risk. 2 list a death.",
+   "Per year: about 4 a year over 2020 to 2024; about 6 a year over 2015 to 2024.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2004 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-relaxer",
+  "topics": [
+   "other/hair/relaxer-scalp-burn"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: hair relaxers and perms",
+  "lines": [
+   "103 reports to FDA name a hair relaxer or perm.",
+   "Most often: hair loss or breakage (73, 71%), a burning feeling (25, 24%), a burn (23, 22%), a rash, hives or redness (13, 13%). One report can list several.",
+   "9 (9%) say the person was hospitalized or their life was at risk.",
+   "Per year: about 3 a year over 2020 to 2024; about 4 a year over 2015 to 2024.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2003 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-hair-color",
+  "topics": [
+   "other/hair-dye/patch-test-negative-still-reacted",
+   "other/hair-dye/scalp-reaction-permanent-dye",
+   "other/hair-dye/face-eye-swelling",
+   "other/hair/bleach-scalp-chemical-burn"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: hair dye and color",
+  "lines": [
+   "491 reports to FDA name a hair dye or color.",
+   "Most often: itching (173, 35%), a rash, hives or redness (170, 35%), swelling (163, 33%), an allergic reaction (136, 28%). One report can list several.",
+   "80 (16%) say the person was hospitalized or their life was at risk. 1 lists a death.",
+   "Per year: about 15 a year over 2020 to 2024; about 24 a year over 2015 to 2024.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2003 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-brow",
+  "topics": [
+   "other/hair-dye/eyebrow-tint-reaction",
+   "other/brows/brow-lamination-reaction"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: eyebrow tints, waxes and makeup",
+  "lines": [
+   "24 reports to FDA name an eyebrow tint, wax, pencil or gel.",
+   "Most often: eye trouble (10, 42%), itching (6, 25%), a rash, hives or redness (6, 25%), swelling (6, 25%). One report can list several.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2011 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-lash-glue",
+  "topics": [
+   "other/lashes/diy-lash-clusters-home",
+   "other/lashes/extension-glue-swollen-eyelids",
+   "other/lashes/extension-natural-lash-loss"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: false lashes, lash glue and extensions",
+  "lines": [
+   "51 reports to FDA name false lashes, lash glue or lash extensions.",
+   "Most often: eye trouble (31, 61%), swelling (23, 45%), an allergic reaction (15, 29%), pain (14, 27%). One report can list several.",
+   "5 (10%) say the person was hospitalized or their life was at risk.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2005 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-nail",
+  "topics": [
+   "other/nails/home-gel-kit-vs-salon",
+   "other/nails/gel-nail-lifting-blisters-under-nail",
+   "other/nails/hema-free-gel-still-reacted"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: nail polish, gel and acrylics",
+  "lines": [
+   "117 reports to FDA name a nail polish, gel or artificial nail product.",
+   "Most often: nail damage (47, 40%), pain (26, 22%), a rash, hives or redness (19, 16%), swelling (17, 15%). One report can list several.",
+   "11 (9%) say the person was hospitalized or their life was at risk. 1 lists a death.",
+   "Per year: about 8 a year over 2020 to 2024; about 7 a year over 2015 to 2024.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2004 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-nail-remover",
+  "topics": [
+   "other/nails/acrylic-removal-thin-nails"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: nail polish and artificial nail remover",
+  "lines": [
+   "39 reports to FDA name a nail polish remover or artificial nail remover.",
+   "Most often: a burn (17, 44%), dry or peeling skin (17, 44%), blisters (13, 33%), pain (11, 28%). One report can list several.",
+   "3 (8%) say the person was hospitalized or their life was at risk.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2004 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-deodorant",
+  "topics": [
+   "other/deodorant/baking-soda-burn",
+   "other/deodorant/darkened-underarms"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: deodorant",
+  "lines": [
+   "315 reports to FDA name a deodorant or antiperspirant. 25 (8%) list a change in skin color.",
+   "Most often: a rash, hives or redness (163, 52%), pain (114, 36%), a burn (102, 32%), a burning feeling (78, 25%). One report can list several.",
+   "18 (6%) say the person was hospitalized or their life was at risk. 2 list a death.",
+   "Per year: about 30 a year over 2020 to 2024; about 23 a year over 2015 to 2024.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2003 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-natural-deodorant",
+  "topics": [
+   "other/deodorant/natural-deodorant-rash",
+   "other/deodorant/baking-soda-burn",
+   "other/deodorant/detox-period-length"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: natural deodorants",
+  "lines": [
+   "120 reports to FDA name a deodorant sold as natural or aluminum-free, such as Native, Schmidt's, Lume or Tom's of Maine.",
+   "Most often: a rash, hives or redness (68, 57%), pain (57, 48%), an infection (34, 28%), a burning feeling (31, 26%). One report can list several.",
+   "3 (2%) say the person was hospitalized or their life was at risk. 1 lists a death.",
+   "Per year: about 8 a year over 2020 to 2024; about 8 a year over 2015 to 2024.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2003 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-tattoo",
+  "topics": [
+   "other/tattoo/infection-after-tattoo",
+   "other/tattoo/healing-raised-itchy"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: tattoo ink",
+  "lines": [
+   "268 reports to FDA name a tattoo or tattoo ink, not counting henna or permanent makeup.",
+   "Most often: a rash, hives or redness (134, 50%), an infection (131, 49%), swelling (49, 18%), pain (44, 16%). One report can list several.",
+   "22 (8%) say the person was hospitalized or their life was at risk.",
+   "Per year: about 9 a year over 2020 to 2024; about 20 a year over 2015 to 2024.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2004 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-red-ink",
+  "topics": [
+   "other/tattoo/red-ink-reaction"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: red and pink tattoo inks",
+  "lines": [
+   "25 reports to FDA name a red, pink or magenta tattoo ink, many of them for permanent makeup. Seven of the 25 came in 2004.",
+   "Most often: a rash, hives or redness (10, 40%), swelling (10, 40%), dry or peeling skin (7, 28%), pain (5, 20%). One report can list several.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2004 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-permanent-makeup",
+  "topics": [
+   "other/brows/microblading-healing-infection"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: permanent makeup",
+  "lines": [
+   "231 reports to FDA name permanent makeup or its pigments. 196 of these reports came in 2004, most of them about one brand of pigments.",
+   "Most often: swelling (124, 54%), a rash, hives or redness (101, 44%), itching (75, 32%), dry or peeling skin (55, 24%). One report can list several.",
+   "3 (1%) say the person was hospitalized or their life was at risk.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2003 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-retinol",
+  "topics": [
+   "other/skincare/retinoid-peeling-burning",
+   "other/skincare/retinoid-plus-acid-irritation"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: retinol creams",
+  "lines": [
+   "115 reports to FDA name a retinol cream or serum sold without a prescription.",
+   "Most often: a rash, hives or redness (59, 51%), swelling (36, 31%), itching (25, 22%), a burning feeling (24, 21%). One report can list several.",
+   "12 (10%) say the person was hospitalized or their life was at risk.",
+   "Per year: about 11 a year over 2020 to 2024; about 9 a year over 2015 to 2024.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2005 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-peel",
+  "topics": [
+   "other/skincare/at-home-peel-burn",
+   "other/skincare/retinoid-plus-acid-irritation"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: peels and exfoliating acids",
+  "lines": [
+   "51 reports to FDA name a peel or a product with glycolic, salicylic, lactic or a similar acid.",
+   "Most often: a rash, hives or redness (24, 47%), a burn (17, 33%), swelling (12, 24%), a burning feeling (11, 22%). One report can list several.",
+   "6 (12%) say the person was hospitalized or their life was at risk. 1 lists a death.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2004 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-face",
+  "topics": [
+   "other/skincare/new-product-breakout-vs-reaction"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: face creams and cleansers",
+  "lines": [
+   "1,286 reports to FDA name a face cream, cleanser, serum or moisturizer.",
+   "Most often: a rash, hives or redness (586, 46%), swelling (364, 28%), itching (274, 21%), a burning feeling (248, 19%). One report can list several.",
+   "146 (11%) say the person was hospitalized or their life was at risk. 6 list a death.",
+   "Per year: about 91 a year over 2020 to 2024; about 88 a year over 2015 to 2024.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2003 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "fda-cosmetic-all",
+  "topics": [
+   "other/cosmetics/reported-to-fda"
+  ],
+  "source": "FDA cosmetic adverse event reports, read from openFDA",
+  "source_url": "https://open.fda.gov/apis/cosmetic/event/",
+  "title": "FDA cosmetic reports: cosmetics of every kind",
+  "lines": [
+   "14,102 reports to FDA name a cosmetic other than talc powder. Talc powder makes up most of FDA's cosmetics file, mainly from cancer claims, so it's left out here.",
+   "Most often: hair loss or breakage (4,567, 32%), a rash, hives or redness (4,232, 30%), itching (2,829, 20%), swelling (2,150, 15%). One report can list several.",
+   "983 (7%) say the person was hospitalized or their life was at risk. 103 list a death.",
+   "Per year: about 929 a year over 2020 to 2024; about 1,026 a year over 2015 to 2024.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2003 to August 2025",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Misspelled or vague names are missed. FDA's public file stops at August 31, 2025.",
+  "kind": "export"
+ },
+ {
+  "id": "caers-fat-burner",
+  "topics": [
+   "supplements/fat-burners/heart-racing",
+   "supplements/fat-burners/bitter-orange-chest-pain"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://open.fda.gov/apis/food/event/",
+  "title": "FDA food and supplement reports: fat burners",
+  "lines": [
+   "563 reports to FDA name a \"fat burner,\" \"burn\" or thermogenic product, or OxyElite Pro.",
+   "Most often: stomach or bowel trouble (213, 38%), a fast heartbeat, chest pain or other heart trouble (140, 25%), liver trouble (126, 22%), tiredness, fainting or drowsiness (84, 15%). One report can list several.",
+   "299 (53%) say the person went to an emergency room or a hospital, or their life was at risk. 5 list a death.",
+   "Per year: about 18 a year over 2021 to 2025; about 31 a year over 2016 to 2025.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2005 to 2026, FDA data updated 2026-11-06",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Many reports also list other products.",
+  "kind": "export"
+ },
+ {
+  "id": "caers-hydroxycut",
+  "topics": [
+   "supplements/fat-burners/heart-racing"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://open.fda.gov/apis/food/event/",
+  "title": "FDA food and supplement reports: Hydroxycut",
+  "lines": [
+   "1,072 reports to FDA name a Hydroxycut product, sold with different ingredients over the years.",
+   "Most often: liver trouble (463, 43%), stomach or bowel trouble (255, 24%), a fast heartbeat, chest pain or other heart trouble (226, 21%), tiredness, fainting or drowsiness (168, 16%). One report can list several.",
+   "452 (42%) say the person went to an emergency room or a hospital, or their life was at risk. 22 list a death.",
+   "Per year: about 5 a year over 2021 to 2025; about 12 a year over 2016 to 2025.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2003 to 2026, FDA data updated 2026-11-06",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Many reports also list other products.",
+  "kind": "export"
+ },
+ {
+  "id": "caers-sucralose",
+  "topics": [
+   "other/food/sucralose-stomach"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://open.fda.gov/apis/food/event/",
+  "title": "FDA food and supplement reports: sucralose (Splenda)",
+  "lines": [
+   "212 reports to FDA name Splenda or sucralose, often as part of another food.",
+   "Most often: stomach or bowel trouble (83, 39%), a headache or migraine (45, 21%), a fast heartbeat, chest pain or other heart trouble (39, 18%), an allergic reaction (32, 15%). One report can list several. 41 list diarrhea.",
+   "39 (18%) say the person went to an emergency room or a hospital, or their life was at risk. 1 lists a death.",
+   "Per year: about 3 a year over 2021 to 2025; about 4 a year over 2016 to 2025.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2004 to 2026, FDA data updated 2026-11-06",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Many reports also list other products.",
+  "kind": "export"
+ },
+ {
+  "id": "caers-aspartame",
+  "topics": [
+   "other/food/aspartame-headache"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://open.fda.gov/apis/food/event/",
+  "title": "FDA food and supplement reports: aspartame and diet sodas",
+  "lines": [
+   "307 reports to FDA name aspartame, Equal, NutraSweet, Diet Coke or Diet Pepsi.",
+   "Most often: stomach or bowel trouble (115, 37%), a headache or migraine (79, 26%), tiredness, fainting or drowsiness (47, 15%), an allergic reaction (32, 10%). One report can list several.",
+   "72 (23%) say the person went to an emergency room or a hospital, or their life was at risk. 4 list a death.",
+   "Per year: about 6 a year over 2021 to 2025; about 9 a year over 2016 to 2025.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2003 to 2026, FDA data updated 2026-11-06",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Many reports also list other products.",
+  "kind": "export"
+ },
+ {
+  "id": "caers-erythritol",
+  "topics": [
+   "other/food/erythritol-stomach"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://open.fda.gov/apis/food/event/",
+  "title": "FDA food and supplement reports: erythritol sweeteners",
+  "lines": [
+   "38 reports to FDA name erythritol, Truvia or Swerve.",
+   "Most often: stomach or bowel trouble (15, 39%), an allergic reaction (9, 24%), a headache or migraine (6, 16%). One report can list several. 6 list diarrhea.",
+   "7 (18%) say the person went to an emergency room or a hospital, or their life was at risk.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2008 to 2026, FDA data updated 2026-11-06",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Many reports also list other products.",
+  "kind": "export"
+ },
+ {
+  "id": "caers-sugar-free",
+  "topics": [
+   "other/food/sugar-free-gummy-candy",
+   "other/food/sorbitol-sugar-free-syrup",
+   "other/food/xylitol-gum-mints-lots"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://open.fda.gov/apis/food/event/",
+  "title": "FDA food and supplement reports: sugar-free candy, syrup and other foods",
+  "lines": [
+   "225 reports to FDA name a food labeled sugar-free, such as candy, chocolate or syrup.",
+   "Most often: stomach or bowel trouble (130, 58%), raised blood sugar (24, 11%), an allergic reaction (23, 10%), a headache or migraine (21, 9%). One report can list several. 91 list diarrhea.",
+   "18 (8%) say the person went to an emergency room or a hospital, or their life was at risk.",
+   "Per year: about 8 a year over 2021 to 2025; about 8 a year over 2016 to 2025.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2003 to 2026, FDA data updated 2026-11-06",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Many reports also list other products.",
+  "kind": "export"
+ },
+ {
+  "id": "caers-sleep",
+  "topics": [
+   "supplements/sleep-blends/multi-ingredient-sleep-aid"
+  ],
+  "source": "FDA CFSAN Adverse Event Reporting System (CAERS), read from openFDA",
+  "source_url": "https://open.fda.gov/apis/food/event/",
+  "title": "FDA food and supplement reports: sleep supplements",
+  "lines": [
+   "225 reports to FDA name a supplement or drink with \"sleep\" in its name, often a blend of several ingredients.",
+   "Most often: stomach or bowel trouble (56, 25%), tiredness, fainting or drowsiness (37, 16%), dizziness (36, 16%), a fast heartbeat, chest pain or other heart trouble (31, 14%). One report can list several.",
+   "78 (35%) say the person went to an emergency room or a hospital, or their life was at risk. 5 list a death.",
+   "Per year: about 21 a year over 2021 to 2025; about 17 a year over 2016 to 2025.",
+   "A report means someone told FDA about a problem after using the product. FDA doesn't check that the product caused it, and the count can't show how common a problem is."
+  ],
+  "period": "2005 to 2026, FDA data updated 2026-11-06",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the product name typed in each report. Many reports also list other products.",
+  "kind": "export"
+ },
+ {
+  "id": "maude-filler-occlusion",
+  "topics": [
+   "other/injectables/filler-vascular-emergency"
+  ],
+  "source": "FDA medical device reports (MAUDE), read from openFDA",
+  "source_url": "https://open.fda.gov/apis/device/event/",
+  "title": "FDA device reports: fillers and blocked blood vessels",
+  "lines": [
+   "3,485 reports to FDA about cosmetic fillers list a blocked blood vessel, poor blood flow or dead tissue.",
+   "That is 15% of the 23,369 filler reports FDA holds.",
+   "Per year: about 338 a year over 2021 to 2025; about 258 a year over 2016 to 2025. The later five years had 1.9 times the earlier five.",
+   "Reports come from doctors, makers and patients. They don't show that the filler caused the problem, and FDA doesn't know how many people had filler, so the count isn't a risk. One case can be reported more than once."
+  ],
+  "period": "1996 to 2026, FDA data updated 2026-12-09",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by FDA's own problem labels, for dermal fillers (product code LMH).",
+  "kind": "export"
+ },
+ {
+  "id": "maude-filler-lumps",
+  "topics": [
+   "other/injectables/lip-filler-lumps"
+  ],
+  "source": "FDA medical device reports (MAUDE), read from openFDA",
+  "source_url": "https://open.fda.gov/apis/device/event/",
+  "title": "FDA device reports: fillers and lumps",
+  "lines": [
+   "3,710 reports to FDA about cosmetic fillers list a lump, nodule or granuloma.",
+   "That is 16% of the 23,369 filler reports FDA holds.",
+   "Per year: about 453 a year over 2021 to 2025; about 251 a year over 2016 to 2025. The later five years had 9.2 times the earlier five.",
+   "Reports come from doctors, makers and patients. They don't show that the filler caused the problem, and FDA doesn't know how many people had filler, so the count isn't a risk. One case can be reported more than once."
+  ],
+  "period": "1997 to 2026, FDA data updated 2026-12-09",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by FDA's own problem labels, for dermal fillers (product code LMH).",
+  "kind": "export"
+ },
+ {
+  "id": "maude-filler-migration",
+  "topics": [
+   "other/injectables/filler-migration"
+  ],
+  "source": "FDA medical device reports (MAUDE), read from openFDA",
+  "source_url": "https://open.fda.gov/apis/device/event/",
+  "title": "FDA device reports: fillers and filler that moved",
+  "lines": [
+   "482 reports to FDA about cosmetic fillers say the filler moved or was pushed out.",
+   "That is 2% of the 23,369 filler reports FDA holds.",
+   "Per year: about 6 a year over 2021 to 2025; about 38 a year over 2016 to 2025.",
+   "Reports come from doctors, makers and patients. They don't show that the filler caused the problem, and FDA doesn't know how many people had filler, so the count isn't a risk. One case can be reported more than once."
+  ],
+  "period": "1999 to 2026, FDA data updated 2026-12-09",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by FDA's own problem labels, for dermal fillers (product code LMH).",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-charger-recalls",
+  "topics": [
+   "appliances/charger/recall-refund-outcome"
+  ],
+  "source": "CPSC recall database",
+  "source_url": "https://www.cpsc.gov/Recalls",
+  "title": "CPSC recalls: chargers and power banks",
+  "lines": [
+   "52 recalls from 2017 to December 2026 have \"charger\" or \"power bank\" in the title.",
+   "What the company offered: a refund in 34, a replacement in 17, a repair in 3 and disposal only in 1. Two recalls offered more than one choice.",
+   "Recalls are getting more common: 12 came in 2025 and 10 in 2026, against 2 in 2017.",
+   "This is what companies said they would do. The recall list doesn't show how many people asked or how long it took."
+  ],
+  "period": "2017 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted from the full recall list on December 21, 2026.",
+  "kind": "export"
+ },
+ {
+  "id": "faers2-expired-pain",
+  "topics": [
+   "prescriptions/otc/expired-pain-reliever"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ACETAMINOPHEN\"+OR+\"TYLENOL\"+OR+\"IBUPROFEN\"+OR+\"ADVIL\"+OR+\"MOTRIN\"+OR+\"NAPROXEN\"+OR+\"ALEVE\")+AND+(patient.reaction.reactionmeddrapt.exact:\"EXPIRED+PRODUCT+ADMINISTERED\")&limit=1",
+  "title": "FDA side-effect reports: pain relievers and use of an expired product",
+  "lines": [
+   "3,701 reports to FDA list acetaminophen, ibuprofen or naproxen (Tylenol, Advil, Motrin, Aleve) together with use of an expired product.",
+   "406 of them (11%) also say the drug didn't work.",
+   "That is 0.3% of the 1,079,252 reports FDA holds that list these drugs.",
+   "Per year: about 154 a year over 2021 to 2025; about 301 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 0.7% in 2016 to 2020, 0.2% in 2021 to 2025 (down).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-expired-allergy",
+  "topics": [
+   "prescriptions/otc/expired-antihistamine"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"LORATADINE\"+OR+\"CLARITIN\"+OR+\"CETIRIZINE\"+OR+\"ZYRTEC\"+OR+\"FEXOFENADINE\"+OR+\"ALLEGRA\"+OR+\"DIPHENHYDRAMINE\"+OR+\"BENADRYL\"+OR+\"LEVOCETIRIZINE\"+OR+\"XYZAL\")+AND+(patient.reaction.reactionmeddrapt.exact:\"EXPIRED+PRODUCT+ADMINISTERED\")&limit=1",
+  "title": "FDA side-effect reports: allergy pills and use of an expired product",
+  "lines": [
+   "3,090 reports to FDA list an allergy pill such as Benadryl, Claritin, Zyrtec, Allegra or Xyzal together with use of an expired product.",
+   "400 of them (13%) also say the drug didn't work.",
+   "That is 0.5% of the 565,558 reports FDA holds that list these drugs.",
+   "Per year: about 158 a year over 2021 to 2025; about 240 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 0.8% in 2016 to 2020, 0.4% in 2021 to 2025 (down).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-expired-cold",
+  "topics": [
+   "prescriptions/otc/expired-liquid-cold-medicine"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"NYQUIL\"+OR+\"DAYQUIL\"+OR+\"ROBITUSSIN\"+OR+\"MUCINEX\"+OR+\"THERAFLU\"+OR+\"ALKA-SELTZER+PLUS\"+OR+\"TYLENOL+COLD\"+OR+\"DEXTROMETHORPHAN\")+AND+(patient.reaction.reactionmeddrapt.exact:\"EXPIRED+PRODUCT+ADMINISTERED\")&limit=1",
+  "title": "FDA side-effect reports: cold medicines and use of an expired product",
+  "lines": [
+   "530 reports to FDA list a cold and cough medicine such as NyQuil, DayQuil, Robitussin, Mucinex or Theraflu together with use of an expired product.",
+   "50 of them (9%) also say the drug didn't work.",
+   "That is 0.9% of the 60,688 reports FDA holds that list these drugs.",
+   "Per year: about 44 a year over 2021 to 2025; about 45 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 1.0% in 2016 to 2020, 1.1% in 2021 to 2025 (about the same).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-expired-eye",
+  "topics": [
+   "prescriptions/otc/expired-eye-drops"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"VISINE\"+OR+\"SYSTANE\"+OR+\"REFRESH\"+OR+\"CLEAR+EYES\"+OR+\"TETRAHYDROZOLINE\"+OR+\"LUMIFY\"+OR+\"ZADITOR\"+OR+\"KETOTIFEN\"+OR+\"PATADAY\"+OR+\"OLOPATADINE\")+AND+(patient.reaction.reactionmeddrapt.exact:\"EXPIRED+PRODUCT+ADMINISTERED\")&limit=1",
+  "title": "FDA side-effect reports: eye drops and use of an expired product",
+  "lines": [
+   "503 reports to FDA list eye drops such as Visine, Refresh, Systane, Lumify, Zaditor or Pataday together with use of an expired product.",
+   "42 of them (8%) also say the drug didn't work. 122 (24%) list eye irritation.",
+   "That is 0.9% of the 54,241 reports FDA holds that list these drugs.",
+   "Per year: about 31 a year over 2021 to 2025; about 42 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 1.1% in 2016 to 2020, 0.8% in 2021 to 2025 (about the same).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-stored-otc",
+  "topics": [
+   "prescriptions/otc/meds-stored-in-heat"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ACETAMINOPHEN\"+OR+\"TYLENOL\"+OR+\"IBUPROFEN\"+OR+\"ADVIL\"+OR+\"MOTRIN\"+OR+\"NAPROXEN\"+OR+\"ALEVE\"+OR+\"LORATADINE\"+OR+\"CLARITIN\"+OR+\"CETIRIZINE\"+OR+\"ZYRTEC\"+OR+\"FEXOFENADINE\"+OR+\"ALLEGRA\"+OR+\"DIPHENHYDRAMINE\"+OR+\"BENADRYL\"+OR+\"LEVOCETIRIZINE\"+OR+\"XYZAL\"+OR+\"NYQUIL\"+OR+\"DAYQUIL\"+OR+\"ROBITUSSIN\"+OR+\"MUCINEX\"+OR+\"THERAFLU\"+OR+\"ALKA-SELTZER+PLUS\"+OR+\"TYLENOL+COLD\"+OR+\"DEXTROMETHORPHAN\")+AND+(patient.reaction.reactionmeddrapt.exact:\"PRODUCT+STORAGE+ERROR\")&limit=1",
+  "title": "FDA side-effect reports: common medicines and a product stored the wrong way",
+  "lines": [
+   "1,335 reports to FDA list a common pain, allergy or cold medicine together with a product stored the wrong way.",
+   "That is fewer than 1 in 1,000 of the 1,518,582 reports FDA holds that list these drugs.",
+   "Per year: about 147 a year over 2021 to 2025; about 123 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 0.1% in 2016 to 2020, 0.1% in 2021 to 2025 (about the same).",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-grapefruit-statin",
+  "topics": [
+   "prescriptions/otc/grapefruit-with-statin"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ATORVASTATIN\"+OR+\"LIPITOR\"+OR+\"SIMVASTATIN\"+OR+\"ZOCOR\"+OR+\"LOVASTATIN\"+OR+\"ROSUVASTATIN\"+OR+\"CRESTOR\"+OR+\"PRAVASTATIN\")+AND+(patient.reaction.reactionmeddrapt.exact:\"FOOD+INTERACTION\")&limit=1",
+  "title": "FDA side-effect reports: statins and a problem from mixing the drug with a food",
+  "lines": [
+   "224 reports to FDA list a statin (such as Lipitor, Zocor, Crestor or their generics) together with a problem from mixing the drug with a food.",
+   "That is fewer than 1 in 1,000 of the 1,102,446 reports FDA holds that list these drugs.",
+   "Per year: about 7 a year over 2021 to 2025; about 10 a year over 2016 to 2025.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-ibuprofen-aspirin",
+  "topics": [
+   "prescriptions/otc/ibuprofen-plus-aspirin"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"IBUPROFEN\"+OR+\"ADVIL\"+OR+\"MOTRIN\")+AND+patient.drug.medicinalproduct:(\"ASPIRIN\")+AND+(patient.reaction.reactionmeddrapt.exact:\"GASTROINTESTINAL+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"UPPER+GASTROINTESTINAL+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"GASTRIC+ULCER\"+OR+patient.reaction.reactionmeddrapt.exact:\"GASTRIC+ULCER+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"GASTRIC+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"HAEMATEMESIS\"+OR+patient.reaction.reactionmeddrapt.exact:\"MELAENA\")&limit=1",
+  "title": "FDA side-effect reports: ibuprofen with aspirin and stomach bleeding or an ulcer",
+  "lines": [
+   "1,140 reports to FDA list both ibuprofen and aspirin, along with stomach bleeding or an ulcer.",
+   "That is 4.1% of the 27,536 reports FDA holds that list these drugs.",
+   "Per year: about 36 a year over 2021 to 2025; about 55 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 3.5% in 2016 to 2020, 2.4% in 2021 to 2025 (about the same).",
+   "Terms counted: gastrointestinal hemorrhage 501; black stool 223; upper gastrointestinal hemorrhage 206; vomiting blood 196; gastric ulcer 185. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-nsaid-fish-oil",
+  "topics": [
+   "prescriptions/otc/nsaid-with-fish-oil-or-turmeric"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"IBUPROFEN\"+OR+\"ADVIL\"+OR+\"MOTRIN\"+OR+\"NAPROXEN\"+OR+\"ALEVE\")+AND+patient.drug.medicinalproduct:(\"FISH+OIL\"+OR+\"OMEGA-3\"+OR+\"TURMERIC\")+AND+(patient.reaction.reactionmeddrapt.exact:\"GASTROINTESTINAL+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"UPPER+GASTROINTESTINAL+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"GASTRIC+ULCER\"+OR+patient.reaction.reactionmeddrapt.exact:\"GASTRIC+ULCER+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"GASTRIC+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"HAEMATEMESIS\"+OR+patient.reaction.reactionmeddrapt.exact:\"MELAENA\")&limit=1",
+  "title": "FDA side-effect reports: ibuprofen or naproxen with fish oil or turmeric and stomach bleeding or an ulcer",
+  "lines": [
+   "182 reports to FDA list ibuprofen or naproxen together with fish oil, omega-3 or turmeric, along with stomach bleeding or an ulcer.",
+   "That is 1.1% of the 16,390 reports FDA holds that list these drugs.",
+   "Per year: about 5 a year over 2021 to 2025; about 8 a year over 2016 to 2025.",
+   "Terms counted: gastrointestinal hemorrhage 89; gastric ulcer 31; upper gastrointestinal hemorrhage 28; black stool 25; vomiting blood 18. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-minipill-bleeding",
+  "topics": [
+   "prescriptions/birth-control/minipill-irregular-bleeding"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SLYND\"+OR+\"OPILL\"+OR+\"CAMILA\"+OR+\"ERRIN\"+OR+\"HEATHER\"+OR+\"NORA-BE\"+OR+\"NORLYDA\"+OR+\"DEBLITANE\"+OR+\"INCASSIA\")+AND+(patient.reaction.reactionmeddrapt.exact:\"INTERMENSTRUAL+BLEEDING\"+OR+patient.reaction.reactionmeddrapt.exact:\"METRORRHAGIA\"+OR+patient.reaction.reactionmeddrapt.exact:\"VAGINAL+HAEMORRHAGE\"+OR+patient.reaction.reactionmeddrapt.exact:\"MENSTRUATION+IRREGULAR\"+OR+patient.reaction.reactionmeddrapt.exact:\"HEAVY+MENSTRUAL+BLEEDING\"+OR+patient.reaction.reactionmeddrapt.exact:\"AMENORRHOEA\")&limit=1",
+  "title": "FDA side-effect reports: progestin-only pills and unexpected, heavy, irregular or missing bleeding",
+  "lines": [
+   "3,289 reports to FDA list a progestin-only pill (Slynd, Opill, Camila, Errin and similar) together with unexpected, heavy, irregular or missing bleeding.",
+   "That is 47.0% of the 6,994 reports FDA holds that list these drugs.",
+   "Per year: about 502 a year over 2021 to 2025; about 254 a year over 2016 to 2025.",
+   "Terms counted: intermenstrual bleeding 1,868; amenorrhoea 897; heavy menstrual bleeding 872; menstruation irregular 223; vaginal hemorrhage 97. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-minipill-pregnancy",
+  "topics": [
+   "prescriptions/birth-control/minipill-late-3-hours"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SLYND\"+OR+\"OPILL\"+OR+\"CAMILA\"+OR+\"ERRIN\"+OR+\"HEATHER\"+OR+\"NORA-BE\"+OR+\"NORLYDA\"+OR+\"DEBLITANE\"+OR+\"INCASSIA\")+AND+(patient.reaction.reactionmeddrapt.exact:\"UNINTENDED+PREGNANCY\"+OR+patient.reaction.reactionmeddrapt.exact:\"PREGNANCY+ON+ORAL+CONTRACEPTIVE\")&limit=1",
+  "title": "FDA side-effect reports: progestin-only pills and an unplanned pregnancy",
+  "lines": [
+   "259 reports to FDA list a progestin-only pill (Slynd, Opill, Camila, Errin and similar) together with an unplanned pregnancy.",
+   "That is 3.7% of the 6,994 reports FDA holds that list these drugs.",
+   "Per year: about 47 a year over 2021 to 2025; about 24 a year over 2016 to 2025.",
+   "Terms counted: pregnancy on oral contraceptive 256; unintended pregnancy 3. One report can list more than one.",
+   "Most reports don't say whether a pill was missed or late.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-pill-missed",
+  "topics": [
+   "prescriptions/birth-control/pill-taken-late",
+   "prescriptions/birth-control/missed-pills-unprotected-sex"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ETHINYL+ESTRADIOL\"+OR+\"LO+LOESTRIN\"+OR+\"NORGESTIMATE\"+OR+\"YAZ\"+OR+\"YASMIN\"+OR+\"SLYND\"+OR+\"LEVONORGESTREL+AND+ETHINYL+ESTRADIOL\"+OR+\"JUNEL\"+OR+\"SPRINTEC\")+AND+(patient.reaction.reactionmeddrapt.exact:\"PRODUCT+DOSE+OMISSION+ISSUE\")&limit=1",
+  "title": "FDA side-effect reports: birth control pills and a missed dose",
+  "lines": [
+   "756 reports to FDA list a birth control pill (ethinyl estradiol pills, Yaz, Lo Loestrin, Slynd and similar) together with a missed dose.",
+   "That is 1.0% of the 75,439 reports FDA holds that list these drugs.",
+   "Per year: about 107 a year over 2021 to 2025; about 63 a year over 2016 to 2025.",
+   "The reports don't say how late the pill was.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-pill-pregnancy",
+  "topics": [
+   "prescriptions/birth-control/missed-pills-unprotected-sex",
+   "prescriptions/birth-control/pill-taken-late"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ETHINYL+ESTRADIOL\"+OR+\"LO+LOESTRIN\"+OR+\"NORGESTIMATE\"+OR+\"YAZ\"+OR+\"YASMIN\"+OR+\"SLYND\"+OR+\"LEVONORGESTREL+AND+ETHINYL+ESTRADIOL\"+OR+\"JUNEL\"+OR+\"SPRINTEC\")+AND+(patient.reaction.reactionmeddrapt.exact:\"UNINTENDED+PREGNANCY\"+OR+patient.reaction.reactionmeddrapt.exact:\"PREGNANCY+ON+ORAL+CONTRACEPTIVE\")&limit=1",
+  "title": "FDA side-effect reports: birth control pills and an unplanned pregnancy",
+  "lines": [
+   "1,020 reports to FDA list a birth control pill (ethinyl estradiol pills, Yaz, Lo Loestrin, Slynd and similar) together with an unplanned pregnancy.",
+   "That is 1.4% of the 75,439 reports FDA holds that list these drugs.",
+   "Per year: about 20 a year over 2021 to 2025; about 23 a year over 2016 to 2025.",
+   "Share of these drugs' reports: 1.4% in 2016 to 2020, 0.5% in 2021 to 2025 (down).",
+   "Terms counted: pregnancy on oral contraceptive 819; unintended pregnancy 239. One report can list more than one.",
+   "Most reports don't say whether a pill was missed or late.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-adapalene-irritation",
+  "topics": [
+   "other/skincare/retinoid-peeling-burning"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ADAPALENE\"+OR+\"DIFFERIN\")+AND+(patient.reaction.reactionmeddrapt.exact:\"SKIN+EXFOLIATION\"+OR+patient.reaction.reactionmeddrapt.exact:\"ERYTHEMA\"+OR+patient.reaction.reactionmeddrapt.exact:\"SKIN+BURNING+SENSATION\"+OR+patient.reaction.reactionmeddrapt.exact:\"DRY+SKIN\"+OR+patient.reaction.reactionmeddrapt.exact:\"SKIN+IRRITATION\"+OR+patient.reaction.reactionmeddrapt.exact:\"APPLICATION+SITE+ERYTHEMA\"+OR+patient.reaction.reactionmeddrapt.exact:\"BURNING+SENSATION\"+OR+patient.reaction.reactionmeddrapt.exact:\"APPLICATION+SITE+BURN\")&limit=1",
+  "title": "FDA side-effect reports: adapalene and redness, burning, dryness or peeling",
+  "lines": [
+   "105,409 reports to FDA list adapalene (Differin), a retinoid together with redness, burning, dryness or peeling.",
+   "That is 56.7% of the 186,042 reports FDA holds that list the drug.",
+   "Per year: about 3,525 a year over 2021 to 2025; about 10,426 a year over 2016 to 2025.",
+   "Share of the drug's reports: 61.2% in 2016 to 2020, 43.4% in 2021 to 2025 (about the same).",
+   "Terms counted: dry skin 46,824; skin burning sensation 42,731; erythema 39,304; skin irritation 26,991; skin exfoliation 22,110. One report can list more than one.",
+   "Most of these reports came from 2018 to 2021.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-adapalene-acne",
+  "topics": [
+   "other/skincare/tretinoin-purge-duration"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"ADAPALENE\"+OR+\"DIFFERIN\")+AND+(patient.reaction.reactionmeddrapt.exact:\"ACNE\")&limit=1",
+  "title": "FDA side-effect reports: adapalene and acne",
+  "lines": [
+   "40,472 reports to FDA list adapalene (Differin), a retinoid together with acne.",
+   "That is 21.8% of the 186,042 reports FDA holds that list the drug.",
+   "Per year: about 1,605 a year over 2021 to 2025; about 4,022 a year over 2016 to 2025.",
+   "Share of the drug's reports: 22.7% in 2016 to 2020, 19.8% in 2021 to 2025 (about the same).",
+   "These drugs treat acne, so many of these reports may be about the acne people already had, not a new flare.",
+   "Most of these reports came from 2018 to 2021.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-tretinoin-irritation",
+  "topics": [
+   "other/skincare/retinoid-peeling-burning"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"TRETINOIN+CREAM\"+OR+\"RETIN-A\"+OR+\"ALTRENO\"+OR+\"TRETINOIN+GEL\")+AND+(patient.reaction.reactionmeddrapt.exact:\"SKIN+EXFOLIATION\"+OR+patient.reaction.reactionmeddrapt.exact:\"ERYTHEMA\"+OR+patient.reaction.reactionmeddrapt.exact:\"SKIN+BURNING+SENSATION\"+OR+patient.reaction.reactionmeddrapt.exact:\"DRY+SKIN\"+OR+patient.reaction.reactionmeddrapt.exact:\"SKIN+IRRITATION\"+OR+patient.reaction.reactionmeddrapt.exact:\"APPLICATION+SITE+ERYTHEMA\"+OR+patient.reaction.reactionmeddrapt.exact:\"BURNING+SENSATION\"+OR+patient.reaction.reactionmeddrapt.exact:\"APPLICATION+SITE+BURN\")&limit=1",
+  "title": "FDA side-effect reports: tretinoin creams and redness, burning, dryness or peeling",
+  "lines": [
+   "339 reports to FDA list a tretinoin cream or gel (Retin-A, Altreno) together with redness, burning, dryness or peeling.",
+   "That is 16.8% of the 2,021 reports FDA holds that list these drugs.",
+   "Per year: about 17 a year over 2021 to 2025; about 24 a year over 2016 to 2025.",
+   "Terms counted: dry skin 134; erythema 127; skin exfoliation 79; skin irritation 45; application site erythema 37. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-tretinoin-acne",
+  "topics": [
+   "other/skincare/tretinoin-purge-duration"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"TRETINOIN+CREAM\"+OR+\"RETIN-A\"+OR+\"ALTRENO\"+OR+\"TRETINOIN+GEL\")+AND+(patient.reaction.reactionmeddrapt.exact:\"ACNE\")&limit=1",
+  "title": "FDA side-effect reports: tretinoin creams and acne",
+  "lines": [
+   "84 reports to FDA list a tretinoin cream or gel (Retin-A, Altreno) together with acne.",
+   "That is 4.2% of the 2,021 reports FDA holds that list these drugs.",
+   "Per year: about 3 a year over 2021 to 2025; about 5 a year over 2016 to 2025.",
+   "These drugs treat acne, so many of these reports may be about the acne people already had, not a new flare.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-sunscreen-rash",
+  "topics": [
+   "other/sunscreen/rash-after-sunscreen"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"COPPERTONE\"+OR+\"BANANA+BOAT\"+OR+\"NEUTROGENA+ULTRA+SHEER\"+OR+\"AVOBENZONE\"+OR+\"OCTINOXATE\"+OR+\"OXYBENZONE\"+OR+\"SUN+BUM\"+OR+\"OCTOCRYLENE\")+AND+(patient.reaction.reactionmeddrapt.exact:\"RASH\"+OR+patient.reaction.reactionmeddrapt.exact:\"URTICARIA\"+OR+patient.reaction.reactionmeddrapt.exact:\"HYPERSENSITIVITY\"+OR+patient.reaction.reactionmeddrapt.exact:\"ERYTHEMA\"+OR+patient.reaction.reactionmeddrapt.exact:\"PRURITUS\")&limit=1",
+  "title": "FDA side-effect reports: sunscreen and a rash, hives, itching or an allergic reaction",
+  "lines": [
+   "928 reports to FDA list a sunscreen or a sunscreen ingredient together with a rash, hives, itching or an allergic reaction.",
+   "That is 18.1% of the 5,133 reports FDA holds that list these drugs.",
+   "Per year: about 21 a year over 2021 to 2025; about 18 a year over 2016 to 2025.",
+   "Terms counted: rash 424; erythema 245; hypersensitivity 190; pruritus 181; urticaria 102. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-sunscreen-eye",
+  "topics": [
+   "other/sunscreen/eye-stinging"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"COPPERTONE\"+OR+\"BANANA+BOAT\"+OR+\"NEUTROGENA+ULTRA+SHEER\"+OR+\"AVOBENZONE\"+OR+\"OCTINOXATE\"+OR+\"OXYBENZONE\"+OR+\"SUN+BUM\"+OR+\"OCTOCRYLENE\")+AND+(patient.reaction.reactionmeddrapt.exact:\"EYE+IRRITATION\"+OR+patient.reaction.reactionmeddrapt.exact:\"EYE+PAIN\"+OR+patient.reaction.reactionmeddrapt.exact:\"EYE+BURNS\"+OR+patient.reaction.reactionmeddrapt.exact:\"VISION+BLURRED\"+OR+patient.reaction.reactionmeddrapt.exact:\"OCULAR+DISCOMFORT\")&limit=1",
+  "title": "FDA side-effect reports: sunscreen and sore eyes or blurred vision",
+  "lines": [
+   "461 reports to FDA list a sunscreen or a sunscreen ingredient together with sore eyes or blurred vision.",
+   "That is 9.0% of the 5,133 reports FDA holds that list these drugs.",
+   "Per year: about 4 a year over 2021 to 2025; about 4 a year over 2016 to 2025.",
+   "Terms counted: eye irritation 325; eye pain 149; eye burns 21; vision blurred 13; ocular discomfort 7. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-sunscreen-acne",
+  "topics": [
+   "other/sunscreen/face-breakouts"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"COPPERTONE\"+OR+\"BANANA+BOAT\"+OR+\"NEUTROGENA+ULTRA+SHEER\"+OR+\"AVOBENZONE\"+OR+\"OCTINOXATE\"+OR+\"OXYBENZONE\"+OR+\"SUN+BUM\"+OR+\"OCTOCRYLENE\")+AND+(patient.reaction.reactionmeddrapt.exact:\"ACNE\")&limit=1",
+  "title": "FDA side-effect reports: sunscreen and acne",
+  "lines": [
+   "21 reports to FDA list a sunscreen or a sunscreen ingredient together with acne.",
+   "That is 0.4% of the 5,133 reports FDA holds that list these drugs.",
+   "Per year: about 0.2 a year over 2021 to 2025; about 0.3 a year over 2016 to 2025.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-caffeine-pills",
+  "topics": [
+   "supplements/caffeine-pills/jitters-anxiety",
+   "other/food/caffeine-pills-powder"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"VIVARIN\"+OR+\"NODOZ\"+OR+\"NO+DOZ\"+OR+\"CAFFEINE+TABLETS\"+OR+\"CAFFEINE+PILLS\"+OR+\"CAFFEINE+CAPLETS\")+AND+(patient.reaction.reactionmeddrapt.exact:\"NERVOUSNESS\"+OR+patient.reaction.reactionmeddrapt.exact:\"ANXIETY\"+OR+patient.reaction.reactionmeddrapt.exact:\"PALPITATIONS\"+OR+patient.reaction.reactionmeddrapt.exact:\"TREMOR\"+OR+patient.reaction.reactionmeddrapt.exact:\"HEART+RATE+INCREASED\"+OR+patient.reaction.reactionmeddrapt.exact:\"TACHYCARDIA\"+OR+patient.reaction.reactionmeddrapt.exact:\"INSOMNIA\"+OR+patient.reaction.reactionmeddrapt.exact:\"FEELING+JITTERY\"+OR+patient.reaction.reactionmeddrapt.exact:\"RESTLESSNESS\"+OR+patient.reaction.reactionmeddrapt.exact:\"AGITATION\")&limit=1",
+  "title": "FDA side-effect reports: caffeine pills and jitters, anxiety, a fast heartbeat or trouble sleeping",
+  "lines": [
+   "71 reports to FDA list caffeine pills (NoDoz, Vivarin and similar) together with jitters, anxiety, a fast heartbeat or trouble sleeping.",
+   "That is 21.3% of the 334 reports FDA holds that list these drugs.",
+   "Per year: about 0.4 a year over 2021 to 2025; about 2 a year over 2016 to 2025.",
+   "Terms counted: anxiety 20; insomnia 16; tremor 12; heart rate increased 11; nervousness 7. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-glp1-aspiration",
+  "topics": [
+   "prescriptions/glp1/paused-before-surgery"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SEMAGLUTIDE\"+OR+\"OZEMPIC\"+OR+\"WEGOVY\"+OR+\"TIRZEPATIDE\"+OR+\"MOUNJARO\"+OR+\"ZEPBOUND\"+OR+\"RYBELSUS\")+AND+(patient.reaction.reactionmeddrapt.exact:\"ASPIRATION\"+OR+patient.reaction.reactionmeddrapt.exact:\"PNEUMONIA+ASPIRATION\"+OR+patient.reaction.reactionmeddrapt.exact:\"PROCEDURAL+VOMITING\"+OR+patient.reaction.reactionmeddrapt.exact:\"PULMONARY+ASPIRATION\"+OR+patient.reaction.reactionmeddrapt.exact:\"REGURGITATION\")&limit=1",
+  "title": "FDA side-effect reports: semaglutide or tirzepatide and food or stomach contents coming up or getting into the lungs",
+  "lines": [
+   "405 reports to FDA list semaglutide or tirzepatide (Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound) together with food or stomach contents coming up or getting into the lungs.",
+   "That is 0.1% of the 290,517 reports FDA holds that list these drugs.",
+   "Per year: about 56 a year over 2021 to 2025; most reports for these drugs come after 2018, so there is no 10-year figure.",
+   "Terms counted: aspiration 159; regurgitation 148; pneumonia aspiration 97; procedural vomiting 9. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-glp1-interrupted",
+  "topics": [
+   "prescriptions/glp1/restart-after-weeks-off"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SEMAGLUTIDE\"+OR+\"OZEMPIC\"+OR+\"WEGOVY\"+OR+\"TIRZEPATIDE\"+OR+\"MOUNJARO\"+OR+\"ZEPBOUND\"+OR+\"RYBELSUS\")+AND+(patient.reaction.reactionmeddrapt.exact:\"THERAPY+INTERRUPTED\")&limit=1",
+  "title": "FDA side-effect reports: semaglutide or tirzepatide and a break in treatment",
+  "lines": [
+   "536 reports to FDA list semaglutide or tirzepatide (Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound) together with a break in treatment.",
+   "That is 0.2% of the 290,517 reports FDA holds that list these drugs.",
+   "Per year: about 75 a year over 2021 to 2025; most reports for these drugs come after 2018, so there is no 10-year figure.",
+   "The reports don't say how long the break was.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-glp1-stomach",
+  "topics": [
+   "prescriptions/glp1/side-effects-at-dose-increase"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SEMAGLUTIDE\"+OR+\"OZEMPIC\"+OR+\"WEGOVY\"+OR+\"TIRZEPATIDE\"+OR+\"MOUNJARO\"+OR+\"ZEPBOUND\"+OR+\"RYBELSUS\")+AND+(patient.reaction.reactionmeddrapt.exact:\"NAUSEA\"+OR+patient.reaction.reactionmeddrapt.exact:\"VOMITING\"+OR+patient.reaction.reactionmeddrapt.exact:\"DIARRHOEA\"+OR+patient.reaction.reactionmeddrapt.exact:\"CONSTIPATION\")&limit=1",
+  "title": "FDA side-effect reports: semaglutide or tirzepatide and nausea, vomiting, diarrhea or constipation",
+  "lines": [
+   "59,321 reports to FDA list semaglutide or tirzepatide (Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound) together with nausea, vomiting, diarrhea or constipation.",
+   "That is 20.4% of the 290,517 reports FDA holds that list these drugs.",
+   "Per year: about 7,452 a year over 2021 to 2025; most reports for these drugs come after 2018, so there is no 10-year figure.",
+   "Share of these drugs' reports: 30.9% in 2016 to 2020, 19.4% in 2021 to 2025 (down).",
+   "Terms counted: nausea 34,623; diarrhea 19,637; vomiting 19,146; constipation 13,676. One report can list more than one.",
+   "The reports don't say whether the dose had just gone up.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-glp1-both",
+  "topics": [
+   "prescriptions/glp1/switch-semaglutide-to-tirzepatide"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SEMAGLUTIDE\"+OR+\"OZEMPIC\"+OR+\"WEGOVY\"+OR+\"RYBELSUS\")+AND+patient.drug.medicinalproduct:(\"TIRZEPATIDE\"+OR+\"MOUNJARO\"+OR+\"ZEPBOUND\")+AND+(patient.reaction.reactionmeddrapt.exact:\"NAUSEA\"+OR+patient.reaction.reactionmeddrapt.exact:\"VOMITING\"+OR+patient.reaction.reactionmeddrapt.exact:\"DIARRHOEA\"+OR+patient.reaction.reactionmeddrapt.exact:\"CONSTIPATION\")&limit=1",
+  "title": "FDA side-effect reports: semaglutide and tirzepatide together and nausea, vomiting, diarrhea or constipation",
+  "lines": [
+   "1,053 reports to FDA list both semaglutide and tirzepatide, along with nausea, vomiting, diarrhea or constipation.",
+   "That is 43.3% of the 2,430 reports FDA holds that list these drugs.",
+   "Per year: about 156 a year over 2021 to 2025; reports listing both start in 2022, so there is no 10-year figure.",
+   "Terms counted: nausea 788; vomiting 706; diarrhea 520; constipation 443. One report can list more than one.",
+   "The reports don't say which drug came first or whether the person was switching.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "faers2-glp1-compounding",
+  "topics": [
+   "prescriptions/glp1/brand-to-compounded"
+  ],
+  "source": "FDA Adverse Event Reporting System (FAERS), read from openFDA",
+  "source_url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct:(\"SEMAGLUTIDE\"+OR+\"OZEMPIC\"+OR+\"WEGOVY\"+OR+\"TIRZEPATIDE\"+OR+\"MOUNJARO\"+OR+\"ZEPBOUND\"+OR+\"RYBELSUS\")+AND+(patient.reaction.reactionmeddrapt.exact:\"PRODUCT+COMPOUNDING+QUALITY+ISSUE\"+OR+patient.reaction.reactionmeddrapt.exact:\"PRODUCT+PREPARATION+ERROR\"+OR+patient.reaction.reactionmeddrapt.exact:\"POOR+QUALITY+PRODUCT+ADMINISTERED\")&limit=1",
+  "title": "FDA side-effect reports: semaglutide or tirzepatide and a quality or mixing problem with the product",
+  "lines": [
+   "222 reports to FDA list semaglutide or tirzepatide (Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound) together with a quality or mixing problem with the product.",
+   "That is fewer than 1 in 1,000 of the 290,517 reports FDA holds that list these drugs.",
+   "Per year: about 31 a year over 2021 to 2025; most reports for these drugs come after 2018, so there is no 10-year figure.",
+   "Terms counted: product preparation error 115; poor quality product administered 66; product compounding quality issue 43. One report can list more than one.",
+   "A report means someone told FDA this happened to a person taking the drug, often along with other drugs. It doesn't show the drug caused it, and a count of reports can't tell you how common it is."
+  ],
+  "period": "all years, FDA data updated 2026-10-28",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": ""
+ },
+ {
+  "id": "study-pubmed-39854194",
+  "topics": [
+   "diy/pest/german-roach-advion-gel",
+   "diy/pest/roach-bait-not-working"
+  ],
+  "source": "J Econ Entomol, 2025, PubMed 39854194",
+  "source_url": "https://doi.org/10.1093/jee/toae291",
+  "title": "Study: store-bought and professional roach baits, in the lab and at home",
+  "lines": [
+   "In the lab, every bait killed more than 80% of German cockroaches within 14 days, store brands included.",
+   "In real homes the store brands were less reliable. Hot Shot liquid stations cut trap counts within a month, Combat gel took longer, and Combat stations never showed a drop.",
+   "The study compared them with the gels professionals use, including Advion Evolution.",
+   "The summary gives no home results in numbers for the professional gels, and bait results vary with how bad the problem is."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16813325",
+  "topics": [
+   "diy/pest/german-roach-advion-gel",
+   "diy/pest/roach-bait-not-working"
+  ],
+  "source": "J Econ Entomol, 2006, PubMed 16813325",
+  "source_url": "https://doi.org/10.1603/0022-0493-99.3.879",
+  "title": "Study: roach bait alone or with other steps in 66 apartments",
+  "lines": [
+   "In badly infested apartments, bait alone cut trap counts by 94.6% after 16 weeks. Bait plus vacuuming, sticky traps and teaching residents cut them by 100%.",
+   "At 29 weeks, 5 of the bait-only apartments had many roaches again, against 1 with the fuller program.",
+   "The typical cost over 29 weeks was $35 an apartment for bait alone and $65 for the full program.",
+   "The study was in public housing in Indiana, with trained staff placing the bait. Prices are from the early 2000s."
+  ],
+  "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-19736776",
+  "topics": [
+   "diy/pest/roach-bait-not-working",
+   "diy/pest/german-roach-advion-gel"
+  ],
+  "source": "J Econ Entomol, 2009, PubMed 19736776",
+  "source_url": "https://doi.org/10.1603/029.102.0428",
+  "title": "Study: a year of roach control in 442 apartments",
+  "lines": [
+   "After 12 months of gel bait, sticky traps and monthly checks, 74% fewer apartments had roaches.",
+   "Average trap counts fell by more than 98%.",
+   "It cost about $7.50 an apartment each month, not counting the teaching.",
+   "Trained people did the work, and prices are from the 2000s."
+  ],
+  "period": "2009",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23448050",
+  "topics": [
+   "diy/pest/bed-bug-chemical-spray-visits",
+   "diy/pest/bed-bug-came-back",
+   "diy/pest/bed-bug-replace-furniture-encasements"
+  ],
+  "source": "J Econ Entomol, 2013, PubMed 23448050",
+  "source_url": "https://doi.org/10.1603/ec12259",
+  "title": "Study: three ways to treat bed bugs in apartments",
+  "lines": [
+   "Over 12 weeks, insecticide dust bands on furniture legs cut bed bugs by 95%. Bands plus steam, mattress covers and more dust cut them by 92%.",
+   "The usual contractor spraying cut them by 85%.",
+   "In apartments with few bugs, the bands and leg traps kept the numbers from climbing back.",
+   "Trained researchers did the work, with professional products and a visit every two weeks."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27049026",
+  "topics": [
+   "diy/pest/bed-bug-came-back",
+   "diy/pest/bed-bug-total-cost"
+  ],
+  "source": "J Med Entomol, 2016, PubMed 27049026",
+  "source_url": "https://doi.org/10.1093/jme/tjw018",
+  "title": "Survey: bed bugs in 2,372 low-income apartments",
+  "lines": [
+   "12.3% of the apartments had bed bugs. In half of those (49%), the people living there didn't know.",
+   "59% of residents with bed bugs had put down insecticide themselves.",
+   "Leg traps found 89% of the infestations and a quick look found 72%. Checking the whole building cost about $12 an apartment.",
+   "68% of those with bed bugs said the bites gave them symptoms.",
+   "The apartments were in four New Jersey cities, in buildings where bed bugs were already a concern. Other homes may differ."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33377939",
+  "topics": [
+   "other/injectables/filler-vascular-emergency"
+  ],
+  "source": "JAMA Dermatol, 2021, PubMed 33377939",
+  "source_url": "https://doi.org/10.1001/jamadermatol.2020.5102",
+  "title": "Study: blocked blood vessels after 1.7 million filler syringes",
+  "lines": [
+   "370 dermatologists reported 1 blocked vessel for every 6,410 syringes given with a needle, and 1 for every 40,882 given with a blunt tube (cannula).",
+   "85% of the blockages left no lasting harm.",
+   "29% of the doctors had seen at least one. The smile lines and lips were blocked most often.",
+   "All were board-certified dermatologists, reporting their own numbers. Other injectors may have more problems. A blocked vessel is an emergency."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38630871",
+  "topics": [
+   "other/injectables/filler-vascular-emergency"
+  ],
+  "source": "Aesthet Surg J, 2024, PubMed 38630871",
+  "source_url": "https://doi.org/10.1093/asj/sjae091",
+  "title": "Review: vision loss after filler injections",
+  "lines": [
+   "The review found 365 new published cases of partial or full vision loss from September 2018 to March 2023.",
+   "Of 318 with a known result, 68% got no vision back, 26% got some back and 6% recovered fully.",
+   "Most followed injections in the nose (41%), forehead (28%) or between the brows (19%).",
+   "No treatment was clearly linked to better vision.",
+   "These are published cases worldwide. The authors call this a rare problem, and the review can't say how rare."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17063716",
+  "topics": [
+   "pets/horses/red-maple-leaves"
+  ],
+  "source": "J Vet Intern Med, 2006, PubMed 17063716",
+  "source_url": "https://doi.org/10.1892/0891-6640(2006)20[1197:rmarlt]2.0.co;2",
+  "title": "Study: 32 horses poisoned by red maple leaves",
+  "lines": [
+   "19 of the 32 horses died (59%).",
+   "29 had anemia, and 12 of the 30 checked had kidney trouble.",
+   "13 of 30 had colic and 9 of 28 had laminitis, a painful hoof disease.",
+   "All of the horses had been taken to large animal hospitals in the southeastern U.S. Milder cases that stayed home would be missing."
+  ],
+  "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
  }
 ]
