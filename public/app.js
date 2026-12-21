@@ -25,7 +25,9 @@
     box.disabled = true; if (ageBox) ageBox.disabled = true;
     var unlock = function () {
       box.disabled = false; if (ageBox) ageBox.disabled = false;
-      if (hint) hint.textContent = "You've reached the end. You can tick the box now.";
+      if (hint) hint.textContent = box.checked && (!ageBox || ageBox.checked)
+        ? "You've reached the end. Review your choices before sending."
+        : "You've reached the end. You can tick the box now.";
     };
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (es) {
@@ -37,7 +39,7 @@
     // A disabled box is skipped by browser validation, so block sending until both are ticked.
     var form = box.form, age = document.getElementById("age_ok");
     if (form) form.addEventListener("submit", function (ev) {
-      if (!box.checked || (age && !age.checked)) {
+      if (box.disabled || !box.checked || (age && (age.disabled || !age.checked))) {
         ev.preventDefault();
         if (hint) hint.textContent = box.disabled ? "Please read to the end of the statement, then tick both boxes." : "Please tick both boxes before sending.";
         (box.disabled ? document.getElementById("consent-box") : (age && !age.checked ? age : box)).focus();
@@ -142,9 +144,21 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
     if (!hist.length) log.appendChild(el("div", "edm ed", topic ? "Hi, I'm Ed. Answer the questions on this page for the result that matches your case. Ask me if you're stuck, or if this isn't quite what happened." : "Hi, I'm Ed. Tell me what happened, like \"my dog swallowed a sock\", and I'll find the topic for it."));
     hist.forEach(render); log.scrollTop = log.scrollHeight; chips.hidden = hist.length > 0;
   }
-  var CHIPS = [["Find my topic", "Help me find the right topic for what happened."], ["Add a report", "I want to add a report about something that happened."], ["Start a new topic", null]];
-  if (topic) CHIPS.unshift(["Answer this page's questions with Ed", "fill"]);
-  CHIPS.forEach(function (c) { var b = el("button", null, c[0]); b.type = "button"; b.addEventListener("click", function () { if (c[1] === "fill") { startFill(topic); return; } if (!c[1]) { location.href = "/report?new=1"; return; } send(c[1]); }); chips.appendChild(b); });
+  var CHIPS = [
+    { label: "Find my topic", message: "Help me find the right topic for what happened." },
+    { label: "Add a report", href: topic ? "/report?topic=" + encodeURIComponent(topic) : "/report" },
+    { label: "Start a new topic", href: "/report?new=1" }
+  ];
+  if (topic) CHIPS.unshift({ label: "Answer this page's questions with Ed", fill: true });
+  CHIPS.forEach(function (c) {
+    var b = el("button", null, c.label); b.type = "button";
+    b.addEventListener("click", function () {
+      if (c.fill) { startFill(topic); return; }
+      if (c.href) { ss("ed-open", "0"); location.href = c.href; return; }
+      send(c.message);
+    });
+    chips.appendChild(b);
+  });
 
   // Guided answers: Ed asks the topic's own questions one at a time, as tap buttons (no AI in this part, so
   // every answer maps exactly to the report's fields). At the end Ed shows every answer and asks the visitor to

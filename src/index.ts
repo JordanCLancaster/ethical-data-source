@@ -115,7 +115,7 @@ function topicRows(list: TRow[], counts: Record<string, number>, min: number, sh
 const GROUP_NAMES: Record<string, string> = { dogs: "Dogs", cats: "Cats", birds: "Birds", small: "Small pets", reptiles: "Reptiles", horses: "Horses", fish: "Fish" };
 
 const CONSENT_VERSION = "consent-statement-v1-2026-12-19";
-const REPORT_CONSENT_VERSION = "report-consent-v2-account-choice";
+const REPORT_CONSENT_VERSION = "report-consent-v3-profile-default";
 const LANES: Record<string, string> = {
   pets: "Pets",
   supplements: "Supplements",
@@ -179,6 +179,7 @@ const DDL = [
   `CREATE TABLE IF NOT EXISTS topic_candidates (candidate_id TEXT PRIMARY KEY, proposed_topic TEXT NOT NULL, lane TEXT, source TEXT NOT NULL, demand INTEGER NOT NULL DEFAULT 0, draft_json TEXT, research_json TEXT, confidence REAL, status TEXT NOT NULL DEFAULT 'queued', merged_into TEXT, decided_by TEXT, decided_at INTEGER, reason TEXT, created_at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS topic_flags (candidate_id TEXT NOT NULL, flag TEXT NOT NULL, detail TEXT, cleared_by TEXT, cleared_at INTEGER, PRIMARY KEY (candidate_id, flag))`,
   `CREATE TABLE IF NOT EXISTS accounts (account_id TEXT PRIMARY KEY, email_hash TEXT NOT NULL UNIQUE, created_month TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS account_report_preferences (account_id TEXT PRIMARY KEY NOT NULL REFERENCES accounts(account_id) ON DELETE CASCADE, save_by_default INTEGER NOT NULL CHECK (save_by_default IN (0,1)))`,
   `CREATE TABLE IF NOT EXISTS account_reports (account_id TEXT NOT NULL, report_id TEXT NOT NULL, PRIMARY KEY (account_id, report_id))`,
   `CREATE TABLE IF NOT EXISTS followup_stats (variant TEXT NOT NULL, step INTEGER NOT NULL, month TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (variant, step, month))`,
   `CREATE TABLE IF NOT EXISTS tokens (h TEXT PRIMARY KEY, val TEXT NOT NULL)`, // hashed report codes + follow-up tokens (moved off KV 19 Dec: KV free = 1,000 writes/day)
@@ -486,7 +487,7 @@ function consentStatement(env: Env): string {
   return `<p><strong>What you're agreeing to</strong></p>
 <ul>
 <li>We store this report, including any health details in it, and use it to build public summaries. We publish counts and summaries only, never your report.</li>
-<li>The report form doesn't ask for your name or email. We only link the report to your account if you choose to link it. You get a private code to update or delete it either way.</li>
+<li>You don't need an account to report. If you're signed in, your account setting picks whether a new report is saved privately to your profile. You can change that on each form. You get a private code to update or delete it either way.</li>
 <li>We remove names, phone numbers, emails and addresses that we spot. Please leave them out.</li>
 <li>If a dangerous drug such as street fentanyl is reported, we may share what was reported (the drug, area and outcome) with public health and safety agencies. We never share who you are.</li>
 <li>You can delete your report any time with your code. It disappears from view straight away and is erased for good after ${graceDays(env)} days. Summaries already published can't be recalled, but deleted reports are left out of everything after.</li>
@@ -553,7 +554,7 @@ ${laneTiles()}
 ${RESEARCH_PUBLIC ? `<div class="sechead"><h2>Checked research</h2><a href="/research">${icon("shield-check")} See what we found</a></div>
 <p>We check published studies behind our topics for numbers that don't add up, signs of made-up data, reused images and undisclosed money ties, and show every finding with its evidence. <strong>${(REGISTRY_META as any).scanned}</strong> papers checked so far, <strong>${(REGISTRY as any[]).filter((r) => r.findings.length).length}</strong> with confirmed findings worth a closer look. <a href="/research">Checked research</a>.</p>` : ""}
 <div class="sechead"><h2>How it works</h2></div>
-<ol class="howto"><li><strong>Look it up.</strong> Find what happened to you, your pet, your car or your home.</li><li><strong>See what happened to others.</strong> Real counts of how it turned out, not stories picked to scare you.</li><li><strong>Add yours.</strong> Anonymous by default; every report makes the next answer surer.</li></ol>
+<ol class="howto"><li><strong>Look it up.</strong> Find what happened to you, your pet, your car or your home.</li><li><strong>See what happened to others.</strong> Real counts of how it turned out, not stories picked to scare you.</li><li><strong>Add yours.</strong> No account needed; every report makes the next answer surer.</li></ol>
 <div class="stat" data-nosnippet>${icon("users")}<p>Across the whole site: <strong>${tot.reports}</strong> reports on <strong>${tot.topics}</strong> topics. <a href="/report">Add your report</a>.</p></div>
 <p class="small">${icon("shield-check")} We never ask anyone to test anything. We only count what already happened. <a href="/how-we-count">How we count</a>.</p>`, "Real outcomes from people it already happened to: pets, supplements, medicines, cars, appliances and home projects.",
   `<link rel="canonical" href="${ORIGIN}/"><script type="application/ld+json">${JSON.stringify([
@@ -668,7 +669,7 @@ function firstSteps(topic: Topic): string {
 
 function topicAside(topic: Topic) {
   return `<aside><div class="card"><a class="btn" href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a>
-<p class="small">Want to tell the whole story? The full report has room for it. Anonymous by default.</p></div>
+<p class="small">Want to tell the whole story? The full report has room for it. No account needed.</p></div>
 <div class="card"><strong>Not quite what happened?</strong><p class="small">If your situation is different, <a href="/report?new=1&lane=${topic.l}">start a new topic</a>. We'll check it against what we already have first.</p></div>
 <div class="card"><strong>Go deeper</strong><p class="small">Free summary data under CC BY. Report-level data is for approved researchers.</p>
 <a class="btn out" style="padding:6px 12px;font-size:.9375rem" href="mailto:hello@ethicaldatasource.com?subject=${encodeURIComponent(`Data access: ${topic.ti}`)}">${icon("message-circle-question", "ic ic-sm")} Email us about data access</a></div></aside>`;
@@ -698,7 +699,7 @@ async function topicPage(req: Request, env: Env, slug: string, url: URL) {
 <p class="warn">${esc(riskWarning(topic.l))}</p><p class="small">${esc(RELEASE.replace(/^I understand /, "").replace(/^these/, "These").replace(/what I do with them is my own responsibility\.$/, "what you do with them is your own responsibility."))}</p>
 <p><a class="btn" href="/t/${topic.t}#survey">Answer the questions for a matched result</a></p></section>${CAVEAT}`, topic.q));
   }
-  const accountChoice = reportAccountChoice(!!(await getSession(req, env)));
+  const accountChoice = reportAccountChoice(await reportAccountDefault(req, env));
   const set = questionsFor(topic.t, topic.l);
   const step = (inner: string, cls = "", only = "") => `<fieldset class="qstep card ${cls}"${only ? ` data-only="${only}"` : ""}>${inner}</fieldset>`;
   const radio = (name: string, opts: [string, string][], req = true) => `<div class="opts tap">${opts.map(([v, l]) => `<label><input type="radio" name="${name}" value="${esc(v)}"${req ? " required" : ""}> ${esc(l)}</label>`).join("")}</div>`;
@@ -1237,9 +1238,19 @@ async function sendFollowups(env: Env) {
 const REPORT_ACCOUNT_FIELD = "save_to_account";
 type ReportAccountLink = "unlinked" | "linked" | "sign_in_needed";
 
-function reportAccountChoice(signedIn: boolean): string {
-  if (!signedIn) return "";
-  return `<div class="chk"><input type="checkbox" id="${REPORT_ACCOUNT_FIELD}" name="${REPORT_ACCOUNT_FIELD}" value="1" autocomplete="off"><label for="${REPORT_ACCOUNT_FIELD}">Optional: save this report to my account. This creates a private link so you can manage it in your account. Public summaries never show your account or individual report.</label></div>`;
+async function accountReportDefault(env: Env, accountId: string): Promise<boolean | null> {
+  const pref = await env.CORE.prepare("SELECT COALESCE(p.save_by_default,1) AS save_by_default FROM accounts a LEFT JOIN account_report_preferences p ON p.account_id=a.account_id WHERE a.account_id=?").bind(accountId).first<{ save_by_default: number }>();
+  return pref ? pref.save_by_default === 1 : null;
+}
+
+async function reportAccountDefault(req: Request, env: Env): Promise<boolean | null> {
+  const session = await getSession(req, env);
+  return session ? accountReportDefault(env, session.acct) : null;
+}
+
+function reportAccountChoice(signedInDefault: boolean | null, override?: boolean): string {
+  if (signedInDefault === null) return "";
+  return `<div class="chk"><input type="checkbox" id="${REPORT_ACCOUNT_FIELD}" name="${REPORT_ACCOUNT_FIELD}" value="1" autocomplete="off"${(override ?? signedInDefault) ? " checked" : ""}><label for="${REPORT_ACCOUNT_FIELD}">Save this report to my account. This privately links it to your profile so you can find it again. It does not change what appears in public summaries.</label></div>`;
 }
 
 function choseReportAccount(form: FormData): boolean {
@@ -1256,8 +1267,8 @@ async function linkReportIfChosen(req: Request, env: Env, form: FormData, id: st
   if (!choseReportAccount(form)) return "unlinked";
   const session = await getSession(req, env);
   if (!session) return "sign_in_needed";
-  await env.CORE.prepare("INSERT OR IGNORE INTO account_reports (account_id,report_id) VALUES (?,?)").bind(session.acct, id).run();
-  return "linked";
+  const inserted = await env.CORE.prepare("INSERT OR IGNORE INTO account_reports (account_id,report_id) SELECT account_id,? FROM accounts WHERE account_id=?").bind(id, session.acct).run();
+  return inserted.meta.changes === 1 ? "linked" : "sign_in_needed";
 }
 
 function reportAccountReceipt(link: ReportAccountLink): string {
@@ -1274,32 +1285,35 @@ function privateContribution(response: Response): Response {
   return new Response(response.body, { status: response.status, headers });
 }
 
-async function reportForm(req: Request, env: Env, url: URL) {
+async function reportForm(req: Request, env: Env, url: URL, review?: { draft: FormData; topic?: Topic }) {
   const slug = url.searchParams.get("topic") ?? "";
-  const t = TOPIC_MAP.get(slug);
-  const q = url.searchParams.get("q") ?? "";
-  const lane = url.searchParams.get("lane") ?? t?.l ?? "";
+  const t = review?.topic ?? (slug ? await findTopicAny(env, slug) : undefined);
+  const draft = review?.draft;
+  const q = draft ? lim(draft.get("new_title"), 160) : url.searchParams.get("q") ?? "";
+  const lane = t?.l ?? (draft ? lim(draft.get("lane"), 20) : url.searchParams.get("lane") ?? "");
+  const checked = (name: string) => draft?.get(name) === "1" ? " checked" : "";
   const laneOpts = Object.entries(LANES).map(([k, v]) => `<option value="${k}"${k === lane ? " selected" : ""}>${esc(v)}</option>`).join("");
-  const outcomes = OUTCOMES.map(([k, v], i) => `<label><input type="radio" name="outcome" value="${k}"${i === 0 ? " required" : ""}> ${esc(v)}</label>`).join("");
-  const found = FOUND.map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
-  const accountChoice = reportAccountChoice(!!(await getSession(req, env)));
+  const outcomes = OUTCOMES.map(([k, v], i) => `<label><input type="radio" name="outcome" value="${k}"${i === 0 ? " required" : ""}${draft?.get("outcome") === k ? " checked" : ""}> ${esc(v)}</label>`).join("");
+  const found = FOUND.map(([k, v]) => `<option value="${k}"${draft?.get("found") === k ? " selected" : ""}>${esc(v)}</option>`).join("");
+  const accountChoice = reportAccountChoice(await reportAccountDefault(req, env), draft ? choseReportAccount(draft) : url.searchParams.get("anonymous") === "1" ? false : undefined);
   return page("Add your report", `${banner(t, lane || "pets")}
 <h1>${t ? `Your report: ${esc(t.ti)}` : "Start a new topic"}</h1>
-<p class="muted">Reports aren’t linked to an account unless you choose to link them. We publish summaries, not individual reports. Nothing is saved until you tick the two required boxes and press Send.</p>
+<p class="muted">No account needed. We publish summaries, not your individual report or identity. If you’re signed in, your account setting chooses the starting value for “Save this report to my account.” You can change it below. Nothing is saved until you agree to the required boxes and press Send.</p>
+${review ? `<p class="small" role="status">${t ? "Review your answers for this topic, then press Send when you’re ready. Nothing has been saved." : "That topic is no longer available. Your answers are still here; nothing was saved."}</p>` : ""}
 <form method="post" action="/report" class="grid2"><div>
-${t ? `<input type="hidden" name="topic" value="${esc(t.t)}">` : `<div class="card"><label><strong>What kind of thing is it?</strong><select name="lane" required>${laneOpts}</select></label>
+${t ? `<input type="hidden" name="topic" value="${esc(t.t)}">${draft && q ? `<input type="hidden" name="new_title" value="${esc(q)}">` : ""}` : `<div class="card"><label><strong>What kind of thing is it?</strong><select name="lane" required>${laneOpts}</select></label>
 <label style="display:block;margin-top:10px"><strong>In a few words, what happened?</strong><input type="text" name="new_title" value="${esc(q)}" placeholder="For example: my cat ate a hair tie" required maxlength="160"></label></div>`}
 <fieldset class="card opts" style="border:1px solid #E2E8F0"><legend><strong>How did it turn out?</strong></legend>${outcomes}</fieldset>
-<div class="card"><label><strong>Tell us what happened</strong><br><span class="small">As much as you're comfortable with: what, how much, how long ago, what you did.</span><textarea name="story" maxlength="8000"></textarea></label>
+<div class="card"><label><strong>Tell us what happened</strong><br><span class="small">As much as you're comfortable with: what, how much, how long ago, what you did.</span><textarea name="story" maxlength="8000">${esc(lim(draft?.get("story") ?? null))}</textarea></label>
 <p class="small">Please leave out names, phone numbers and addresses. We remove any we spot.</p></div>
-<div class="card"><label><strong>What do you think made the difference?</strong> <span class="small">(optional)</span><textarea name="difference" maxlength="2000"></textarea></label></div>
+<div class="card"><label><strong>What do you think made the difference?</strong> <span class="small">(optional)</span><textarea name="difference" maxlength="2000">${esc(lim(draft?.get("difference") ?? null, 2000))}</textarea></label></div>
 <div class="card"><label><strong>How did you find us?</strong><select name="found">${found}</select></label></div>
 </div><aside><div class="card"><h2 style="margin-top:0;font-size:20px">Before you send</h2>
 <div id="consent-box" tabindex="0" role="region" aria-label="Consent statement">${consentStatement(env)}</div>
 <p id="consent-hint" class="small" aria-live="polite">Please read to the end of the statement to unlock both boxes.</p>
-<div class="chk"><input type="checkbox" id="age_ok" name="age_ok" value="1" required><label for="age_ok">I'm 18 or older.</label></div>
-<div class="chk"><input type="checkbox" id="consent_ok" name="consent_ok" value="1" required><label for="consent_ok">I agree to the consent statement above.</label></div>
-<div class="chk"><input type="checkbox" id="research_ok" name="research_ok" value="1"><label for="research_ok">Optional: include my report, with personal details removed, in data shared with approved researchers.</label></div>
+<div class="chk"><input type="checkbox" id="age_ok" name="age_ok" value="1" required${checked("age_ok")}><label for="age_ok">I'm 18 or older.</label></div>
+<div class="chk"><input type="checkbox" id="consent_ok" name="consent_ok" value="1" required${checked("consent_ok")}><label for="consent_ok">I agree to the consent statement above.</label></div>
+<div class="chk"><input type="checkbox" id="research_ok" name="research_ok" value="1"${checked("research_ok")}><label for="research_ok">Optional: include my report, with personal details removed, in data shared with approved researchers.</label></div>
 ${accountChoice}
 <p class="small">You'll get a private code to update or delete your report. This form does not ask for an email address. Want extra privacy? <a href="/anonymous#tips">How to stay anonymous</a>.</p>
 ${humanBox(env)}<button class="btn" style="width:100%">Send my report</button></div></aside></form>`, undefined, humanOn(env) ? TS_SCRIPT : "");
@@ -1430,6 +1444,13 @@ async function restrictedHold(env: Env, topic: string, lane: string, text: strin
 }
 async function submitReport(req: Request, env: Env) {
   const f = await req.formData();
+  // A topic switch only redisplays the form. It never submits or carries a human pass into the new form.
+  const useTopic = lim(f.get("use_existing_topic"), 240);
+  if (useTopic) {
+    const slug = REDIRECTS[useTopic] ?? useTopic;
+    const topic = DROPPED[slug] ? undefined : await findTopicAny(env, slug);
+    return reportForm(req, env, new URL(req.url), { draft: f, topic });
+  }
   // Server re-checks both required consents; nothing is stored without them.
   if (f.get("age_ok") !== "1" || f.get("consent_ok") !== "1")
     return new Response((await page("One more step", `<div class="card"><h1>One more step</h1><p>Please tick both boxes: that you're 18 or older, and that you agree to the consent statement. Nothing was saved.</p><p><a href="/report">Back to the form</a></p></div>`).text()), { status: 400, headers: { "content-type": "text/html; charset=utf-8" } });
@@ -1438,8 +1459,9 @@ async function submitReport(req: Request, env: Env) {
   const outcome = String(f.get("outcome") ?? "");
   if (!OUTCOMES.some(([k]) => k === outcome))
     return new Response(await page("Missing answer", `<div class="card"><p>Please choose how it turned out. Nothing was saved.</p></div>`).text(), { status: 400, headers: { "content-type": "text/html; charset=utf-8" } });
-  let slug = String(f.get("topic") ?? "");
-  const t = TOPIC_MAP.get(slug);
+  let slug = lim(f.get("topic"), 240);
+  slug = REDIRECTS[slug] ?? slug;
+  const t = slug && !DROPPED[slug] ? await findTopicAny(env, slug) : undefined;
   let lane = t?.l ?? String(f.get("lane") ?? "other");
   if (!LANES[lane]) lane = "other";
   const id = rand(26);
@@ -1455,10 +1477,10 @@ async function submitReport(req: Request, env: Env) {
     if (hits.length) {
       const keep = ["lane", "new_title", "outcome", "story", "difference", "found", "research_ok", "age_ok", "consent_ok"].map((k) => `<input type="hidden" name="${k}" value="${esc(String(f.get(k) ?? ""))}">`).join("") + keepReportAccountChoice(f) + (typeof hv === "string" ? `<input type="hidden" name="hv" value="${esc(hv)}">` : "");
       return page("Is it one of these?", `<div class="card" style="max-width:760px"><h1>Before we add a new topic</h1>
-<p>We checked everything we already have. Is what happened one of these? Picking an existing topic means your report counts straight away.</p>
-<ul class="trows">${hits.map((h) => { const m = LANE_META[h.topic.split("/")[0]] ?? LANE_META.other; return `<li><a class="trow" href="/report?topic=${encodeURIComponent(h.topic)}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon(m.icon, "ic")}</span><span class="tt"><span class="ttl">${esc(h.title)}</span></span>${icon("chevron-right", "ic chev")}</a></li>`; }).join("")}</ul>
-<p class="small">Opening one of these starts its report form. You'll need to fill it in again there; nothing has been saved yet.</p>
-<form method="post" action="/report">${keep}<input type="hidden" name="confirm_new" value="1"><button class="btn">None of these. Add my new topic</button></form></div>`);
+<p>Does one of these match what happened? Choosing it keeps your answers and lets you review them before sending. Nothing is saved just by switching topics.</p>
+<form method="post" action="/report">${keep}
+<ul class="trows">${hits.map((h) => { const m = LANE_META[h.topic.split("/")[0]] ?? LANE_META.other; return `<li><button type="submit" name="use_existing_topic" value="${esc(h.topic)}" class="trow" style="width:100%;text-align:left;--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon(m.icon, "ic")}</span><span class="tt"><span class="ttl">${esc(h.title)}</span></span>${icon("chevron-right", "ic chev")}</button></li>`; }).join("")}</ul>
+<button class="btn" name="confirm_new" value="1">None of these. Add my new topic</button></form></div>`);
     }
   }
   if (!t) {
@@ -1582,14 +1604,14 @@ async function startSession(env: Env, acct: string): Promise<string> {
 const acctPage = (title: string, body: string) => page(title, `<div class="card" style="max-width:640px">${body}</div>`);
 function signInForm(msg = "", email = "") {
   return acctPage("Sign in", `<h1>Sign in or make an account</h1>
-<p>No password. We email you a six-digit code. Accounts are free and optional: reports stay anonymous either way.</p>
+<p>No password. We email you a six-digit code. Accounts are free and optional. Public summaries never show your identity or individual report.</p>
 ${msg ? `<p class="small" role="alert" style="color:#991B1B"><strong>${msg}</strong></p>` : ""}
 <form method="post" action="/account"><input type="hidden" name="action" value="send">
 <label><strong>Email</strong><input style="margin-top:6px" type="email" name="email" value="${esc(email)}" autocomplete="email" required maxlength="254"></label>
 <p class="small">Your email is kept apart from your reports and is never shown, sold or shared.</p>
-<p class="small">Reported without an account? <a href="/my">Check, update or delete a report with your private code</a>.</p>
+<p class="small">Have a private report code? <a href="/my">Check, update or delete a report with your private code</a>.</p>
 <button class="btn">Email me a code</button></form>
-<p class="small" style="margin-top:16px">With an account you can keep all your reports in one place, follow up on them later, and delete everything at once.</p>`);
+<p class="small" style="margin-top:16px">An account lets you find and manage reports you save to it. It doesn’t import or access chat history.</p>`);
 }
 function codeForm(email: string, isNew: boolean, msg = "") {
   return acctPage("Enter your code", `<h1>Check your email</h1>
@@ -1606,6 +1628,7 @@ ${isNew ? `<p style="margin-top:14px"><strong>New account</strong></p>
 async function dashboard(env: Env, s: { acct: string; at: number }, msg = "") {
   const v = (await env.VAULT.get(`acct:${s.acct}`, "json")) as any;
   const del = (await env.VAULT.get(`delacct:${s.acct}`, "json")) as any;
+  const saveDefault = !del ? await accountReportDefault(env, s.acct) : null;
   const rows = await env.CORE.prepare("SELECT r.report_id, r.topic, r.status FROM account_reports a JOIN reports r ON r.report_id=a.report_id WHERE a.account_id=? ORDER BY r.period_month DESC").bind(s.acct).all<any>();
   const list = (rows.results ?? []).map((r: any) => `<li><a href="/t/${esc(r.topic)}">${esc(TOPIC_MAP.get(r.topic)?.ti ?? r.topic)}</a> <span class="small">(${r.status === "withdrawn_pending" ? "deleted, waiting to be erased" : r.status === "held" ? "waiting for review" : "counted"})</span></li>`).join("");
   const days = graceDays(env);
@@ -1613,14 +1636,19 @@ async function dashboard(env: Env, s: { acct: string; at: number }, msg = "") {
 ${msg ? `<p role="status"><strong>${msg}</strong></p>` : ""}
 ${del ? `<div class="banner" style="margin-top:0"><h2>Your account is set to be deleted</h2><p>Everything will be erased for good ${days} days after you asked. Changed your mind?</p><form method="post" action="/account"><input type="hidden" name="action" value="undo_delete"><button class="btn">Keep my account</button></form></div>` : ""}
 <p class="small">Signed in as ${esc(v?.email ?? "")}</p>
-<h2 style="font-size:21px">Your reports</h2>
+${saveDefault === null ? "" : `<section aria-labelledby="report-preference-title"><h2 id="report-preference-title" style="font-size:21px">New report preference</h2>
+<form method="post" action="/account"><input type="hidden" name="action" value="report_preference">
+<div class="chk"><input type="checkbox" id="report_save_by_default" name="save_by_default" value="1" autocomplete="off"${saveDefault ? " checked" : ""}><label for="report_save_by_default">Save new reports to my account by default</label></div>
+<p class="small">Affects new forms only. You can change the choice on each report before sending. Existing reports and public summaries don’t change. This doesn’t import or give us access to your chat history.</p>
+<button class="btn out">Save preference</button></form></section>`}
+<h2 style="font-size:21px">Reports saved to your account</h2>
 ${list ? `<ul class="list">${list}</ul>` : `<p>No reports in your account yet. <a href="/report">Add a report</a>, or add one you sent before using its private code.</p>`}
 <form method="post" action="/account" style="margin-top:12px"><input type="hidden" name="action" value="link">
 <label><strong>Add a report you sent before</strong><input type="text" name="code" autocomplete="off" placeholder="Your private code" required></label>
 <button class="btn out" style="margin-top:8px">Add to my account</button></form>
 <hr style="margin:24px 0;border:0;border-top:1.5px dashed #D9CCB2">
 <div class="btns"><form method="post" action="/account"><input type="hidden" name="action" value="signout"><button class="btn out">Sign out</button></form>
-${del ? "" : `<form method="post" action="/account"><input type="hidden" name="action" value="delete_start"><button class="btn red">Delete my account and all my data</button></form>`}</div>`);
+${del ? "" : `<form method="post" action="/account"><input type="hidden" name="action" value="delete_start"><button class="btn red">Delete my account and saved reports</button></form>`}</div>`);
 }
 async function accountPage(req: Request, env: Env): Promise<Response> {
   const s = await getSession(req, env);
@@ -1661,6 +1689,14 @@ async function accountPage(req: Request, env: Env): Promise<Response> {
     await env.VAULT.delete(s.key);
     return redirect("/account", "eds_s=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
   }
+  if (action === "report_preference") {
+    if (req.headers.get("origin") !== new URL(req.url).origin) return new Response("Bad origin", { status: 403 });
+    if (await env.VAULT.get(`delacct:${s.acct}`)) return dashboard(env, s, "Keep your account before changing this preference.");
+    const values = f.getAll("save_by_default");
+    if (values.length > 1 || (values.length === 1 && values[0] !== "1")) return dashboard(env, s, "That preference was not changed.");
+    const saved = await env.CORE.prepare("INSERT INTO account_report_preferences (account_id,save_by_default) SELECT account_id,? FROM accounts WHERE account_id=? ON CONFLICT(account_id) DO UPDATE SET save_by_default=excluded.save_by_default").bind(values.length, s.acct).run();
+    return dashboard(env, s, saved.meta.changes === 1 ? "Preference saved." : "That preference was not changed.");
+  }
   if (action === "link") {
     const code = String(f.get("code") ?? "").trim().toUpperCase().replace(/\s+/g, "");
     const id = code ? await tokGet(env, `code:${await sha(code)}`) : null;
@@ -1675,7 +1711,7 @@ async function accountPage(req: Request, env: Env): Promise<Response> {
     const r = await sendCode(env, v.email, v.eh, "delete");
     if (r !== "ok") return dashboard(env, s, r === "limit" ? "Too many codes sent. Please wait an hour." : "We couldn't send the email just now. Please try again.");
     return acctPage("Confirm deletion", `<h1>Confirm deleting your account</h1>
-<p>This deletes your account and every report in it. Everything disappears from view and from future summaries straight away, and is erased for good after ${graceDays(env)} days. You can undo it until then by signing in.</p>
+<p>This deletes your account and every report saved to it. Unlinked reports are managed separately using their private codes. Everything disappears from view and from future summaries straight away, and is erased for good after ${graceDays(env)} days. You can undo it until then by signing in.</p>
 <p>We sent a code to your email to make sure it's really you.</p>
 <form method="post" action="/account"><input type="hidden" name="action" value="delete_confirm">
 <label><strong>Code</strong><input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
@@ -1715,9 +1751,9 @@ async function accountPage(req: Request, env: Env): Promise<Response> {
 
 function anonymousPage() {
   return page("Anonymous report", `<div class="card" style="max-width:720px"><h1>${icon("hat-glasses")} Anonymous report</h1>
-<p>No account, no name, no email. You get a private code instead, and only that code can change or delete your report.</p>
+<p>You can send a report without linking it to a profile. The form doesn’t ask for your name or email. Keep your private code to change or delete an unlinked report.</p>
 <div class="cards" style="margin-top:14px">
-<a class="lcard" href="/report" style="--bg:#DCFCE7;--fg:#166534;text-decoration:none;color:inherit"><span class="lhead"><span class="lic">${icon("plus", "ic ic-lg")}</span><span><span class="ltitle">New anonymous report</span><span class="lcount">Tell us what happened</span></span></span></a>
+<a class="lcard" href="/report?anonymous=1" style="--bg:#DCFCE7;--fg:#166534;text-decoration:none;color:inherit"><span class="lhead"><span class="lic">${icon("plus", "ic ic-lg")}</span><span><span class="ltitle">New unlinked report</span><span class="lcount">Tell us what happened</span></span></span></a>
 <a class="lcard" href="/witness" style="--bg:#FEF3C7;--fg:#92400E;text-decoration:none;color:inherit"><span class="lhead"><span class="lic">${icon("eye", "ic ic-lg")}</span><span><span class="ltitle">Saw something? Willing Witness</span><span class="lcount">Tell us what, not who you are</span></span></span></a>
 <a class="lcard" href="/my" style="--bg:#E0F2FE;--fg:#075985;text-decoration:none;color:inherit"><span class="lhead"><span class="lic">${icon("file-text", "ic ic-lg")}</span><span><span class="ltitle">Continue with my code</span><span class="lcount">Check, update or delete a report</span></span></span></a>
 </div></div>
@@ -1726,11 +1762,11 @@ function anonymousPage() {
 <ul class="list">
 <li><strong>Use a private or incognito window</strong>, and close it when you're done.</li>
 <li><strong>Clear your cookies</strong> for this site afterwards, or use the private window so there's nothing to clear.</li>
-<li><strong>Don't sign in</strong> or link the report to an account.</li>
+<li><strong>Leave your report unlinked.</strong> Stay signed out, or uncheck “Save this report to my account” if you're signed in.</li>
 <li><strong>Keep names, places and exact dates out</strong> of what you write. We remove any we spot, but it's safest not to type them.</li>
 <li><strong>A VPN or the Tor Browser</strong> hides your internet address from any site you visit, if you want that extra step.</li>
 </ul>
-<p><strong>Reporting through an AI app is not anonymous.</strong> If you tell us what happened through ChatGPT, Claude or another assistant, your words also go through that company, under its own rules. For the most anonymous report, use this website directly.</p></div>`);
+<p><strong>Reporting through an AI app is not anonymous.</strong> What you type into external assistants goes through those companies under their own privacy rules. We do not import or have access to your chat history. For the most anonymous report, use this website directly.</p></div>`);
 }
 
 async function feedback(req: Request, env: Env) {
@@ -1870,7 +1906,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/search") { const rl = await overLimit(env.RL_READ, req, "search"); if (rl) return rl; return withNoindex(await search(env, url.searchParams.get("q") ?? "")); }
   if (p === "/report") return privateContribution(req.method === "POST" ? withNoindex(await submitReport(req, env)) : await reportForm(req, env, url));
   if (p === "/my") return withNoindex(await myPage(req, env));
-  if (p === "/account") return withNoindex(await accountPage(req, env));
+  if (p === "/account") return privateContribution(withNoindex(await accountPage(req, env)));
   if (p === "/admin" || p.startsWith("/admin/")) {
     const who = await adminIdentity(req, env);
     if (!who) return notFound();

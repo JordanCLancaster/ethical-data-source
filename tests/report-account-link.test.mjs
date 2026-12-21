@@ -18,18 +18,36 @@ const topicUrl = "/t/" + topic;
 const origin = "https://eds-fixture.invalid";
 const field = "save_to_account";
 const sessionCookie = "eds_s=FixtureSession";
-const sessionKey = "sess:" + createHash("sha256").update("FixtureSession").digest("hex");
+const keyFor = (token) => "sess:" + createHash("sha256").update(token).digest("hex");
+const secondCookie = "eds_s=SecondFixtureSession";
+const sessions = new Map([[keyFor("FixtureSession"), "fixture-account"], [keyFor("SecondFixtureSession"), "fixture-second"]]);
 
-function fixture({ duplicate = false } = {}) {
+function fixture({ duplicate = false, human = false } = {}) {
   const writes = [], raw = [], audit = [], sessionReads = [];
+  const preferences = new Map();
+  const accounts = new Set(sessions.values());
   const env = {
+    ...(human ? { TURNSTILE_SITE_KEY: "fixture-site", TURNSTILE_SECRET_KEY: "fixture-secret" } : {}),
     CORE: {
       prepare(sql) {
         return {
           args: [],
           bind(...args) { this.args = args; return this; },
-          async run() { writes.push({ sql, args: this.args }); return { success: true }; },
+          async run() {
+            if (sql.startsWith("INSERT INTO account_report_preferences")) {
+              const [choice, account] = this.args;
+              if (!accounts.has(account)) return { meta: { changes: 0 } };
+              preferences.set(account, choice);
+            }
+            if (sql.startsWith("INSERT OR IGNORE INTO account_reports") && !accounts.has(this.args[1])) return { meta: { changes: 0 } };
+            writes.push({ sql, args: this.args });
+            return { success: true, meta: { changes: 1 } };
+          },
           async first() {
+            if (sql.startsWith("SELECT COALESCE(p.save_by_default")) {
+              const [account] = this.args;
+              return accounts.has(account) ? { save_by_default: preferences.get(account) ?? 1 } : null;
+            }
             return sql === "SELECT COUNT(*) AS n FROM topics" ? { n: 1 } : null;
           },
           async all() {
@@ -45,7 +63,7 @@ function fixture({ duplicate = false } = {}) {
         if (key.startsWith("mig:")) return "done";
         if (key.startsWith("sess:")) {
           sessionReads.push(key);
-          return key === sessionKey ? { acct: "fixture-account", at: Date.now() } : null;
+          return sessions.has(key) ? { acct: sessions.get(key), at: Date.now() } : null;
         }
         return null;
       },
@@ -54,13 +72,13 @@ function fixture({ duplicate = false } = {}) {
     RAW: { async put(k, v) { raw.push(JSON.parse(v)); } },
     AUDIT: { async put(k, v) { audit.push(JSON.parse(v)); } },
   };
-  const fetch = (path, data, cookie) => worker.fetch(new Request(origin + path, {
+  const fetch = (path, data, cookie, requestOrigin = origin) => worker.fetch(new Request(origin + path, {
     method: data ? "POST" : "GET",
-    headers: cookie ? { cookie } : undefined,
+    headers: { ...(cookie ? { cookie } : {}), ...(data && requestOrigin ? { origin: requestOrigin } : {}) },
     body: data,
   }), env);
   return {
-    fetch, raw, audit, sessionReads,
+    fetch, raw, audit, sessionReads, preferences, writes,
     links: () => writes.filter((entry) => entry.sql.startsWith("INSERT OR IGNORE INTO account_reports")),
   };
 }
@@ -89,7 +107,7 @@ function privateResponse(response) {
   assert.equal(response.headers.get("cache-control"), "private, no-store");
 }
 
-test("both contribution pages show an unchecked opt-in only for a valid session", async () => {
+test("both contribution pages default signed-in profiles on and omit saving while signed out", async () => {
   for (const path of ["/report", topicUrl]) {
     const fake = fixture();
     for (const cookie of [undefined, "eds_s=InvalidSession", sessionCookie]) {
@@ -99,8 +117,9 @@ test("both contribution pages show an unchecked opt-in only for a valid session"
       const html = await response.text(), input = checkbox(html, field);
       if (cookie === sessionCookie) {
         assert.ok(input);
-        assert.doesNotMatch(input, /\b(?:checked|required)\b/);
-        assert.match(html, /private link.*Public summaries never show your account or individual report/);
+        assert.match(input, /\bchecked\b/);
+        assert.doesNotMatch(input, /\brequired\b/);
+        assert.match(html, /privately links it to your profile.*does not change what appears in public summaries/);
       } else {
         assert.equal(input, undefined);
       }
@@ -129,7 +148,7 @@ test("full report requires explicit opt-in plus a live session, independent of r
     assert.equal(fake.audit[0].consent_ok, true);
     assert.equal(fake.raw[0].account_id, undefined);
     assert.equal(fake.links().length, Number(link));
-    if (link) assert.deepEqual(fake.links()[0].args, ["fixture-account", fake.raw[0].report_id]);
+    if (link) assert.deepEqual(fake.links()[0].args, [fake.raw[0].report_id, "fixture-account"]);
     if (choice === undefined) assert.equal(fake.sessionReads.length, 0);
   }
   const invalid = fixture(), incomplete = generic({ [field]: "1" });
@@ -153,7 +172,9 @@ test("new-topic duplicate check preserves a chosen link and independent research
     assert.ok(hidden(html, "research_ok"));
     assert.equal(fake.raw.length, 0);
     assert.equal(fake.links().length, 0);
-    const result = await fake.fetch("/report", confirmationFields(html), sessionCookie);
+    const next = confirmationFields(html);
+    next.set("confirm_new", "1"); // The explicit submit button, not a hidden choice.
+    const result = await fake.fetch("/report", next, sessionCookie);
     assert.equal(result.status, 200);
     assert.equal(fake.raw[0].research_ok, true);
     assert.equal(fake.links().length, Number(link));
@@ -183,4 +204,90 @@ test("topic survey carries opt-in through answer review and needs both a current
     assert.equal(fake.raw.length, 1);
     assert.equal(fake.links().length, Number(link));
   }
+});
+
+test("profile preference is persistent, scoped to the account, and does not change existing links", async () => {
+  const fake = fixture();
+  await fake.fetch("/report", generic({ [field]: "1" }), sessionCookie);
+  assert.equal(fake.links().length, 1);
+  const off = new URLSearchParams({ action: "report_preference", account_id: "fixture-second" });
+  assert.equal((await fake.fetch("/account", off, sessionCookie, "https://elsewhere.invalid")).status, 403);
+  assert.equal((await fake.fetch("/account", off, sessionCookie, "")).status, 403);
+  await fake.fetch("/account", off);
+  assert.equal(fake.preferences.size, 0);
+  const saved = await fake.fetch("/account", off, sessionCookie);
+  assert.match(await saved.text(), /Preference saved/);
+  assert.equal(fake.preferences.get("fixture-account"), 0);
+  assert.equal(fake.preferences.has("fixture-second"), false);
+  assert.equal(fake.links().length, 1);
+  for (const path of ["/report", topicUrl]) {
+    const first = checkbox(await (await fake.fetch(path, null, sessionCookie)).text(), field);
+    const second = checkbox(await (await fake.fetch(path, null, secondCookie)).text(), field);
+    assert.ok(first && second);
+    assert.doesNotMatch(first, /\bchecked\b/);
+    assert.match(second, /\bchecked\b/);
+  }
+  // An individual choice overrides the saved default in either direction.
+  await fake.fetch("/report", generic({ [field]: "1" }), sessionCookie);
+  await fake.fetch("/report", generic(), secondCookie);
+  assert.equal(fake.links().length, 2);
+  const on = new URLSearchParams({ action: "report_preference", save_by_default: "1" });
+  await fake.fetch("/account", on, sessionCookie);
+  assert.equal(fake.preferences.get("fixture-account"), 1);
+  const defaultReport = checkbox(await (await fake.fetch("/report", null, sessionCookie)).text(), field);
+  const unlinkedReport = checkbox(await (await fake.fetch("/report?anonymous=1", null, sessionCookie)).text(), field);
+  assert.match(defaultReport, /\bchecked\b/);
+  assert.doesNotMatch(unlinkedReport, /\bchecked\b/);
+});
+
+test("suggested-topic switch restores the draft and waits for a separately verified final Send", async (t) => {
+  const fake = fixture({ duplicate: true, human: true });
+  const verification = t.mock.method(globalThis, "fetch", async (url) => {
+    assert.equal(url, "https://challenges.cloudflare.com/turnstile/v0/siteverify");
+    return Response.json({ success: true });
+  });
+  const form = generic({ lane: "appliances", new_title: "Fixture-only title", story: "A private draft.", difference: "A private note.", found: "friend", research_ok: "1", "cf-turnstile-response": "mock-initial-token" });
+  form.delete("topic");
+  const preview = await fake.fetch("/report", form, sessionCookie);
+  const previewHtml = await preview.text();
+  assert.match(previewHtml, /name="use_existing_topic"/);
+  assert.doesNotMatch(previewHtml, /href="[^"]*A private draft/);
+  const switchForm = confirmationFields(previewHtml);
+  assert.ok(switchForm.has("hv"));
+  switchForm.set("use_existing_topic", topic);
+  const switchResponse = await fake.fetch("/report", switchForm, sessionCookie);
+  assert.equal(switchResponse.status, 200);
+  assert.equal(switchResponse.headers.has("location"), false);
+  privateResponse(switchResponse);
+  const html = await switchResponse.text();
+  assert.match(html, /Review your answers for this topic/);
+  assert.match(html, /name="story" maxlength="8000">A private draft\.<\/textarea>/);
+  assert.match(html, /name="difference" maxlength="2000">A private note\.<\/textarea>/);
+  assert.match(html, /name="outcome" value="fine"[^>]* checked/);
+  assert.match(html, /value="friend" selected/);
+  for (const consent of ["age_ok", "consent_ok", "research_ok"]) assert.match(checkbox(html, consent), /\bchecked\b/);
+  assert.doesNotMatch(checkbox(html, field), /\bchecked\b/); // Off survives even when the profile default is on.
+  assert.match(html, /class="cf-turnstile"/);
+  assert.match(html, />Send my report</);
+  assert.equal(hidden(html, "hv"), undefined);
+  assert.equal(fake.raw.length, 0);
+  assert.equal(fake.audit.length, 0);
+  assert.equal(fake.links().length, 0);
+  assert.equal(fake.writes.some((entry) => /INSERT INTO (?:reports|topic_candidates)/.test(entry.sql)), false);
+  assert.equal(verification.mock.callCount(), 1);
+  const final = confirmationFields(html);
+  for (const key of ["story", "difference", "found", "outcome", "age_ok", "consent_ok", "research_ok"]) final.set(key, form.get(key));
+  const notVerified = await fake.fetch("/report", final, sessionCookie);
+  assert.match(await notVerified.text(), /human|verify|check/i);
+  assert.equal(fake.raw.length, 0);
+  final.set("cf-turnstile-response", "mock-fresh-token");
+  const res = await fake.fetch("/report", final, sessionCookie);
+  assert.equal(res.status, 200);
+  assert.match(await res.text(), /isn't linked/);
+  assert.equal(verification.mock.callCount(), 2);
+  assert.equal(fake.raw.length, 1);
+  assert.equal(fake.raw[0].topic, topic);
+  assert.equal(fake.raw[0].story, "A private draft.");
+  assert.equal(fake.raw[0].research_ok, true);
+  assert.equal(fake.links().length, 0);
 });
