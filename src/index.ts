@@ -1,3 +1,4 @@
+import { SITE_DESIGN } from "./site-design";
 import { isCloseTopic } from "./topic-match";
 // Ethical Data Source - v1 Worker (19 Dec 2026)
 // Pages, report intake, code-based delete with a grace period, batch summaries via cron.
@@ -446,7 +447,7 @@ const ORIGIN = "https://ethicaldatasource.com";
 const SITE_UPDATED = "2026-12-19"; // bump when page content changes (sitemap lastmod)
 function page(title: string, body: string, desc = "Real outcomes from people it already happened to.", head = ""): Response {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} | Ed's Ethical Data Source</title><link rel="icon" type="image/svg+xml" href="/brand/ed.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0C4A6E"><meta name="apple-mobile-web-app-title" content="Ed's EDS"><meta name="theme-color" content="#0C4A6E"><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ed's Ethical Data Source"><meta property="og:type" content="website"><meta property="og:image" content="${ORIGIN}/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">${head}<style>${CSS}</style><script src="/app.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a>
+<title>${esc(title)} | Ed's Ethical Data Source</title><link rel="icon" type="image/svg+xml" href="/brand/ed.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0C4A6E"><meta name="apple-mobile-web-app-title" content="Ed's EDS"><meta name="theme-color" content="#0C4A6E"><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ed's Ethical Data Source"><meta property="og:type" content="website"><meta property="og:image" content="${ORIGIN}/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">${head}<style>${CSS}${SITE_DESIGN}</style><script src="/app.js" defer></script></head><body class="site-design"><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><a class="logo" href="/"><span class="logoed">${ED_SVG}</span>Ed's Ethical Data Source</a><nav class="nav" aria-label="Main"><a href="/explore">${icon("search")}<span>Search</span></a><a href="/report">${icon("plus")}<span class="lg">Add a report</span><span class="sm">Add report</span></a><a href="/anonymous">${icon("hat-glasses")}<span>Anonymous</span></a><a href="/account">${icon("circle-user")}<span>Account</span></a></nav></div></header>
 <main class="wrap" id="main" tabindex="-1">${body}</main>
 <footer><div class="wrap"><div style="display:flex;align-items:center;gap:14px;margin-bottom:10px"><span style="font-weight:700;color:#FFFEFA;font-size:20px">Ed's Ethical Data Source</span></div>
@@ -544,10 +545,9 @@ async function home(env: Env) {
 <section class="hero"><div class="herogrid"><div><h1>What happened to others when it happened to them?</h1>
 <p class="lede">Real outcomes, counted from people it already happened to.</p>
 ${findBox("q", "Search what happened", "For example: dog ate grapes")}
-${chips ? `<p class="small" style="margin:14px 0 0">People often look up:</p><ul class="chips">${chips}</ul>` : ""}</div>${SHOW_ED ? `<div class="heroed">${ED_SVG}<p class="small" style="text-align:center;margin:4px 0 0">Hi, I'm Ed. I count what really happened.</p></div>` : ""}</div></section>
+${chips ? `<p class="small" style="margin:14px 0 0">Popular topics</p><ul class="chips">${chips}</ul>` : ""}</div></div></section>
 ${slimBanner()}
 <div class="sechead"><h2>Pick a topic</h2><a href="/explore">${icon("compass")} Explore everything</a></div>
-${findBox("q2", "Find your topic", "Type what happened")}
 ${laneTiles()}
 <p class="small" style="margin-top:12px">Can't find what happened to you? <a href="/report?new=1">Start a new topic</a> and we'll check it against everything we already have.</p>
 <div class="sechead"><h2>Guides</h2><a href="/guides">${icon("file-text")} All guides</a></div>
@@ -555,7 +555,7 @@ ${laneTiles()}
 ${RESEARCH_PUBLIC ? `<div class="sechead"><h2>Checked research</h2><a href="/research">${icon("shield-check")} See what we found</a></div>
 <p>We check published studies behind our topics for numbers that don't add up, signs of made-up data, reused images and undisclosed money ties, and show every finding with its evidence. <strong>${(REGISTRY_META as any).scanned}</strong> papers checked so far, <strong>${(REGISTRY as any[]).filter((r) => r.findings.length).length}</strong> with confirmed findings worth a closer look. <a href="/research">Checked research</a>.</p>` : ""}
 <div class="sechead"><h2>How it works</h2></div>
-<ol class="howto"><li><strong>Look it up.</strong> Find what happened to you, your pet, your car or your home.</li><li><strong>See what happened to others.</strong> Real counts of how it turned out, not stories picked to scare you.</li><li><strong>Add yours.</strong> No account needed; every report makes the next answer surer.</li></ol>
+<ol class="howto"><li><strong>Look it up.</strong> Find what happened to you, your pet, your car or your home.</li><li><strong>See what happened to others.</strong> Real counts of how it turned out, not stories picked to scare you.</li><li><strong>Add yours.</strong> No account needed. Firsthand reports help us build a clearer picture.</li></ol>
 <div class="stat" data-nosnippet>${icon("users")}<p>Across the whole site: <strong>${tot.reports}</strong> reports on <strong>${tot.topics}</strong> topics. <a href="/report">Add your report</a>.</p></div>
 <p class="small">${icon("shield-check")} We never ask anyone to test anything. We only count what already happened. <a href="/how-we-count">How we count</a>.</p>`, "Real outcomes from people it already happened to: pets, supplements, medicines, cars, appliances and home projects.",
   `<link rel="canonical" href="${ORIGIN}/"><script type="application/ld+json">${JSON.stringify([
@@ -684,6 +684,41 @@ function topicLd(topic: Topic, n: number) {
   }).replace(/</g, "\\u003c")}</script>`;
 }
 
+// Topic help is assembled from fixed support destinations, not from submitted text.
+const GRAPE_SOURCE = "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets";
+const mapLink = (query: string) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+function topicHelp(topic: Topic): string {
+  const pet = topic.l === "pets";
+  if (!pet && !["supplements", "prescriptions", "other", "diy"].includes(topic.l) && !(topic.f ?? []).includes("emergency")) return "";
+  const grape = topic.t === "pets/dogs/single-grape";
+  const map = pet ? "24-hour emergency veterinarian" : "hospital emergency department";
+  return `<section class="banner paths-help" aria-label="Emergency help">
+<div><p class="topic-kicker">Urgent</p><h2>Find help now</h2><p>${grape ? "<strong>Grapes can be toxic to dogs.</strong> If your dog may have eaten any, call a veterinarian or animal poison control now." : pet ? "If your animal is in trouble now, call a veterinarian or an emergency animal hospital." : "If someone is in immediate danger, call 911. Don’t wait to read or submit a report."}</p></div>
+<div class="paths-call"><span class="paths-label">${pet ? "ASPCA Poison Control" : "Emergency services"}</span>
+<div class="paths-primary"><a class="btn red" href="${pet ? "tel:+18884264435" : "tel:911"}">${icon("phone")} ${pet ? "(888) 426-4435" : "Call 911"}</a><span class="paths-confirm">Call local ${pet ? "clinics" : "hospitals"} to confirm availability.</span></div>
+<p class="paths-terms">${pet ? `U.S. · 24 hours · Fees may apply · <a href="${grape ? GRAPE_SOURCE : "https://www.aspca.org/pet-care/aspca-poison-control"}" rel="noopener">ASPCA source</a> · <a href="tel:+18557647661">Pet Poison Helpline</a>` : '<a href="tel:+18002221222">U.S. Poison Control: 1-800-222-1222</a>'}</p></div>
+<div class="paths-map"><a class="btn" href="${mapLink(map + " near me")}" rel="noopener">${icon("locate")} Use my location</a>
+<details data-eds-map="${esc(map)}"><summary class="btn out">${icon("map-pin")} Enter ZIP</summary><div class="zip-input"><label>U.S. ZIP code<input type="text" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="U.S. ZIP code"></label><button class="btn" type="button">Open Maps</button><p class="small" role="status">Opens Google Maps.</p></div><noscript><p><a href="${mapLink(map)}" rel="noopener">Open Maps and enter your area there</a></p></noscript></details>
+<span class="small">Maps may ask for your location.</span></div></section>`;
+}
+function topicChoices(topic: Topic, count: number, min: number) {
+  const canonical = ORIGIN + "/t/" + topic.t.split("/").map(encodeURIComponent).join("/");
+  return `<section class="topic-paths" aria-label="Ways to use this topic">
+<div class="topic-path"><div><span><span class="topic-kicker scope-optional">Optional reading</span><h2>Reported outcomes</h2></span>
+<a class="btn out" href="#reported-outcomes">${icon("bar-chart-3")} See reported outcomes</a></div>
+<p>${count >= min ? "See what people reported. These reports can’t predict what will happen in your case." : "Not enough firsthand reports to show outcomes yet. Reports can’t predict what will happen in your case."}</p></div>
+<div class="topic-path report"><div><span><span class="topic-kicker scope-optional">Optional contribution</span><h2>Start a report</h2></span>
+<a class="btn" href="#survey">${icon("file-text")} Start a report</a></div>
+<p>Still happening or already ended? Start when you’re ready and finish later. No account needed.</p></div></section>
+<div class="topic-tools"><span class="small">Public topic · ${esc(topic.ti)}</span><span><button class="share-topic" type="button" data-topic-share="${esc(canonical)}">${icon("link")} Copy topic link</button> <span class="share-status" role="status"></span></span></div>`;
+}
+function outcomePanel(sum: Sum, min: number) {
+  if (sum.n < min) return `<section id="reported-outcomes" class="card" aria-labelledby="reported-title"><h2 id="reported-title">Reported outcomes</h2><p>Not enough firsthand reports to publish outcomes yet.</p>${CAVEAT}</section>`;
+  const rows = OUTCOMES.filter(([key]) => (sum.o[key] ?? 0) > 0).map(([key,label]) => `<tr><th scope="row">${esc(label)}</th><td>${sum.o[key]}</td></tr>`).join("");
+  return `<section id="reported-outcomes" class="card" aria-labelledby="reported-title"><h2 id="reported-title">Reported outcomes</h2><p>${sum.n} published reports.</p>
+<table class="outcome-table"><thead><tr><th scope="col">Outcome</th><th scope="col">Reports</th></tr></thead><tbody>${rows}</tbody></table>${CAVEAT}</section>`;
+}
+
 async function topicPage(req: Request, env: Env, slug: string, url: URL) {
   const topic = await findTopicAny(env, slug);
   if (!topic) return notFound();
@@ -720,8 +755,8 @@ async function topicPage(req: Request, env: Env, slug: string, url: URL) {
 ${accountChoice}
 ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`, "final"),
   ];
-  const answer = `<section class="card survey-intro" id="survey"><h2 style="margin-top:0">Get the result for ${esc(set.who)}</h2>
-<p><strong>Your answers decide which result you see.</strong> Answer for ${esc(set.who)}, exactly as things are, or the result won't match. It takes about a minute and you don't need an account.</p>
+  const answer = `<section class="card survey-intro"><h2 style="margin-top:0">Share what happened</h2>
+<p>Answer a few questions about ${esc(set.who)}. If it’s still happening, you can add the outcome later. You don’t need an account.</p>
 <a class="curious" href="/t/${topic.t}?view=teaser" rel="nofollow">${icon("compass", "ic")}<span><strong>Just curious?</strong> See the short version</span>${icon("chevron-right", "ic chev")}</a></section>
 <form method="post" action="/t/${topic.t}" id="qform" data-total="${set.qs.length + 1}">
 <input type="hidden" name="t0" value="${Date.now()}"><input type="hidden" name="ms" value="">
@@ -731,7 +766,11 @@ ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`,
   // sitemap, only when it shows real data: a public-record entry, or enough reports to publish numbers
   // (MIN_REPORTS_TO_PUBLISH). Empty topic pages stay live and linked from hubs and search, with "noindex, follow".
   const pub = await refRecordsBox(env, topic.t);
-  const res = page(topic.ti, `${topicHead(topic)}<div class="grid2"><div>${firstSteps(topic)}${answer}${pub}${CAVEAT}</div>${topicAside(topic)}</div>`, topic.q, topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
+  const res = page(topic.ti, `<article class="site-topic"><p class="topic-tag"><a href="/${esc(topic.l)}">${esc(LANES[topic.l] ?? topic.l)}</a></p>
+<h1>${esc(topic.ti)}</h1><p class="topic-question">${topic.t === "pets/dogs/single-grape" ? "Choose any action. Don’t wait for reports or a map before calling." : esc(topic.q)}</p>
+${topicHelp(topic)}${topicChoices(topic, sum.n, min)}${firstSteps(topic)}${outcomePanel(sum, min)}${pub}
+<details class="report-accordion" id="survey"${url.hash === "#survey" || url.searchParams.has("from") ? " open" : ""}><summary>Answer the topic questions</summary>${answer}</details>
+<p class="small"><a href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a> · <a href="/report?new=1&lane=${esc(topic.l)}">Start a different topic</a></p></article>`, topic.q, topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
   return privateContribution(pub || sum.n >= min ? res : withRobots(res, "noindex, follow"));
 }
 

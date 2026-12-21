@@ -135,7 +135,7 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
     if (help.children.length > 1) panel.insertBefore(help, panel.querySelector(".edlog"));
   }
   var shade = el("div", "eds-shade"); shade.hidden = true; shade.setAttribute("aria-hidden", "true");
-  document.body.appendChild(fab); document.body.appendChild(shade); document.body.appendChild(panel);
+  (document.querySelector("header nav.nav") || document.body).appendChild(fab); document.body.appendChild(shade); document.body.appendChild(panel);
   var log = panel.querySelector(".edlog"), chips = panel.querySelector(".edchips"), form = panel.querySelector(".edform"), input = panel.querySelector("textarea"), busy = false;
 
   function card(href, title, sub, cls) { var a = el("a", "edcard" + (cls ? " " + cls : "")); a.href = href; a.appendChild(el("b", null, title)); if (sub) a.appendChild(el("span", null, sub)); return a; }
@@ -332,5 +332,36 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
       if (e.key === "Escape") { list.hidden = true; input.focus(); }
     });
     document.addEventListener("click", function (e) { if (!form.contains(e.target)) list.hidden = true; });
+  });
+})();
+
+// The topic actions work on the published page, without location or report data collection here.
+(function () {
+  var survey = document.querySelector('details#survey');
+  if (survey) {
+    function showSurvey() { if (location.hash === "#survey") survey.open = true; }
+    document.querySelectorAll('a[href="#survey"]').forEach(function (a) {
+      a.addEventListener("click", function () { survey.open = true; });
+    });
+    window.addEventListener("hashchange", showSurvey); showSurvey();
+  }
+  document.querySelectorAll("details[data-eds-map]").forEach(function (area) {
+    var input = area.querySelector("input"), button = area.querySelector("button"), status = area.querySelector("[role=status]");
+    function maps() {
+      var value = input.value.trim();
+      if (!/^\d{5}$/.test(value)) { status.textContent = "Enter a 5-digit U.S. ZIP code."; input.focus(); return; }
+      var url = new URL("https://www.google.com/maps/search/");
+      url.searchParams.set("api", "1"); url.searchParams.set("query", area.dataset.edsMap + " near " + value);
+      location.assign(url.href);
+    }
+    button.addEventListener("click", maps);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); maps(); } });
+  });
+  document.querySelectorAll("[data-topic-share]").forEach(function (button) {
+    button.addEventListener("click", async function () {
+      var status = button.parentElement.querySelector(".share-status"), url = button.dataset.topicShare;
+      try { await navigator.clipboard.writeText(url); status.replaceChildren("Link copied."); }
+      catch (e) { var input = document.createElement("input"); input.setAttribute("aria-label", "Public topic link"); input.readOnly = true; input.value = url; status.replaceChildren(input); input.select(); }
+    });
   });
 })();
