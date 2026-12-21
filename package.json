@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "test": "node --test tests/report-account-link.test.mjs",
-    "dev": "wrangler dev -c wrangler.test.toml --local --test-scheduled",
-    "deploy": "wrangler deploy"
+    "test": "node --test tests/report-account-link.test.mjs tests/local-dev.test.mjs",
+    "dev": "node dev/start.mjs",
+    "deploy": "wrangler deploy -c wrangler.toml"
   },
   "keywords": [],
   "author": "",
