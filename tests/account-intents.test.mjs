@@ -107,7 +107,7 @@ test("flagged password recovery requires its own email code, invalidates old ses
   const newer="a completely different synthetic phrase";
   try {
     const signIn=await (await x.req("/account")).text();
-    assert.match(signIn,/autocomplete="current-password"/);assert.match(signIn,/Use an email code instead/);assert.match(signIn,/Forgot password/);assert.doesNotMatch(signIn,/<nav|app\.js/);
+    assert.match(signIn,/autocomplete="current-password"/);assert.match(signIn,/Use an email code instead/);assert.match(signIn,/Forgot password/);assert.doesNotMatch(signIn,/aria-label="Main"|app\.js/);
     await x.req("/account",{action:"send",email:existing});const signinCode=code();
     const old=await x.req("/account",{action:"verify",email:existing,code:signinCode});
     const priorCookie=old.headers.get("set-cookie").split(";")[0];
@@ -127,4 +127,17 @@ test("flagged password recovery requires its own email code, invalidates old ses
     const replay=await x.req("/account/recover",{action:"verify",email:existing,code:recoveryCode,password:newer});
     assert.equal(replay.headers.has("set-cookie"),false);
   } finally {globalThis.fetch=oldFetch;}
+});
+
+test("each focused account page has a visible home link and contact and legal footer", async()=>{
+  const x=fixture(true);
+  for (const path of ["/account", "/account/create", "/account/recover", "/account/email"]) {
+    const r=await x.req(path); assert.equal(r.status,200);
+    const h=await r.text();
+    assert.match(h, /<a class="auth-back" href="\/"[^>]*>[^<]*<span[^>]*>←<\/span> Back to Ed’s<\/a>/);
+    const footer=h.match(/<footer class="auth-footer">([\s\S]+?)<\/footer>/)?.[1];
+    assert.ok(footer);
+    for (const part of ['href="/terms"', 'href="/privacy"', 'href="/consent"', 'Contact us', 'Global Panopticon LLC', 'mailto:hello@ethicaldatasource.com']) assert.ok(footer.includes(part),part);
+    assert.match(h,/cursor:pointer/); assert.match(h,/a:focus-visible/);
+  }
 });
