@@ -451,7 +451,7 @@ function page(title: string, body: string, desc = "Real outcomes from people it 
 <footer><div class="wrap"><div style="display:flex;align-items:center;gap:14px;margin-bottom:10px"><span style="font-weight:700;color:#FFFEFA;font-size:20px">Ed's Ethical Data Source</span></div>
 <p class="small" style="color:#B6C2CF">Reports from people it already happened to. We never ask anyone to test anything. This is not medical, veterinary or legal advice. In an emergency, call 911.</p>
 <p class="small" style="color:#FDF3DC">We're new and growing fast, so we may get things wrong. Spot a problem or have an idea? <a href="/feedback">Tell us</a>.</p>
-<p><a href="/accessibility">Accessibility</a><a href="/public-records">Public records</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/support">Support us</a><a href="/guides">Guides</a><a href="/licenses">Licenses</a><a href="/anonymous#tips">How to stay anonymous</a><a href="/witness">Willing Witness</a>${RESEARCH_PUBLIC ? `<a href="/research">Checked research</a>` : ""}<a href="/my">Update or delete a report</a></p>
+<p><a href="/accessibility">Accessibility</a><a href="/public-records">Public records</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/support">Support us</a><a href="/guides">Guides</a><a href="/licenses">Licenses</a><a href="/anonymous#tips">How to stay anonymous</a><a href="/witness">Willing Witness</a>${RESEARCH_PUBLIC ? `<a href="/research">Checked research</a>` : ""}<a href="/my">Manage a report</a></p>
 <p class="small" style="color:#B6C2CF">Ethical Data Source is operated by Global Panopticon LLC. Contact: <a href="mailto:hello@ethicaldatasource.com">hello@ethicaldatasource.com</a>.</p></div></footer></body></html>`;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
 }
@@ -1291,13 +1291,22 @@ async function refRecordsBox(env: Env, topic: string, returnLane?: string): Prom
   return `<section class="card" id="public-records" data-nosnippet><h2 style="margin-top:0;font-size:20px">Public records</h2>${back}<p class="small">From government and published sources, not from our reporters. They count different things in different ways, so they're shown apart from our numbers.</p><ul class="list">${rows.map(item).join("")}${seeds.slice(0, Math.max(0, 5 - rows.length)).map(seedItem).join("")}</ul></section>`;
 }
 
-async function publicEvidenceTopics(env: Env): Promise<Topic[]> {
-  const known = new Map<string,Topic>();
-  const add = (t: Topic) => { if (Object.hasOwn(LANES,t.l) && !REDIRECTS[t.t] && !DROPPED[t.t]) known.set(t.t,t); };
-  for (const id of SEED_BY_TOPIC.keys()) { const t=TOPIC_MAP.get(id); if (t) add(t); }
+type PublicEvidenceTopic = Topic & { recordTerms: string[] };
+async function publicEvidenceTopics(env: Env): Promise<PublicEvidenceTopic[]> {
+  const known = new Map<string,PublicEvidenceTopic>();
+  const add = (t: Topic, terms: string[]) => {
+    if (!Object.hasOwn(LANES,t.l) || REDIRECTS[t.t] || DROPPED[t.t]) return;
+    const existing = known.get(t.t);
+    if (existing) existing.recordTerms.push(...terms);
+    else known.set(t.t,{...t,recordTerms:terms});
+  };
+  for (const [id,seeds] of SEED_BY_TOPIC) {
+    const t=TOPIC_MAP.get(id);
+    if (t) add(t,seeds.flatMap(s=>[s.id,s.title,s.source,...(s.id===ANKER_RECALL.id ? ANKER_RECALL.models : [])]));
+  }
   try {
-    const imports = (await env.CORE.prepare("SELECT DISTINCT t.topic,t.lane,t.title,t.question FROM ref_records r JOIN topics t ON r.topic=t.topic WHERE r.verdict IN ('supported','partly') AND t.status='live'").all<{topic:string;lane:string;title:string;question:string}>()).results ?? [];
-    for (const r of imports) add(TOPIC_MAP.get(r.topic) ?? {t:r.topic,l:r.lane,ti:r.title,q:r.question,f:[]});
+    const imports = (await env.CORE.prepare("SELECT t.topic,t.lane,t.title,t.question,r.id AS record_id,r.title AS record_title,r.source FROM ref_records r JOIN topics t ON r.topic=t.topic WHERE r.verdict IN ('supported','partly') AND t.status='live'").all<{topic:string;lane:string;title:string;question:string;record_id:string;record_title:string;source:string}>()).results ?? [];
+    for (const r of imports) add(TOPIC_MAP.get(r.topic) ?? {t:r.topic,l:r.lane,ti:r.title,q:r.question,f:[]},[r.record_id,r.record_title,r.source]);
   } catch { /* The curated records still work if the imported index is unavailable. */ }
   return [...known.values()];
 }
@@ -1313,7 +1322,7 @@ async function publicEvidencePage(env: Env, url: URL): Promise<Response> {
   const wanted = url.searchParams.get("lane") ?? "";
   const lane = Object.hasOwn(LANES,wanted) ? wanted : "";
   const terms = browseTerms(q);
-  const list = all.filter(t => (!lane || t.l === lane) && browseMatch(terms,[t.t,t.ti,t.q]));
+  const list = all.filter(t => (!lane || t.l === lane) && browseMatch(terms,[t.t,t.ti,t.q,...t.recordTerms]));
   const detail = Object.entries(LANES).map(([key,name]) => {
     const rows = list.filter(t => t.l === key).sort((a,b) => a.ti.localeCompare(b.ti));
     if (!rows.length) return "";
@@ -1324,7 +1333,7 @@ async function publicEvidencePage(env: Env, url: URL): Promise<Response> {
   const options = Object.entries(LANES).map(([key,name]) => `<option value="${key}"${key===lane?" selected":""}>${esc(name)}</option>`).join("");
   const html = page("Public records", `<article class="evidence-page"><h1>Public records</h1><p class="lede">See where the information came from and what it measures. These are not community submissions.</p>
   <h2>Browse ${all.length} topics with public records</h2>
-  <form class="evidence-find browse-filter" action="/public-records" method="get" role="search"><label for="evidence-query">Find a topic with public records</label><div class="question-entry"><input id="evidence-query" name="q" type="search" maxlength="100" value="${esc(q)}" placeholder="e.g. Power bank"><button class="btn">Search records</button></div>
+  <form class="evidence-find browse-filter" action="/public-records" method="get" role="search"><label for="evidence-query">Find a topic with public records</label><div class="question-entry"><input id="evidence-query" name="q" type="search" maxlength="100" value="${esc(q)}" placeholder="Topic, brand or record number"><button class="btn">Search records</button></div>
   <div class="evidence-category"><label for="evidence-lane">Category</label><select id="evidence-lane" name="lane"><option value="">All categories</option>${options}</select></div></form>
   ${q || lane ? `<p class="browse-context">${list.length} matching topic${list.length === 1 ? "" : "s"}${lane ? ` in ${esc(LANES[lane])}` : ""} · <a href="/public-records">Clear filters</a></p>` : ""}
   ${detail || "<p>No public records match these filters. Try fewer words or choose another category.</p>"}
@@ -1413,7 +1422,7 @@ async function followupPage(req: Request, env: Env, tok: string): Promise<Respon
     const status = unavailable ? "This report is no longer available." : c?.status === "rejected" ? "The topic wasn’t added." : c?.status === "queued" || r.status === "held" ? "Waiting for review." : "Your report is on file.";
     const destination = c?.status === "merged" ? c.merged_into : !rec.candidate || c?.status === "approved" ? rec.topic : null;
     const publicTopic = !unavailable && destination && !DROPPED[destination] ? await findTopicAny(env, REDIRECTS[destination] ?? destination) : undefined;
-    const pageResponse = privateContribution(page("Report follow-up",`<div class="card"><h1>Check back on your report</h1><p>${status}</p>${publicTopic ? `<p><a href="/t/${esc(publicTopic.t)}">See the topic and its latest results</a></p>` : ""}<p class="small">Use your private report code to <a href="/my">update or delete your report</a>.</p></div>`));
+    const pageResponse = privateContribution(page("Report follow-up",`<div class="card"><h1>Check back on your report</h1><p>${status}</p>${publicTopic ? `<p><a href="/t/${esc(publicTopic.t)}">See the topic and its latest results</a></p>` : ""}<p class="small">Use your private report code to <a href="/my">manage your report</a>.</p></div>`));
     pageResponse.headers.set("referrer-policy","no-referrer");
     return pageResponse;
   }
@@ -1824,13 +1833,20 @@ ${t ? `<p>Reports that clear review can appear in public summaries when there ar
 <p class="small">Your experience helps the next person in the same spot.</p></div>`);
 }
 
+const REPORT_STATUS_LABELS: Record<string,string> = {
+  withdrawn_pending:"Deleted, waiting to be erased",held:"Waiting for review",
+  pending:"Waiting for an outcome",removed:"Not included in results",live:"Accepted",
+};
+function reportStatusLabel(status: string): string {
+  return Object.hasOwn(REPORT_STATUS_LABELS,status) ? REPORT_STATUS_LABELS[status] : "Status unavailable";
+}
 async function myPage(req: Request, env: Env) {
   const days = graceDays(env);
   if (req.method === "GET") {
-    return page("Update or delete a report", `<h1>Update or delete your report</h1><form method="post" action="/my" class="card">
-<label><strong>Your private code</strong><input type="text" name="code" autocomplete="off" required></label>
-<p class="small">Deleting removes the report from your view and from future summaries straight away. It's erased for good after ${days} days, and you can undo it with the same code until then.</p>
-<div class="btns"><button class="btn" name="action" value="status">Check status</button><button class="btn red" name="action" value="delete">Delete my report</button><button class="btn out" name="action" value="undo">Undo a deletion</button></div></form>`);
+    return page("Manage a report", `<div class="card account-page"><h1>Manage a report</h1>
+<p>Enter the private code you got after sending your report. No account needed.</p>
+<form method="post" action="/my"><label><strong>Private report code</strong><input type="text" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64" required></label>
+<p><button class="btn" name="action" value="status">Check report</button></p></form></div>`);
   }
   const f = await req.formData();
   const code = String(f.get("code") ?? "").trim().toUpperCase().replace(/\s+/g, "");
@@ -1840,7 +1856,11 @@ async function myPage(req: Request, env: Env) {
   const r = await env.CORE.prepare("SELECT topic,status FROM reports WHERE report_id=?").bind(id).first<any>();
   if (!r) return page("Erased", `<div class="card"><p>This report has been permanently erased.</p></div>`);
   const idh = await sha(id);
-  if (action === "delete") {
+  const keepCode = `<input type="hidden" name="code" value="${esc(code)}">`;
+  if (action === "delete" && r.status !== "withdrawn_pending")
+    return page("Confirm report deletion",`<div class="card account-page"><h1>Delete this report?</h1><p>It will be removed from future summaries. You can restore it with your private code for ${days} days before it’s erased.</p>
+<form method="post" action="/my">${keepCode}<div class="btns"><button class="btn red" name="action" value="delete_confirm">Delete report</button><button class="btn out" name="action" value="status">Keep report</button></div></form></div>`);
+  if (action === "delete_confirm") {
     if (r.status === "withdrawn_pending") return page("Already deleted", `<div class="card"><p>This report is already deleted. It will be erased within ${days} days.</p></div>`);
     const hourKey = `delrate:${new Date().toISOString().slice(0, 13)}`;
     const n = Number((await env.VAULT.get(hourKey)) ?? "0") + 1;
@@ -1861,8 +1881,11 @@ ${frozen ? `<p class="small">We're seeing unusual deletion activity, so permanen
     await env.AUDIT.put(`deletions/${month()}/${idh}-undo-${rand(6)}.json`, JSON.stringify({ action: "undo", month: month() }));
     return page("Restored", `<div class="card"><h1>Restored</h1><p>Your report is back.</p></div>`);
   }
-  const label = r.status === "withdrawn_pending" ? "Deleted, waiting to be erased" : r.status === "held" ? "Waiting for review" : "Counted";
-  return page("Your report", `<div class="card"><h1>Your report</h1><p>Topic: ${esc(TOPIC_MAP.get(r.topic)?.ti ?? r.topic)}</p><p>Status: <strong>${label}</strong></p><p><a href="/my">Back</a></p></div>`);
+  const label = reportStatusLabel(r.status);
+  const title = TOPIC_MAP.get(r.topic)?.ti ?? r.topic.split("/").at(-1)?.replace(/-/g," ") ?? "Your report";
+  return page("Your report", `<div class="card account-page"><h1>Your report</h1><p>${esc(title)}</p><p>Status: <strong>${label}</strong></p>
+<form method="post" action="/my">${keepCode}${r.status === "withdrawn_pending" ? '<button class="btn" name="action" value="undo">Restore report</button>' : '<button class="btn out" name="action" value="delete">Delete this report</button>'}</form>
+<p class="browse-context"><a href="/my">Check another report</a></p></div>`);
 }
 
 
@@ -1942,13 +1965,12 @@ async function dashboard(env: Env, s: { acct: string; at: number }, msg = "") {
   const del = (await env.VAULT.get(`delacct:${s.acct}`, "json")) as any;
   const saveDefault = !del ? await accountReportDefault(env, s.acct) : null;
   const rows = del ? [] : (await env.CORE.prepare("SELECT r.topic,r.status,t.title FROM account_reports a JOIN reports r ON r.report_id=a.report_id LEFT JOIN topics t ON t.topic=r.topic AND t.status='live' WHERE a.account_id=? ORDER BY r.period_month DESC LIMIT 100").bind(s.acct).all<{topic:string;status:string;title:string|null}>()).results ?? [];
-  const reportStatus: Record<string,string> = {withdrawn_pending:"Deleted, waiting to be erased",held:"Waiting for review",pending:"Waiting for an outcome",removed:"Not included in results",live:"Accepted"};
   const list = rows.map(r => {
     const slug = REDIRECTS[r.topic] ?? r.topic;
     const title = r.title ?? TOPIC_MAP.get(slug)?.ti ?? slug.split("/").at(-1)?.replace(/-/g," ") ?? "Your report";
     const linked = !DROPPED[slug] && (r.title || TOPIC_MAP.has(slug)) && r.status !== "withdrawn_pending" && r.status !== "removed";
     const label = linked ? `<a href="/t/${esc(slug.split("/").map(encodeURIComponent).join("/"))}">${esc(title)}</a>` : `<strong>${esc(title)}</strong>`;
-    return `<li>${label} <span class="small">(${reportStatus[r.status] ?? "Status unavailable"})</span></li>`;
+    return `<li>${label} <span class="small">(${reportStatusLabel(r.status)})</span></li>`;
   }).join("");
   const days = graceDays(env);
   const following = del ? [] : (await env.CORE.prepare("SELECT f.candidate_id,c.proposed_topic,c.merged_into,c.status,c.draft_json FROM account_topic_follows f JOIN topic_candidates c ON c.candidate_id=f.candidate_id WHERE f.account_id=? ORDER BY c.created_at DESC LIMIT 100").bind(s.acct).all<{candidate_id:string;proposed_topic:string;merged_into:string|null;status:string;draft_json:string|null}>()).results ?? [];
@@ -2250,7 +2272,7 @@ async function route(req: Request, env: Env): Promise<Response> {
     return privateContribution(withNoindex(await reportForm(req,env,url,{draft,prefilled:true})));
   }
   if (p === "/report") return privateContribution(req.method === "POST" ? withNoindex(await submitReport(req, env)) : await reportForm(req, env, url));
-  if (p === "/my") return withNoindex(await myPage(req, env));
+  if (p === "/my") return privateContribution(withNoindex(await myPage(req, env)));
   if (p === "/account") return privateContribution(withNoindex(await accountPage(req, env)));
   if (p === "/admin" || p.startsWith("/admin/")) {
     const who = await adminIdentity(req, env);

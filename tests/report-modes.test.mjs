@@ -17,7 +17,7 @@ function stmt(sql) {
 }
 const env={
   CORE:{prepare:stmt,async batch(stmts){db.exec("BEGIN");try{const values=[];for(const s of stmts) values.push(await s.run());db.exec("COMMIT");return values;} catch(e){db.exec("ROLLBACK");throw e;}}},
-  VAULT:{async get(k){if(k.startsWith("mig:"))return "done"; if(sessions.has(k))return {acct:sessions.get(k),at:Date.now()}; return contacts.get(k)??null},async put(k,v){contacts.set(k,v)},async delete(k){contacts.delete(k)}},
+  VAULT:{async get(k,format){if(k.startsWith("mig:"))return "done"; if(sessions.has(k))return {acct:sessions.get(k),at:Date.now()}; const value=contacts.get(k)??null;return format==="json" && typeof value==="string" ? JSON.parse(value) : value},async put(k,v){contacts.set(k,v)},async delete(k){contacts.delete(k)}},
   RAW:{async put(_k,v){RAW.push(JSON.parse(v))}},AUDIT:{async put(){}}
 };
 const request=(path,params,cookie,from=origin)=>worker.fetch(new Request(origin+path,{method:params?"POST":"GET",headers:{...(params?{origin:from}:{}),...(cookie?{cookie}:{})},body:params}),env);
@@ -125,4 +125,22 @@ test("public records directory indexes vetted imports but not unchecked or unpub
  contacts.set("sum:counts",{"cars/fixture/verified":1});
  const browse=await (await request("/cars?q=verified")).text();
  assert.match(browse,/class="row-evidence">Public records/);assert.doesNotMatch(browse,/1 published report|Growing/);
+});
+
+test("report code truthfully shows pending status and asks before deleting",async()=>{
+ const h=await (await request("/report",draft("anonymous","Fixture deletion confirmation"))).text();
+ const code=h.match(/<div class="code">([^<]+)<\/div>/)?.[1];assert.ok(code);
+ const {report_id:id}=db.prepare("SELECT report_id FROM reports ORDER BY rowid DESC LIMIT 1").get();
+ db.prepare("UPDATE reports SET status='pending' WHERE report_id=?").run(id);
+ const requestCode=action=>request("/my",new URLSearchParams({code,action}));
+ const status=await requestCode("status");
+ assert.equal(status.headers.get("cache-control"),"private, no-store");
+ assert.match(await status.text(),/Waiting for an outcome/);
+ const confirmation=await requestCode("delete");
+ assert.match(await confirmation.text(),/Delete this report\?/);
+ assert.equal(db.prepare("SELECT status FROM reports WHERE report_id=?").get(id).status,"pending");
+ const deleted=await requestCode("delete_confirm");assert.match(await deleted.text(),/Your report is deleted/);
+ assert.equal(db.prepare("SELECT status FROM reports WHERE report_id=?").get(id).status,"withdrawn_pending");
+ const restore=await requestCode("undo");assert.match(await restore.text(),/Your report is back/);
+ assert.equal(db.prepare("SELECT status FROM reports WHERE report_id=?").get(id).status,"pending");
 });

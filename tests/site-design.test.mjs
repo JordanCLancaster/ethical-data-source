@@ -111,3 +111,14 @@ test("privacy instructions reflect the report modes and preserve the guest entry
   assert.match(h,/doesn’t hide your activity from every service/);
   assert.doesNotMatch(h,/uncheck|hides your internet address from any site/);
 });
+
+test("a recall is searchable by brand, model, and notice number without escaping the category",async()=>{
+  for(const q of ["Anker","A1647","25-466"]){
+    const h=await (await request("/public-records?q="+q+"&lane=appliances")).text();
+    assert.match(h,/1 matching topic in Appliances and electronics/);
+    assert.match(h,/power-bank-overheated\?via=records#public-records/);
+  }
+  const wrong=await (await request("/public-records?q=A1647&lane=pets")).text();
+  assert.match(wrong,/0 matching topics in Pets/);
+  assert.doesNotMatch(wrong,/power-bank-overheated/);
+});
