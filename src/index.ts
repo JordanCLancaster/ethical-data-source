@@ -845,7 +845,7 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   }
   const yours = `<details class="yours"><summary>Your answers</summary><ul class="list">${set.qs.map((q) => `<li>${esc(q.q)} <strong>${esc(label(q.id))}</strong></li>`).join("")}</ul></details>`;
   const optin = `<form method="post" action="/f/${tok}" class="card followup"><h2 style="margin-top:0">${mode === "now" ? "Tell us how it turns out" : "Can we check back later?"}</h2>
-<p>${mode === "now" ? "Your answers count fully once we know how it ended. We can email you a short question or two when it's time." : "Some things change over months. We can email you a few short questions later to see how things are."}</p>
+<p>${mode === "now" ? "Your report isn't counted while it's waiting for an outcome. You can return with your private code, or ask for an email reminder." : "Some things change over months. We can email you a few short questions later to see how things are."}</p>
 <label><strong>Your email</strong><input type="email" name="email" required maxlength="254" autocomplete="email"></label>
 <div class="chk"><input type="checkbox" id="fu_ok" name="fu_ok" value="1" required><label for="fu_ok">Email me these follow-up questions. My email is kept apart from my answers, used only for these follow-ups, and deleted when they end or when I stop them.</label></div>
 <input type="hidden" name="action" value="optin"><button class="btn">Send me the follow-ups</button>
@@ -1237,6 +1237,39 @@ const FU_VARIANTS: Record<string, { days: number[]; subject: (t: string) => stri
 async function fuStat(env: Env, variant: string, step: number, field: "sent" | "done") {
   await env.CORE.prepare(`INSERT INTO followup_stats (variant,step,month,${field}) VALUES (?,?,?,1) ON CONFLICT(variant,step,month) DO UPDATE SET ${field}=${field}+1`).bind(variant, step, month()).run();
 }
+function outcomeForm(actionUrl: string, legend: string, hiddenFields = "", allowNote = true) {
+  return `<form method="post" action="${actionUrl}"><input type="hidden" name="action" value="outcome">${hiddenFields}
+<fieldset class="opts" style="border:0;padding:0"><legend><strong>${legend}</strong></legend>${OUTCOMES.map(([k, v]) => `<label><input type="radio" name="outcome" value="${k}" required> ${esc(v)}</label>`).join("")}</fieldset>
+${allowNote ? `<label><strong>Anything that changed or that you learned?</strong> <span class="small">(optional)</span><textarea name="note" maxlength="2000"></textarea></label>` : ""}
+<p><button class="btn">Save outcome</button></p></form>`;
+}
+
+type OutcomeSave = "saved" | "invalid" | "blocked" | "no-longer-pending";
+async function savePendingOutcome(env: Env, id: string, topic: Topic | undefined, f: FormData, keepLegacyNote = false): Promise<OutcomeSave> {
+  const outcome = String(f.get("outcome") ?? "");
+  if (!OUTCOMES.some(([k]) => k === outcome)) return "invalid";
+  const note = keepLegacyNote ? scrub(lim(f.get("note"), 2000)) : "";
+  if (!topic || await restrictedHold(env, topic.t, topic.l, note, topic.ti)) return "blocked";
+  const updated = await env.CORE.prepare("UPDATE reports SET outcome=?, status='live' WHERE report_id=? AND status='pending'").bind(outcome, id).run();
+  if (updated.meta.changes !== 1) return "no-longer-pending";
+  if (keepLegacyNote) {
+    const m = month();
+    await env.RAW.put(`followups/${m}/${id}-${Date.now()}.json`, JSON.stringify({ report_id: id, outcome, note, month: m }));
+  }
+  const q = (await env.VAULT.get(`fq:${id}`, "json")) as any;
+  if (q) {
+    await fuStat(env, q.v, q.i, "done");
+    if (q.v !== "now-c") await env.VAULT.delete(`fq:${id}`);
+  }
+  return "saved";
+}
+
+function pendingOutcomeMessage(result: Exclude<OutcomeSave, "saved">) {
+  if (result === "invalid") return "Choose how it turned out. Nothing new was saved.";
+  if (result === "no-longer-pending") return "This report is no longer waiting for an outcome. Nothing new was saved.";
+  return "We couldn't clear this update for review. Nothing new was saved.";
+}
+
 async function followupPage(req: Request, env: Env, tok: string): Promise<Response> {
   const rec = /^[A-Z0-9]{10,40}$/i.test(tok) ? (JSON.parse((await tokGet(env, `fu:${await sha(tok)}`)) ?? "null") as { id: string; topic: string; mode: string } | null) : null;
   if (!rec) return page("Link not found", `<div class="card"><p>This follow-up link has expired or doesn't match. You can still <a href="/my">update a report with your code</a>.</p></div>`);
@@ -1261,28 +1294,25 @@ async function followupPage(req: Request, env: Env, tok: string): Promise<Respon
       return page("Stopped", `<div class="card"><h1>No more follow-up emails</h1><p>Your email has been deleted. Your answers stay counted; use your code at <a href="/my">/my</a> to delete them too.</p></div>`);
     }
     if (action === "outcome") {
-      const outcome = String(f.get("outcome") ?? "");
-      if (!OUTCOMES.some(([k]) => k === outcome)) return page("Missing answer", `<div class="card"><p>Please choose how it turned out.</p><p><a href="/f/${tok}">Back</a></p></div>`);
-      const note = scrub(lim(f.get("note"), 2000));
       const r = await env.CORE.prepare("SELECT status,outcome FROM reports WHERE report_id=?").bind(rec.id).first<{ status: string; outcome: string | null }>();
-      if (!r || r.status === "withdrawn_pending") return page("Not found", `<div class="card"><p>This report was deleted.</p></div>`);
+      if (!r || r.status === "withdrawn_pending" || r.status === "removed") return page("Not found", `<div class="card"><p>This report was deleted.</p></div>`);
       if (r.status === "pending") {
-        if (!topic || await restrictedHold(env, rec.topic, topic.l, note, title)) {
-          return page("Follow-up not saved", `<div class="card"><h1>Follow-up not saved</h1><p>We couldn't clear this update for review. Nothing new was saved.</p><p><a href="/f/${tok}">Back to the follow-up</a></p></div>`);
-        }
-        await env.CORE.prepare("UPDATE reports SET outcome=?, status='live' WHERE report_id=? AND status='pending'").bind(outcome, rec.id).run();
+        const result = await savePendingOutcome(env, rec.id, topic, f, true);
+        if (result !== "saved") return page("Follow-up not saved", `<div class="card"><h1>Follow-up not saved</h1><p>${pendingOutcomeMessage(result)}</p><p><a href="/f/${tok}">Back to the follow-up</a></p></div>`);
+      } else {
+        const outcome = String(f.get("outcome") ?? "");
+        if (!OUTCOMES.some(([k]) => k === outcome)) return page("Missing answer", `<div class="card"><p>Please choose how it turned out.</p><p><a href="/f/${tok}">Back</a></p></div>`);
+        const note = scrub(lim(f.get("note"), 2000)), m = month();
+        const updated = await env.CORE.prepare("UPDATE reports SET outcome_final=? WHERE report_id=? AND status IN ('live','held')").bind(outcome, rec.id).run();
+        if (updated.meta.changes !== 1) return page("Follow-up not saved", `<div class="card"><p>This report is no longer available. Nothing new was saved.</p></div>`);
+        await env.RAW.put(`followups/${m}/${rec.id}-${Date.now()}.json`, JSON.stringify({ report_id: rec.id, outcome, note, month: m }));
+        if (q) await fuStat(env, q.v, q.i, "done");
       }
-      else await env.CORE.prepare("UPDATE reports SET outcome_final=? WHERE report_id=?").bind(outcome, rec.id).run();
-      await env.RAW.put(`followups/${month()}/${rec.id}-${Date.now()}.json`, JSON.stringify({ report_id: rec.id, outcome, note, month: month() }));
-      if (q) { await fuStat(env, q.v, q.i, "done"); if (r.status === "pending" && rec.mode === "now" && q.v !== "now-c") await env.VAULT.delete(`fq:${rec.id}`); }
       return page("Thank you", `<div class="card"><h1>Thank you</h1><p>That's added. It helps the next person with ${esc(title.toLowerCase())}.</p>${topic ? `<p><a class="btn" href="/t/${topic.t}">Back to the topic</a></p>` : ""}</div>`);
     }
   }
   return page(`Follow-up: ${title}`, `<div class="card" style="max-width:720px"><h1>${esc(title)}</h1>
-<form method="post" action="/f/${tok}"><input type="hidden" name="action" value="outcome">
-<fieldset class="opts" style="border:0;padding:0"><legend><strong>How did it turn out${rec.mode === "done" ? ", or how are things now" : ""}?</strong></legend>${OUTCOMES.map(([k, v]) => `<label><input type="radio" name="outcome" value="${k}" required> ${esc(v)}</label>`).join("")}</fieldset>
-<label><strong>Anything that changed or that you learned?</strong> <span class="small">(optional)</span><textarea name="note" maxlength="2000"></textarea></label>
-<p><button class="btn">Send</button></p></form>
+${outcomeForm(`/f/${tok}`, rec.mode === "done" ? "How did it turn out, or how are things now?" : "How did it turn out?")}
 ${q ? `<form method="post" action="/f/${tok}"><input type="hidden" name="action" value="stop"><button class="btn out">Stop follow-up emails</button></form>` : ""}</div>`);
 }
 async function sendFollowups(env: Env) {
@@ -1614,6 +1644,16 @@ async function myPage(req: Request, env: Env) {
   if (!id) return page("Not found", `<div class="card"><p>That code didn't match a report. Check it and try again.</p><p><a href="/my">Back</a></p></div>`);
   const r = await env.CORE.prepare("SELECT topic,status FROM reports WHERE report_id=?").bind(id).first<any>();
   if (!r) return page("Erased", `<div class="card"><p>This report has been permanently erased.</p></div>`);
+  if (action === "outcome") {
+    if (r.status !== "pending") return page("Outcome not saved", `<div class="card"><p>This report is not waiting for an outcome. Nothing new was saved.</p><p><a href="/my">Back</a></p></div>`);
+    const topic = await findTopicAny(env, r.topic);
+    const result = await savePendingOutcome(env, id, topic, f);
+    if (result !== "saved") {
+      return page("Outcome not saved", `<div class="card"><h1>Outcome not saved</h1><p>${pendingOutcomeMessage(result)}</p>
+${result === "no-longer-pending" ? `<p><a href="/my">Back</a></p>` : privateOutcomeForm(code)}</div>`);
+    }
+    return page("Outcome saved", `<div class="card"><h1>Outcome saved</h1><p>Thanks for coming back. Eligible outcomes are added to public summaries in batches.</p><p><a href="/my">Back</a></p></div>`);
+  }
   const idh = await sha(id);
   if (action === "delete") {
     if (r.status === "withdrawn_pending") return page("Already deleted", `<div class="card"><p>This report is already deleted. It will be erased within ${days} days.</p></div>`);
@@ -1636,8 +1676,21 @@ ${frozen ? `<p class="small">We're seeing unusual deletion activity, so permanen
     await env.AUDIT.put(`deletions/${month()}/${idh}-undo-${rand(6)}.json`, JSON.stringify({ action: "undo", month: month() }));
     return page("Restored", `<div class="card"><h1>Restored</h1><p>Your report is back.</p></div>`);
   }
-  const label = r.status === "withdrawn_pending" ? "Deleted, waiting to be erased" : r.status === "held" ? "Waiting for review" : "Counted";
-  return page("Your report", `<div class="card"><h1>Your report</h1><p>Topic: ${esc(TOPIC_MAP.get(r.topic)?.ti ?? r.topic)}</p><p>Status: <strong>${label}</strong></p><p><a href="/my">Back</a></p></div>`);
+  const label = r.status === "withdrawn_pending" ? "Deleted, waiting to be erased" : r.status === "removed" ? "Removed" : r.status === "held" ? "Waiting for review" : r.status === "pending" ? "Waiting for an outcome" : "Counted";
+  return page("Your report", `<div class="card"><h1>Your report</h1><p>Topic: ${esc(TOPIC_MAP.get(r.topic)?.ti ?? r.topic)}</p><p>Status: <strong>${label}</strong></p>
+${r.status === "pending" ? `<p>This report isn't counted in a public summary while it's waiting for an outcome.</p>${privateOutcomeForm(code)}` : ""}
+<p><a href="/my">Back</a></p></div>`);
+}
+
+function privateOutcomeForm(code: string) {
+  return outcomeForm("/my", "When you know, how did it turn out?", `<input type="hidden" name="code" value="${esc(code)}" autocomplete="off">`, false);
+}
+
+function privateReportControl(response: Response): Response {
+  const wrapped = privateContribution(withNoindex(response));
+  const headers = new Headers(wrapped.headers);
+  headers.set("referrer-policy", "no-referrer");
+  return new Response(wrapped.body, { status: wrapped.status, headers });
 }
 
 
@@ -1905,7 +1958,7 @@ function notFound() {
 function secure(res: Response): Response {
   const h = new Headers(res.headers);
   h.set("x-content-type-options", "nosniff");
-  h.set("referrer-policy", "strict-origin-when-cross-origin");
+  if (!h.has("referrer-policy")) h.set("referrer-policy", "strict-origin-when-cross-origin");
   h.set("x-frame-options", "DENY");
   h.set("permissions-policy", "camera=(), microphone=(), geolocation=()");
   h.set("strict-transport-security", "max-age=31536000; includeSubDomains");
@@ -1992,7 +2045,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/explore") return explore();
   if (p === "/search") { const rl = await overLimit(env.RL_READ, req, "search"); if (rl) return rl; return withNoindex(await search(env, url.searchParams.get("q") ?? "")); }
   if (p === "/report") return privateContribution(req.method === "POST" ? withNoindex(await submitReport(req, env)) : await reportForm(req, env, url));
-  if (p === "/my") return withNoindex(await myPage(req, env));
+  if (p === "/my") return privateReportControl(await myPage(req, env));
   if (p === "/account") return privateContribution(withNoindex(await accountPage(req, env)));
   if (p === "/admin" || p.startsWith("/admin/")) {
     const who = await adminIdentity(req, env);
@@ -2026,7 +2079,7 @@ async function route(req: Request, env: Env): Promise<Response> {
     if (req.method === "POST") return privateContribution(withNoindex(await topicSubmit(req, env, slug)));
     return topicPage(req, env, slug, url);
   }
-  if (p.startsWith("/f/")) return withNoindex(await followupPage(req, env, p.slice(3)));
+  if (p.startsWith("/f/")) return privateReportControl(await followupPage(req, env, p.slice(3)));
   const lane = p.slice(1);
   if (LANES[lane]) return lanePage(env, lane);
   return notFound();

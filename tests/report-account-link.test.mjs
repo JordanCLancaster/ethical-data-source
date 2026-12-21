@@ -24,7 +24,7 @@ const sessions = new Map([[keyFor("FixtureSession"), "fixture-account"], [keyFor
 
 function fixture({ duplicate = false, human = false, sums = {}, privateReview = "clear", fixtureReport, candidate } = {}) {
   const writes = [], raw = [], audit = [], sessionReads = [];
-  const preferences = new Map(), tokens = new Map();
+  const preferences = new Map(), tokens = new Map(), reports = new Map(), kv = new Map();
   const accounts = new Set(sessions.values());
   const env = {
     ...(human ? { TURNSTILE_SITE_KEY: "fixture-site", TURNSTILE_SECRET_KEY: "fixture-secret" } : {}),
@@ -52,12 +52,35 @@ function fixture({ duplicate = false, human = false, sums = {}, privateReview = 
             }
             if (sql.startsWith("INSERT OR IGNORE INTO account_reports") && !accounts.has(this.args[1])) return { meta: { changes: 0 } };
             if (sql.startsWith("INSERT OR REPLACE INTO tokens")) tokens.set(...this.args);
+            if (sql.startsWith("INSERT INTO reports ") && sql.includes("template_ver,source") && sql.includes("'survey'")) {
+              const [id, , , reportTopic, , , , outcome] = this.args;
+              reports.set(id, { topic: reportTopic, outcome, status: this.args.at(-2) });
+            }
+            if (sql === "UPDATE reports SET outcome=?, status='live' WHERE report_id=? AND status='pending'") {
+              const [outcome, id] = this.args;
+              const report = reports.get(id);
+              if (!report || report.status !== "pending") return { meta: { changes: 0 } };
+              Object.assign(report, { outcome, status: "live" });
+            }
+            if (sql === "UPDATE reports SET status='withdrawn_pending' WHERE report_id=?") {
+              const report = reports.get(this.args[0]);
+              if (report) report.status = "withdrawn_pending";
+            }
+            if (sql === "UPDATE reports SET status=? WHERE report_id=?") {
+              const [status, id] = this.args;
+              const report = reports.get(id);
+              if (report) report.status = status;
+            }
             writes.push({ sql, args: this.args });
             return { success: true, meta: { changes: 1 } };
           },
           async first() {
             if (sql.startsWith("SELECT val FROM tokens")) return tokens.has(this.args[0]) ? { val: tokens.get(this.args[0]) } : null;
-            if (sql.startsWith("SELECT status,outcome FROM reports") || sql.startsWith("SELECT topic,outcome,free_text_scrub")) return fixtureReport;
+            if (sql === "SELECT status,outcome FROM reports WHERE report_id=?" || sql === "SELECT topic,status FROM reports WHERE report_id=?") {
+              const report = reports.get(this.args[0]) ?? fixtureReport;
+              return report ? { ...report } : null;
+            }
+            if (sql.startsWith("SELECT topic,outcome,free_text_scrub")) return fixtureReport;
             if (sql.startsWith("SELECT * FROM topic_candidates")) return candidate;
             if (sql.startsWith("SELECT COALESCE(p.save_by_default")) {
               const [account] = this.args;
@@ -74,7 +97,8 @@ function fixture({ duplicate = false, human = false, sums = {}, privateReview = 
       async batch(statements) { return Promise.all(statements.map(s => s.run())); },
     },
     VAULT: {
-      async get(key) {
+      async get(key, type) {
+        if (kv.has(key)) return type === "json" ? JSON.parse(kv.get(key)) : kv.get(key);
         if (key.startsWith("mig:")) return "done";
         if (key.startsWith("sum:t:")) return sums[key.slice(6)] ?? null;
         if (key.startsWith("sess:")) {
@@ -83,7 +107,11 @@ function fixture({ duplicate = false, human = false, sums = {}, privateReview = 
         }
         return null;
       },
-      async put() { throw Error("unexpected persistent KV write in fixture"); },
+      async put(key, value) {
+        if (!key.startsWith("delrate:") && !key.startsWith("del:")) throw Error("unexpected persistent KV write in fixture");
+        kv.set(key, value);
+      },
+      async delete(key) { kv.delete(key); },
     },
     RAW: { async put(k, v) { raw.push(JSON.parse(v)); } },
     AUDIT: { async put(k, v) { audit.push(JSON.parse(v)); } },
@@ -94,7 +122,8 @@ function fixture({ duplicate = false, human = false, sums = {}, privateReview = 
     body: data,
   }), env);
   return {
-    fetch, raw, audit, sessionReads, preferences, writes,
+    fetch, raw, audit, sessionReads, preferences, writes, reports,
+    setPrivateReview: (review) => { privateReview = review; },
     links: () => writes.filter((entry) => entry.sql.startsWith("INSERT OR IGNORE INTO account_reports")),
   };
 }
@@ -461,11 +490,12 @@ test("native survey keeps unreviewed or denied reports held instead of moving th
 
 test("pending follow-up needs review before publishing a newly completed outcome", async () => {
   for (const privateReview of ["clear", "unavailable"]) {
-    const f = fixture({ privateReview, fixtureReport: { status: "pending", outcome: null } });
+    const f = fixture();
     const first = await f.fetch(topicUrl, await surveyForm(f));
     const confirmed = await f.fetch(topicUrl, confirmationFields(await first.text()));
     const link = (await confirmed.text()).match(/action="(\/f\/[A-Z0-9]+)"/)?.[1];
     assert.ok(link);
+    f.setPrivateReview(privateReview);
     const update = await f.fetch(link, new URLSearchParams({ action: "outcome", outcome: "fine", note: "Fixture follow-up." }));
     const html = await update.text();
     assert.equal(f.writes.some(({sql}) => sql.startsWith("UPDATE reports SET outcome=?, status='live'")), privateReview === "clear");
@@ -505,4 +535,61 @@ test("authorized manual review does not publish held reports without a clear rev
   } finally {
     globalThis.fetch = oldFetch;
   }
+});
+
+async function beginPending(f, attrs = {}) {
+  const initial = await f.fetch(topicUrl, await surveyForm(f, attrs));
+  const confirmed = await f.fetch(topicUrl, confirmationFields(await initial.text()));
+  const html = await confirmed.text();
+  const code = html.match(/<div class="code">([A-Z0-9]+)<\/div>/)?.[1];
+  assert.ok(code);
+  return {code, id: f.raw[0].report_id, f};
+}
+const withCode = (code, action, fields = {}) => new URLSearchParams({ action, code, ...fields });
+
+test("a pending original stays private and lets its owner add only the outcome with the same recovery code", async () => {
+  const { f, code, id } = await beginPending(fixture(), { research_ok: "1" });
+  assert.equal(f.reports.get(id).status, "pending");
+  assert.equal(f.reports.get(id).outcome, null);
+  const status = await f.fetch("/my", withCode(code, "status"));
+  assert.match(status.headers.get("cache-control"), /no-store/);
+  assert.equal(status.headers.get("referrer-policy"), "no-referrer");
+  assert.equal(status.headers.get("x-robots-tag"), "noindex");
+  const html = await status.text();
+  assert.match(html, /Waiting for an outcome/);
+  assert.match(html, /method="post" action="\/my"/);
+  assert.match(html, /Save outcome/);
+  assert.doesNotMatch(html, /name="note"|name="research_ok"|name="email"|href="[^"]*code=/);
+  assert.equal(f.raw.length, 1);
+  const invalid = await f.fetch("/my", withCode(code, "outcome"));
+  assert.match(await invalid.text(), /Nothing new was saved/);
+  assert.equal(f.reports.get(id).status, "pending");
+  const result = await f.fetch("/my", withCode(code, "outcome", { outcome:"fine" }));
+  assert.match(await result.text(), /Outcome saved/);
+  assert.equal(f.reports.get(id).status, "live");
+  assert.equal(f.reports.get(id).outcome, "fine");
+  assert.equal(f.raw.length, 1, "code-only recovery creates no separate raw copy");
+  assert.equal(f.audit.length, 1, "original research choice is unchanged");
+  assert.equal(f.audit[0].research_ok, true);
+  const repeat = await f.fetch("/my", withCode(code, "outcome", { outcome:"fine" }));
+  assert.match(await repeat.text(), /not waiting for an outcome/);
+});
+
+test("private code recovery respects deletion and undo and cannot upgrade a held report", async () => {
+  const pending = await beginPending(fixture());
+  const outcome = withCode(pending.code,"outcome",{outcome:"fine"});
+  assert.match(await (await pending.f.fetch("/my", withCode(pending.code,"delete"))).text(), /Your report is deleted/);
+  assert.equal(pending.f.reports.get(pending.id).status, "withdrawn_pending");
+  assert.match(await (await pending.f.fetch("/my",outcome)).text(), /not waiting for an outcome/);
+  assert.equal(pending.f.raw.length,1);
+  assert.match(await (await pending.f.fetch("/my",withCode(pending.code,"undo"))).text(), /Restored/);
+  assert.equal(pending.f.reports.get(pending.id).status, "pending");
+  assert.match(await (await pending.f.fetch("/my",outcome)).text(), /Outcome saved/);
+  const held = await beginPending(fixture({privateReview:"restricted"}));
+  const heldStatus = await held.f.fetch("/my",withCode(held.code,"status"));
+  const html = await heldStatus.text();
+  assert.match(html, /Waiting for review/);
+  assert.doesNotMatch(html, /Save outcome/);
+  assert.match(await (await held.f.fetch("/my",withCode(held.code,"outcome",{outcome:"fine"}))).text(), /not waiting for an outcome/);
+  assert.equal(held.f.reports.get(held.id).status, "held");
 });
