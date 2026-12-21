@@ -49,7 +49,7 @@ We may remove any report, or block any user or source, that we reasonably believ
 ## 9. License you grant us
 By submitting a report and checking the consent box, you grant Global Panopticon LLC a perpetual, worldwide, non-exclusive, royalty-free, irrevocable license to store, de-identify, aggregate, analyze, publish, and distribute your **text and structured answers** (never your photo) as follows:
 - **Public summaries.** Aggregated summaries, never individual reports, are published free of charge under the Creative Commons Attribution 4.0 license (CC BY 4.0).
-- **Vetted research access.** De-identified, report-level data may be licensed, **for a fee**, to approved researchers and organizations. Each must sign a data use agreement that forbids attempting to identify any contributor. We may refuse access to anyone, including insurers.
+- **Vetted research access.** Only if you separately opt in, your de-identified report may be licensed, **for a fee**, to approved researchers and organizations. Declining does not affect your ability to submit a report. Each must sign a data use agreement that forbids attempting to identify any contributor. We may refuse access to anyone, including insurers.
 - **Service operation.** We may use your report to run, secure, and improve the Site, including to train and test the systems that check reports for fraud.
 
 We never sell your personal contact information. You may withdraw a report at any time (see Part B, section 6). Data already included in a published summary or released to an approved researcher before you withdrew cannot be recalled. It will be left out of all future releases.
@@ -112,7 +112,7 @@ If you lose your code, you can use "Lost my code." You enter your email and the 
 ## 5a. Consent
 We ask for your consent separately for each use. We don’t tick consent boxes for you. If you switch to a suggested topic, the form keeps choices you already made, and you still decide whether to send it.
 - **To collect** your report, including any health information in it (required to submit).
-- **To share** your report, with personal details removed, with approved researchers (optional, and off unless you turn it on).
+- **To share** your report, with personal details removed, with approved researchers under a signed agreement that bans re-identification. Access may be paid. This is optional, and off unless you turn it on.
 - **Optional profile questions** (such as religion or prayer): a separate optional consent. Answers are stored encrypted and separately, and never shown publicly in groups under 10.
 - **Long-term studies:** a separate opt-in for each study. People you invite as observers give their own consent.
 
@@ -127,7 +127,7 @@ We keep a record of which consent you gave and which version of the wording you 
 
 ## 7. Who receives data
 - The public receives summaries under CC BY 4.0.
-- Approved researchers receive de-identified, report-level data, for a fee, under a signed agreement that bans re-identification. We may refuse anyone, including insurers.
+- For reports separately opted in for this purpose, approved researchers may receive de-identified, report-level data for a fee under a signed agreement that bans re-identification. We may refuse anyone, including insurers.
 - Service providers that host and secure the Site (for example, Cloudflare) process data only on our instructions.
 - We disclose data when the law requires it.
 

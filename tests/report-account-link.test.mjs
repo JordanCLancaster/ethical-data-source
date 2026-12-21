@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
+import { createHash, generateKeyPairSync, sign } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -22,16 +22,27 @@ const keyFor = (token) => "sess:" + createHash("sha256").update(token).digest("h
 const secondCookie = "eds_s=SecondFixtureSession";
 const sessions = new Map([[keyFor("FixtureSession"), "fixture-account"], [keyFor("SecondFixtureSession"), "fixture-second"]]);
 
-function fixture({ duplicate = false, human = false, sums = {} } = {}) {
+function fixture({ duplicate = false, human = false, sums = {}, privateReview = "clear", fixtureReport, candidate } = {}) {
   const writes = [], raw = [], audit = [], sessionReads = [];
-  const preferences = new Map();
+  const preferences = new Map(), tokens = new Map();
   const accounts = new Set(sessions.values());
   const env = {
     ...(human ? { TURNSTILE_SITE_KEY: "fixture-site", TURNSTILE_SECRET_KEY: "fixture-secret" } : {}),
+    ...(privateReview === "missing" ? {} : { PRIVATE: {
+      async checkSubmissionIntegrity() {
+        if (privateReview === "integrity-unavailable") throw Error("mock integrity interruption");
+        return { hold: privateReview === "integrity-hold", weight: 1, flags: [] };
+      },
+      async evaluateRestrictedTopic() {
+        if (privateReview === "unavailable") throw Error("mock review interruption");
+        return { restricted: privateReview === "restricted", publicSummary: privateReview !== "restricted" };
+      },
+    } }),
+    ACCESS_TEAM_DOMAIN: "fixture-access.invalid", ACCESS_AUD: "fixture-admin",
     CORE: {
       prepare(sql) {
         return {
-          args: [],
+          sql, args: [],
           bind(...args) { this.args = args; return this; },
           async run() {
             if (sql.startsWith("INSERT INTO account_report_preferences")) {
@@ -40,10 +51,14 @@ function fixture({ duplicate = false, human = false, sums = {} } = {}) {
               preferences.set(account, choice);
             }
             if (sql.startsWith("INSERT OR IGNORE INTO account_reports") && !accounts.has(this.args[1])) return { meta: { changes: 0 } };
+            if (sql.startsWith("INSERT OR REPLACE INTO tokens")) tokens.set(...this.args);
             writes.push({ sql, args: this.args });
             return { success: true, meta: { changes: 1 } };
           },
           async first() {
+            if (sql.startsWith("SELECT val FROM tokens")) return tokens.has(this.args[0]) ? { val: tokens.get(this.args[0]) } : null;
+            if (sql.startsWith("SELECT status,outcome FROM reports") || sql.startsWith("SELECT topic,outcome,free_text_scrub")) return fixtureReport;
+            if (sql.startsWith("SELECT * FROM topic_candidates")) return candidate;
             if (sql.startsWith("SELECT COALESCE(p.save_by_default")) {
               const [account] = this.args;
               return accounts.has(account) ? { save_by_default: preferences.get(account) ?? 1 } : null;
@@ -56,7 +71,7 @@ function fixture({ duplicate = false, human = false, sums = {} } = {}) {
           },
         };
       },
-      async batch(statements) { return statements.map(() => ({ success: true })); },
+      async batch(statements) { return Promise.all(statements.map(s => s.run())); },
     },
     VAULT: {
       async get(key) {
@@ -73,9 +88,9 @@ function fixture({ duplicate = false, human = false, sums = {} } = {}) {
     RAW: { async put(k, v) { raw.push(JSON.parse(v)); } },
     AUDIT: { async put(k, v) { audit.push(JSON.parse(v)); } },
   };
-  const fetch = (path, data, cookie, requestOrigin = origin) => worker.fetch(new Request(origin + path, {
+  const fetch = (path, data, cookie, requestOrigin = origin, headers = {}) => worker.fetch(new Request(origin + path, {
     method: data ? "POST" : "GET",
-    headers: { ...(cookie ? { cookie } : {}), ...(data && requestOrigin ? { origin: requestOrigin } : {}) },
+    headers: { ...headers, ...(cookie ? { cookie } : {}), ...(data && requestOrigin ? { origin: requestOrigin } : {}) },
     body: data,
   }), env);
   return {
@@ -373,4 +388,121 @@ test("pilot guide is readable without an account and keeps sparse topic and repo
   }
   assert.ok((await (await f.fetch("/guides")).text()).includes(path));
   assert.equal(f.raw.length, 0);
+});
+
+async function surveyForm(f, extra = {}) {
+  const { steps } = await (await f.fetch("/api/ed/questions?topic=" + encodeURIComponent(topic))).json();
+  const form = new URLSearchParams({ mode: "now", age_ok: "1", consent_ok: "1", release_ok: "1", t0: String(Date.now() - 1000), ms: "1", ...extra });
+  for (const { name, opts } of steps) if (name.startsWith("a_")) form.set(name, opts[0][0]);
+  return form;
+}
+
+test("both intake forms display an optional, unchecked paid research choice", async () => {
+  const f = fixture();
+  for (const route of ["/report", topicUrl]) {
+    const html = await (await f.fetch(route, null, sessionCookie)).text();
+    const input = checkbox(html, "research_ok");
+    assert.ok(input);
+    assert.doesNotMatch(input, /\b(?:checked|required)\b/);
+    assert.match(html, /Optional: allow approved researchers to pay for access to this report with identifying details removed/);
+    assert.match(checkbox(html, "age_ok"), /\brequired\b/);
+    assert.match(checkbox(html, "consent_ok"), /\brequired\b/);
+  }
+  const terms = await (await f.fetch("/terms")).text();
+  assert.match(terms, /Only if you separately opt in/);
+});
+
+test("survey answer confirmation preserves the optional choice and records its version without tying it to a profile", async () => {
+  for (const choice of ["1", undefined]) {
+    const f = fixture();
+    const firstForm = await surveyForm(f, choice ? { research_ok: choice } : {});
+    const preview = await f.fetch(topicUrl, firstForm);
+    const html = await preview.text();
+    assert.match(html, /Check your answers/);
+    assert.equal(f.raw.length, 0);
+    const confirm = confirmationFields(html);
+    assert.equal(confirm.get("research_ok"), choice ?? null);
+    const response = await f.fetch(topicUrl, confirm);
+    assert.match(await response.text(), /private code/i);
+    assert.equal(f.raw[0].research_ok, choice === "1");
+    assert.equal(f.audit[0].research_ok, choice === "1");
+    assert.equal(f.audit[0].consent_text_version, "report-consent-v4-optional-paid-research");
+    assert.equal(f.links().length, 0);
+  }
+});
+
+test("missing, unavailable and denied restricted review hold ordinary reports without losing the private receipt", async () => {
+  for (const privateReview of ["clear", "missing", "unavailable", "restricted"]) {
+    const f = fixture({ privateReview });
+    const result = await f.fetch("/report", generic());
+    const html = await result.text();
+    assert.match(html, /private code/i);
+    assert.equal(f.raw.length, 1);
+    assert.equal(f.raw[0].research_ok, false);
+    assert.equal(f.audit[0].research_ok, false);
+    const row = f.writes.find(({sql}) => sql.startsWith("INSERT INTO reports "));
+    assert.equal(row.args.at(-1), privateReview === "clear" ? "live" : "held");
+    assert.equal(html.includes("unless it clears review"), privateReview !== "clear");
+  }
+});
+
+test("native survey keeps unreviewed or denied reports held instead of moving them into the pending pipeline", async () => {
+  for (const privateReview of ["clear", "missing", "unavailable", "restricted", "integrity-hold"]) {
+    const f = fixture({ privateReview });
+    const first = await f.fetch(topicUrl, await surveyForm(f));
+    const response = await f.fetch(topicUrl, confirmationFields(await first.text()));
+    const html = await response.text();
+    assert.match(html, /private code/i);
+    const row = f.writes.find(({sql}) => sql.startsWith("INSERT INTO reports "));
+    assert.equal(row.args.at(-2), privateReview === "clear" ? "pending" : "held");
+    assert.equal(html.includes("unless it clears review"), privateReview !== "clear");
+  }
+});
+
+test("pending follow-up needs review before publishing a newly completed outcome", async () => {
+  for (const privateReview of ["clear", "unavailable"]) {
+    const f = fixture({ privateReview, fixtureReport: { status: "pending", outcome: null } });
+    const first = await f.fetch(topicUrl, await surveyForm(f));
+    const confirmed = await f.fetch(topicUrl, confirmationFields(await first.text()));
+    const link = (await confirmed.text()).match(/action="(\/f\/[A-Z0-9]+)"/)?.[1];
+    assert.ok(link);
+    const update = await f.fetch(link, new URLSearchParams({ action: "outcome", outcome: "fine", note: "Fixture follow-up." }));
+    const html = await update.text();
+    assert.equal(f.writes.some(({sql}) => sql.startsWith("UPDATE reports SET outcome=?, status='live'")), privateReview === "clear");
+    assert.equal(html.includes("Follow-up not saved"), privateReview !== "clear");
+    assert.equal(f.raw.length, privateReview === "clear" ? 2 : 1);
+  }
+});
+
+test("authorized manual review does not publish held reports without a clear review or lift all holds when approving a topic", async () => {
+  const { privateKey, publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
+  const encode = (value) => Buffer.from(JSON.stringify(value)).toString("base64url");
+  const payload = [encode({ alg: "RS256", kid: "fixture-1" }), encode({
+    iss: "https://fixture-access.invalid", aud: "fixture-admin", email: "reviewer@fixture-access.invalid", exp: Math.floor(Date.now()/1000) + 60,
+  })].join(".");
+  const token = payload + "." + sign("RSA-SHA256", Buffer.from(payload), privateKey).toString("base64url");
+  const headers = { "cf-access-jwt-assertion": token };
+  const oldFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    assert.equal(url, "https://fixture-access.invalid/cdn-cgi/access/certs");
+    return Response.json({ keys: [{ ...publicKey.export({ format: "jwk" }), kid: "fixture-1" }] });
+  };
+  try {
+    for (const privateReview of ["clear", "restricted", "missing"]) {
+      const f = fixture({ privateReview, fixtureReport: { topic, outcome: "fine", free_text_scrub: "Fixture details.", extra_json: "{}" } });
+      const body = new URLSearchParams({ action: "report_live", id: "fixture-report" });
+      const response = await f.fetch("/admin", body, null, origin, headers);
+      const html = await response.text();
+      assert.equal(response.status, 200);
+      assert.equal(html.includes("Report counted."), privateReview === "clear");
+      assert.equal(f.writes.some(({sql, args}) => sql.startsWith("UPDATE reports SET status=?, outcome=?") && args[0] === "live"), privateReview === "clear");
+    }
+    const f = fixture({ candidate: { proposed_topic: "other/new/fixture", lane: "other", draft_json: '{"title":"Fixture topic"}' } });
+    const response = await f.fetch("/admin", new URLSearchParams({ action: "cand_approve", id: "fixture-topic" }), null, origin, headers);
+    assert.match(await response.text(), /reports still need individual review/);
+    assert.ok(f.writes.some(({sql}) => sql.startsWith("UPDATE topic_candidates SET status='approved'")));
+    assert.ok(!f.writes.some(({sql}) => sql.startsWith("UPDATE reports ")));
+  } finally {
+    globalThis.fetch = oldFetch;
+  }
 });

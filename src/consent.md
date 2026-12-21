@@ -5,7 +5,7 @@ This page repeats the consent and data-choice sections of our [Privacy Policy](/
 ## 5a. Consent
 We ask for your consent separately for each use. We don’t tick consent boxes for you. If you switch to a suggested topic, the form keeps choices you already made, and you still decide whether to send it.
 - **To collect** your report, including any health information in it (required to submit).
-- **To share** your report, with personal details removed, with approved researchers (optional, and off unless you turn it on).
+- **To share** your report, with personal details removed, with approved researchers under a signed agreement that bans re-identification. Access may be paid. This is optional, and off unless you turn it on.
 - **Optional profile questions** (such as religion or prayer): a separate optional consent. Answers are stored encrypted and separately, and never shown publicly in groups under 10.
 - **Long-term studies:** a separate opt-in for each study. People you invite as observers give their own consent.
 

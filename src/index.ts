@@ -44,8 +44,7 @@ export interface Env {
   TURNSTILE_SITE_KEY?: string; TURNSTILE_SECRET_KEY?: string; // human check (Jordan said yes 19 Dec)
   PRIVATE?: PrivateRpc; // Service Binding to the private Worker (repo ethical-data-source-private), once deployed
 }
-// RPC surface of the private Worker (fraud checks, Willing Witness, restricted topics). Optional: until the binding
-// exists the site runs on its own built-in checks.
+// RPC surface of the private Worker. Reports stay held when required public eligibility checks are unavailable.
 type PrivateRpc = {
   handleWitnessSubmission(i: { category: string; area: string; what: string; onCamera?: boolean; carrier?: string; role?: string; pkg?: string; notEmergency: boolean; ageOk: boolean }): Promise<{ ok: boolean; receipt?: string; error?: string; channels?: { name: string; how: string; url?: string; phone?: string }[]; note?: string }>;
   checkSubmissionIntegrity(i: { topic: string; lane: string; nq: number; clientMs?: number; serverSec: number; mismatch?: string | null; story?: string; ip: string }): Promise<{ weight: number; flags: string[]; hold: boolean }>;
@@ -115,7 +114,7 @@ function topicRows(list: TRow[], counts: Record<string, number>, min: number, sh
 const GROUP_NAMES: Record<string, string> = { dogs: "Dogs", cats: "Cats", birds: "Birds", small: "Small pets", reptiles: "Reptiles", horses: "Horses", fish: "Fish" };
 
 const CONSENT_VERSION = "consent-statement-v1-2026-12-19";
-const REPORT_CONSENT_VERSION = "report-consent-v3-profile-default";
+const REPORT_CONSENT_VERSION = "report-consent-v4-optional-paid-research";
 const LANES: Record<string, string> = {
   pets: "Pets",
   supplements: "Supplements",
@@ -728,6 +727,7 @@ async function topicPage(req: Request, env: Env, slug: string, url: URL) {
 <div class="chk"><input type="checkbox" id="age_ok" name="age_ok" value="1" required><label for="age_ok">I'm 18 or older.</label></div>
 <div class="chk"><input type="checkbox" id="consent_ok" name="consent_ok" value="1" required><label for="consent_ok">I agree to the consent statement above.</label></div>
 <div class="chk"><input type="checkbox" id="release_ok" name="release_ok" value="1" required><label for="release_ok">${esc(RELEASE)}</label></div>
+${reportResearchChoice()}
 ${accountChoice}
 ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`, "final"),
   ];
@@ -804,21 +804,23 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   const id = rand(26), m = month(), now = Date.now();
   const story = mode === "done" ? lim(f.get("story"), 4000) : "";
   // Private Worker checks (when bound): repeat reports, topic bursts, spam text, restricted subjects.
-  let held = false;
+  const research = f.get("research_ok") === "1";
+  let held = true;
   if (env.PRIVATE) {
     try {
       const ig = await env.PRIVATE.checkSubmissionIntegrity({ topic: topic.t, lane: topic.l, nq, clientMs: Number(f.get("ms") ?? 0) || undefined, serverSec, mismatch, story, ip: req.headers.get("cf-connecting-ip") ?? "" });
-      weight = Math.min(weight, ig.weight); held = ig.hold;
-      const rs = await env.PRIVATE.evaluateRestrictedTopic({ topic: topic.t, lane: topic.l, title: topic.ti, text: story });
-      if (!rs.publicSummary) held = true;
+      if (Number.isFinite(ig.weight)) {
+        weight = Math.min(weight, ig.weight);
+        held = ig.hold !== false || await restrictedHold(env, topic.t, topic.l, scrub(story), topic.ti);
+      }
     } catch (e) { console.error("private checks unavailable"); }
   }
   const rawKey = `reports/${m}/${id}.json`;
   const quality = { sec: Math.round(sec), fast, mismatch: !!mismatch, confirmed: f.get("checked") === "1" };
-  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: topic.t, lane: topic.l, mode, answers: a, outcome, care, lasting, story: story ? scrub(story) : "", month: m, template: set.id, quality }));
+  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: topic.t, lane: topic.l, mode, answers: a, outcome, care, lasting, story: story ? scrub(story) : "", month: m, template: set.id, quality, research_ok: research }));
   await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,subject_json,outcome,extra_json,free_text_scrub,trust_weight,status,created_at) VALUES (?,?,?,?,?,1,'survey',1,1,?,?,?,?,?,?,?,?)`)
-    .bind(id, rawKey, topic.l, topic.t, set.id, m, JSON.stringify(a), outcome, mode === "done" ? JSON.stringify({ care, lasting }) : null, story ? scrub(story) : null, weight, held ? "held" : mode === "done" ? "live" : "pending", now).run();
-  await env.AUDIT.put(`consents/${m}/${id}.json`, JSON.stringify({ report_id: id, month: m, consent_text_version: REPORT_CONSENT_VERSION, age_ok: true, consent_ok: true, release_ok: true, release_text: RELEASE }));
+    .bind(id, rawKey, topic.l, topic.t, set.id, m, JSON.stringify(a), outcome, JSON.stringify({ ...(mode === "done" ? { care, lasting } : {}), research_ok: research }), story ? scrub(story) : null, weight, held ? "held" : mode === "done" ? "live" : "pending", now).run();
+  await env.AUDIT.put(`consents/${m}/${id}.json`, JSON.stringify({ report_id: id, month: m, consent_text_version: REPORT_CONSENT_VERSION, age_ok: true, consent_ok: true, release_ok: true, release_text: RELEASE, research_ok: research }));
   const code = rand(20);
   await tokPut(env, `code:${await sha(code)}`, id);
   const tok = rand(24);
@@ -839,9 +841,8 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
     result = `<h2 style="margin-top:0">${res.use.length ? `Cases like yours: ${esc(whoLike)}` : "Everyone who reported this topic"}</h2>
 <p class="small">From ${res.n} reports.${dropped.length ? ` Not enough reports match all your answers yet, so this leaves out: ${esc(dropped.join(", "))}.` : ""} Bars count rushed or contradictory answers at half weight.</p>${bars}`;
   } else {
-    const tsum = await topicSum(env, topic.t);
     result = `<h2 style="margin-top:0">We don't have enough reports from cases like yours yet</h2>
-<p>You're one of the first. So far on this topic: ${tsum.n} report${tsum.n === 1 ? "" : "s"}, too few to show a result safely. Your answers just brought it closer for the next person.</p>`;
+<p>There are too few to show a result safely.</p>`;
   }
   const yours = `<details class="yours"><summary>Your answers</summary><ul class="list">${set.qs.map((q) => `<li>${esc(q.q)} <strong>${esc(label(q.id))}</strong></li>`).join("")}</ul></details>`;
   const optin = `<form method="post" action="/f/${tok}" class="card followup"><h2 style="margin-top:0">${mode === "now" ? "Tell us how it turns out" : "Can we check back later?"}</h2>
@@ -851,7 +852,7 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
 <input type="hidden" name="action" value="optin"><button class="btn">Send me the follow-ups</button>
 <p class="small">Rather not give an email? <a href="/f/${tok}">Bookmark this link</a> and come back to it, keep your code below, or <a href="/account">make a free account</a>.</p></form>`;
   return page(`Your result: ${topic.ti}`, `${banner(topic, topic.l)}<h1>${esc(topic.ti)}</h1>
-<section class="card">${result}${yours}<p class="warn">${esc(riskWarning(topic.l))}</p>${CAVEAT}</section>
+<section class="card">${held ? `<p class="small">Report saved privately. It won't count in a public summary unless it clears review.</p>` : ""}${result}${yours}<p class="warn">${esc(riskWarning(topic.l))}</p>${CAVEAT}</section>
 ${optin}
 <div class="card"><h2 style="margin-top:0">Your private code</h2><p>Save it. You can use it to update or delete what you just told us, and we can't show it again.</p><div class="code">${code}</div><p class="small">Use it at <a href="/my">ethicaldatasource.com/my</a>. ${reportAccountReceipt(accountLink)}</p></div>
 <p><a class="btn out" href="/t/${topic.t}">Back to the topic</a></p>`);
@@ -1087,21 +1088,35 @@ async function adminAction(req: Request, env: Env, who: string): Promise<Respons
   const action = String(f.get("action") ?? ""), id = String(f.get("id") ?? "");
   let msg = "Done.";
   if (action === "report_live" || action === "report_remove") {
-    await env.CORE.prepare("UPDATE reports SET status=? WHERE report_id=? AND status='held'").bind(action === "report_live" ? "live" : "removed", id).run();
-    msg = action === "report_live" ? "Report counted." : "Report removed.";
+    if (action === "report_remove") {
+      await env.CORE.prepare("UPDATE reports SET status='removed' WHERE report_id=? AND status='held'").bind(id).run();
+      msg = "Report removed.";
+    } else {
+      const report = await env.CORE.prepare("SELECT topic,outcome,free_text_scrub,extra_json FROM reports WHERE report_id=? AND status='held'").bind(id)
+        .first<{ topic: string; outcome: string | null; free_text_scrub: string | null; extra_json: string | null }>();
+      const topic = report ? await findTopicAny(env, report.topic) : undefined;
+      let difference = "";
+      try { difference = lim(JSON.parse(report?.extra_json ?? "{}")?.difference ?? null, 2000); } catch {}
+      if (!report || !topic || await restrictedHold(env, topic.t, topic.l, [report.free_text_scrub, difference].filter(Boolean).join("\n"), topic.ti)) {
+        msg = "Report is still held. Its topic or required review is unavailable or didn't clear it for public summaries.";
+      } else {
+        const outcome = report.outcome;
+        await env.CORE.prepare("UPDATE reports SET status=?, outcome=? WHERE report_id=? AND status='held'").bind(outcome ? "live" : "pending", outcome, id).run();
+        msg = outcome ? "Report counted." : "Report cleared for public summaries once an outcome is known.";
+      }
+    }
   } else if (action === "cand_approve" || action === "cand_reject") {
     const c = await env.CORE.prepare("SELECT * FROM topic_candidates WHERE candidate_id=? AND status='queued'").bind(id).first<any>();
     if (c && action === "cand_approve") {
       let title = c.proposed_topic; try { title = JSON.parse(c.draft_json ?? "{}").title || title; } catch {}
-      if (c.lane && (await restrictedHold(env, c.proposed_topic, c.lane, title))) msg = "Restricted subject: it stays out of public topics. Reports stay kept.";
+      if (await restrictedHold(env, c.proposed_topic, c.lane ?? "other", title, title)) msg = "Topic is still queued. Required review is unavailable or didn't clear it for publication.";
       else {
         await env.CORE.batch([
           env.CORE.prepare("INSERT OR IGNORE INTO topics (topic,lane,title,question,status,approved_by,approved_at) VALUES (?,?,?,?,'live',?,?)").bind(c.proposed_topic, c.lane ?? "other", title, title, `admin:${await sha(who)}`, Date.now()),
           env.CORE.prepare("INSERT INTO topics_fts (topic,title,question,synonyms) VALUES (?,?,?,?)").bind(c.proposed_topic, title, title, c.proposed_topic.replace(/[\/-]/g, " ")),
           env.CORE.prepare("UPDATE topic_candidates SET status='approved', decided_by=?, decided_at=? WHERE candidate_id=?").bind(`admin:${await sha(who)}`, Date.now(), id),
-          env.CORE.prepare("UPDATE reports SET status='live' WHERE topic=? AND status='held'").bind(c.proposed_topic),
         ]);
-        msg = "Topic approved and live.";
+        msg = "Topic approved. Its reports still need individual review before they can count.";
       }
     } else if (c) {
       await env.CORE.prepare("UPDATE topic_candidates SET status='rejected', decided_by=?, decided_at=? WHERE candidate_id=?").bind(`admin:${await sha(who)}`, Date.now(), id).run();
@@ -1252,7 +1267,12 @@ async function followupPage(req: Request, env: Env, tok: string): Promise<Respon
       const note = scrub(lim(f.get("note"), 2000));
       const r = await env.CORE.prepare("SELECT status,outcome FROM reports WHERE report_id=?").bind(rec.id).first<{ status: string; outcome: string | null }>();
       if (!r || r.status === "withdrawn_pending") return page("Not found", `<div class="card"><p>This report was deleted.</p></div>`);
-      if (r.status === "pending") await env.CORE.prepare("UPDATE reports SET outcome=?, status='live' WHERE report_id=?").bind(outcome, rec.id).run();
+      if (r.status === "pending") {
+        if (!topic || await restrictedHold(env, rec.topic, topic.l, note, title)) {
+          return page("Follow-up not saved", `<div class="card"><h1>Follow-up not saved</h1><p>We couldn't clear this update for review. Nothing new was saved.</p><p><a href="/f/${tok}">Back to the follow-up</a></p></div>`);
+        }
+        await env.CORE.prepare("UPDATE reports SET outcome=?, status='live' WHERE report_id=? AND status='pending'").bind(outcome, rec.id).run();
+      }
       else await env.CORE.prepare("UPDATE reports SET outcome_final=? WHERE report_id=?").bind(outcome, rec.id).run();
       await env.RAW.put(`followups/${month()}/${rec.id}-${Date.now()}.json`, JSON.stringify({ report_id: rec.id, outcome, note, month: month() }));
       if (q) { await fuStat(env, q.v, q.i, "done"); if (r.status === "pending" && rec.mode === "now" && q.v !== "now-c") await env.VAULT.delete(`fq:${rec.id}`); }
@@ -1306,6 +1326,10 @@ async function accountReportDefault(env: Env, accountId: string): Promise<boolea
 async function reportAccountDefault(req: Request, env: Env): Promise<boolean | null> {
   const session = await getSession(req, env);
   return session ? accountReportDefault(env, session.acct) : null;
+}
+
+function reportResearchChoice(checked = false) {
+  return `<div class="chk"><input type="checkbox" id="research_ok" name="research_ok" value="1"${checked ? " checked" : ""}><label for="research_ok">Optional: allow approved researchers to pay for access to this report with identifying details removed.</label></div>`;
 }
 
 function reportAccountChoice(signedInDefault: boolean | null, override?: boolean): string {
@@ -1373,7 +1397,7 @@ ${t ? `<input type="hidden" name="topic" value="${esc(t.t)}">${draft && q ? `<in
 <p id="consent-hint" class="small" aria-live="polite">Please read to the end of the statement to unlock both boxes.</p>
 <div class="chk"><input type="checkbox" id="age_ok" name="age_ok" value="1" required${checked("age_ok")}><label for="age_ok">I'm 18 or older.</label></div>
 <div class="chk"><input type="checkbox" id="consent_ok" name="consent_ok" value="1" required${checked("consent_ok")}><label for="consent_ok">I agree to the consent statement above.</label></div>
-<div class="chk"><input type="checkbox" id="research_ok" name="research_ok" value="1"${checked("research_ok")}><label for="research_ok">Optional: include my report, with personal details removed, in data shared with approved researchers.</label></div>
+${reportResearchChoice(draft?.get("research_ok") === "1")}
 ${accountChoice}
 <p class="small">You'll get a private code to update or delete your report. This form does not ask for an email address. Want extra privacy? <a href="/anonymous#tips">How to stay anonymous</a>.</p>
 ${humanBox(env)}<button class="btn" style="width:100%">Send my report</button></div></aside></form>`, undefined, humanOn(env) ? TS_SCRIPT : "");
@@ -1498,9 +1522,12 @@ async function witnessSubmit(req: Request, env: Env) {
 <p class="small"><a href="/witness">Report something else</a></p></div>`);
 }
 
-async function restrictedHold(env: Env, topic: string, lane: string, text: string): Promise<boolean> {
-  if (!env.PRIVATE) return false;
-  try { return !(await env.PRIVATE.evaluateRestrictedTopic({ topic, lane, text })).publicSummary; } catch { return false; }
+async function restrictedHold(env: Env, topic: string, lane: string, text: string, title?: string): Promise<boolean> {
+  if (!env.PRIVATE) return true;
+  try {
+    const result = await env.PRIVATE.evaluateRestrictedTopic({ topic, lane, title, text });
+    return result?.publicSummary !== true || result.restricted !== false;
+  } catch { return true; }
 }
 async function submitReport(req: Request, env: Env) {
   const f = await req.formData();
@@ -1556,18 +1583,19 @@ async function submitReport(req: Request, env: Env) {
   const research = f.get("research_ok") === "1";
   const found = lim(f.get("found"), 20);
   const rawKey = `reports/${m}/${id}.json`;
+  const held = !t || await restrictedHold(env, slug, lane, [scrub(story), scrub(diff)].join("\n"), t.ti);
   await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: slug, lane, outcome, story: scrub(story), difference: scrub(diff), found, month: m, research_ok: research, candidate }));
   await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,outcome,extra_json,free_text_scrub,status) VALUES (?,?,?,?,'generic.v1',1,'web',1,1,?,?,?,?,?)`)
-    .bind(id, rawKey, lane, slug, m, outcome, JSON.stringify({ difference: scrub(diff), found, research_ok: research }), scrub(story), t && !(await restrictedHold(env, slug, lane, story)) ? "live" : "held").run();
+    .bind(id, rawKey, lane, slug, m, outcome, JSON.stringify({ difference: scrub(diff), found, research_ok: research }), scrub(story), held ? "held" : "live").run();
   await env.AUDIT.put(`consents/${m}/${id}.json`, JSON.stringify({ report_id: id, month: m, consent_text_version: REPORT_CONSENT_VERSION, age_ok: true, consent_ok: true, research_ok: research }));
   const code = rand(20);
   await tokPut(env, `code:${await sha(code)}`, id);
   const accountLink = await linkReportIfChosen(req, env, f, id);
-  return page("Thank you", `<div class="card"><h1>Thank you. Your report counts.</h1>
+  return page("Thank you", `<div class="card"><h1>Thank you. Your report was saved.</h1>
 <p>This is your private code. Save it now. You can use it to update or delete your report. We can't show it again.</p>
 <div class="code">${code}</div>
 <p class="small">Use it at <a href="/my">ethicaldatasource.com/my</a>. ${reportAccountReceipt(accountLink)}</p>
-${t ? `<p>New reports are added to the counts in batches a few times a day, so no report can be matched to the moment it was sent.</p><p><a class="btn" href="/t/${t.t}">Back to the topic</a></p>`
+${t ? `<p>${held ? "Your report won't count in a public summary unless it clears review." : "Eligible reports are counted in batches, not as they arrive."}</p><p><a class="btn" href="/t/${t.t}">Back to the topic</a></p>`
      : `<p>This is a new topic. It goes to review, and your report is kept with it.</p>`}
 <p class="small">Your experience helps the next person in the same spot.</p></div>`);
 }
