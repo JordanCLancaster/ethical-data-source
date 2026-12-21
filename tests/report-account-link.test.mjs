@@ -415,3 +415,27 @@ test("research information is separate from checked papers and offers only the e
   assert.ok((await (await f.fetch(topicUrl)).text()).includes('href="/research-access"'));
   assert.equal(f.raw.length, 0);
 });
+
+test("Field Guide is limited to homepage and topic landings without changing navigation or starting a report", async () => {
+  const f = fixture();
+  const home = await (await f.fetch("/")).text();
+  assert.match(home, /class="field-guide field-home"/);
+  assert.equal((home.match(/role="search"/g) || []).length, 1);
+  assert.match(home, /Questions to start with/);
+  assert.match(home, /Browse categories/);
+  assert.match(home, /href="\/guides"/);
+  assert.match(home, /data-font="lx"/);
+  const urgent = await f.fetch("/t/appliances/phone/swollen-battery");
+  const html = await urgent.text();
+  assert.match(html, /class="field-guide field-topic"/);
+  assert.equal(urgent.headers.get("x-robots-tag"), "noindex, follow");
+  const positions = ['aria-label="Emergency help"', 'id="topic-evidence"', 'aria-label="Contribute or share"', 'id="survey"', 'id="qform"'].map((token) => html.indexOf(token));
+  assert.ok(positions.every((position, i) => position >= 0 && (!i || position > positions[i-1])));
+  assert.ok(copiedPublicUrl(html).endsWith("/t/appliances/phone/swollen-battery"));
+  const article = await (await f.fetch("/research-access")).text();
+  assert.doesNotMatch(article, /<body class="field-guide/);
+  const report = await (await f.fetch("/report")).text();
+  assert.doesNotMatch(report, /<body class="field-guide/);
+  assert.equal(f.raw.length, 0);
+  assert.equal(f.audit.length, 0);
+});

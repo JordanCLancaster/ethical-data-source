@@ -4,7 +4,6 @@ import { icon } from "./icons";
 import { ED_SVG } from "./ed";
 import { sendEmail } from "./email";
 import "./email-adapters/resend";
-const SHOW_ED = true; // approved by Jordan 19 Dec as a start
 import TOPICS from "./topics.json";
 import REGISTRY from "./registry.json";
 import REGISTRY_META from "./registry-meta.json";
@@ -442,11 +441,85 @@ main h1{font-size:clamp(1.5rem,5.5vw,2rem);margin:4px 0}
 @media(max-width:599px){.banner .btn{flex:0 1 auto}.grid2>aside{margin-top:4px}}
 `;
 
+// The public landing pages get a quieter editorial skin. Other pages keep the existing site CSS.
+const FIELD_GUIDE_CSS = `
+.field-guide{--field-paper:#f9f8f3;--field-navy:#172f46;--field-text:#202b31;--field-muted:#4c585d;--field-rule:#cbd0cc;--field-soft:#eeefe7;
+background:var(--field-paper);color:var(--field-text);letter-spacing:normal;word-spacing:normal;line-height:1.55}
+.field-guide .wrap{max-width:1056px;padding-inline:clamp(16px,4vw,36px)}
+.field-guide header,.field-guide footer{background:var(--field-paper);background-image:none;color:var(--field-text);border:0}
+.field-guide header{border-bottom:1px solid var(--field-rule)}
+.field-guide footer{border-top:1px solid var(--field-rule);margin-top:36px;padding-block:28px}
+.field-guide header a,.field-guide a,.field-guide footer a{color:var(--field-navy)}
+.field-guide footer p[style],.field-guide footer span[style]{color:var(--field-muted)!important}
+.field-guide .fontopt{border-color:var(--field-rule);color:var(--field-navy)}
+.field-guide .fontopt[aria-pressed=true]{border-color:var(--field-navy);color:var(--field-navy)}
+.field-guide :focus-visible{outline:2px solid var(--field-navy);outline-offset:3px}
+.field-guide .nav a:hover,.field-guide .tile:hover,.field-guide .trow:hover{background:var(--field-soft)}
+.field-guide .logo{gap:8px;font-size:1rem}
+.field-guide .logoed{width:30px;height:30px;border:0;background:none}
+.field-guide .logoed .ed{width:30px;margin-top:2px}
+.field-guide .nav a .ic{width:17px;height:17px}
+.field-guide .edfab{border:1px solid var(--field-navy);min-height:46px;min-width:46px;box-shadow:none;background:var(--field-navy)}
+.field-guide .edfab img{width:30px;height:30px;border:0;background:var(--field-paper);padding:2px}
+.field-guide .edfab:hover{background:#27455f}
+.field-guide .edfab:active{box-shadow:none;transform:none}
+.field-guide h1,.field-guide h2,.field-guide h3{color:var(--field-navy)}
+html:not(.lx) .field-guide main h1,html:not(.lx) .field-guide .sechead h2,html:not(.lx) .field-guide .field-topic-block h2{
+font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.025em}
+.field-guide main h1{font-size:clamp(2rem,5.6vw,3.8rem);line-height:1.06;margin:0 0 12px}
+.field-guide .small,.field-guide .muted,.field-guide .hero .lede{color:var(--field-muted)}
+.field-guide .btn{box-shadow:none;border:1px solid var(--field-navy);border-radius:4px;background:var(--field-navy);color:#fff;min-height:42px}
+.field-guide .btn.out{background:transparent;color:var(--field-navy)}
+.field-guide .btn.red{background:#912b25;border-color:#912b25}
+.field-guide .btn:active{transform:none;box-shadow:none}
+.field-guide .banner,.field-guide .slimsos{background:#f9eee9;box-shadow:none;border:0;border-left:3px solid #a23128;border-radius:0}
+.field-guide .banner h2{color:#83241e;font-family:inherit;font-weight:700}
+.field-home .hero{padding-block:clamp(24px,6vw,58px) 24px}
+.field-home .hero h1,.field-home .sechead h2{background:none;padding-bottom:0}
+.field-home .hero .lede{max-width:55ch;margin:0 0 16px}
+.field-home .hero-label{color:var(--field-navy);font-size:.8125rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+.field-home .sechead{border-top:1px solid var(--field-rule);padding-top:19px;margin-top:26px}
+.field-home .sechead h2{font-size:clamp(1.625rem,4vw,2.25rem);line-height:1.13}
+.field-home .searchbox{background:#fff;border:1px solid #87969b;box-shadow:none;border-radius:5px;padding:0;gap:0;max-width:600px}
+.field-home .searchbox:focus-within{outline:2px solid var(--field-navy);outline-offset:2px}
+.field-home .searchbox .ic{width:19px;height:19px;margin-inline:10px 4px}
+.field-home .searchbox .btn{margin:-1px;border-radius:0 5px 5px 0}
+.field-home .findlist{max-width:600px}
+.field-home .trows,.field-home .tiles{display:grid;gap:0;margin:0;border-top:1px solid var(--field-rule)}
+.field-home .trows li,.field-home .tiles li{max-width:none;border-bottom:1px solid var(--field-rule)}
+.field-home .trow,.field-home .tile{min-width:0;background:none;border:0;border-radius:0;box-shadow:none;padding:10px 6px;min-height:50px}
+.field-home .trow .lic,.field-home .tile .lic{background:none;border:0;box-shadow:none;color:var(--field-navy);width:24px;height:24px}
+.field-home .field-questions .tt{display:grid;gap:2px}
+.field-home .field-questions .tq,.field-home .tile .tq{display:block;white-space:normal;color:var(--field-muted)}
+.field-home .stat{background:var(--field-soft);color:var(--field-navy);box-shadow:none;border-radius:0;border-left:2px solid var(--field-navy)}
+.field-home .stat a{color:var(--field-navy)}
+.field-topic .field-topic-head{margin-top:22px}
+.field-topic .field-topic-head .small{margin-block:0 12px}
+.field-topic .field-topic-head .muted{margin:0 0 14px}
+.field-topic .grid2{gap:clamp(18px,4vw,44px);grid-template-columns:minmax(0,1fr)}
+.field-topic .card{border-radius:0;box-shadow:none;border:0;border-top:1px solid var(--field-rule);background:transparent;padding:14px 0;margin:0 0 10px}
+.field-topic .qstep{border:1px solid var(--field-rule);padding:10px;min-width:0}
+.field-topic .firstaid{border:0;border-left:3px solid #166534;background:#f0f3eb;padding:12px}
+.field-topic .firstaid h2{color:#166534}
+.field-topic .field-topic-block h2{font-size:1.625rem}
+.field-topic .evidence-state{font-weight:700;margin:6px 0 8px;color:var(--field-navy)}
+.field-topic .topic-contribute{background:var(--field-soft);padding:12px 14px;margin-top:16px}
+.field-topic .topic-contribute>p{margin-top:0}
+.field-topic [data-copy-topic]{min-height:44px;border:0;background:transparent;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.field-topic [data-copy-status]:not(:empty){margin:2px 0 8px}
+.field-topic .topic-share{margin-top:4px}
+.field-topic .topic-share p:last-child{margin-bottom:0}
+.field-topic .curious{border-radius:4px;background:#f2f4ed;border:1px solid var(--field-rule)}
+@media(min-width:900px){.field-topic .grid2{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}.field-topic aside{border-left:1px solid var(--field-rule);padding-left:18px}}
+@media(max-width:759px){.field-guide .nav a{min-height:44px;padding:3px 2px;gap:2px}}
+@media(max-width:460px){.field-home .tiles{grid-template-columns:1fr}.field-topic .topic-contribute .btns{align-items:flex-start}}
+`;
+
 const ORIGIN = "https://ethicaldatasource.com";
 const SITE_UPDATED = "2026-12-19"; // bump when page content changes (sitemap lastmod)
-function page(title: string, body: string, desc = "Real outcomes from people it already happened to.", head = ""): Response {
+function page(title: string, body: string, desc = "Real outcomes from people it already happened to.", head = "", field?: "field-home" | "field-topic"): Response {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} | Ed's Ethical Data Source</title><link rel="icon" type="image/svg+xml" href="/brand/ed.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0C4A6E"><meta name="apple-mobile-web-app-title" content="Ed's EDS"><meta name="theme-color" content="#0C4A6E"><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ed's Ethical Data Source"><meta property="og:type" content="website"><meta property="og:image" content="${ORIGIN}/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">${head}<style>${CSS}</style><script src="/app.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a>
+<title>${esc(title)} | Ed's Ethical Data Source</title><link rel="icon" type="image/svg+xml" href="/brand/ed.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0C4A6E"><meta name="apple-mobile-web-app-title" content="Ed's EDS"><meta name="theme-color" content="#0C4A6E"><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ed's Ethical Data Source"><meta property="og:type" content="website"><meta property="og:image" content="${ORIGIN}/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">${head}<style>${CSS}${field ? FIELD_GUIDE_CSS : ""}</style><script src="/app.js" defer></script></head><body${field ? ` class="field-guide ${field}"` : ""}><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><a class="logo" href="/"><span class="logoed">${ED_SVG}</span>Ed's Ethical Data Source</a><nav class="nav" aria-label="Main"><a href="/explore">${icon("search")}<span>Search</span></a><a href="/report">${icon("plus")}<span class="lg">Add a report</span><span class="sm">Add report</span></a><a href="/anonymous">${icon("hat-glasses")}<span>Anonymous</span></a><a href="/account">${icon("circle-user")}<span>Account</span></a></nav></div></header>
 <main class="wrap" id="main" tabindex="-1">${body}</main>
 <footer><div class="wrap"><div style="display:flex;align-items:center;gap:14px;margin-bottom:10px"><span style="font-weight:700;color:#FFFEFA;font-size:20px">Ed's Ethical Data Source</span></div>
@@ -539,15 +612,17 @@ function legalPart(which: "terms" | "privacy"): string {
 // ---------------- pages ----------------
 async function home(env: Env) {
   const tot = await siteTotals(env);
-  const chips = POPULAR.map((t) => TITLE_MAP.get(t)).filter(Boolean).map((t) => `<li><a href="/t/${t!.t}">${esc(t!.ti)}</a></li>`).join("");
+  const examples = POPULAR.map((title) => TITLE_MAP.get(title)).filter((t): t is Topic => Boolean(t));
+  const questionList = examples.map((t) => `<li><a class="trow" href="/t/${t.t}"><span class="tt"><span class="ttl">${esc(t.ti)}</span><span class="tq">${esc(LANES[t.l] ?? t.l)}</span></span>${icon("chevron-right", "ic chev")}</a></li>`).join("");
   return page("What happened to others", `
-<section class="hero"><div class="herogrid"><div><h1>What happened to others when it happened to them?</h1>
-<p class="lede">Real outcomes, counted from people it already happened to.</p>
+<section class="hero"><p class="hero-label">A field guide to real outcomes</p>
+<h1>What happened to other people?</h1>
+<p class="lede">Look up an everyday problem. See what sources say, what people reported, and what we still don't know.</p>
 ${findBox("q", "Search what happened", "For example: dog ate grapes")}
-${chips ? `<p class="small" style="margin:14px 0 0">People often look up:</p><ul class="chips">${chips}</ul>` : ""}</div>${SHOW_ED ? `<div class="heroed">${ED_SVG}<p class="small" style="text-align:center;margin:4px 0 0">Hi, I'm Ed. I count what really happened.</p></div>` : ""}</div></section>
+</section>
 ${slimBanner()}
-<div class="sechead"><h2>Pick a topic</h2><a href="/explore">${icon("compass")} Explore everything</a></div>
-${findBox("q2", "Find your topic", "Type what happened")}
+${questionList ? `<section class="field-questions" aria-labelledby="field-questions"><div class="sechead"><h2 id="field-questions">Questions to start with</h2><a href="/explore">Explore everything</a></div><ul class="trows">${questionList}</ul></section>` : ""}
+<div class="sechead"><h2>Browse categories</h2><a href="/explore">All topics</a></div>
 ${laneTiles()}
 <p class="small" style="margin-top:12px">Can't find what happened to you? <a href="/report?new=1">Start a new topic</a> and we'll check it against everything we already have.</p>
 <div class="sechead"><h2>Guides</h2><a href="/guides">${icon("file-text")} All guides</a></div>
@@ -561,7 +636,7 @@ ${RESEARCH_PUBLIC ? `<div class="sechead"><h2>Checked research</h2><a href="/res
   `<link rel="canonical" href="${ORIGIN}/"><script type="application/ld+json">${JSON.stringify([
     { "@context": "https://schema.org", "@type": "WebSite", name: "Ed's Ethical Data Source", url: `${ORIGIN}/`, potentialAction: { "@type": "SearchAction", target: `${ORIGIN}/search?q={q}`, "query-input": "required name=q" } },
     { "@context": "https://schema.org", "@type": "Organization", name: "Global Panopticon LLC", url: `${ORIGIN}/`, logo: `${ORIGIN}/brand/icon-512.png`, email: "hello@ethicaldatasource.com", brand: { "@type": "Brand", name: "Ed's Ethical Data Source" } },
-  ]).replace(/</g, "\\u003c")}</script>`);
+  ]).replace(/</g, "\\u003c")}</script>`, "field-home");
 }
 
 async function lanePage(env: Env, lane: string) {
@@ -639,9 +714,9 @@ const riskWarning = (lane: string) => lane === "pets"
 const SEC_PER_Q = 1.5; // floor for a real read-and-tap; switch to a share of the median time once there's enough data
 
 function topicHead(topic: Topic) {
-  return `${banner(topic, topic.l)}
-<p class="small"><a href="/${topic.l}">${esc(LANES[topic.l] ?? topic.l)}</a></p>
-<h1 style="margin-top:4px">${esc(topic.ti)}</h1><p class="muted">${esc(topic.q)}</p>`;
+  return `<div class="field-topic-head"><p class="small"><a href="/${topic.l}">${esc(LANES[topic.l] ?? topic.l)}</a></p>
+<h1>${esc(topic.ti)}</h1><p class="muted">${esc(topic.q)}</p></div>
+${banner(topic, topic.l)}`;
 }
 // First-aid steps for injury topics (Jordan, 19 Dec: a groomer-cut page should say how to stop the bleeding and clean it).
 // Taken from the cited source pages (checked 19 Dec 2026), in our words, never doses. Shown above the questions.
@@ -693,15 +768,15 @@ function topicLd(topic: Topic) {
 }
 
 function topicEvidence(topic: Topic, records: string, enough: boolean) {
-  return `${records}<section class="card" aria-labelledby="topic-evidence">
+  return `${records}<section class="card field-topic-block" aria-labelledby="topic-evidence">
 <h2 style="margin-top:0" id="topic-evidence">What people reported</h2>
-<p>${enough
+<p class="evidence-state">${enough
   ? "There are enough reports for a short summary. The questions can show a closer match if enough people reported a similar case."
   : "Not enough reports yet to show a summary or say how often this happens."}</p>
 ${CAVEAT}
-<p class="small">Already happened to you? Share what happened. No account needed. Please don't try anything just to report it.</p>
+<div class="topic-contribute" aria-label="Contribute or share"><p class="small">Already happened to you? Share what happened. No account needed. Please don't try anything just to report it.</p>
 <div class="btns"><a class="btn" href="#survey">Answer the questions</a><a class="btn out" href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a>${enough ? `<a class="btn out" href="/t/${topic.t}?view=teaser" rel="nofollow">Read the short version</a>` : ""}</div>
-${topicShare(topic, true)}
+${topicShare(topic, true)}</div>
 </section>`;
 }
 
@@ -721,7 +796,7 @@ async function topicPage(req: Request, env: Env, slug: string, url: URL) {
     return withNoindex(page(`${topic.ti}: short version`, `${topicHead(topic)}
 <section class="card"><h2 style="margin-top:0">The short version</h2><p class="tease">${esc(tease)}</p>
 <p class="warn">${esc(riskWarning(topic.l))}</p><p class="small">${esc(RELEASE.replace(/^I understand /, "").replace(/^these/, "These").replace(/what I do with them is my own responsibility\.$/, "what you do with them is your own responsibility."))}</p>
-<p><a class="btn" href="/t/${topic.t}#survey">Answer the questions for a matched result</a></p></section>${CAVEAT}`, topic.q));
+<p><a class="btn" href="/t/${topic.t}#survey">Answer the questions for a matched result</a></p></section>${CAVEAT}`, topic.q, "", "field-topic"));
   }
   const accountChoice = reportAccountChoice(await reportAccountDefault(req, env));
   const set = questionsFor(topic.t, topic.l);
@@ -754,7 +829,7 @@ ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`,
   // sitemap, only when it shows real data: a public-record entry, or enough reports to publish numbers
   // (MIN_REPORTS_TO_PUBLISH). Empty topic pages stay live and linked from hubs and search, with "noindex, follow".
   const pub = await refRecordsBox(env, topic.t);
-  const res = page(topic.ti, `${topicHead(topic)}<div class="grid2"><div>${firstSteps(topic)}${topicEvidence(topic, pub, sum.n >= min)}${answer}</div>${topicAside(topic)}</div>`, topic.q, topicLd(topic) + (humanOn(env) ? TS_SCRIPT : ""));
+  const res = page(topic.ti, `${topicHead(topic)}<div class="grid2"><div>${firstSteps(topic)}${topicEvidence(topic, pub, sum.n >= min)}${answer}</div>${topicAside(topic)}</div>`, topic.q, topicLd(topic) + (humanOn(env) ? TS_SCRIPT : ""), "field-topic");
   return privateContribution(pub || sum.n >= min ? res : withRobots(res, "noindex, follow"));
 }
 
