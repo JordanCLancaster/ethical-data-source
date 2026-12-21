@@ -4996,5 +4996,868 @@
   "methods": "M4",
   "note": "Counted by the CFPB's own product and issue labels.",
   "kind": "export"
+ },
+ {
+  "id": "cdc-nors-oysters",
+  "topics": [
+   "other/food/raw-oysters"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: oysters",
+  "lines": [
+   "427 food poisoning outbreaks reported to CDC from 1998 to 2023 name oysters eaten raw or with no cooking noted. An outbreak is two or more people who got sick from the same food.",
+   "They made 4,476 people sick. Hospital stays were tracked for 3,296 of them, and 124 were admitted (4%). 4 died.",
+   "Per year: about 18 outbreaks a year over 2019 to 2023; about 23 a year over 2014 to 2023.",
+   "A cause was found or suspected in 380. The most common were Vibrio parahaemolyticus (181), norovirus (141) and Vibrio cholerae (13).",
+   "Most people who get food poisoning on their own never reach this list, and it doesn't say how the food was stored or how long it sat out. It isn't a risk per meal."
+  ],
+  "period": "1998 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the food named in the outbreak record. Some outbreaks name several foods.",
+  "kind": "export"
+ },
+ {
+  "id": "cdc-nors-leafy",
+  "topics": [
+   "other/food/food-poisoning-leafy-greens"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: leafy greens",
+  "lines": [
+   "574 food poisoning outbreaks reported to CDC from 1998 to 2023 name lettuce, spinach or other leafy greens. An outbreak is two or more people who got sick from the same food.",
+   "They made 15,363 people sick. Hospital stays were tracked for 11,738 of them, and 1,363 were admitted (12%). 30 died.",
+   "Per year: about 13 outbreaks a year over 2019 to 2023; about 16 a year over 2014 to 2023.",
+   "A cause was found or suspected in 477. The most common were norovirus (275), a dangerous type of E. coli (90) and Salmonella (44).",
+   "Most people who get food poisoning on their own never reach this list, and it doesn't say how the food was stored or how long it sat out. It isn't a risk per meal."
+  ],
+  "period": "1998 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the food named in the outbreak record. Some outbreaks name several foods.",
+  "kind": "export"
+ },
+ {
+  "id": "cdc-nors-rawmilk",
+  "topics": [
+   "other/food/raw-milk"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: raw milk",
+  "lines": [
+   "302 food poisoning outbreaks reported to CDC from 1998 to 2023 name raw (unpasteurized) milk or something made from it. An outbreak is two or more people who got sick from the same food.",
+   "They made 5,082 people sick. Hospital stays were tracked for 3,810 of them, and 529 were admitted (14%). 7 died.",
+   "Per year: about 9.4 outbreaks a year over 2019 to 2023; about 12 a year over 2014 to 2023.",
+   "A cause was found or suspected in 301. The most common were Campylobacter (149), a dangerous type of E. coli (55) and Salmonella (38).",
+   "Most people who get food poisoning on their own never reach this list, and it doesn't say how the food was stored or how long it sat out. It isn't a risk per meal."
+  ],
+  "period": "1998 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the food named in the outbreak record. Some outbreaks name several foods.",
+  "kind": "export"
+ },
+ {
+  "id": "cdc-nors-chicken",
+  "topics": [
+   "other/food/raw-chicken-bite-restaurant",
+   "other/food/undercooked-pink-chicken-eaten",
+   "other/food/cooked-chicken-left-out-overnight",
+   "other/food/raw-chicken-left-out-overnight-then-cooked",
+   "other/food/raw-chicken-in-car-for-hours",
+   "other/food/frozen-chicken-thawed-on-counter"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: chicken",
+  "lines": [
+   "620 food poisoning outbreaks reported to CDC from 1998 to 2023 name chicken. An outbreak is two or more people who got sick from the same food.",
+   "They made 12,407 people sick. Hospital stays were tracked for 8,719 of them, and 1,033 were admitted (12%). 10 died.",
+   "Per year: about 17 outbreaks a year over 2019 to 2023; about 21 a year over 2014 to 2023.",
+   "A cause was found or suspected in 468. The most common were Salmonella (212), Campylobacter (80) and Clostridium perfringens (79).",
+   "Most people who get food poisoning on their own never reach this list, and it doesn't say how the food was stored or how long it sat out. It isn't a risk per meal."
+  ],
+  "period": "1998 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the food named in the outbreak record. Some outbreaks name several foods.",
+  "kind": "export"
+ },
+ {
+  "id": "cdc-nors-groundbeef",
+  "topics": [
+   "other/food/rare-burger-ground-beef"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: ground beef",
+  "lines": [
+   "511 food poisoning outbreaks reported to CDC from 1998 to 2023 name ground beef or burgers. An outbreak is two or more people who got sick from the same food.",
+   "They made 7,288 people sick. Hospital stays were tracked for 5,282 of them, and 957 were admitted (18%). 15 died.",
+   "Per year: about 6.2 outbreaks a year over 2019 to 2023; about 9.4 a year over 2014 to 2023.",
+   "A cause was found or suspected in 331. The most common were a dangerous type of E. coli (134), Salmonella (57) and norovirus (55).",
+   "Most people who get food poisoning on their own never reach this list, and it doesn't say how the food was stored or how long it sat out. It isn't a risk per meal."
+  ],
+  "period": "1998 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the food named in the outbreak record. Some outbreaks name several foods.",
+  "kind": "export"
+ },
+ {
+  "id": "cdc-nors-pork",
+  "topics": [
+   "other/food/undercooked-pork"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: pork",
+  "lines": [
+   "370 food poisoning outbreaks reported to CDC from 1998 to 2023 name pork, ham included. An outbreak is two or more people who got sick from the same food.",
+   "They made 8,668 people sick. Hospital stays were tracked for 7,362 of them, and 654 were admitted (9%). 8 died.",
+   "Per year: about 6.6 outbreaks a year over 2019 to 2023; about 11 a year over 2014 to 2023.",
+   "A cause was found or suspected in 299. The most common were Salmonella (115), Staphylococcus aureus (72) and Clostridium perfringens (56).",
+   "Most people who get food poisoning on their own never reach this list, and it doesn't say how the food was stored or how long it sat out. It isn't a risk per meal."
+  ],
+  "period": "1998 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the food named in the outbreak record. Some outbreaks name several foods.",
+  "kind": "export"
+ },
+ {
+  "id": "cdc-nors-sushi",
+  "topics": [
+   "other/food/sushi-raw-fish"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: sushi and raw fish",
+  "lines": [
+   "131 food poisoning outbreaks reported to CDC from 1998 to 2023 name sushi, sashimi, ceviche or other raw fish. An outbreak is two or more people who got sick from the same food.",
+   "They made 1,925 people sick. Hospital stays were tracked for 1,686 of them, and 109 were admitted (6%). Nobody died.",
+   "Per year: about 4.4 outbreaks a year over 2019 to 2023; about 5.9 a year over 2014 to 2023.",
+   "A cause was found or suspected in 103. The most common were norovirus (40), Salmonella (18) and scombroid (histamine) poisoning (13).",
+   "Most people who get food poisoning on their own never reach this list, and it doesn't say how the food was stored or how long it sat out. It isn't a risk per meal."
+  ],
+  "period": "1998 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the food named in the outbreak record. Some outbreaks name several foods.",
+  "kind": "export"
+ },
+ {
+  "id": "cdc-nors-rice",
+  "topics": [
+   "other/food/rice-left-out-overnight"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: rice",
+  "lines": [
+   "513 food poisoning outbreaks reported to CDC from 1998 to 2023 name rice or a rice dish. An outbreak is two or more people who got sick from the same food.",
+   "They made 6,592 people sick. Hospital stays were tracked for 5,271 of them, and 180 were admitted (3%). 10 died.",
+   "Per year: about 10 outbreaks a year over 2019 to 2023; about 12 a year over 2014 to 2023.",
+   "A cause was found or suspected in 327. The most common were Bacillus cereus (160), Clostridium perfringens (66) and norovirus (38).",
+   "Most people who get food poisoning on their own never reach this list, and it doesn't say how the food was stored or how long it sat out. It isn't a risk per meal."
+  ],
+  "period": "1998 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the food named in the outbreak record. Some outbreaks name several foods.",
+  "kind": "export"
+ },
+ {
+  "id": "cdc-nors-pasta",
+  "topics": [
+   "other/food/cooked-pasta-noodles-left-out"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: pasta and noodles",
+  "lines": [
+   "375 food poisoning outbreaks reported to CDC from 1998 to 2023 name pasta, noodles or a pasta salad. An outbreak is two or more people who got sick from the same food.",
+   "They made 11,281 people sick. Hospital stays were tracked for 9,179 of them, and 359 were admitted (4%). 3 died.",
+   "Per year: about 5 outbreaks a year over 2019 to 2023; about 6.7 a year over 2014 to 2023.",
+   "A cause was found or suspected in 273. The most common were norovirus (93), Salmonella (64) and Staphylococcus aureus (31).",
+   "Most people who get food poisoning on their own never reach this list, and it doesn't say how the food was stored or how long it sat out. It isn't a risk per meal."
+  ],
+  "period": "1998 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the food named in the outbreak record. Some outbreaks name several foods.",
+  "kind": "export"
+ },
+ {
+  "id": "cdc-nors-eggs",
+  "topics": [
+   "other/food/runny-or-raw-eggs",
+   "other/food/egg-dish-left-out",
+   "other/food/expired-eggs"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: eggs",
+  "lines": [
+   "342 food poisoning outbreaks reported to CDC from 1998 to 2023 name eggs or a dish made with them. An outbreak is two or more people who got sick from the same food.",
+   "They made 9,512 people sick. Hospital stays were tracked for 5,456 of them, and 669 were admitted (12%). 6 died.",
+   "Per year: about 5 outbreaks a year over 2019 to 2023; about 6.9 a year over 2014 to 2023.",
+   "A cause was found or suspected in 292. The most common were Salmonella (240), norovirus (27) and Staphylococcus aureus (9).",
+   "Most people who get food poisoning on their own never reach this list, and it doesn't say how the food was stored or how long it sat out. It isn't a risk per meal."
+  ],
+  "period": "1998 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the food named in the outbreak record. Some outbreaks name several foods.",
+  "kind": "export"
+ },
+ {
+  "id": "cdc-nors-turkey",
+  "topics": [
+   "other/food/holiday-turkey-left-out"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: turkey",
+  "lines": [
+   "217 food poisoning outbreaks reported to CDC from 1998 to 2023 name turkey. An outbreak is two or more people who got sick from the same food.",
+   "They made 7,596 people sick. Hospital stays were tracked for 5,822 of them, and 463 were admitted (8%). 24 died.",
+   "Per year: about 3.8 outbreaks a year over 2019 to 2023; about 4.8 a year over 2014 to 2023.",
+   "A cause was found or suspected in 169. The most common were Salmonella (78), Clostridium perfringens (44) and norovirus (18).",
+   "Most people who get food poisoning on their own never reach this list, and it doesn't say how the food was stored or how long it sat out. It isn't a risk per meal."
+  ],
+  "period": "1998 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the food named in the outbreak record. Some outbreaks name several foods.",
+  "kind": "export"
+ },
+ {
+  "id": "cdc-nors-mayo",
+  "topics": [
+   "other/food/mayo-salad-left-out"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: potato, chicken and pasta salads",
+  "lines": [
+   "553 food poisoning outbreaks reported to CDC from 1998 to 2023 name potato, chicken, tuna, pasta or similar salad, or coleslaw. An outbreak is two or more people who got sick from the same food.",
+   "They made 17,635 people sick. Hospital stays were tracked for 13,346 of them, and 527 were admitted (4%). 12 died.",
+   "Per year: about 4.8 outbreaks a year over 2019 to 2023; about 9 a year over 2014 to 2023.",
+   "A cause was found or suspected in 412. The most common were norovirus (195), Salmonella (76) and Staphylococcus aureus (40).",
+   "Most people who get food poisoning on their own never reach this list, and it doesn't say how the food was stored or how long it sat out. It isn't a risk per meal."
+  ],
+  "period": "1998 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the food named in the outbreak record. Some outbreaks name several foods.",
+  "kind": "export"
+ },
+ {
+  "id": "cdc-nors-soup",
+  "topics": [
+   "other/food/soup-chili-left-in-pot-overnight"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: soup, chili, stew and gravy",
+  "lines": [
+   "376 food poisoning outbreaks reported to CDC from 1998 to 2023 name soup, chili, stew or gravy. An outbreak is two or more people who got sick from the same food.",
+   "They made 12,113 people sick. Hospital stays were tracked for 8,759 of them, and 276 were admitted (3%). 9 died.",
+   "Per year: about 4.8 outbreaks a year over 2019 to 2023; about 6.8 a year over 2014 to 2023.",
+   "A cause was found or suspected in 265. The most common were Clostridium perfringens (120), Salmonella (37) and norovirus (30).",
+   "Most people who get food poisoning on their own never reach this list, and it doesn't say how the food was stored or how long it sat out. It isn't a risk per meal."
+  ],
+  "period": "1998 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the food named in the outbreak record. Some outbreaks name several foods.",
+  "kind": "export"
+ },
+ {
+  "id": "cdc-nors-pizza",
+  "topics": [
+   "other/food/pizza-left-out-overnight"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: pizza",
+  "lines": [
+   "330 food poisoning outbreaks reported to CDC from 1998 to 2023 name pizza. An outbreak is two or more people who got sick from the same food.",
+   "They made 2,769 people sick. Hospital stays were tracked for 1,916 of them, and 72 were admitted (4%). 3 died.",
+   "Per year: about 3.2 outbreaks a year over 2019 to 2023; about 4.6 a year over 2014 to 2023.",
+   "A cause was found or suspected in 139. The most common were norovirus (68), Staphylococcus aureus (32) and Bacillus cereus (16).",
+   "Most people who get food poisoning on their own never reach this list, and it doesn't say how the food was stored or how long it sat out. It isn't a risk per meal."
+  ],
+  "period": "1998 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the food named in the outbreak record. Some outbreaks name several foods.",
+  "kind": "export"
+ },
+ {
+  "id": "cdc-nors-deli",
+  "topics": [
+   "other/food/expired-deli-meat"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: ham and deli meat",
+  "lines": [
+   "227 food poisoning outbreaks reported to CDC from 1998 to 2023 name ham, deli meat or sliced lunch meat. An outbreak is two or more people who got sick from the same food.",
+   "They made 6,509 people sick. Hospital stays were tracked for 4,339 of them, and 381 were admitted (9%). 23 died.",
+   "Per year: about 2.2 outbreaks a year over 2019 to 2023; about 3.2 a year over 2014 to 2023.",
+   "A cause was found or suspected in 175. The most common were norovirus (66), Staphylococcus aureus (52) and Salmonella (26).",
+   "Most people who get food poisoning on their own never reach this list, and it doesn't say how the food was stored or how long it sat out. It isn't a risk per meal."
+  ],
+  "period": "1998 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the food named in the outbreak record. Some outbreaks name several foods.",
+  "kind": "export"
+ },
+ {
+  "id": "cdc-nors-steak",
+  "topics": [
+   "other/food/cooked-steak-left-out-overnight"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: steak and roast beef",
+  "lines": [
+   "337 food poisoning outbreaks reported to CDC from 1998 to 2023 name steak or roast beef. An outbreak is two or more people who got sick from the same food.",
+   "They made 8,366 people sick. Hospital stays were tracked for 5,590 of them, and 211 were admitted (4%). 8 died.",
+   "Per year: about 5 outbreaks a year over 2019 to 2023; about 6.5 a year over 2014 to 2023.",
+   "A cause was found or suspected in 218. The most common were Clostridium perfringens (100), norovirus (40) and Salmonella (33).",
+   "Most people who get food poisoning on their own never reach this list, and it doesn't say how the food was stored or how long it sat out. It isn't a risk per meal."
+  ],
+  "period": "1998 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the food named in the outbreak record. Some outbreaks name several foods.",
+  "kind": "export"
+ },
+ {
+  "id": "cdc-nors-botulism",
+  "topics": [
+   "other/food/bulging-or-leaking-can-eaten",
+   "other/food/expired-canned-food"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: botulism",
+  "lines": [
+   "77 botulism outbreaks from food were reported to CDC from 1998 to 2023. An outbreak is two or more people who got sick from the same food.",
+   "They made 276 people sick. Hospital stays were tracked for 254 of them, and 220 were admitted (87%). 18 died.",
+   "12 of the outbreaks name a canned food. 11 of those say it was canned at home.",
+   "Per year: about 2 outbreaks a year over 2019 to 2023; about 2.8 a year over 2014 to 2023.",
+   "Single cases aren't on this list. Botulism is rare, but it can stop a person's breathing. Trouble seeing, swallowing or speaking after eating is an emergency."
+  ],
+  "period": "1998 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by the germ named in the outbreak record.",
+  "kind": "export"
+ },
+ {
+  "id": "cdc-nors-buffet",
+  "topics": [
+   "other/food/food-poisoning-buffet"
+  ],
+  "by": "U.S. CDC",
+  "source": "CDC National Outbreak Reporting System (NORS), public data file",
+  "source_url": "https://data.cdc.gov/d/5xkq-dg7x",
+  "title": "CDC outbreak records: buffet restaurants",
+  "lines": [
+   "147 food poisoning outbreaks reported to CDC from 2015 to 2023 were tied to a buffet restaurant.",
+   "They made 2,069 people sick. Hospital stays were tracked for 1,875 of them, and 64 were admitted (3%). 1 died.",
+   "Per year: about 12 outbreaks a year over 2019 to 2023; about 15 a year over 2014 to 2023.",
+   "A cause was found or suspected in 100. The most common were norovirus (47), Salmonella (25) and Clostridium perfringens (9).",
+   "An outbreak is two or more people who got sick from the same food. Most people who get sick on their own never reach this list, so it isn't a risk per meal."
+  ],
+  "period": "2015 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the place named in the outbreak record.",
+  "kind": "export"
+ },
+ {
+  "id": "tdi-auto-offer",
+  "topics": [
+   "cars/insurance/total-loss-offer-too-low",
+   "cars/insurance/diminished-value-claim",
+   "cars/insurance/shop-repair-quality-dispute",
+   "cars/insurance/keep-salvage-buyback"
+  ],
+  "by": "Texas insurance regulator",
+  "source": "Texas Department of Insurance, complaints open data",
+  "source_url": "https://data.texas.gov/d/ubdr-4uff",
+  "title": "Texas complaints: car insurance offers people disputed",
+  "lines": [
+   "28,153 complaints to the Texas Department of Insurance are about a personal car insurer's settlement or offer.",
+   "How they ended: in 42%, the person got more money, a refund or a settled claim. In 20%, the state upheld the company's position. Many closed with only an explanation or an open dispute over facts.",
+   "The state confirmed the company was in error in 18%.",
+   "Per year: about 2,181 a year over 2021 to 2025; about 1,883 a year over 2016 to 2025.",
+   "This is one state, and only people who complained. It shows what happened after a complaint, not how often insurers do this. A complaint can have more than one ending."
+  ],
+  "period": "2011 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by complaint number, using the state's own reason and outcome labels.",
+  "kind": "export"
+ },
+ {
+  "id": "tdi-auto-delay",
+  "topics": [
+   "cars/insurance/claim-time-to-pay",
+   "cars/insurance/rental-coverage-ended",
+   "cars/insurance/ev-repair-delay-total-loss"
+  ],
+  "by": "Texas insurance regulator",
+  "source": "Texas Department of Insurance, complaints open data",
+  "source_url": "https://data.texas.gov/d/ubdr-4uff",
+  "title": "Texas complaints: slow car insurance claims",
+  "lines": [
+   "48,930 complaints to the Texas Department of Insurance are about a personal car insurer's delay in handling a claim.",
+   "How they ended: in 46%, the person got more money, a refund or a settled claim. In 12%, the state upheld the company's position. Many closed with only an explanation or an open dispute over facts.",
+   "The state confirmed the company was in error in 23%.",
+   "Per year: about 3,979 a year over 2021 to 2025; about 3,451 a year over 2016 to 2025.",
+   "This is one state, and only people who complained. It shows what happened after a complaint, not how often insurers do this. A complaint can have more than one ending."
+  ],
+  "period": "2011 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by complaint number, using the state's own reason and outcome labels.",
+  "kind": "export"
+ },
+ {
+  "id": "tdi-auto-liab",
+  "topics": [
+   "cars/insurance/other-driver-insurer-unresponsive"
+  ],
+  "by": "Texas insurance regulator",
+  "source": "Texas Department of Insurance, complaints open data",
+  "source_url": "https://data.texas.gov/d/ubdr-4uff",
+  "title": "Texas complaints: car insurance fault disputes",
+  "lines": [
+   "7,609 complaints to the Texas Department of Insurance are about a dispute over who was at fault, on a personal car policy.",
+   "How they ended: in 17%, the person got more money, a refund or a settled claim. In 26%, the state upheld the company's position. Many closed with only an explanation or an open dispute over facts.",
+   "The state confirmed the company was in error in 11%.",
+   "Per year: about 632 a year over 2021 to 2025; about 487 a year over 2016 to 2025.",
+   "This is one state, and only people who complained. It shows what happened after a complaint, not how often insurers do this. A complaint can have more than one ending."
+  ],
+  "period": "2012 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by complaint number, using the state's own reason and outcome labels.",
+  "kind": "export"
+ },
+ {
+  "id": "tdi-auto-rate",
+  "topics": [
+   "cars/insurance/premium-increase-after-claim"
+  ],
+  "by": "Texas insurance regulator",
+  "source": "Texas Department of Insurance, complaints open data",
+  "source_url": "https://data.texas.gov/d/ubdr-4uff",
+  "title": "Texas complaints: car insurance premiums",
+  "lines": [
+   "5,585 complaints to the Texas Department of Insurance are about the premium or rating on a personal car policy.",
+   "How they ended: in 12%, the person got more money, a refund or a settled claim. In 34%, the state upheld the company's position. Many closed with only an explanation or an open dispute over facts.",
+   "The state confirmed the company was in error in 15%.",
+   "Per year: about 479 a year over 2021 to 2025; about 394 a year over 2016 to 2025.",
+   "This is one state, and only people who complained. It shows what happened after a complaint, not how often insurers do this. A complaint can have more than one ending."
+  ],
+  "period": "2012 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by complaint number, using the state's own reason and outcome labels.",
+  "kind": "export"
+ },
+ {
+  "id": "tdi-home-denial",
+  "topics": [
+   "other/insurance/claim-denied-then-regulator-complaint",
+   "other/insurance/home-water-damage-sudden-vs-gradual",
+   "other/insurance/home-water-damage-hidden-leak-found-during-diy",
+   "appliances/leaks/insurance-sudden-vs-gradual"
+  ],
+  "by": "Texas insurance regulator",
+  "source": "Texas Department of Insurance, complaints open data",
+  "source_url": "https://data.texas.gov/d/ubdr-4uff",
+  "title": "Texas complaints: denied homeowners claims",
+  "lines": [
+   "7,663 complaints to the Texas Department of Insurance are about a homeowners claim that was denied.",
+   "How they ended: in 13%, the person got more money, a refund or a settled claim. In 32%, the state upheld the company's position. Many closed with only an explanation or an open dispute over facts.",
+   "The state confirmed the company was in error in 11%.",
+   "Per year: about 602 a year over 2021 to 2025; about 555 a year over 2016 to 2025.",
+   "This is one state, and only people who complained. It shows what happened after a complaint, not how often insurers do this. A complaint can have more than one ending."
+  ],
+  "period": "2012 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by complaint number, using the state's own reason and outcome labels.",
+  "kind": "export"
+ },
+ {
+  "id": "tdi-home-offer",
+  "topics": [
+   "appliances/washer/hose-burst-insurance-outcome",
+   "other/insurance/landlord-policy-water-damage-named-perils"
+  ],
+  "by": "Texas insurance regulator",
+  "source": "Texas Department of Insurance, complaints open data",
+  "source_url": "https://data.texas.gov/d/ubdr-4uff",
+  "title": "Texas complaints: homeowners insurance offers people disputed",
+  "lines": [
+   "14,185 complaints to the Texas Department of Insurance are about a homeowners insurer's settlement or offer.",
+   "How they ended: in 34%, the person got more money, a refund or a settled claim. In 25%, the state upheld the company's position. Many closed with only an explanation or an open dispute over facts.",
+   "The state confirmed the company was in error in 19%.",
+   "Per year: about 1,599 a year over 2021 to 2025; about 1,104 a year over 2016 to 2025.",
+   "This is one state, and only people who complained. It shows what happened after a complaint, not how often insurers do this. A complaint can have more than one ending."
+  ],
+  "period": "2011 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by complaint number, using the state's own reason and outcome labels.",
+  "kind": "export"
+ },
+ {
+  "id": "tdi-home-delay",
+  "topics": [
+   "other/insurance/home-loss-of-use-after-disaster"
+  ],
+  "by": "Texas insurance regulator",
+  "source": "Texas Department of Insurance, complaints open data",
+  "source_url": "https://data.texas.gov/d/ubdr-4uff",
+  "title": "Texas complaints: slow homeowners claims",
+  "lines": [
+   "15,245 complaints to the Texas Department of Insurance are about a homeowners insurer's delay in handling a claim.",
+   "How they ended: in 42%, the person got more money, a refund or a settled claim. In 17%, the state upheld the company's position. Many closed with only an explanation or an open dispute over facts.",
+   "The state confirmed the company was in error in 25%.",
+   "Per year: about 1,813 a year over 2021 to 2025; about 1,240 a year over 2016 to 2025.",
+   "This is one state, and only people who complained. It shows what happened after a complaint, not how often insurers do this. A complaint can have more than one ending."
+  ],
+  "period": "2011 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by complaint number, using the state's own reason and outcome labels.",
+  "kind": "export"
+ },
+ {
+  "id": "tdi-rent-denial",
+  "topics": [
+   "other/insurance/renters-water-damage-claim",
+   "other/insurance/renters-mold-claim",
+   "other/insurance/renters-theft-no-forced-entry",
+   "other/insurance/renters-theft-from-car"
+  ],
+  "by": "Texas insurance regulator",
+  "source": "Texas Department of Insurance, complaints open data",
+  "source_url": "https://data.texas.gov/d/ubdr-4uff",
+  "title": "Texas complaints: denied renters claims",
+  "lines": [
+   "654 complaints to the Texas Department of Insurance are about a denied claim on a policy the state labels \"rental\".",
+   "How they ended: in 13%, the person got more money, a refund or a settled claim. In 41%, the state upheld the company's position. Many closed with only an explanation or an open dispute over facts.",
+   "The state confirmed the company was in error in 11%.",
+   "Per year: about 59 a year over 2021 to 2025; about 49 a year over 2016 to 2025.",
+   "This is one state, and only people who complained. It shows what happened after a complaint, not how often insurers do this. A complaint can have more than one ending."
+  ],
+  "period": "2012 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by complaint number, using the state's own reason and outcome labels.",
+  "kind": "export"
+ },
+ {
+  "id": "tdi-rent-all",
+  "topics": [
+   "other/insurance/renters-ale-displacement",
+   "other/insurance/renters-fire-smoke-claim",
+   "other/insurance/renters-jewelry-sublimit",
+   "other/insurance/renters-bike-theft-sublimit"
+  ],
+  "by": "Texas insurance regulator",
+  "source": "Texas Department of Insurance, complaints open data",
+  "source_url": "https://data.texas.gov/d/ubdr-4uff",
+  "title": "Texas complaints: renters insurance",
+  "lines": [
+   "2,507 complaints to the Texas Department of Insurance are about a policy the state labels \"rental\".",
+   "How they ended: in 32%, the person got more money, a refund or a settled claim. In 24%, the state upheld the company's position. Many closed with only an explanation or an open dispute over facts.",
+   "The state confirmed the company was in error in 20%.",
+   "Per year: about 241 a year over 2021 to 2025; about 182 a year over 2016 to 2025.",
+   "This is one state, and only people who complained. It shows what happened after a complaint, not how often insurers do this. A complaint can have more than one ending."
+  ],
+  "period": "2012 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by complaint number, using the state's own reason and outcome labels.",
+  "kind": "export"
+ },
+ {
+  "id": "fcc-speed",
+  "topics": [
+   "other/telecom/slow-speed-not-as-advertised"
+  ],
+  "by": "U.S. FCC",
+  "source": "FCC Consumer Complaints Data",
+  "source_url": "https://opendata.fcc.gov/d/3xyp-aqkj",
+  "title": "FCC complaints: internet speed",
+  "lines": [
+   "68,946 complaints to the FCC since October 2014 are about internet speed.",
+   "Per year: about 4,750 a year over 2021 to 2025; about 5,360 a year over 2016 to 2025. The busiest year was 2016, with 8,405.",
+   "Trend: 2021 to 2025 had about the same as the yearly count of 2016 to 2020.",
+   "People pick the label themselves and the FCC doesn't check the facts. The public file doesn't say how each complaint ended."
+  ],
+  "period": "October 31, 2014 to December 21, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the FCC's own issue labels.",
+  "kind": "export"
+ },
+ {
+  "id": "fcc-availability",
+  "topics": [
+   "other/telecom/internet-outage-credit",
+   "other/telecom/repeated-outages-no-credit"
+  ],
+  "by": "U.S. FCC",
+  "source": "FCC Consumer Complaints Data",
+  "source_url": "https://opendata.fcc.gov/d/3xyp-aqkj",
+  "title": "FCC complaints: internet availability and outages",
+  "lines": [
+   "170,421 complaints to the FCC since October 2014 are about internet availability, the label that takes in outages and service people can't get.",
+   "Per year: about 17,738 a year over 2021 to 2025; about 14,391 a year over 2016 to 2025. The busiest year was 2023, with 21,399.",
+   "Trend: 2021 to 2025 had 1.6 times the yearly count of 2016 to 2020.",
+   "People pick the label themselves and the FCC doesn't check the facts. The public file doesn't say how each complaint ended."
+  ],
+  "period": "October 31, 2014 to December 21, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the FCC's own issue labels.",
+  "kind": "export"
+ },
+ {
+  "id": "fcc-billing",
+  "topics": [
+   "other/telecom/credit-smaller-than-expected"
+  ],
+  "by": "U.S. FCC",
+  "source": "FCC Consumer Complaints Data",
+  "source_url": "https://opendata.fcc.gov/d/3xyp-aqkj",
+  "title": "FCC complaints: internet bills",
+  "lines": [
+   "218,163 complaints to the FCC since October 2014 are about an internet bill.",
+   "Per year: about 19,315 a year over 2021 to 2025; about 16,213 a year over 2016 to 2025. The busiest year was 2026 (through December 21), with 36,578.",
+   "Trend: 2021 to 2025 had about the same as the yearly count of 2016 to 2020.",
+   "People pick the label themselves and the FCC doesn't check the facts. The public file doesn't say how each complaint ended."
+  ],
+  "period": "October 31, 2014 to December 21, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the FCC's own issue labels.",
+  "kind": "export"
+ },
+ {
+  "id": "fcc-tv",
+  "topics": [
+   "other/subscriptions/cable-internet-cancel-retention"
+  ],
+  "by": "U.S. FCC",
+  "source": "FCC Consumer Complaints Data",
+  "source_url": "https://opendata.fcc.gov/d/3xyp-aqkj",
+  "title": "FCC complaints: TV bills",
+  "lines": [
+   "111,625 complaints to the FCC since October 2014 are about a cable, satellite or fiber TV bill.",
+   "Per year: about 5,266 a year over 2021 to 2025; about 9,503 a year over 2016 to 2025. The busiest year was 2017, with 16,434.",
+   "Trend: 2021 to 2025 had 38% of the yearly count of 2016 to 2020.",
+   "People pick the label themselves and the FCC doesn't check the facts. The public file doesn't say how each complaint ended."
+  ],
+  "period": "October 31, 2014 to December 21, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the FCC's own issue labels.",
+  "kind": "export"
+ },
+ {
+  "id": "nyc-dcwp-contractor",
+  "topics": [
+   "diy/contractor/deposit-taken-no-work",
+   "diy/contractor/abandoned-job-midway",
+   "diy/contractor/chargeback-against-contractor"
+  ],
+  "by": "New York City consumer agency",
+  "source": "NYC Department of Consumer and Worker Protection, consumer complaints open data",
+  "source_url": "https://data.cityofnewyork.us/d/nre2-6m2s",
+  "title": "New York City complaints: home improvement contractors",
+  "lines": [
+   "3,622 complaints to New York City's consumer agency from 2023 to October 2026 are about home improvement contractors.",
+   "The most common complaints were quality of work (460) and goods or a service never delivered (554).",
+   "198 (5%) closed with a payment, a refund, a repair, the goods or a satisfied customer.",
+   "1,617 (45%) closed because information the city asked for never came. The city told 240 people they could sue, and 234 businesses never answered.",
+   "This is one city, and only people who complained. The rest were referred elsewhere, were duplicates or closed without a stated result."
+  ],
+  "period": "2023 to October 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the city's own business, complaint and result labels.",
+  "kind": "export"
+ },
+ {
+  "id": "nyc-dcwp-refund",
+  "topics": [
+   "other/returns/return-refused-outside-window",
+   "other/returns/restocking-fee-charged",
+   "other/returns/return-shipped-refund-not-issued"
+  ],
+  "by": "New York City consumer agency",
+  "source": "NYC Department of Consumer and Worker Protection, consumer complaints open data",
+  "source_url": "https://data.cityofnewyork.us/d/nre2-6m2s",
+  "title": "New York City complaints: exchanges, refunds and returns",
+  "lines": [
+   "7,110 complaints to New York City's consumer agency from 2023 to October 2026 are about an exchange, refund or return.",
+   "687 (10%) closed with a payment, a refund, a repair, the goods or a satisfied customer.",
+   "3,834 (54%) closed because information the city asked for never came. The city told 339 people they could sue, and 299 businesses never answered.",
+   "This is one city, and only people who complained. The rest were referred elsewhere, were duplicates or closed without a stated result."
+  ],
+  "period": "2023 to October 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the city's own business, complaint and result labels.",
+  "kind": "export"
+ },
+ {
+  "id": "nyc-dcwp-nondelivery",
+  "topics": [
+   "other/delivery/package-delivered-not-received",
+   "other/payments/chargeback-item-not-received"
+  ],
+  "by": "New York City consumer agency",
+  "source": "NYC Department of Consumer and Worker Protection, consumer complaints open data",
+  "source_url": "https://data.cityofnewyork.us/d/nre2-6m2s",
+  "title": "New York City complaints: goods never delivered",
+  "lines": [
+   "5,841 complaints to New York City's consumer agency from 2023 to October 2026 are about goods that were never delivered.",
+   "131 (2%) closed with a payment, a refund, a repair, the goods or a satisfied customer.",
+   "2,645 (45%) closed because information the city asked for never came. The city told 52 people they could sue, and 76 businesses never answered.",
+   "This is one city, and only people who complained. The rest were referred elsewhere, were duplicates or closed without a stated result."
+  ],
+  "period": "2023 to October 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the city's own business, complaint and result labels.",
+  "kind": "export"
+ },
+ {
+  "id": "nyc-dcwp-usedcar",
+  "topics": [
+   "cars/used/as-is-broke-down-soon-after",
+   "cars/used/verbal-promise-not-honored",
+   "cars/used/flood-or-salvage-not-disclosed"
+  ],
+  "by": "New York City consumer agency",
+  "source": "NYC Department of Consumer and Worker Protection, consumer complaints open data",
+  "source_url": "https://data.cityofnewyork.us/d/nre2-6m2s",
+  "title": "New York City complaints: used car dealers",
+  "lines": [
+   "2,633 complaints to New York City's consumer agency from 2023 to October 2026 are about used car dealers.",
+   "139 (5%) closed with a payment, a refund, a repair, the goods or a satisfied customer.",
+   "1,348 (51%) closed because information the city asked for never came. The city told 90 people they could sue, and 32 businesses never answered.",
+   "This is one city, and only people who complained. The rest were referred elsewhere, were duplicates or closed without a stated result."
+  ],
+  "period": "2023 to October 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the city's own business, complaint and result labels.",
+  "kind": "export"
+ },
+ {
+  "id": "nyc-dcwp-movers",
+  "topics": [
+   "other/moving/goods-never-delivered",
+   "other/moving/damage-claim",
+   "other/moving/estimate-price-jump"
+  ],
+  "by": "New York City consumer agency",
+  "source": "NYC Department of Consumer and Worker Protection, consumer complaints open data",
+  "source_url": "https://data.cityofnewyork.us/d/nre2-6m2s",
+  "title": "New York City complaints: moving companies",
+  "lines": [
+   "188 complaints to New York City's consumer agency from 2023 to October 2026 are about moving companies.",
+   "The most common were goods never delivered (52), items lost, stolen or damaged (42) and overcharging (19).",
+   "7 (4%) closed with a payment, a refund, a repair, the goods or a satisfied customer.",
+   "107 (57%) closed because information the city asked for never came. The city told 2 people they could sue, and 4 businesses never answered.",
+   "This is one city, and only people who complained. The rest were referred elsewhere, were duplicates or closed without a stated result."
+  ],
+  "period": "2023 to October 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the city's own business, complaint and result labels.",
+  "kind": "export"
+ },
+ {
+  "id": "nyc-dcwp-appliance",
+  "topics": [
+   "appliances/warranty/repair-wait-time",
+   "appliances/warranty/service-call-fee-deposit"
+  ],
+  "by": "New York City consumer agency",
+  "source": "NYC Department of Consumer and Worker Protection, consumer complaints open data",
+  "source_url": "https://data.cityofnewyork.us/d/nre2-6m2s",
+  "title": "New York City complaints: appliance stores and repair shops",
+  "lines": [
+   "870 complaints to New York City's consumer agency from 2023 to October 2026 are about appliance stores and appliance or electronics repair shops.",
+   "86 (10%) closed with a payment, a refund, a repair, the goods or a satisfied customer.",
+   "550 (63%) closed because information the city asked for never came. The city told 31 people they could sue, and 23 businesses never answered.",
+   "This is one city, and only people who complained. The rest were referred elsewhere, were duplicates or closed without a stated result."
+  ],
+  "period": "2023 to October 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the city's own business, complaint and result labels.",
+  "kind": "export"
+ },
+ {
+  "id": "nyc-bedbug-filings",
+  "topics": [
+   "diy/pest/bed-bug-came-back",
+   "diy/pest/bed-bug-chemical-spray-visits",
+   "diy/pest/bed-bug-heat-treatment"
+  ],
+  "by": "New York City housing agency",
+  "source": "NYC Housing Preservation and Development, bedbug reporting open data",
+  "source_url": "https://data.cityofnewyork.us/d/wz6d-d3jb",
+  "title": "New York City landlord filings: bed bugs that came back",
+  "lines": [
+   "New York City landlords must report bed bugs in their buildings every year. 36,205 filings since December 2018 report at least one apartment with bed bugs, out of 760,815 filings (5%).",
+   "In 4,453 of those 36,205 filings (12%), the landlord also reported apartments where bed bugs came back after treatment.",
+   "The filings don't say what treatment was used, so they can't show which one works better.",
+   "Landlords report this themselves. Some may miss or leave out infestations, so the true share could be higher."
+  ],
+  "period": "December 2018 to December 14, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "We counted filings, not apartments, because a few filings hold impossible apartment counts. We left out filings where more apartments were re-infested than infested.",
+  "kind": "export"
  }
 ]

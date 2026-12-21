@@ -5,7 +5,7 @@ import { build } from "esbuild";
 const json = (p) => JSON.parse(readFileSync(p, "utf8"));
 const records = json("src/public-records.json");
 const topics = new Set(json("src/topics.json").map((t) => t.t));
-const SOURCES = /^(FDA|CPSC|NHTSA|CFPB)\b/;
+const SOURCES = /^(FDA|CPSC|NHTSA|CFPB|CDC|FCC|Texas Department of Insurance|NYC (Department|Housing))\b/;
 test("every public record names a real topic, an official source, a date and a caveat", () => {
   const ids = new Set();
   for (const r of records) {
@@ -18,7 +18,8 @@ test("every public record names a real topic, an official source, a date and a c
       assert.match(r.source, /, (19|20)\d\d, PubMed \d+$/, r.id);
       assert.ok(r.read === "abstract" || r.read === "paper", r.id);
     } else assert.match(r.source, SOURCES, r.id);
-    if (r.kind !== "study") assert.match(r.source_url, /^https:\/\/([a-z0-9-]+\.)*(fda\.gov|saferproducts\.gov|cpsc\.gov|nhtsa\.gov|consumerfinance\.gov)\//, r.id);
+    if (r.kind !== "study") assert.match(r.source_url, /^https:\/\/([a-z0-9-]+\.)*(fda\.gov|saferproducts\.gov|cpsc\.gov|nhtsa\.gov|consumerfinance\.gov|cdc\.gov|fcc\.gov|data\.texas\.gov|data\.cityofnewyork\.us)\//, r.id);
+    if (/^(CDC|FCC|Texas|NYC)/.test(r.source)) assert.ok(r.by, `${r.id}: needs the publisher's name`);
     assert.match(r.counted, /^20\d\d-\d\d-\d\d$/, r.id);
     assert.ok(r.lines.length >= 2 && r.lines.length <= 8, `${r.id}: the page shows at most 8 lines`);
     assert.ok(r.lines.every((l) => l.length && !/undefined|NaN|\bnull\b|Infinity/.test(l)), r.id);
