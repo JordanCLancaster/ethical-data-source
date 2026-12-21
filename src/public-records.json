@@ -12577,5 +12577,306 @@
   "methods": "M4 M8 M9",
   "kind": "study",
   "read": "abstract"
+ },
+ {
+  "id": "ahs-kitchen-cost",
+  "topics": [
+   "diy/cost/kitchen-remodel-actual-vs-budget",
+   "diy/cost/remodel-over-budget"
+  ],
+  "by": "U.S. Census Bureau",
+  "source": "U.S. Census Bureau, 2023 American Housing Survey public file",
+  "source_url": "https://www.census.gov/programs-surveys/ahs/data/2023/ahs-2023-public-use-file--puf-/ahs-2023-national-public-use-file--puf-.html",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "survey",
+  "title": "Census survey: what 1,564 kitchen remodels cost",
+  "lines": [
+   "The typical kitchen remodel cost $8,000. The middle half cost between $3,000 and $18,500.",
+   "Owners who hired it out typically paid $12,000. Those who did it themselves typically paid $4,000.",
+   "41% did most of the work themselves.",
+   "The survey doesn't ask what people had planned to spend, and small updates count as remodels too.",
+   "The survey covers jobs owners did in roughly the two years before the 2023 interview. Prices differ a lot by area and size of job."
+  ],
+  "period": "jobs from about 2021 to 2023",
+  "note": "We left out jobs with no price given. \"Did it themselves\" means someone in the home did most of the work."
+ },
+ {
+  "id": "ahs-central-ac-cost",
+  "topics": [
+   "appliances/ac/compressor-failure-repair-vs-replace",
+   "appliances/ac/r22-system-leak",
+   "appliances/ac/evaporator-coil-leak",
+   "appliances/hvac/replacement-quote-pressure"
+  ],
+  "by": "U.S. Census Bureau",
+  "source": "U.S. Census Bureau, 2023 American Housing Survey public file",
+  "source_url": "https://www.census.gov/programs-surveys/ahs/data/2023/ahs-2023-public-use-file--puf-/ahs-2023-national-public-use-file--puf-.html",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "survey",
+  "title": "Census survey: what 2,290 central AC jobs cost",
+  "lines": [
+   "Adding or replacing central air typically cost $6,300. The middle half cost between $3,600 and $9,300.",
+   "12% of owners did most of the work themselves.",
+   "This is the price of a new system. The survey doesn't count repairs such as a new compressor or coil.",
+   "The survey covers jobs owners did in roughly the two years before the 2023 interview. Prices differ a lot by area and size of job."
+  ],
+  "period": "jobs from about 2021 to 2023",
+  "note": "We left out jobs with no price given. \"Did it themselves\" means someone in the home did most of the work."
+ },
+ {
+  "id": "ahs-heating-cost",
+  "topics": [
+   "appliances/heat-pump/compressor-failure-repair-vs-replace",
+   "appliances/hvac/replacement-quote-pressure",
+   "appliances/furnace/second-opinion-outcome"
+  ],
+  "by": "U.S. Census Bureau",
+  "source": "U.S. Census Bureau, 2023 American Housing Survey public file",
+  "source_url": "https://www.census.gov/programs-surveys/ahs/data/2023/ahs-2023-public-use-file--puf-/ahs-2023-national-public-use-file--puf-.html",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "survey",
+  "title": "Census survey: what 2,020 new heating systems cost",
+  "lines": [
+   "Adding or replacing built-in heating typically cost $4,000. The middle half cost between $1,500 and $6,500.",
+   "Owners who hired it out typically paid $4,500.",
+   "The survey puts furnaces, heat pumps and boilers together, so it can't give a price for each.",
+   "The survey covers jobs owners did in roughly the two years before the 2023 interview. Prices differ a lot by area and size of job."
+  ],
+  "period": "jobs from about 2021 to 2023",
+  "note": "We left out jobs with no price given. \"Did it themselves\" means someone in the home did most of the work."
+ },
+ {
+  "id": "ahs-water-heater-cost",
+  "topics": [
+   "appliances/water-heater/tank-leak-flood",
+   "appliances/water-heater/tank-vs-tankless-choice"
+  ],
+  "by": "U.S. Census Bureau",
+  "source": "U.S. Census Bureau, 2023 American Housing Survey public file",
+  "source_url": "https://www.census.gov/programs-surveys/ahs/data/2023/ahs-2023-public-use-file--puf-/ahs-2023-national-public-use-file--puf-.html",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "survey",
+  "title": "Census survey: what 2,629 new water heaters cost",
+  "lines": [
+   "A new water heater typically cost $1,000. The middle half cost between $600 and $1,800.",
+   "Owners who hired it out typically paid $1,300. The 34% who did it themselves paid $700.",
+   "In the same survey, about 1 home in 125 had a leak from its water heater in the past year.",
+   "The survey doesn't separate tank and tankless models, or count the cost of water damage.",
+   "The survey covers jobs owners did in roughly the two years before the 2023 interview. Prices differ a lot by area and size of job."
+  ],
+  "period": "jobs from about 2021 to 2023",
+  "note": "We left out jobs with no price given. \"Did it themselves\" means someone in the home did most of the work."
+ },
+ {
+  "id": "ahs-bath-mold-fan",
+  "topics": [
+   "diy/mold/bathroom-mold-recurs-ventilation"
+  ],
+  "by": "U.S. Census Bureau",
+  "source": "U.S. Census Bureau, 2023 American Housing Survey public file",
+  "source_url": "https://www.census.gov/programs-surveys/ahs/data/2023/ahs-2023-public-use-file--puf-/ahs-2023-national-public-use-file--puf-.html",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "survey",
+  "title": "Census survey: bathroom mold with and without a fan",
+  "lines": [
+   "3.3% of homes without a bathroom fan had bathroom mold in the past year, against 0.9% of homes with one.",
+   "83% of homes had a fan.",
+   "Homes without a fan are often older and may be damper in other ways, so the fan may not explain all of the gap."
+  ],
+  "period": "2023",
+  "note": "Half of the homes in the survey were asked about fans, so this uses 23,560 homes and the survey's weights for that half."
+ },
+ {
+  "id": "ahs-basement-leak-mold",
+  "topics": [
+   "diy/mold/basement-mold-returns-after-bleach",
+   "diy/waterproofing/basement-floor-crack-flood"
+  ],
+  "by": "U.S. Census Bureau",
+  "source": "U.S. Census Bureau, 2023 American Housing Survey public file",
+  "source_url": "https://www.census.gov/programs-surveys/ahs/data/2023/ahs-2023-public-use-file--puf-/ahs-2023-national-public-use-file--puf-.html",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "survey",
+  "title": "Census survey: water and mold in 11,788 homes with a basement",
+  "lines": [
+   "6.9% of homes with a basement had outside water come in through it in the past year.",
+   "About 6% of those had basement mold, against 0.7% of the ones that stayed dry.",
+   "People report on their own homes, so hidden mold is missed. The survey doesn't ask what fixed the leak."
+  ],
+  "period": "2023",
+  "note": "Counts houses with a full or partial basement."
+ },
+ {
+  "id": "ahs-indoor-leak-mold",
+  "topics": [
+   "appliances/leaks/mold-after-appliance-leak"
+  ],
+  "by": "U.S. Census Bureau",
+  "source": "U.S. Census Bureau, 2023 American Housing Survey public file",
+  "source_url": "https://www.census.gov/programs-surveys/ahs/data/2023/ahs-2023-public-use-file--puf-/ahs-2023-national-public-use-file--puf-.html",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "survey",
+  "title": "Census survey: mold in homes that had an indoor leak",
+  "lines": [
+   "11.6% of homes with an indoor water leak in the past year also had mold, against 2.1% of homes with no indoor leak.",
+   "8.4% of all homes had an indoor leak. Pipes were the most common source.",
+   "The survey doesn't ask which came first, or whether insurance paid."
+  ],
+  "period": "2023",
+  "note": "Uses all 48,527 homes with someone living there. Indoor leaks include pipes, fixtures and water heaters."
+ },
+ {
+  "id": "ahs-heat-pump-cold",
+  "topics": [
+   "appliances/heat-pump/cold-climate-performance"
+  ],
+  "by": "U.S. Census Bureau",
+  "source": "U.S. Census Bureau, 2023 American Housing Survey public file",
+  "source_url": "https://www.census.gov/programs-surveys/ahs/data/2023/ahs-2023-public-use-file--puf-/ahs-2023-national-public-use-file--puf-.html",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "survey",
+  "title": "Census survey: were heat pump homes warm enough in the North?",
+  "lines": [
+   "In the Northeast and Midwest, 4.8% of homes with a heat pump were too cold for a day or more last winter. For homes with a furnace it was 7.1%.",
+   "0.8% of both groups blamed a heater that wasn't strong enough.",
+   "Only 463 of these homes had a heat pump, so part of the gap could be chance. People may have used other heat too."
+  ],
+  "period": "2023",
+  "note": "Leaves out homes where the household wasn't living there last winter."
+ },
+ {
+  "id": "recs-heat-pump-backup",
+  "topics": [
+   "appliances/heat-pump/backup-heat-needed"
+  ],
+  "by": "U.S. Energy Department",
+  "source": "U.S. Energy Information Administration, 2020 home energy survey public file",
+  "source_url": "https://www.eia.gov/consumption/residential/data/2020/index.php?view=microdata",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "survey",
+  "title": "Energy survey: how many heat pump homes also used other heat",
+  "lines": [
+   "45% of homes with a heat pump also used something else for heat, such as a space heater or fireplace. In the same survey 49% of furnace homes in cold areas did too.",
+   "In the coldest areas, 46% of heat pump homes used other heat. About 13% used it nearly all the time, and about 14% only when it was very cold.",
+   "Only 141 homes in the coldest areas had a heat pump. Backup heat strips built into the heat pump may not be counted."
+  ],
+  "period": "2020",
+  "note": "Coldest areas means 5,500 or more heating degree days in 2020, about as cold as Illinois or colder."
+ },
+ {
+  "id": "recs-heating-bills",
+  "topics": [
+   "appliances/heat-pump/winter-bills-vs-furnace"
+  ],
+  "by": "U.S. Energy Department",
+  "source": "U.S. Energy Information Administration, 2020 home energy survey public file",
+  "source_url": "https://www.eia.gov/consumption/residential/data/2020/index.php?view=microdata",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "survey",
+  "title": "Energy survey: yearly heating cost by type of heat",
+  "lines": [
+   "In colder areas, a year of heating a house typically cost $563 with a gas furnace, $828 with a heat pump, $1,126 with a propane furnace and $1,290 with an oil furnace.",
+   "In milder areas, it was $595 with gas and $628 with a heat pump.",
+   "These are 2020 prices, and gas and electric prices have changed since.",
+   "Only 92 of the cold-area houses had a heat pump, and those houses were bigger. This compares different houses, not the same house before and after."
+  ],
+  "period": "2020",
+  "note": "Single-family houses. The agency works out the heating share of each bill with a model. Colder means 5,500 or more heating degree days in 2020, and milder means 3,500 to 5,499."
+ },
+ {
+  "id": "recs-fridge-age",
+  "topics": [
+   "appliances/refrigerator/french-door-vs-top-freezer-lifespan",
+   "appliances/refrigerator/how-long-did-your-fridge-last"
+  ],
+  "by": "U.S. Energy Department",
+  "source": "U.S. Energy Information Administration, 2020 home energy survey public file",
+  "source_url": "https://www.eia.gov/consumption/residential/data/2020/index.php?view=microdata",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "survey",
+  "title": "Energy survey: how old the fridges in 18,413 homes were",
+  "lines": [
+   "29% of main fridges were 10 years old or more, and 5% were 20 or more.",
+   "15% of top-freezer fridges were at least 15 years old. For fridges with three or more doors it was 2%.",
+   "That gap doesn't prove top-freezer models last longer. Three-door fridges became common later, so few could be that old yet."
+  ],
+  "period": "2020",
+  "note": "This shows the age of fridges still running, not the age when they died."
+ },
+ {
+  "id": "recs-water-heater-type",
+  "topics": [
+   "appliances/water-heater/tank-vs-tankless-choice"
+  ],
+  "by": "U.S. Energy Department",
+  "source": "U.S. Energy Information Administration, 2020 home energy survey public file",
+  "source_url": "https://www.eia.gov/consumption/residential/data/2020/index.php?view=microdata",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "survey",
+  "title": "Energy survey: tank or tankless in 18,496 homes",
+  "lines": [
+   "12% of water heaters under 2 years old were tankless. Among those 10 or older it was 4%.",
+   "Overall 6.5% of homes had a tankless heater.",
+   "37% of tank heaters were 10 years old or more, and 7.5% were 20 or more.",
+   "The survey doesn't ask if people were happy with their choice."
+  ],
+  "period": "2020",
+  "note": "This shows the age of heaters still running, not the age when they died."
+ },
+ {
+  "id": "recs-washer-dryer-age",
+  "topics": [
+   "appliances/washer/how-long-did-washer-last",
+   "appliances/dryer/how-long-did-dryer-last",
+   "appliances/dishwasher/how-long-did-dishwasher-last"
+  ],
+  "by": "U.S. Energy Department",
+  "source": "U.S. Energy Information Administration, 2020 home energy survey public file",
+  "source_url": "https://www.eia.gov/consumption/residential/data/2020/index.php?view=microdata",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "survey",
+  "title": "Energy survey: how old home washers, dryers and dishwashers were",
+  "lines": [
+   "Washers: 25% were 10 years old or more, and 4% were 20 or more.",
+   "Dryers: 29% were 10 or more, and 5% were 20 or more.",
+   "Dishwashers: 30% were 10 or more, and 5% were 20 or more.",
+   "These were still in use, so it isn't the age when they broke."
+  ],
+  "period": "2020",
+  "note": "Asked in more than 14,000 homes for each machine."
+ },
+ {
+  "id": "recs-heating-age",
+  "topics": [
+   "appliances/furnace/age-at-replacement",
+   "appliances/heat-pump/compressor-failure-repair-vs-replace"
+  ],
+  "by": "U.S. Energy Department",
+  "source": "U.S. Energy Information Administration, 2020 home energy survey public file",
+  "source_url": "https://www.eia.gov/consumption/residential/data/2020/index.php?view=microdata",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "survey",
+  "title": "Energy survey: how old home furnaces and heat pumps were",
+  "lines": [
+   "52% of central furnaces were 10 years old or more, and 32% were 15 or more.",
+   "39% of central heat pumps were 10 or more, and 20% were 15 or more.",
+   "These were still in use, so it isn't the age when they broke. More heat pumps were put in lately, which makes them look younger."
+  ],
+  "period": "2020",
+  "note": "Based on 11,511 homes with a central furnace and 2,218 with a central heat pump."
  }
 ]
