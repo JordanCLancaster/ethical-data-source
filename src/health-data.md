@@ -11,6 +11,7 @@ Only what you choose to send:
 - **What happened:** symptoms or reactions, how it turned out, and what care was needed.
 - **General details,** such as an age range.
 - **Anything you write** in your own words.
+- **Which AI app sent you,** if you came from a link in one. The form tells you, and you can leave it out.
 
 We use it to count outcomes, show public summaries, check for false reports, and send follow-up questions if you ask for them. We'll update this page and ask you first before we collect any new kind of health data or use it in a new way.
 

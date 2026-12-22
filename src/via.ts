@@ -1,0 +1,47 @@
+// Which AI app sent someone here (Jordan, 22 Dec: "tag all potential connectors, cards").
+// Each app has its own connector address (/mcp/claude, /mcp/chatgpt, /mcp/grok ...), so the tag doesn't depend on the app
+// naming itself; ChatGPT often drops the session that carries its name. The plain /mcp address still works and makes a best guess.
+// The tag rides on our links as ?via=claude, shows on the form with a way to remove it, and is saved with the report.
+// It is good for counting, not proof: anyone can type a different tag into a link.
+export const VIA: Record<string, string> = {
+  claude: "Claude", chatgpt: "ChatGPT", grok: "Grok", gemini: "Gemini", copilot: "Copilot", perplexity: "Perplexity", mistral: "Mistral", "ai-app": "an AI app",
+};
+export const viaOf = (v: unknown): string => { const s = String(v ?? ""); return Object.hasOwn(VIA, s) ? s : ""; };
+
+const HINTS: [RegExp, string][] = [[/claude|anthropic/i, "claude"], [/openai|chatgpt|codex/i, "chatgpt"], [/grok|\bxai\b/i, "grok"], [/gemini/i, "gemini"], [/copilot/i, "copilot"], [/perplexity/i, "perplexity"], [/mistral/i, "mistral"]];
+/** The app behind a connector call: its own address first, then what the request says about itself. */
+export function viaFromCall(path: string, userAgent: string, meta: unknown): string {
+  const own = viaOf(path.split("/")[2]); if (own) return own;
+  if (meta && typeof meta === "object" && Object.keys(meta).some((k) => k.startsWith("openai/"))) return "chatgpt";
+  return HINTS.find(([re]) => re.test(userAgent))?.[1] ?? "ai-app";
+}
+
+/** Add the tag to one of our own links. */
+export function withVia(url: string, via: string): string {
+  if (!via) return url;
+  const [rest, hash] = url.split("#"), [base, query] = rest.split("?");
+  const kept = (query ?? "").split("&").filter((x) => x && !x.startsWith("via="));
+  return `${base}?${[...kept, `via=${via}`].join("&")}${hash === undefined ? "" : `#${hash}`}`;
+}
+
+export const viaField = (via: string) => via ? `<input type="hidden" name="via" value="${via}">` : "";
+const note = (via: string, without: string) => `<p class="small via-note">You came here from ${VIA[via]}. We save the app's name with your report so we can count where reports come from. <a href="${without}">Leave it out</a></p>`;
+
+/** Carry the tag through the pages between an AI app and a sent report: our topic, guide and report links, and the forms. */
+export async function viaPage(req: Request, res: Response): Promise<Response> {
+  if (req.method !== "GET") return res;
+  const url = new URL(req.url), via = viaOf(url.searchParams.get("via"));
+  if (!via) return res;
+  const to = res.headers.get("location");
+  if (to && /^\/(t|report|guides)(\/|\?|#|$)/.test(to)) { const h = new Headers(res.headers); h.set("location", withVia(to, via)); return new Response(null, { status: res.status, headers: h }); }
+  if (!(res.headers.get("content-type") ?? "").includes("text/html")) return res;
+  url.searchParams.delete("via");
+  const without = (url.pathname + url.search).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  let html = (await res.text())
+    .replace(/href="(\/(?:t|report|guides)(?=[\/?#"])[^"]*)"/g, (_m, u: string) => `href="${withVia(u.replace(/&amp;/g, "&"), via).replace(/&/g, "&amp;")}"`)
+    .replace(/<form method="post" action="\/(?:report|t\/[^"]*)"[^>]*>/g, (m) => m + viaField(via));
+  // The note sits with the first question, so "Leave it out" (which reloads the page) can't cost anyone their answers.
+  html = html.replace(/<form method="post" action="\/(?:report|t\/)[^>]*>[\s\S]*?(?=<\/fieldset>)/, (m) => m + note(via, without));
+  const h = new Headers(res.headers); h.delete("content-length");
+  return new Response(html, { status: res.status, headers: h });
+}

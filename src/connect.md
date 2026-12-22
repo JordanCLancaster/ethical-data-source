@@ -2,11 +2,17 @@
 
 Ask Claude what happened to other people or pets, and it can look it up here. It's free, and you don't need an account with us.
 
-**[Add Ed to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Ethical%20Data%20Source&connectorUrl=https%3A%2F%2Fethicaldatasource.com%2Fmcp)**
+**[Add Ed to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Ethical%20Data%20Source&connectorUrl=https%3A%2F%2Fethicaldatasource.com%2Fmcp%2Fclaude)**
 
 The link opens Claude with our details filled in. Check them, then follow the steps on screen. In a chat, press **+**, choose **Connectors** and turn it on.
 
-If the link doesn't work, add a custom connector in Claude yourself with this address: https://ethicaldatasource.com/mcp
+If the link doesn't work, add a custom connector in Claude yourself with this address: https://ethicaldatasource.com/mcp/claude
+
+## Using a different AI app?
+If your app lets you add a custom connector, also called an MCP server, use its own address:
+- **ChatGPT:** https://ethicaldatasource.com/mcp/chatgpt
+- **Grok:** https://ethicaldatasource.com/mcp/grok
+- **Any other app:** https://ethicaldatasource.com/mcp
 
 ## What you can ask
 - "My dog ate raisins. What happened to other dogs?"
@@ -22,17 +28,18 @@ It has three tools. All of them only read. None can send, change or delete anyth
 
 ## Your privacy
 - Claude sends us a few search words or a topic name, not your whole chat. We use them to answer and don't save them.
+- If you follow a link from the app to our form, we save which app it was with your report. The form tells you, and you can leave it out.
 - We use your connection's address for a moment to stop overuse.
-- What you type into Claude is handled by the company that runs it, under its own rules, so it isn't anonymous. For the most private report, use this website directly. See [how to stay anonymous](/anonymous).
+- What you type into an AI app is handled by the company that runs it, under its own rules, so it isn't anonymous. For the most private report, use this website directly. See [how to stay anonymous](/anonymous).
 - Everything else is in our [Privacy Policy](/privacy).
 
 ## If something goes wrong
 - **"Too many requests":** wait a minute and try again.
 - **No matching topic:** try fewer, plainer words, like "dog sock". You can also [start a new topic](/report?new=1).
-- **It won't connect:** check that the address ends in /mcp, then remove it and add it again.
+- **It won't connect:** check that the address matches the one on this page, then remove it and add it again.
 - **Still stuck, or found a mistake or security problem?** Email [hello@ethicaldatasource.com](mailto:hello@ethicaldatasource.com).
 
 ## What it isn't
 This isn't veterinary, medical or legal advice. Our counts come from people who chose to report, so they can't show how common something is. In an emergency, call 911, your vet or poison control first.
 
-Claude is made by Anthropic. Ethical Data Source is run by Global Panopticon LLC and isn't part of Anthropic.
+Claude is made by Anthropic, ChatGPT by OpenAI and Grok by xAI. Ethical Data Source is run by Global Panopticon LLC and isn't part of any of them.

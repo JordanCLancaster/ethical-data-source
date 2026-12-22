@@ -27,7 +27,7 @@ test("the connector stays small for every topic and never fails on a real one", 
 test("search names the shelf a topic sits on", async()=>{assert.equal((await tool("search_topics",{query:"old milk"})).structuredContent.results[0].area,"Food and drink");});
 test("the setup page has the install link, the address, examples and support", async()=>{
   const r=await worker.fetch(new Request("https://ethicaldatasource.com/connect"),env());assert.equal(r.status,200);const h=await r.text();
-  assert.match(h,/modal=add-custom-connector&amp;connectorName=Ethical%20Data%20Source&amp;connectorUrl=https%3A%2F%2Fethicaldatasource\.com%2Fmcp|modal=add-custom-connector&connectorName=Ethical%20Data%20Source&connectorUrl=https%3A%2F%2Fethicaldatasource\.com%2Fmcp/);
-  assert.match(h,/isn&#39;t part of Anthropic|isn't part of Anthropic/);assert.match(h,/hello@ethicaldatasource\.com/);
+  assert.match(h,/modal=add-custom-connector&(amp;)?connectorName=Ethical%20Data%20Source&(amp;)?connectorUrl=https%3A%2F%2Fethicaldatasource\.com%2Fmcp%2Fclaude/);
+  assert.match(h,/part of any of them/);assert.match(h,/hello@ethicaldatasource\.com/);
   assert.match(await (await worker.fetch(new Request("https://ethicaldatasource.com/sitemap.xml"),env())).text(),/ethicaldatasource\.com\/connect</);
 });

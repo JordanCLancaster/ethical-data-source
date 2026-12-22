@@ -3,6 +3,8 @@
 // Stateless Streamable HTTP: JSON-RPC in, plain JSON out. Read-only; no sign-in, no cookies, no logging of what people ask.
 // Shows a result card through the MCP Apps standard (_meta.ui.resourceUri), with the ChatGPT alias (openai/outputTemplate).
 
+import { viaFromCall, withVia } from "./via";
+
 export type McpTopic = { t: string; l: string; ti: string; q: string; f: string[] };
 export type McpRecord = { title: string; period: string; lines: readonly string[]; source: string; url: string };
 export type McpDeps = {
@@ -35,8 +37,8 @@ Rules for answering with these tools:
 - Reports are made on the website. Do not call in-chat disclosure anonymous or say the handoff removes information already entered here.
 - If nothing matches, offer the "start a new topic" link.`;
 
-const ANON_NOTE = "This AI service can see what you share in chat. To report without an account, continue on Ethical Data Source. This link does not send your chat messages.";
-const NEW_REPORT_URL = `${ORIGIN}/report?new=1`;
+const ANON_NOTE = "This AI service can see what you share in chat. To report without an account, continue on Ethical Data Source. The link tells us which app you came from, not what you typed.";
+const PLAIN_NEW_REPORT_URL = `${ORIGIN}/report?new=1`;
 const NOT_ADVICE = "These are counts of what other people reported, not veterinary, medical or legal advice.";
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -97,9 +99,12 @@ const warning = (lane: string) => lane === "pets"
   : "Results depend on the details, like the amount, the product and the person. Answer the topic questions on the site for a result that may be more accurate. View or use at your own risk.";
 
 const slugOf = (s: unknown) => String(s ?? "").trim().toLowerCase().slice(0, 120);
-const topicUrl = (slug: string) => `${ORIGIN}/t/${slug.split("/").map(encodeURIComponent).join("/")}`;
+const plainTopicUrl = (slug: string) => `${ORIGIN}/t/${slug.split("/").map(encodeURIComponent).join("/")}`;
 
-async function callTool(name: string, args: any, d: McpDeps) {
+async function callTool(name: string, args: any, d: McpDeps, via: string) {
+  // Every link we hand out carries the app's tag, in the text and on the card.
+  const topicUrl = (slug: string) => withVia(plainTopicUrl(slug), via), NEW_REPORT_URL = withVia(PLAIN_NEW_REPORT_URL, via);
+  const reportOn = (slug: string) => withVia(`${ORIGIN}/report?topic=${encodeURIComponent(slug)}`, via);
   if (name === "search_topics") {
     const q = String(args?.query ?? "").trim().slice(0, 120);
     if (!q) return toolError("Give a few words about what happened.");
@@ -124,13 +129,13 @@ async function callTool(name: string, args: any, d: McpDeps) {
       const top = (d.outcomesFor?.(slug) ?? d.outcomes).map(([k, v]) => ({ v, n: sum.o[k] ?? 0 })).sort((a, b) => b.n - a.n)[0];
       teaser = `Most people who reported this said: ${top.v}.`;
     }
-    const em = emergency(t, t.l), all = d.records(t.t), records = all.slice(0, 2), guide = d.guide(t.t);
+    const em = emergency(t, t.l), all = d.records(t.t), records = all.slice(0, 2), g = d.guide(t.t), guide = g && { title: g.title, url: withVia(g.url, via) };
     const sc = {
       kind: "topic", id: t.t, title: t.ti, question: t.q, area: d.areaOf(t.t), url: topicUrl(t.t),
       enough, teaser, notEnough: enough ? null : `We show what people reported once a topic has ${d.minReports} reports. This one isn't there yet.`,
       records, moreRecords: all.length - records.length, guide,
       warning: enough ? warning(t.l) : null, notAdvice: NOT_ADVICE, emergency: em,
-      answerUrl: topicUrl(t.t), reportUrl: `${ORIGIN}/report?topic=${encodeURIComponent(t.t)}`, anonNote: ANON_NOTE,
+      answerUrl: topicUrl(t.t), reportUrl: reportOn(t.t), anonNote: ANON_NOTE,
     };
     const lines = [
       em ? `${em.heading} ${em.lines.map((l) => l.label).join(" · ")}` : "",
@@ -148,7 +153,7 @@ async function callTool(name: string, args: any, d: McpDeps) {
   if (name === "start_report") {
     const slug = slugOf(args?.topic);
     const t = slug ? await d.findTopic(slug) : undefined;
-    const reportUrl = t ? `${ORIGIN}/report?topic=${encodeURIComponent(t.t)}` : NEW_REPORT_URL;
+    const reportUrl = t ? reportOn(t.t) : NEW_REPORT_URL;
     const title = t ? `Report on “${t.ti}”` : "Start a new report";
     return {
       content: [{ type: "text", text: `${title}: ${reportUrl}\nNo account needed. Nothing has been submitted. ${ANON_NOTE}` }],
@@ -162,7 +167,7 @@ const toolError = (text: string) => ({ content: [{ type: "text", text }], isErro
 const ok = (id: unknown, result: unknown) => ({ jsonrpc: "2.0", id, result });
 const err = (id: unknown, code: number, message: string) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
-async function handle(msg: any, d: McpDeps): Promise<object | null> {
+async function handle(msg: any, d: McpDeps, req: Request): Promise<object | null> {
   if (!msg || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") return err(msg?.id, -32600, "Invalid request");
   const isNote = msg.id === undefined || msg.id === null;
   const p = msg.params ?? {};
@@ -178,7 +183,7 @@ async function handle(msg: any, d: McpDeps): Promise<object | null> {
     case "ping": return isNote ? null : ok(msg.id, {});
     case "tools/list": return ok(msg.id, { tools: TOOLS });
     case "tools/call": {
-      const r = await callTool(String(p.name ?? ""), p.arguments ?? {}, d);
+      const r = await callTool(String(p.name ?? ""), p.arguments ?? {}, d, viaFromCall(new URL(req.url).pathname, req.headers.get("user-agent") ?? "", p._meta));
       return r ? ok(msg.id, r) : err(msg.id, -32602, `Unknown tool: ${p.name}`);
     }
     case "resources/list": return ok(msg.id, { resources: [{ uri: WIDGET_URI, name: "eds-card", title: "Ed's result card", mimeType: UI_MIME }] });
@@ -218,10 +223,10 @@ export async function mcpEndpoint(req: Request, d: McpDeps): Promise<Response> {
   let body: any;
   try { body = JSON.parse((await req.text()).slice(0, 64_000)); } catch { return json(err(null, -32700, "Parse error"), 400); }
   if (Array.isArray(body)) {
-    const out = (await Promise.all(body.slice(0, 20).map((m) => handle(m, d)))).filter(Boolean);
+    const out = (await Promise.all(body.slice(0, 20).map((m) => handle(m, d, req)))).filter(Boolean);
     return out.length ? json(out) : new Response(null, { status: 202, headers: CORS });
   }
-  const r = await handle(body, d);
+  const r = await handle(body, d, req);
   return r ? json(r) : new Response(null, { status: 202, headers: CORS });
 }
 

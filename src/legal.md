@@ -2,7 +2,7 @@
 
 # PART A: TERMS OF USE
 
-**Effective date:** December 19, 2026 (research line in section 9 clarified December 22, 2026)
+**Effective date:** December 19, 2026 (research line in section 9 clarified, and AI app line added to Part B, December 22, 2026)
 **Operator:** Global Panopticon LLC, an Arizona limited liability company ("Global Panopticon," "we," "us," "our"), operator of ethicaldatasource.com and ethicaldatasource.org (the "Site").
 
 By accessing the Site or submitting a report, you agree to these Terms of Use and to the Privacy Policy in Part B. If you do not agree, do not use the Site.
@@ -91,7 +91,8 @@ Global Panopticon LLC. Email: hello@ethicaldatasource.com. A postal address for 
 2. **Optional photo.** If you add a photo, we strip all EXIF and GPS location data when it is uploaded. We then use it to verify the report and to suggest details such as a likely breed, which you confirm. We keep a one-way fingerprint of the photo (an exact-match hash and a near-match perceptual hash) so that reused photos can be detected, and we **permanently delete the photo immediately after the check.**
 3. **Optional wearable or device data.** We remove GPS routes, exact dates, and exact times before storage. We keep only the time between events (for example, "day 3" or "two hours after"). We publish only summary figures (for example, average and peak heart rate), never minute-by-minute readings.
 4. **Optional email or phone for a follow-up.** You give us this only if you ask us to check back in. See section 5.
-5. **Basic security logs.** These are kept for a short period to stop abuse and attacks.
+5. **Which AI app sent you, if one did.** If you open our form from a link in an app such as Claude or ChatGPT, we save the app's name with your report so we can count where reports come from. The form tells you, and you can leave it out. We never receive your chat through that link.
+6. **Basic security logs.** These are kept for a short period to stop abuse and attacks.
 
 ## 3. How we protect the timing of reports
 We do not show when any report was submitted. Public summaries are released in batches at varying, randomized times, so that no single report can be matched to the moment it was sent.

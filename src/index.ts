@@ -32,6 +32,7 @@ import CONSENT_DOC from "./consent.md";
 import { mcpEndpoint } from "./mcp";
 import { edChat, ED_MODELS, edNeedsUrgentHelp, edSearchWords } from "./edchat";
 import { adminIdentity } from "./admin";
+import { VIA, viaField, viaOf, viaPage } from "./via";
 import { ARTICLES } from "./articles";
 import { SUPPORT_OPTIONS, isSupportOption, createSupportCheckout } from "./support";
 import { PORCH_THEFT_TOPIC, questionsFor, labelOf, CARE, aboutThing, careFor, careQuestion, lastingQuestion, storyHint, LASTING, WRITE_IN, OTHER_LABEL, type QSet } from "./survey";
@@ -1038,7 +1039,7 @@ ${set.qs.map(q=>`<fieldset class="opts"><legend>${esc(q.q)}</legend>${q.help ? `
 }
 async function porchSubmit(req: Request, env: Env, f: FormData): Promise<Response> {
   const set = questionsFor(PORCH_THEFT_TOPIC, "other"), answers: Record<string,string> = {};
-  const allowed = new Set(["age_ok","consent_ok","release_ok",REPORT_ACCOUNT_FIELD,"cf-turnstile-response",...set.qs.map(q=>`a_${q.id}`)]);
+  const allowed = new Set(["age_ok","consent_ok","release_ok",REPORT_ACCOUNT_FIELD,"cf-turnstile-response","via",...set.qs.map(q=>`a_${q.id}`)]);
   const failed = (why: string) => page("Nothing was saved", `<h1>Nothing was saved</h1><p>${esc(why)}</p><p><a href="/t/${PORCH_THEFT_TOPIC}#survey">Back to the report</a></p>`);
   if ([...f.keys()].some(k=>!allowed.has(k)) || [...f.values()].some(v=>typeof v!=="string")) return failed("This form only accepts the listed choices, not stories, identifying details, or uploads.");
   for (const q of set.qs) {
@@ -1048,12 +1049,12 @@ async function porchSubmit(req: Request, env: Env, f: FormData): Promise<Respons
   }
   if (["age_ok","consent_ok","release_ok"].some(k=>f.getAll(k).length!==1||f.get(k)!=="1")) return failed("The age and consent answers are required.");
   if (await humanCheck(env,f)===false) return humanFail(`<p><a href="/t/${PORCH_THEFT_TOPIC}#survey">Back to the report</a></p>`);
-  const id=rand(26),m=month(),rawKey=`reports/${m}/${id}.json`;
+  const id=rand(26),m=month(),rawKey=`reports/${m}/${id}.json`,via=viaOf(f.get("via"))||undefined;
   const outcome=`porch-${answers.package_recovery}`;
-  await env.RAW.put(rawKey,JSON.stringify({report_id:id,topic:PORCH_THEFT_TOPIC,lane:"other",answers,outcome,month:m,template:set.id}));
+  await env.RAW.put(rawKey,JSON.stringify({report_id:id,topic:PORCH_THEFT_TOPIC,lane:"other",answers,outcome,month:m,template:set.id,via}));
   // Closed choices still go to the existing private moderation queue. Never publish on intake.
-  await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,subject_json,outcome,trust_weight,status,created_at) VALUES (?,?,'other',?,?,1,'survey',1,1,?,?,?,1,'held',?)`)
-    .bind(id,rawKey,PORCH_THEFT_TOPIC,set.id,m,JSON.stringify(answers),outcome,Date.now()).run();
+  await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,subject_json,outcome,extra_json,trust_weight,status,created_at) VALUES (?,?,'other',?,?,1,'survey',1,1,?,?,?,?,1,'held',?)`)
+    .bind(id,rawKey,PORCH_THEFT_TOPIC,set.id,m,JSON.stringify(answers),outcome,via?JSON.stringify({via}):null,Date.now()).run();
   await env.AUDIT.put(`consents/${m}/${id}.json`,JSON.stringify({report_id:id,month:m,consent_text_version:REPORT_CONSENT_VERSION,age_ok:true,consent_ok:true,release_ok:true,release_text:RELEASE,template:set.id}));
   const code=rand(20);await tokPut(env,`code:${await sha(code)}`,id);
   const link=await linkReportIfChosen(req,env,f,id);
@@ -1116,10 +1117,11 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
     } catch (e) { console.error("private checks unavailable"); }
   }
   const rawKey = `reports/${m}/${id}.json`;
+  const via = viaOf(f.get("via")) || undefined;
   const quality = { sec: Math.round(sec), fast, mismatch: !!mismatch, confirmed: f.get("checked") === "1" };
-  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: topic.t, lane: topic.l, mode, answers: a, outcome, care, lasting, story: story ? scrub(story) : "", month: m, template: set.id, quality }));
+  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: topic.t, lane: topic.l, mode, answers: a, outcome, care, lasting, story: story ? scrub(story) : "", month: m, template: set.id, via, quality }));
   await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,subject_json,outcome,extra_json,free_text_scrub,trust_weight,status,created_at) VALUES (?,?,?,?,?,1,'survey',1,1,?,?,?,?,?,?,?,?)`)
-    .bind(id, rawKey, topic.l, topic.t, set.id, m, JSON.stringify(a), outcome, mode === "done" ? JSON.stringify({ care, lasting }) : null, story ? scrub(story) : null, weight, held ? "held" : mode === "done" ? "live" : "pending", now).run();
+    .bind(id, rawKey, topic.l, topic.t, set.id, m, JSON.stringify(a), outcome, mode === "done" ? JSON.stringify({ care, lasting, via }) : via ? JSON.stringify({ via }) : null, story ? scrub(story) : null, weight, held ? "held" : mode === "done" ? "live" : "pending", now).run();
   await env.AUDIT.put(`consents/${m}/${id}.json`, JSON.stringify({ report_id: id, month: m, consent_text_version: REPORT_CONSENT_VERSION, age_ok: true, consent_ok: true, release_ok: true, release_text: RELEASE }));
   const code = rand(20);
   await tokPut(env, `code:${await sha(code)}`, id);
@@ -1329,6 +1331,7 @@ async function adminPage(env: Env, who: string, msg = "") {
     n("SELECT COUNT(*) AS n FROM reports WHERE status='pending'"), n("SELECT COUNT(*) AS n FROM reports WHERE created_at > ?", weekAgo),
     n("SELECT COUNT(*) AS n FROM topic_candidates WHERE status='queued'"), n("SELECT COUNT(*) AS n FROM ref_records"),
   ]);
+  const viaRows = (await env.CORE.prepare("SELECT json_extract(extra_json,'$.via') AS via, COUNT(*) AS n FROM reports WHERE json_extract(extra_json,'$.via') IS NOT NULL AND status IN ('live','held','pending') GROUP BY 1 ORDER BY n DESC").all<{ via: string; n: number }>()).results ?? [];
   const heldRows = (await env.CORE.prepare("SELECT report_id,topic,period_month,trust_weight,free_text_scrub, CASE WHEN topic=? THEN subject_json ELSE NULL END AS closed_answers FROM reports WHERE status='held' ORDER BY rowid DESC LIMIT 25").bind(PORCH_THEFT_TOPIC).all<any>()).results ?? [];
   const candRows = (await env.CORE.prepare("SELECT candidate_id,proposed_topic,lane,draft_json,demand FROM topic_candidates WHERE status='queued' ORDER BY created_at DESC LIMIT 25").all<any>()).results ?? [];
   const misses = (await env.CORE.prepare("SELECT phrase_norm,hits FROM search_misses ORDER BY hits DESC, last_seen DESC LIMIT 20").all<any>()).results ?? [];
@@ -1346,6 +1349,7 @@ async function adminPage(env: Env, who: string, msg = "") {
   const stat = (label: string, v: number) => `<div class="card" style="margin:0"><div class="small">${esc(label)}</div><div style="font-size:28px;font-weight:700">${v}</div></div>`;
   return withNoindex(page("Admin", `<h1>Admin</h1><p class="small">Signed in as ${esc(who)} through Cloudflare Access.</p>${msg ? `<p class="warn">${esc(msg)}</p>` : ""}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${stat("Reports counted", live)}${stat("Held for review", held)}${stat("Waiting for outcome", pending)}${stat("New this week", week)}${stat("New topic requests", cands)}${stat("Public records", refs)}</div>
+<h2>Reports from AI apps</h2>${viaRows.length ? `<ul class="list">${viaRows.map((r) => `<li>${esc(VIA[r.via] ?? r.via)}: <strong>${r.n}</strong></li>`).join("")}</ul>` : `<p>None yet.</p>`}
 <h2>Held reports</h2><p class="small">Held by the automatic checks (repeats, bursts, spam, restricted subjects) or because they're on a new topic. Restricted subjects (kids, self-harm, overdose) stay out of public numbers even if kept.</p>
 ${heldRows.length ? `<ul class="trows">${heldRows.map((r: any) => `<li><div class="trow" style="display:block"><strong>${esc(r.topic)}</strong> <span class="small">${esc(r.period_month)} · weight ${esc(r.trust_weight)}</span>${heldContent(r)}${btn("report_live", r.report_id, "Count it", "")} ${btn("report_remove", r.report_id, "Remove")}</div></li>`).join("")}</ul>` : `<p>Nothing held.</p>`}
 <h2>New topic requests</h2>${candRows.length ? `<ul class="trows">${candRows.map((c: any) => { let t = ""; try { t = JSON.parse(c.draft_json ?? "{}").title ?? ""; } catch {} return `<li><div class="trow" style="display:block"><strong>${esc(t || c.proposed_topic)}</strong> <span class="small">${esc(LANES[c.lane] ?? c.lane)} · asked ${esc(c.demand)}×</span><p class="small" style="margin:6px 0">${esc(c.proposed_topic)}</p>${btn("cand_approve", c.candidate_id, "Approve topic", "")} ${btn("cand_reject", c.candidate_id, "Reject")}</div></li>`; }).join("")}</ul>` : `<p>No requests waiting.</p>`}
@@ -1764,7 +1768,7 @@ async function reportForm(req: Request, env: Env, url: URL, review?: { draft: Fo
 <h1>${t ? `Your report: ${esc(t.ti)}` : "Start a new topic"}</h1>
 <p class="muted">No account needed. A few words are enough. We publish summaries, not your individual report or identity.</p>
 ${review?.error ? `<p class="small" role="alert">${esc(review.error)}</p>` : review ? `<p class="small" role="status">${t ? "Review your answers for this topic, then press Send when you’re ready. Nothing has been saved." : "That topic is no longer available. Your answers are still here; nothing was saved."}</p>` : ""}
-<form method="post" action="/report" class="grid2 ${t ? "report-known" : "report-categorized"}"><div>
+<form method="post" action="/report" class="grid2 ${t ? "report-known" : "report-categorized"}">${viaField(viaOf(draft?.get("via")))}<div>
 ${t ? `<input type="hidden" name="topic" value="${esc(t.t)}">${draft && q ? `<input type="hidden" name="new_title" value="${esc(q)}">` : ""}` : `<div class="card"><label><strong>What kind of thing is it?</strong><select name="lane" required>${laneOpts}</select></label>
 <label style="display:block;margin-top:10px"><strong>In a few words, what happened?</strong><input type="text" name="new_title" value="${esc(q)}" placeholder="For example: my cat ate a hair tie" required maxlength="160"></label></div>`}
 <fieldset class="card opts" style="border:1px solid #E2E8F0"><legend><strong>How did it turn out at the time?</strong></legend>${outcomes}</fieldset>
@@ -1944,7 +1948,7 @@ async function submitReport(req: Request, env: Env) {
     if (terms.length) hits = (await env.CORE.prepare("SELECT topic,title FROM topics_fts WHERE topics_fts MATCH ? ORDER BY rank LIMIT 6").bind(terms.map((w) => `"${w}"*`).join(" OR ")).all<{ topic: string; title: string }>()).results ?? [];
     hits = hits.filter((h) => !DROPPED[h.topic] && isCloseTopic(lim(f.get("new_title"), 160), h, true));
     if (hits.length) {
-      const keep = ["lane", "new_title", "outcome", "story", "difference", "found", "research_ok", "age_ok", "consent_ok", ...PET_TIMELINE_FIELDS].map((k) => `<input type="hidden" name="${k}" value="${esc(String(f.get(k) ?? ""))}">`).join("") + keepReportAccountChoice(f) + (typeof hv === "string" ? `<input type="hidden" name="hv" value="${esc(hv)}">` : "");
+      const keep = ["lane", "new_title", "outcome", "story", "difference", "found", "via", "research_ok", "age_ok", "consent_ok", ...PET_TIMELINE_FIELDS].map((k) => `<input type="hidden" name="${k}" value="${esc(String(f.get(k) ?? ""))}">`).join("") + keepReportAccountChoice(f) + (typeof hv === "string" ? `<input type="hidden" name="hv" value="${esc(hv)}">` : "");
       return page("Is it one of these?", `<div class="card" style="max-width:760px"><h1>Before we add a new topic</h1>
 <p>Does one of these match what happened? Choosing it keeps your answers and lets you review them before sending. Nothing is saved just by switching topics.</p>
 <form method="post" action="/report">${keep}
@@ -1963,14 +1967,14 @@ async function submitReport(req: Request, env: Env) {
   const story = lim(f.get("story"));
   const diff = lim(f.get("difference"), 2000);
   const research = f.get("research_ok") === "1";
-  const found = lim(f.get("found"), 20);
+  const found = lim(f.get("found"), 20), via = viaOf(f.get("via")) || undefined;
   const rawKey = `reports/${m}/${id}.json`;
   const later = timeline?.status || timeline?.deathInterval ? { status:timeline.status, death_interval:timeline.deathInterval } : undefined;
   const exactDate = timeline?.deathDate ? { death_date:timeline.deathDate } : undefined;
   const status = t && !(await restrictedHold(env, slug, lane, story)) ? "live" : "held";
-  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: slug, lane, outcome, story: scrub(story), difference: scrub(diff), found, month: m, research_ok: research, candidate, pet_follow_up:later, private_pet_timeline:exactDate }));
+  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: slug, lane, outcome, story: scrub(story), difference: scrub(diff), found, via, month: m, research_ok: research, candidate, pet_follow_up:later, private_pet_timeline:exactDate }));
   await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,outcome,extra_json,free_text_scrub,status) VALUES (?,?,?,?,'generic.v1',1,'web',1,1,?,?,?,?,?)`)
-    .bind(id, rawKey, lane, slug, m, outcome, JSON.stringify({ difference: scrub(diff), found, research_ok: research, pet_follow_up:later }), scrub(story), status).run();
+    .bind(id, rawKey, lane, slug, m, outcome, JSON.stringify({ difference: scrub(diff), found, via, research_ok: research, pet_follow_up:later }), scrub(story), status).run();
   await env.AUDIT.put(`consents/${m}/${id}.json`, JSON.stringify({ report_id: id, month: m, consent_text_version: REPORT_CONSENT_VERSION, age_ok: true, consent_ok: true, research_ok: research }));
   const code = rand(20);
   await tokPut(env, `code:${await sha(code)}`, id);
@@ -2525,7 +2529,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   const url = new URL(req.url);
   if (url.hostname.startsWith("www.")) { url.hostname = url.hostname.slice(4); return Response.redirect(url.toString(), 301); }
   const p = url.pathname.replace(/\/+$/, "") || "/";
-  if (p === "/mcp") {
+  if (p === "/mcp" || (p.startsWith("/mcp/") && viaOf(p.slice(5)))) {
     const rl = await overLimit(env.RL_READ, req, "mcp"); if (rl) return rl;
     await ensure(env);
     return mcpEndpoint(req, {
@@ -2727,10 +2731,10 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     try {
       if (req.method === "HEAD") {
-        const r = secure(await ogUrl(req, await route(new Request(req.url, { method: "GET", headers: req.headers }), env)));
+        const r = secure(await ogUrl(req, await viaPage(new Request(req.url), await route(new Request(req.url, { method: "GET", headers: req.headers }), env))));
         return new Response(null, { status: r.status, headers: r.headers });
       }
-      return secure(await ogUrl(req, await route(req, env)));
+      return secure(await ogUrl(req, await viaPage(req, await route(req, env))));
     } catch (e) {
       console.error(e);
       return secure(new Response("Something went wrong on our side. Please try again.", { status: 500 }));
