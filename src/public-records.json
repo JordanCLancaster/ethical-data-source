@@ -23218,16 +23218,24 @@
   "source_url": "https://doi.org/10.1016/j.drugalcdep.2020.108426",
   "title": "US liver injury network: 11 cases after kratom",
   "lines": [
-   "All of them turned yellow. For half, it started within about 14 days.",
-   "Most went to the hospital.",
-   "All of them recovered.",
-   "These are the serious cases doctors sent in. They don't show how often it happens."
+   "All of them turned yellow. For half, it started within about 14 days, and in every case within 5 to 28 days.",
+   "8 of the 11 went to the hospital, and 3 had abnormal blood clotting.",
+   "All of them recovered, with no deaths. The middle recovery time was about 3 months, the longest a year.",
+   "9 of the 11 were men, with a median age of 40.",
+   "Only 3 of the cases came in the first 10 years of the network and 8 in the last 3.",
+   "These are the serious cases doctors sent in: about 3% of the network's supplement cases. They don't show how often it happens."
   ],
   "period": "2021",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-33589723",
@@ -23316,16 +23324,24 @@
   "source_url": "https://doi.org/10.2147/RRU.S390094",
   "title": "Survey: 165 men who use kratom",
   "lines": [
-   "38% said it helped their sex life and 21% said it hurt it.",
-   "Two thirds said it took them longer to finish.",
-   "Erection scores were slightly lower while they used it.",
-   "The men rated themselves. It doesn't say what happened after they stopped."
+   "38% said it helped their sex life overall and 21% said it hurt it.",
+   "Two thirds said it took them longer to finish, and 60% of those called that a good thing.",
+   "Desire split almost evenly: 38% said less, 37% said more.",
+   "Erection scores were slightly lower while they used it, from 29 to 27 out of 30. The authors call that statistically different but clinically much the same.",
+   "Measured scores for orgasm and desire dropped, while overall satisfaction went up.",
+   "The men rated themselves, and fewer than half of the 165 completed the follow-up surveys. It doesn't say what happened after they stopped."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-33211984",
@@ -23398,17 +23414,25 @@
   ],
   "source": "Front Nutr, 2025, PubMed 41477315",
   "source_url": "https://doi.org/10.3389/fnut.2025.1659220",
-  "title": "Trial: 13 college rowers took caffeine before a 7 pm workout",
+  "title": "Trial: 13 college rowers took caffeine before a 7 pm rowing test",
   "lines": [
-   "At medium and high doses they rowed faster but slept worse and were sleepier the next day.",
-   "At a low dose, their sleep was barely affected.",
-   "It was a small study of trained men. The low dose was about 230 mg for a 170 lb person, more than some pre-workouts have."
+   "At 6 and 9 mg per kg they rowed faster: about 3 to 4 seconds off a 2,000 m time, with 2% to 3% more power. Heart rate was about 2 beats higher.",
+   "They also slept worse that night, rating it 6 out of 10 against 7 on placebo, and were sleepier the next afternoon.",
+   "At 3 mg per kg sleep quality still dropped about 8%, which just missed statistical significance in 13 people. The authors say it may still matter in practice.",
+   "It was a small study of 13 trained men who already drank about 300 mg of caffeine a day, so a non-user may react more.",
+   "The low dose was about 230 mg for a 170 lb person, more than some pre-workouts have. The capsules went down an hour before a 7 pm test."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-11897259",
@@ -23616,15 +23640,22 @@
   "source_url": "https://doi.org/10.1016/j.heliyon.2023.e16120",
   "title": "Case report: a sudden acne-like rash after B12 shots",
   "lines": [
-   "It started 6 weeks into weekly shots, on the face, chest and back.",
-   "It cleared within 3 months after he stopped the shots and took an antibiotic.",
-   "It is one man, who got strong shots for a B12 disease. Pills weren't studied."
+   "It started 6 weeks into weekly 5,000 microgram shots: itchy spots and lumps on the face, chest, abdomen and back.",
+   "A standard scale rated the link to the B12 as probable.",
+   "It cleared within 3 months after he stopped the shots and took an antibiotic, and hadn't come back 9 months later.",
+   "He was left with raised keloid scarring, mostly on the chest.",
+   "It is one man, who got strong shots for a B12 disease. Pills weren't studied, and the few other reports of this are mostly in women."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-42198398",
@@ -23635,18 +23666,27 @@
   ],
   "source": "Pharmaceuticals (Basel), 2026, PubMed 42198398",
   "source_url": "https://doi.org/10.3390/ph19050725",
-  "title": "Review: ashwagandha root extract in healthy adults, 23 trials",
+  "title": "Review: ashwagandha root extract in healthy adults, 23 trials with 2,317 people",
   "lines": [
    "Stomach upset, headache and drowsiness were uncommon and mild.",
-   "They happened on the placebo too.",
-   "No serious problems were linked to it.",
-   "No trial ran longer than 6 months. Rare liver injuries have been reported outside of trials."
+   "They happened on the placebo too. In the largest trial, 1,002 people over 8 weeks, 5.2% on 600 mg reported a side effect against 7.8% on placebo.",
+   "No serious problems were linked to it, and liver and kidney blood tests stayed in the normal range at every dose and length tested.",
+   "This covers standardised root extract only, at 125 to 600 mg a day. The liver-injury reports in the news mostly involve non-standardised products, multi-ingredient blends, or leaf rather than root.",
+   "In lab work on human liver cells, leaf extract was toxic and root extract wasn't, though root extract did affect an enzyme that processes many medicines.",
+   "No trial ran longer than 6 months, 19 of the 23 were done in India, and several said \"no adverse events\" without saying how they checked.",
+   "Rare liver injuries have been reported outside of trials."
   ],
   "period": "2026",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-40476122",
@@ -23657,16 +23697,24 @@
   "source_url": "https://doi.org/10.7759/cureus.83577",
   "title": "Case report: a 20-year-old stopped ashwagandha suddenly",
   "lines": [
-   "He had been taking 600 mg a day.",
-   "Soon after stopping he had a racing heart, couldn't sleep and felt anxious.",
-   "His heart, blood, liver and thyroid tests were normal.",
-   "It is one case. The authors say his old anxiety coming back could also explain it."
+   "He had been taking 600 mg a day, as 300 mg twice.",
+   "He stopped two days before the symptoms started, and had had them for a week when he came in: a racing feeling, no appetite, and no sleep.",
+   "At the hospital his heart rate and blood pressure were normal, and his ECG, clot and heart-damage tests were all clear. His liver and thyroid tests were normal, though his red blood cell count was high.",
+   "He was sent home with something for sleep and advice to see a psychiatrist, and came back two days later with nothing new.",
+   "He was also vaping marijuana, which the report doesn't rule out as a cause.",
+   "It is one case. The authors say his old anxiety coming back could also explain it, though they note he had never had it this badly before."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-21226679",
