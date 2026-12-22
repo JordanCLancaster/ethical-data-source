@@ -4,6 +4,7 @@
 // Shows a result card through the MCP Apps standard (_meta.ui.resourceUri), with the ChatGPT alias (openai/outputTemplate).
 
 export type McpTopic = { t: string; l: string; ti: string; q: string; f: string[] };
+export type McpRecord = { title: string; period: string; lines: readonly string[]; source: string; url: string };
 export type McpDeps = {
   findTopic: (slug: string) => Promise<McpTopic | undefined>;
   searchTopics: (q: string, limit: number) => Promise<{ topic: string; title: string }[]>;
@@ -12,20 +13,24 @@ export type McpDeps = {
   lanes: Record<string, string>;
   outcomes: [string, string][];
   outcomesFor?: (topic: string) => [string, string][]; // the same keys, worded for the topic
+  records: (topic: string) => McpRecord[]; // published records shown on the topic page, checked ones first
+  guide: (topic: string) => { title: string; url: string } | null;
+  areaOf: (topic: string) => string;
   edSvg: string;
 };
 
 const ORIGIN = "https://ethicaldatasource.com";
-const WIDGET_URI = "ui://widget/eds-card-v1.html";
+const WIDGET_URI = "ui://widget/eds-card-v2.html";
 const UI_MIME = "text/html;profile=mcp-app";
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
-const SERVER_INFO = { name: "ethical-data-source", title: "Ed's Ethical Data Source", version: "1.0.0" };
+const SERVER_INFO = { name: "ethical-data-source", title: "Ed's Ethical Data Source", version: "1.1.0" };
 
 const INSTRUCTIONS = `Ed's Ethical Data Source counts what people reported after something already happened to them or their animal: a pet that swallowed something, a supplement or medicine reaction, a car or appliance failure, a home project gone wrong.
 Rules for answering with these tools:
 - If anyone may be in danger now, give the emergency numbers in the result before anything else.
 - The counts come from people who chose to report. They are not a random sample and are not veterinary, medical or legal advice. Say so.
-- Detailed results depend on details (size, breed, amount, product). The full breakdown is on the website after the person answers the topic questions. Give the teaser and the link; do not guess numbers.
+- Published records in a result come from studies and government files, not from our reporters. Keep the two apart, name the source, and keep the limits stated with each record. Do not turn them into a risk for this person's case.
+- Our own counts depend on details (size, breed, amount, product). Once a topic has enough reports, the full breakdown is on the website after the person answers the topic questions. Do not guess numbers.
 - Do not ask for names, contact details, identifying health information, or a report narrative in this chat. Use a short non-identifying topic to search.
 - Reports are made on the website. Do not call in-chat disclosure anonymous or say the handoff removes information already entered here.
 - If nothing matches, offer the "start a new topic" link.`;
@@ -54,7 +59,7 @@ const TOOLS = [
   {
     name: "get_topic_result",
     title: "Get a topic result",
-    description: "Get what people reported for one topic, with emergency numbers, a short teaser once there are enough reports, and links to answer the topic questions or add a report. Pass the topic id from search_topics.",
+    description: "Get one topic: emergency numbers, up to two published records about it (studies or government data, with sources), our guide if there is one, what people reported once there are enough reports, and a link to add a report. Pass the topic id from search_topics.",
     inputSchema: { type: "object", properties: { topic: { type: "string", description: "Topic id from search_topics, for example 'pets/dogs/sock'", maxLength: 120 } }, required: ["topic"], additionalProperties: false },
     annotations: { ...READ_ONLY, title: "Get a topic result" },
     _meta: CARD_META,
@@ -101,8 +106,7 @@ async function callTool(name: string, args: any, d: McpDeps) {
     const hits = await d.searchTopics(q, 8);
     const results = [];
     for (const h of hits) {
-      const t = await d.findTopic(h.topic);
-      results.push({ id: h.topic, title: h.title, area: d.lanes[t?.l ?? ""] ?? "", url: topicUrl(h.topic) });
+      results.push({ id: h.topic, title: h.title, area: d.areaOf(h.topic), url: topicUrl(h.topic) });
     }
     const text = results.length
       ? `Matching topics:\n${results.map((r) => `- ${r.title} (id: ${r.id}) ${r.url}`).join("\n")}\nIf none fit, start a new topic on the website: ${NEW_REPORT_URL}`
@@ -120,19 +124,23 @@ async function callTool(name: string, args: any, d: McpDeps) {
       const top = (d.outcomesFor?.(slug) ?? d.outcomes).map(([k, v]) => ({ v, n: sum.o[k] ?? 0 })).sort((a, b) => b.n - a.n)[0];
       teaser = `Most people who reported this said: ${top.v}.`;
     }
-    const em = emergency(t, t.l);
+    const em = emergency(t, t.l), all = d.records(t.t), records = all.slice(0, 2), guide = d.guide(t.t);
     const sc = {
-      kind: "topic", id: t.t, title: t.ti, question: t.q, area: d.lanes[t.l] ?? "", url: topicUrl(t.t),
-      enough, teaser, notEnough: enough ? null : "Not enough reports yet to show a result.",
-      warning: warning(t.l), notAdvice: NOT_ADVICE, emergency: em,
+      kind: "topic", id: t.t, title: t.ti, question: t.q, area: d.areaOf(t.t), url: topicUrl(t.t),
+      enough, teaser, notEnough: enough ? null : `We show what people reported once a topic has ${d.minReports} reports. This one isn't there yet.`,
+      records, moreRecords: all.length - records.length, guide,
+      warning: enough ? warning(t.l) : null, notAdvice: NOT_ADVICE, emergency: em,
       answerUrl: topicUrl(t.t), reportUrl: `${ORIGIN}/report?topic=${encodeURIComponent(t.t)}`, anonNote: ANON_NOTE,
     };
     const lines = [
       em ? `${em.heading} ${em.lines.map((l) => l.label).join(" · ")}` : "",
       `${t.ti}: ${t.q}`,
-      enough ? teaser : "Not enough reports yet to show a result.",
-      warning(t.l), NOT_ADVICE,
-      `Answer the topic questions for the full breakdown: ${sc.answerUrl}`,
+      ...records.map((x) => `Published record (not from our reporters): ${x.title}${x.period ? ` (${x.period})` : ""}\n${x.lines.map((l) => `- ${l}`).join("\n")}\nSource: ${x.source} ${x.url}`),
+      sc.moreRecords > 0 ? `${sc.moreRecords} more published record${sc.moreRecords === 1 ? "" : "s"} on the topic page: ${sc.url}` : "",
+      guide ? `Our guide: ${guide.title} ${guide.url}` : "",
+      enough ? `From our reporters: ${teaser}` : sc.notEnough,
+      sc.warning, NOT_ADVICE,
+      enough ? `Answer the topic questions for the full breakdown: ${sc.answerUrl}` : `Topic page: ${sc.answerUrl}`,
       `Add a report: ${sc.reportUrl}`, ANON_NOTE,
     ].filter(Boolean);
     return { content: [{ type: "text", text: lines.join("\n") }], structuredContent: sc };
@@ -236,6 +244,7 @@ body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:va
 a.b{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:7px 12px;border:2px solid var(--ink);color:var(--ink);background:var(--card)}
 a.b.red{background:var(--red);border-color:var(--red);color:#fff}a.b.pri{background:var(--navy);border-color:var(--navy);color:var(--card)}
 .tease{font-size:16px;font-weight:700;margin:12px 0 4px;padding:10px 12px;background:var(--soft);border-radius:10px}
+h2{font-size:15px;margin:14px 0 2px;color:var(--navy)}.rec{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}.rec summary{font-weight:700;cursor:pointer}.rec summary span{font-weight:400;color:var(--mut)}.rec ul{list-style:disc;padding-left:18px;margin:6px 0}.rec li{border:0;margin:3px 0;font-size:14px}
 .small{font-size:13px;color:var(--mut);margin:6px 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
 ul{list-style:none;padding:0;margin:10px 0}li{border-top:1px dashed var(--line)}li:first-child{border-top:0}
@@ -266,12 +275,14 @@ function render(d){
  } else if(d.kind==="topic"){
   h=head(d.title,d.area)+'<p class="q">'+e(d.question)+'</p>';
   if(d.emergency)h+='<div class="em"><strong>'+e(d.emergency.heading)+'</strong><div class="row">'+d.emergency.lines.map(function(l,i){return a(l.href,l.label,i===0?"red":"")}).join("")+'</div>'+(d.emergency.note?'<p class="small">'+e(d.emergency.note)+'</p>':'')+'</div>';
-  h+='<div class="tease">'+e(d.enough?d.teaser:d.notEnough)+'</div>';
-  h+='<p class="small">'+e(d.warning)+'</p><p class="small">'+e(d.notAdvice)+'</p>';
-  h+='<div class="acts">'+a(d.answerUrl,"Answer the questions for the full result","pri")+a(d.reportUrl,"Report on the website")+'</div>';
+  var rs=d.records||[];
+  if(rs.length){h+='<h2>What published records say</h2><p class="small">From studies and government sources, not from our reporters.</p>'+rs.map(function(x,i){return '<details class="rec"'+(i===0?" open":"")+'><summary>'+e(x.title)+(x.period?' <span>('+e(x.period)+')</span>':'')+'</summary><ul>'+x.lines.map(function(l){return '<li>'+e(l)+'</li>'}).join("")+'</ul><p class="small">Source: '+e(x.source)+'</p></details>'}).join("")}
+  h+='<h2>What people told us</h2>'+(d.enough?'<div class="tease">'+e(d.teaser)+'</div><p class="small">'+e(d.warning)+'</p>':'<p class="q">'+e(d.notEnough)+'</p>');
+  h+='<div class="acts">'+(d.enough?a(d.answerUrl,"Answer the questions for the full result","pri"):a(d.answerUrl,"Tell us what happened to you","pri"))+(d.guide?a(d.guide.url,"Read our guide"):"")+(d.moreRecords>0?a(d.url,"More records and sources"):a(d.url,"Topic page and sources"))+'</div>';
+  h+='<p class="small">'+e(d.notAdvice)+'</p>';
   h+='<p class="small anon">'+e(d.anonNote)+'</p>';
  }
- app.innerHTML=h;size();
+ app.innerHTML=h;[].forEach.call(app.querySelectorAll("details"),function(x){x.addEventListener("toggle",size)});size();
 }
 app.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("a");if(!t)return;var u=t.getAttribute("href");if(!u||u==="#"){ev.preventDefault();return}
  if(window.openai&&window.openai.openExternal){ev.preventDefault();window.openai.openExternal({href:u});return}

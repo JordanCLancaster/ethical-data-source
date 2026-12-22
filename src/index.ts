@@ -25,6 +25,7 @@ import MOVES from "./topic-moves.json"; // 19 Dec topic review: merged ids -> ta
 const REDIRECTS = (MOVES as any).redirects as Record<string, string>;
 const DROPPED = (MOVES as any).dropped as Record<string, string>;
 import LEGAL from "./legal.md";
+import CONNECT_MD from "./connect.md";
 import ABOUT_MD from "./about.md";
 import HEALTH_DATA_MD from "./health-data.md";
 import CONSENT_DOC from "./consent.md";
@@ -525,7 +526,7 @@ function page(title: string, body: string, desc = "Real outcomes from people it 
 <footer><div class="wrap"><div style="display:flex;align-items:center;gap:14px;margin-bottom:10px"><span style="font-weight:700;color:#FFFEFA;font-size:20px">Ed's Ethical Data Source</span></div>
 <p class="small" style="color:#B6C2CF">Reports from people it already happened to. We never ask anyone to test anything. This is not medical, veterinary or legal advice. In an emergency, call 911.</p>
 <p class="small" style="color:#FDF3DC">We're new and growing fast, so we may get things wrong. Spot a problem or have an idea? <a href="/feedback">Tell us</a>.</p>
-<p><a href="/about">About</a><a href="/accessibility">Accessibility</a><a href="/public-records">Public records</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/health-data-privacy">Consumer health data privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/support">Support us</a><a href="/guides">Guides</a><a href="/licenses">Licenses</a><a href="/anonymous#tips">How to stay anonymous</a><a href="/witness">Willing Witness</a>${RESEARCH_PUBLIC ? `<a href="/research">Checked research</a>` : ""}<a href="/my">Update or delete a report</a></p>
+<p><a href="/about">About</a><a href="/accessibility">Accessibility</a><a href="/public-records">Public records</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/health-data-privacy">Consumer health data privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/support">Support us</a><a href="/guides">Guides</a><a href="/connect">Use Ed in Claude</a><a href="/licenses">Licenses</a><a href="/anonymous#tips">How to stay anonymous</a><a href="/witness">Willing Witness</a>${RESEARCH_PUBLIC ? `<a href="/research">Checked research</a>` : ""}<a href="/my">Update or delete a report</a></p>
 <p class="small" style="color:#B6C2CF">Ethical Data Source is operated by Global Panopticon LLC. Contact: <a href="mailto:hello@ethicaldatasource.com">hello@ethicaldatasource.com</a>.</p></div></footer></body></html>`;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
 }
@@ -859,8 +860,9 @@ const REL_SAME: Record<string, string> = {
 const relWords = (t: Topic) => new Set(`${t.ti} ${t.t.split("/").pop()}`.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !REL_STOP.has(w)).flatMap((w) => { const k = w.replace(/s$/, ""); return REL_SAME[k] ? [k, REL_SAME[k]] : [k]; }));
 // A topic page links to the guide written about it, or about a close relative of the same animal (dog guides stay off cat pages).
 const animalOf = (t: string) => t.split("/").slice(0, 2).join("/");
+const guideFor = (t: string) => ARTICLES.find((a) => a.topic === t) ?? ARTICLES.find((a) => a.related?.includes(t) && animalOf(a.topic) === animalOf(t));
 function guideLine(topic: Topic): string {
-  const g = ARTICLES.find((a) => a.topic === topic.t) ?? ARTICLES.find((a) => a.related?.includes(topic.t) && animalOf(a.topic) === animalOf(topic.t));
+  const g = guideFor(topic.t);
   return g ? `<p class="ask-line">Our guide: <a href="/guides/${g.slug}">${esc(g.title)}</a></p>` : "";
 }
 // What a topic can share with another: title words, the public records shown on both, a guide, and its group.
@@ -1433,10 +1435,11 @@ function agencyName(s: SeedRecord): string {
 }
 const SEED_BY_TOPIC = new Map<string, SeedRecord[]>();
 for (const r of [...PUBLIC_RECORDS as SeedRecord[], ANKER_RECALL] as SeedRecord[]) for (const t of r.topics) { const a = SEED_BY_TOPIC.get(t); if (a) a.push(r); else SEED_BY_TOPIC.set(t, [r]); }
+// Fully checked sources first.
+const seedsFor = (topic: string) => [...(SEED_BY_TOPIC.get(topic) ?? [])].sort((x, y) => Number(y.check?.result === "ok") - Number(x.check?.result === "ok"));
 async function refRecordsBox(env: Env, topic: string): Promise<string> {
   const rows = (await env.CORE.prepare("SELECT * FROM ref_records WHERE topic=? AND verdict IN ('supported','partly') ORDER BY imported_at DESC LIMIT 5").bind(topic).all<any>()).results ?? [];
-  const seeds = (SEED_BY_TOPIC.get(topic) ?? []).filter((s) => !rows.some((r: any) => r.id === s.id))
-    .sort((x, y) => Number(y.check?.result === "ok") - Number(x.check?.result === "ok")); // fully checked sources first
+  const seeds = seedsFor(topic).filter((s) => !rows.some((r: any) => r.id === s.id));
   if (!rows.length && !seeds.length) return "";
   const body = (title: string, period: string | null | undefined, lines: readonly string[], url: string, source: string) =>
     `<strong>${esc(title)}</strong>${period ? ` <span class="small">(${esc(period)})</span>` : ""}${lines.length ? `<ul class="small">${lines.slice(0, 8).map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}<span class="small">Source: <a href="${esc(url)}" rel="noopener nofollow">${esc(source)}</a></span>`;
@@ -2541,6 +2544,9 @@ async function route(req: Request, env: Env): Promise<Response> {
       topicSummary: async (slug) => ((await env.VAULT.get(`sum:t:${slug}`, "json")) as Sum | null) ?? { n: 0, o: {} },
       minReports: Number(env.MIN_REPORTS_TO_PUBLISH ?? "10"),
       lanes: LANES, outcomes: OUTCOMES, outcomesFor: outcomeChoices, edSvg: ED_SVG,
+      records: (t) => seedsFor(t).map((s) => ({ title: s.title, period: s.period ?? "", lines: s.lines, source: s.source, url: s.source_url })),
+      guide: (t) => { const g = guideFor(t); return g ? { title: g.title, url: `${ORIGIN}/guides/${g.slug}` } : null; },
+      areaOf: (t) => placeName(placeOf(t)),
     });
   }
   if (req.method === "POST") {
@@ -2586,7 +2592,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/donate") return Response.redirect(`${ORIGIN}/support`, 301);
   if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /my\nDisallow: /account\nDisallow: /search\nDisallow: /admin\n\nSitemap: ${ORIGIN}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
   if (p === "/sitemap.xml") {
-    const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/how-we-check", ...(RESEARCH_PUBLIC ? ["/research", ...(REGISTRY as any[]).map((r) => `/research/${r.id}`)] : []), "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/about", "/terms", "/privacy", "/health-data-privacy", "/consent", ...browsePlaces().map((l) => `/${l}`)];
+    const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/how-we-check", ...(RESEARCH_PUBLIC ? ["/research", ...(REGISTRY as any[]).map((r) => `/research/${r.id}`)] : []), "/support", "/licenses", "/connect", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/about", "/terms", "/privacy", "/health-data-privacy", "/consent", ...browsePlaces().map((l) => `/${l}`)];
     const withData = await topicsWithData(env); // empty topic pages are left out (and carry noindex) until they show data
     for (const t of TOPICS as any[]) if (withData.has(t.t)) urls.push(`/t/${t.t}`);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${ORIGIN}${u.split("/").map(encodeURIComponent).join("/")}</loc><lastmod>${lastmod(u)}</lastmod></url>`).join("")}</urlset>`;
@@ -2601,6 +2607,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/explore") return explore();
   if (p === "/public-records") return publicEvidencePage(url, env);
   if (p === "/accessibility") return accessibilityPage();
+  if (p === "/connect") return page("Use Ed in Claude", md(CONNECT_MD), "Add Ethical Data Source to Claude for free. Look up what happened to other people and pets, with published records and sources, right in your chat.", `<link rel="canonical" href="${ORIGIN}/connect">`);
   if (p === "/about") return page("About", md(ABOUT_MD), "Who runs Ed's Ethical Data Source, how it's paid for, how reports are checked, where AI is used, and how to reach us.", `<link rel="canonical" href="${ORIGIN}/about">${ld({
     "@context": "https://schema.org", "@type": "Organization", name: "Ethical Data Source", alternateName: "Ed's Ethical Data Source", legalName: "Global Panopticon LLC", url: `${ORIGIN}/`, logo: `${ORIGIN}/brand/icon-512.png`, email: "hello@ethicaldatasource.com",
     contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: "hello@ethicaldatasource.com" },

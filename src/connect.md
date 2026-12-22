@@ -1,0 +1,38 @@
+# Use Ed in Claude
+
+Ask Claude what happened to other people or pets, and it can look it up here. It's free, and you don't need an account with us.
+
+**[Add Ed to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Ethical%20Data%20Source&connectorUrl=https%3A%2F%2Fethicaldatasource.com%2Fmcp)**
+
+The link opens Claude with our details filled in. Check them, then follow the steps on screen. In a chat, press **+**, choose **Connectors** and turn it on.
+
+If the link doesn't work, add a custom connector in Claude yourself with this address: https://ethicaldatasource.com/mcp
+
+## What you can ask
+- "My dog ate raisins. What happened to other dogs?"
+- "Has anyone had heart palpitations from vitamin D?"
+- "Find topics about a dryer that stopped heating."
+- "I want to report what happened when my cat chewed a lily."
+
+## What it does
+It has three tools. All of them only read. None can send, change or delete anything.
+- **Search topics:** finds the topic that matches what happened.
+- **Get a topic result:** shows emergency numbers, what published records say, our guide if there is one, and what people reported once a topic has 10 reports.
+- **Start a report:** gives you a link to our website. Reports are only made here, never inside the chat.
+
+## Your privacy
+- Claude sends us a few search words or a topic name, not your whole chat. We use them to answer and don't save them.
+- We use your connection's address for a moment to stop overuse.
+- What you type into Claude is handled by the company that runs it, under its own rules, so it isn't anonymous. For the most private report, use this website directly. See [how to stay anonymous](/anonymous).
+- Everything else is in our [Privacy Policy](/privacy).
+
+## If something goes wrong
+- **"Too many requests":** wait a minute and try again.
+- **No matching topic:** try fewer, plainer words, like "dog sock". You can also [start a new topic](/report?new=1).
+- **It won't connect:** check that the address ends in /mcp, then remove it and add it again.
+- **Still stuck, or found a mistake or security problem?** Email [hello@ethicaldatasource.com](mailto:hello@ethicaldatasource.com).
+
+## What it isn't
+This isn't veterinary, medical or legal advice. Our counts come from people who chose to report, so they can't show how common something is. In an emergency, call 911, your vet or poison control first.
+
+Claude is made by Anthropic. Ethical Data Source is run by Global Panopticon LLC and isn't part of Anthropic.
