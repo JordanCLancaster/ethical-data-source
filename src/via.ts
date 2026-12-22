@@ -24,24 +24,28 @@ export function withVia(url: string, via: string): string {
   return `${base}?${[...kept, `via=${via}`].join("&")}${hash === undefined ? "" : `#${hash}`}`;
 }
 
-export const viaField = (via: string) => via ? `<input type="hidden" name="via" value="${via}">` : "";
-const note = (via: string, without: string) => `<p class="small via-note">You came here from ${VIA[via]}. We save the app's name with your report so we can count where reports come from. <a href="${without}">Leave it out</a></p>`;
-
+// Keep attribution visible and editable even after a report form is redisplayed
+// from a POST (for example, when switching topics or correcting an answer).
+// Unchecking the box omits the field without reloading or discarding a draft.
+export const viaField = (value: string) => {
+  const via = viaOf(value);
+  return via ? `<label class="small via-note" style="grid-column:1/-1"><input type="checkbox" name="via" value="${via}" checked> Include the app name (${VIA[via]}) with this report to help us count where reports come from. Uncheck to leave it out.</label>` : "";
+};
 /** Carry the tag through the pages between an AI app and a sent report: our topic, guide and report links, and the forms. */
 export async function viaPage(req: Request, res: Response): Promise<Response> {
-  if (req.method !== "GET") return res;
-  const url = new URL(req.url), via = viaOf(url.searchParams.get("via"));
+  const url = new URL(req.url);
+  // The search form carries this optional tag to matching-topic links; actual
+  // report POSTs must take their choice from the submitted checkbox, not the URL.
+  if (req.method !== "GET" && !(req.method === "POST" && url.pathname === "/report/search")) return res;
+  const via = viaOf(url.searchParams.get("via"));
   if (!via) return res;
   const to = res.headers.get("location");
   if (to && /^\/(t|report|guides)(\/|\?|#|$)/.test(to)) { const h = new Headers(res.headers); h.set("location", withVia(to, via)); return new Response(null, { status: res.status, headers: h }); }
   if (!(res.headers.get("content-type") ?? "").includes("text/html")) return res;
-  url.searchParams.delete("via");
-  const without = (url.pathname + url.search).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-  let html = (await res.text())
+  const html = (await res.text())
     .replace(/href="(\/(?:t|report|guides)(?=[\/?#"])[^"]*)"/g, (_m, u: string) => `href="${withVia(u.replace(/&amp;/g, "&"), via).replace(/&/g, "&amp;")}"`)
+    .replace(/(<form method="post" action=")(\/report\/search)(?=")/g, (_m, prefix, action) => prefix + withVia(action, via))
     .replace(/<form method="post" action="\/(?:report|t\/[^"]*)"[^>]*>/g, (m) => m + viaField(via));
-  // The note sits with the first question, so "Leave it out" (which reloads the page) can't cost anyone their answers.
-  html = html.replace(/<form method="post" action="\/(?:report|t\/)[^>]*>[\s\S]*?(?=<\/fieldset>)/, (m) => m + note(via, without));
   const h = new Headers(res.headers); h.delete("content-length");
   return new Response(html, { status: res.status, headers: h });
 }
