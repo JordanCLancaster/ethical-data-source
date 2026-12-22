@@ -16534,16 +16534,24 @@
   "source_url": "https://doi.org/10.1186/s13071-017-2468-y",
   "title": "Company study: puppies given up to 5 times the dose of Credelio",
   "lines": [
-   "The 32 beagle puppies were 8 weeks old at the start.",
-   "They got it once a month for 8 months, at 1, 3 or 5 times the top dose.",
-   "It had no effect on growth, eating, blood tests or nerve checks.",
-   "It covers one flea chew and one breed. The company that makes it ran the study."
+   "The 32 beagle puppies were 8 weeks old at the start, 8 of them an untreated comparison group.",
+   "They got it once a month for 8 months, at 1, 3 or 5 times the top label dose, up to 215 mg per kilogram.",
+   "Eye exams, heart tracings, blood tests, nerve checks and the post-mortem exam found nothing caused by the drug.",
+   "Soft or watery stools showed up in every group, the untreated one included, and the only vomiting was in two untreated dogs.",
+   "Male puppies on the single dose weighed less than the untreated males from day 42 on. The authors call that unrelated to the drug, since it didn't happen at the higher doses.",
+   "It covers one flea chew and one breed, in puppies that were healthy to start with. The company that makes it ran the study."
   ],
   "period": "2017",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-42509053",
@@ -16576,17 +16584,24 @@
   "source_url": "https://doi.org/10.3389/fvets.2025.1617072",
   "title": "Trial: 12 dogs switched to rich canned food overnight",
   "lines": [
-   "The switch didn't change how firm their stool scored on average.",
-   "Their stool did have more water in it.",
-   "Their gut bacteria shifted to a less healthy mix.",
-   "A probiotic didn't prevent that.",
-   "These were healthy lab beagles. A pet with a sensitive stomach may do worse."
+   "12 dogs went straight from dry kibble to a rich canned food, with no transition.",
+   "Their stool scores and stool pH didn't change on average, but the stool held more water from day 2, and that settled by day 6.",
+   "Their gut bacteria shifted within 2 days: less of the fiber-fermenting kinds and more of the ones linked to trouble, and the dysbiosis index went up.",
+   "The number of different bacteria fell too, and the mix still hadn't gone back to where it started by day 14.",
+   "A Bacillus subtilis probiotic, at either dose, changed none of this.",
+   "These were healthy lab beagles, average 6 years old, and the two foods were about as different as foods get. A pet with a sensitive stomach may do worse."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-41304148",
@@ -16643,16 +16658,24 @@
   "source_url": "https://doi.org/10.2500/ajra.2009.23.3368",
   "title": "Study: seven people who lost smell or taste after a chemical",
   "lines": [
-   "Ammonia, gasoline and hair salon chemicals were among the causes.",
-   "5 of the 7 had lost most or all of their smell.",
-   "2 of the 7 had trouble with taste.",
-   "These were the worst cases, seen at a special clinic over 23 years. None of the listed causes is bleach."
+   "Ammonia, gasoline, photo toner, hair perm chemicals, chemotherapy and a zinc nasal spray were the causes.",
+   "5 of the 7 had lost most or all of their sense of smell. 2 had trouble with taste.",
+   "Most of them lost it right away: gasoline sprayed up the nose, a bite into an ammonia capsule, a zinc spray that burned.",
+   "One woman lost her smell slowly over a remodel, because she kept mixing ammonia cleaner by smell and so used more and more of it.",
+   "Steroids, antibiotics and nasal sprays mostly did not help, and they came in months or years after the exposure.",
+   "These were 7 people seen at one clinic over more than 20 years, picked out of its records. Two of them were in lawsuits. None of the causes is bleach."
   ],
   "period": "2009",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-18441786",
@@ -17471,15 +17494,23 @@
   "source_url": "https://doi.org/10.3390/ani16172715",
   "title": "Study: gut health of 23 dogs that eat poop and 21 that don't",
   "lines": [
-   "The two groups had about the same gut bacteria.",
-   "Germs that cause illness were rare in both groups.",
-   "These were healthy dogs, and the study isn't about cat poop or litter. It didn't look at worms."
+   "21 dogs that had never been seen eating feces were compared with 23 that did.",
+   "Their gut bacteria were the same: no difference in the dysbiosis index or in any of the core bacteria measured.",
+   "Germs that cause illness were rare in both groups. Salmonella and parvovirus turned up in nobody, and the one dog carrying C. difficile was a non-eater.",
+   "Cat feces was one of the most common things owners named, along with horse and nutria droppings. 6 of the 23 ate human feces.",
+   "The authors say eating feces alone isn't a reason to rule a healthy dog out as a stool donor.",
+   "These were healthy adult dogs, and owners said whether their dog did it, so quiet eaters may be in the wrong group. Nobody tested for worms, which is the real reason vets worry about this."
   ],
   "period": "2026",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-24824368",
@@ -17828,15 +17859,26 @@
   "source_url": "https://doi.org/10.3390/ani12111376",
   "title": "Study: 72 dogs treated for something stuck in the gut",
   "lines": [
-   "A peach pit was the cause in 7% of them.",
-   "In 56% of cases, a scope got the object out. The rest needed surgery.",
+   "A peach pit was the object in 7% of them. Toys were the most common thing at 14%, then coins and metal bits, cloth, socks and balls.",
+   "Two thirds of the objects were still in the stomach, and a quarter had moved into the intestine.",
+   "In 56% of cases a scope got the object out, and that worked every time it was tried. The other 44% needed surgery.",
+   "Every dog whose object was in the stomach lived, whichever way it came out.",
+   "Three dogs died. All three needed a piece of bowel removed or more than one cut, and vomiting for more than a day was linked to dying.",
+   "Most were young, large dogs, and 82% were vomiting when they came in.",
+   "Dogs treated by scope went home the same day; most surgery cases stayed 2 to 3 days.",
    "All of these dogs already had a blockage. Dogs that passed a pit on their own aren't in it. It doesn't list avocado pits."
   ],
   "period": "2022",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-33744581",
@@ -18408,15 +18450,24 @@
   "source_url": "https://doi.org/10.3389/fvets.2024.1355560",
   "title": "Study: healthy dogs fed shiitake powder every day for 4 weeks",
   "lines": [
-   "Their weight and body shape didn't change.",
-   "Their cholesterol went down.",
-   "It used plain dried shiitake. Mushrooms from a dinner often come with onion, garlic, butter or salt."
+   "Four dogs got the powder and four didn't. After 4 weeks their weight and body shape hadn't changed.",
+   "Cholesterol in the dogs given the powder fell from 128 to 91. It drifted down in the other four too, by less.",
+   "Two markers of antioxidant activity went up in the dogs given the powder.",
+   "Liver enzymes didn't change, so the big dose did no visible harm over 4 weeks.",
+   "The dose was 800 mg of dried mushroom for each kilogram the dog weighed, every day, far more than a few mushrooms off a plate.",
+   "Only 8 beagles, 4 weeks, no dummy capsule for the control dogs. It used plain dried shiitake. Mushrooms from a dinner often come with onion, garlic, butter or salt."
   ],
   "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-28512605",
