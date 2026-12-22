@@ -33609,5 +33609,94 @@
   "methods": "M4 M8 M9",
   "kind": "study",
   "read": "abstract"
+ },
+ {
+  "id": "report-cr-prius-refurbished-life",
+  "topics": [
+   "cars/hybrid/refurbished-battery-how-long-lasts"
+  ],
+  "source": "Consumer Reports, owner comments on the 2005 to 2013 Toyota Prius, read December 2026",
+  "source_url": "https://www.consumerreports.org/cars/toyota/prius/2007/reliability/",
+  "title": "Prius owners: replacement hybrid batteries that failed after about 3 to 5 years",
+  "lines": [
+   "One reconditioned battery was almost 5 years old when it quit, and out of warranty.",
+   "A $1,600 battery from another brand went in during 2023 and failed in 2026. That owner then paid $3,600 for a Toyota one.",
+   "One rebuilt battery died, but a lifetime warranty covered it. The new one was free and took a couple of weeks.",
+   "Another owner had \"one replacement after another\" from an outside company.",
+   "On a 2012 car, a replacement failed within 3 years. The warranty covered that one too.",
+   "These are a handful of comments, and owners mostly write when something breaks. Rebuilt batteries that are still fine are missing."
+  ],
+  "period": "Read December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Consumer Reports",
+  "read": "paper"
+ },
+ {
+  "id": "report-cr-prius-battery-prices",
+  "topics": [
+   "cars/hybrid/prius-battery-replacement-cost"
+  ],
+  "source": "Consumer Reports, owner comments on the 2005 to 2013 Toyota Prius, read December 2026",
+  "source_url": "https://www.consumerreports.org/cars/toyota/prius/2010/reliability/",
+  "title": "Prius owners: nine prices paid for a hybrid battery, $900 to $4,949",
+  "lines": [
+   "Rebuilt or another brand: $900 with a warranty, $1,600, and $3,300 put in at home with a lifetime warranty.",
+   "Toyota battery, or put in by a dealer: $2,500, $3,300 and $3,600. A set of new cells cost $2,500.",
+   "Two more paid $2,700 and $4,949 and did not say which kind.",
+   "The middle price was $2,700.",
+   "It is nine people, in different years. The prices are what they wrote, not checked bills."
+  ],
+  "period": "Read December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Consumer Reports",
+  "read": "paper"
+ },
+ {
+  "id": "nhtsa-rebuilt-transmission-life",
+  "topics": [
+   "cars/transmission/replacement-type-new-reman-used",
+   "cars/transmission/replacement-failed-again"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: how long 13 rebuilt or used transmissions lasted before trouble came back",
+  "lines": [
+   "Nine owners gave the miles. They ran from 1,000 to 48,000, and the middle one was 30,000.",
+   "The other four gave a time: about 4 months, under 6 months, under a year and 2 years.",
+   "Twelve were rebuilt. One was used. It cost $2,100 to put in and lasted 4 months.",
+   "Four of the 13 were Honda Odysseys or Accords.",
+   "These are only the ones that broke, because people write to NHTSA when something fails. It does not show how long most rebuilt transmissions last."
+  ],
+  "period": "2010 to 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "export",
+  "note": "Matched by words in the complaint. We read all 18 matches, and 13 gave how long it lasted."
+ },
+ {
+  "id": "nhtsa-ev-replacement-pack-life",
+  "topics": [
+   "cars/ev/battery-module-repair-vs-pack"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: seven electric cars whose replacement battery failed too",
+  "lines": [
+   "Six were Teslas and one was a Nissan Leaf. Together they went through 10 replacement batteries.",
+   "Those lasted from about 15,000 to 84,000 miles. The middle was about 32,000.",
+   "Four of the owners said they were given rebuilt batteries. A fifth suspected it.",
+   "One Tesla Model 3 was on its third rebuilt battery by 77,000 miles.",
+   "For single modules, one Volkswagen ID.4 owner was on a third swap within a year.",
+   "These are only the ones that failed again and gave the miles. It does not show how many replacement batteries are still running."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "export",
+  "note": "Matched by words in the complaint. We read all 29 matches. Some others said a replacement failed but gave no miles. All seven complaints were filed in 2026."
  }
 ]
