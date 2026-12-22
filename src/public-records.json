@@ -23874,16 +23874,23 @@
   "source_url": "https://doi.org/10.1371/journal.pone.0227701",
   "title": "Study: poison center calls about dogs and opioids, 2006 to 2014",
   "lines": [
-   "Calls were more common in counties where doctors prescribed more opioids.",
-   "Younger and smaller dogs came up more often.",
-   "The share of calls about opioids fell over those years.",
+   "5,162 of 189,594 dog poisoning calls involved an opioid, about 2.7%.",
+   "Calls were more common in counties where doctors prescribed more opioids, levelling off around 150 prescriptions per 100 people.",
+   "Younger and smaller dogs came up more often. The middle dog was 2 years old and 27 lb. Terriers were the exception: heavier ones came up more.",
+   "Un-neutered dogs came up 22% more often than neutered ones.",
+   "The share of calls about opioids peaked at 3.3% in 2008 and fell to 2.2% by 2014, even after accounting for prescribing rates.",
    "It shows which dogs get into opioids, not how they did afterward. A sleepy dog with slow breathing needs an emergency vet."
   ],
   "period": "2020",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-9262672",
@@ -24083,15 +24090,25 @@
   "source_url": "https://doi.org/10.3389/fvets.2025.1581490",
   "title": "Study: joint and bone problems reported after Librela, European records and 19 dogs",
   "lines": [
-   "Torn ligaments, broken bones and swollen or infected joints were reported about 9 times as often as with six other pain drugs combined.",
-   "A panel of 18 experts reviewed 19 dogs. All agreed that Librela probably sped up the joint damage.",
-   "Reports can rise because a drug is new or in the news. It can't say how many dogs are affected."
+   "Torn ligaments, broken bones, swollen or infected joints and bone tumours were reported about 9 times as often as with six other pain drugs combined.",
+   "Over 45 months Librela collected about 20 times the reports of the most-reported NSAID, and 3 times all six comparison drugs put together over 20 years.",
+   "Of 4,289 such reports, 88% concerned Librela, and 88% of those came from vets rather than owners.",
+   "18 experts reviewed 19 dogs and all said they were very suspicious that Librela was behind the joint damage. None had financial ties to veterinary drug companies. They judged the 19 as a group, not case by case.",
+   "In those 19: the elbow was the joint in 13, 7 had a bone break through the diseased joint, and 2 whose hocks were healthy before treatment had them destroyed. The average dog had had 12.7 doses.",
+   "The FDA wrote to vets in December 2024 about 18 safety signals for Librela, including lameness.",
+   "Reports can rise because a drug is new or in the news, and nobody counted how many dogs took each drug, so 9 times the reports is not 9 times the risk. The authors call it a starting point for investigation, not proof."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-35622759",
@@ -24102,17 +24119,25 @@
   "source_url": "https://doi.org/10.3390/vetsci9050231",
   "title": "Study: what makes heat illness deadly in UK dogs",
   "lines": [
-   "Exercise was the most common trigger.",
-   "Dogs trapped somewhere hot, such as a car, got sicker.",
-   "Older dogs and flat-faced dogs were more likely to die.",
-   "The middle temperature on those days was only about 62°F.",
+   "Exercise was the trigger in 71% of cases. Hot cars were only 6%, and hot buildings 3%.",
+   "But dogs trapped in a hot car had 3 times the odds of severe illness, because they can't get away and nobody is watching.",
+   "Older dogs were more likely to die, and so were flat-faced breeds, even though flat faces didn't predict severe illness as such.",
+   "The middle heat-stress reading on those days was 16.9°C (62°F) on a scale that combines temperature, humidity, sun and wind. These dogs got heat illness in weather that doesn't feel dangerous.",
+   "Dogs in London had nearly twice the odds of heat illness as dogs in the North West, probably the city heat-island effect.",
+   "Across the UK about 1 dog in 2,500 under veterinary care had a heat illness in 2016.",
    "It covers all heat illness, not only at groomers."
   ],
   "period": "2022",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-23417078",
@@ -24143,16 +24168,24 @@
   "source_url": "https://doi.org/10.3390/ani15101441",
   "title": "Review: bird flu (H5N1) in cats, 21 studies",
   "lines": [
-   "Among cats tested in 8 studies, 0.7% had it.",
-   "In 35 published cases, 74% died.",
-   "Breathing trouble and nerve signs were the main ones.",
-   "Published cases lean toward the worst ones. It doesn't say how many caught it from raw food."
+   "Among 3,586 cats tested across 8 studies, 0.7% had it.",
+   "In 35 published cases, 74% died, most within about two days of the first sign.",
+   "The main signs were nerve ones, wobbliness and getting worse fast, plus tiredness and fever.",
+   "Outbreaks were traced to contaminated raw poultry, raw duck meat and raw milk. In two Seoul shelters at least 39 cats died after raw duck meat.",
+   "Shelter cats were over-represented, and 59% of all the cases were in 2024 and 2025.",
+   "Published cases lean toward the worst ones, so the 74% is not the odds for a cat that catches it. The review doesn't give a share of cases caused by raw food."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-19121174",
@@ -24265,18 +24298,27 @@
   ],
   "source": "J Feline Med Surg, 2023, PubMed 37975186",
   "source_url": "https://doi.org/10.1177/1098612X231198416",
-  "title": "Case report: five cats that scratched themselves raw after Solensia",
+  "title": "Case series: five cats that scratched themselves raw after Solensia",
   "lines": [
    "It began 3 to 18 days after a shot.",
-   "The sores were on the head and neck, not where the shot went in.",
-   "Three cats got another shot, and all three reacted again.",
+   "The sores were on the head and neck, not where the shot went in, so an owner may not connect them to it.",
+   "In cats that went on to get more injections, the reaction came back and tended to start sooner each time.",
+   "In the maker's own trials, 18% of cats on the drug had a skin problem against 9% on a placebo.",
+   "The worst of these five needed the neck lesion surgically removed after 18 weeks, antibiotics and steroids having failed.",
+   "All four vets who sent in cases still recommend the drug, but warn owners this can happen.",
    "It is five cats. It doesn't show how often it happens."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-41742572",
@@ -24287,16 +24329,25 @@
   "source_url": "https://doi.org/10.1093/jvimsj/aalag003",
   "title": "Study: 5,248 FDA reports about Solensia",
   "lines": [
-   "Itching, hair loss, sores and other skin problems were reported most.",
-   "Skin ulcers stood out most compared with other drugs.",
-   "Joint problems and weakness also came up, and they aren't on the label.",
+   "Itching, hair loss, sores and other skin problems were reported most: itching in 1,196 reports, hair loss in 580.",
+   "Skin ulcers stood out most compared with other drugs, reported about 15 times as often.",
+   "Joint problems, weakness and poor coordination also came up, and they aren't on the label.",
+   "Most of the skin problems are already on the label.",
+   "The middle time from a dose to the problem was 5 days, and it lasted about 16 days.",
+   "84% of the reports were about cats over 10, and half came from vets. 6% of reports listed euthanasia and 4% death, but a report doesn't show the drug caused it, and these are mostly older cats with arthritis.",
    "These are reports, not proof. They don't show how often it happens."
   ],
   "period": "2026",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-40018984",
@@ -24305,18 +24356,26 @@
   ],
   "source": "J Vet Pharmacol Ther, 2025, PubMed 40018984",
   "source_url": "https://doi.org/10.1111/jvp.13503",
-  "title": "Review: Apoquel safety, from lab studies to reports since 2013",
+  "title": "Review by the maker: Apoquel safety, from lab studies to reports since 2013",
   "lines": [
-   "Diarrhea, poor appetite and low energy were reported most.",
-   "Each was rare compared with how many dogs take it.",
-   "In one comparison, dogs on Apoquel got cancer no more often than dogs on other allergy drugs.",
-   "It is a favorable review of the drug. Check who wrote and paid for it before you lean on it."
+   "The US label lists, in order of how often they're reported: vomiting, low energy, poor appetite, diarrhea, raised liver enzymes, skin problems, seizures, extra thirst and demodex mange.",
+   "The maker counted 21,867 reports against an estimated 91 million treatment courses, which it calls rare. That compares voluntary reports with doses sold, so the real rate is higher by an unknown amount.",
+   "The label was updated in 2020 to warn that the drug damps the immune system and that new growths, benign and malignant, were seen in trials and reported afterwards. Death, including euthanasia, has been reported.",
+   "In one field study of 283 dogs, 3.9% developed histiocytomas.",
+   "In a study of 660 dogs matched for age and breed, growths were no more common on this drug (5.6%) than on other allergy treatments (4.4%).",
+   "All three authors are current or former Zoetis employees or paid consultants, and Zoetis makes this drug."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-34180084",
@@ -24325,17 +24384,25 @@
   ],
   "source": "Vet Dermatol, 2021, PubMed 34180084",
   "source_url": "https://doi.org/10.1111/vde.12984",
-  "title": "Trial: one Cytopoint shot or salt water for itchy dogs",
+  "title": "Trial: one Cytopoint shot or salt water in 123 itchy dogs",
   "lines": [
    "Side effects were about as common with Cytopoint as with salt water.",
    "After 28 days itching was down 58% with Cytopoint and 22% with salt water.",
-   "It lasted 28 days after one shot. Rare reactions wouldn't show up."
+   "Owners rated the overall response 68% on the drug against 33% on salt water.",
+   "By day 28, 18 of the 62 salt-water dogs were missing from the itching analysis against 6 of 61 on the drug, which can flatter the drug's side of the comparison.",
+   "It lasted 28 days after one shot. Rare reactions wouldn't show up, and the protocol was approved by the sponsor's own ethics board."
   ],
   "period": "2021",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-16898110",
