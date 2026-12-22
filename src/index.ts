@@ -163,7 +163,7 @@ function topicRows(list: TRow[], counts: Record<string, number>, min: number, sh
 const GROUP_NAMES: Record<string, string> = { dogs: "Dogs", cats: "Cats", birds: "Birds", small: "Small pets", reptiles: "Reptiles", horses: "Horses", fish: "Fish" };
 
 const CONSENT_VERSION = "consent-statement-v1-2026-12-19";
-const REPORT_CONSENT_VERSION = "report-consent-v3-profile-default";
+const REPORT_CONSENT_VERSION = "report-consent-v4-short";
 const LANES: Record<string, string> = {
   pets: "Pets",
   supplements: "Supplements",
@@ -559,13 +559,12 @@ const CAVEAT = `<p class="small">These are reports from people who chose to tell
 function consentStatement(env: Env): string {
   return `<p><strong>What you're agreeing to</strong></p>
 <ul>
-<li>We store this report, including any health details in it, and use it to build public summaries. We publish counts and summaries only, never your report.</li>
-<li>You don't need an account to report. If you're signed in, your account setting picks whether a new report is saved privately to your profile. You can change that on each form. You get a private code to update or delete it either way.</li>
-<li>We remove names, phone numbers, emails and addresses that we spot. Please leave them out.</li>
-<li>If a dangerous drug such as street fentanyl is reported, we may share what was reported (the drug, area and outcome) with public health and safety agencies. We never share who you are.</li>
-<li>You can delete your report any time with your code. It disappears from view straight away and is erased for good after ${graceDays(env)} days. Summaries already published can't be recalled, but deleted reports are left out of everything after.</li>
-<li>This is not medical, veterinary or legal advice. Reports come from the public and may be wrong.</li>
-<li>Full details: <a href="/terms">Terms of Use</a>, <a href="/privacy">Privacy Policy</a> and <a href="/consent">Consent and your data</a>.</li>
+<li><strong>What we keep:</strong> this report, including any health details in it. Please leave out names, phone numbers and addresses. We remove any we spot.</li>
+<li><strong>How we use it:</strong> we count it in public summaries. We never publish your report itself.</li>
+<li><strong>Dangerous drugs:</strong> if one is reported, such as street fentanyl, we may tell public health and safety agencies the drug, area and outcome. We never say who you are.</li>
+<li><strong>If you change your mind:</strong> delete it any time with your private code. It's hidden straight away and erased after ${graceDays(env)} days. Backup copies can take up to six months to clear. Summaries already published stay up.</li>
+<li><strong>Not advice:</strong> reports come from the public and may be wrong. This isn't medical, veterinary or legal advice.</li>
+<li><strong>The full version:</strong> <a href="/terms">Terms</a>, <a href="/privacy">Privacy Policy</a>, <a href="/consent">Consent and your data</a>.</li>
 </ul>
 <a id="consent-end" href="#consent_ok" tabindex="0">End of the consent statement</a>`;
 }
