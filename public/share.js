@@ -53,7 +53,7 @@
       if (phone) return; e.preventDefault(); copy(both()).then(function (ok) { say(ok ? "Copied. Paste it in a text on your phone." : "Copy didn't work. Use Copy link instead."); }); } },
     { id: "facebook", name: "Facebook", href: function () { return "https://www.facebook.com/sharer/sharer.php?u=" + enc(data.url); }, click: copyFirst("Facebook", " above the link") },
     { id: "instagram", name: "Instagram", run: story },
-    { id: "snapchat", name: "Snapchat", href: function () { return "https://snapchat.com/scan?attachmentUrl=" + enc(data.url); }, click: copyFirst("Snapchat", "") },
+    { id: "snapchat", name: "Snapchat", href: function () { return "https://snapchat.com/scan?attachmentUrl=" + enc(data.url); }, click: function (e) { if (phone) copyFirst("Snapchat", "")(e); else say("Point Snapchat's camera at the yellow code that opens."); } },
     { id: "whatsapp", name: "WhatsApp", href: function () { return "https://wa.me/?text=" + enc(both()); } },
     { id: "x", name: "X (Twitter)", href: function () { return "https://x.com/intent/post?text=" + enc(message()) + "&url=" + enc(data.url); } },
     { id: "telegram", name: "Telegram", href: function () { return "https://t.me/share/url?url=" + enc(data.url) + "&text=" + enc(message()); } },
