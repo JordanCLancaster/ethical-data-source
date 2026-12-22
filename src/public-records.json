@@ -11932,7 +11932,8 @@
  {
   "id": "study-pubmed-15649828",
   "topics": [
-   "other/food/green-potatoes"
+   "other/food/green-potatoes",
+   "pets/guinea-pigs/potato"
   ],
   "source": "Regul Toxicol Pharmacol, 2005, PubMed 15649828",
   "source_url": "https://doi.org/10.1016/j.yrtph.2004.09.004",
@@ -13603,7 +13604,8 @@
  {
   "id": "study-pubmed-21827595",
   "topics": [
-   "pets/dogs/magnets"
+   "pets/dogs/magnets",
+   "pets/ferrets/magnet"
   ],
   "source": "J Vet Emerg Crit Care (San Antonio), 2011, PubMed 21827595",
   "source_url": "https://doi.org/10.1111/j.1476-4431.2011.00653.x",
@@ -13824,7 +13826,8 @@
  {
   "id": "study-pubmed-30538939",
   "topics": [
-   "pets/dogs/diaper-cream-zinc"
+   "pets/dogs/diaper-cream-zinc",
+   "pets/dogs/baby-oil-cosmetics"
   ],
   "source": "Open Vet J, 2018, PubMed 30538939",
   "source_url": "https://doi.org/10.4314/ovj.v8i4.17",
@@ -17275,6 +17278,1080 @@
   "read": "abstract"
  },
  {
+  "id": "nhtsa-rodent-damage",
+  "topics": [
+   "diy/pest/mice-in-vehicle-or-equipment"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: mice, rats and squirrels chewing up cars",
+  "lines": [
+   "903 complaints since 2005 describe damage or nests from mice, rats, squirrels or other rodents. 716 of them mention wiring, and 116 mention the fuel line or tank.",
+   "Per year: about 49 a year over 2021 to 2025; about 63 a year over 2016 to 2025. That is down 36% from 2016 to 2020.",
+   "Where an owner gave a dollar figure (210 complaints), it was typically $1,200; the middle half were $600 to $2,925.",
+   "361 blame wire coating made with soy. Owners say that; NHTSA hasn't confirmed it.",
+   "18 list a fire and 9 list a crash.",
+   "Most people never tell NHTSA about chewed wires, so this isn't how often it happens. NHTSA doesn't confirm each complaint."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 18 of 20 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-nacs-adapter-recalls",
+  "topics": [
+   "cars/ev/nacs-adapter-problems"
+  ],
+  "source": "NHTSA vehicle and equipment recall file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA recalls: adapters for charging at a Tesla plug",
+  "lines": [
+   "Five brands of adapter have been recalled since 2024. Together that is 18,694 adapters.",
+   "EVject: 8,900, no protection against overheating. A2Z Typhoon: 8,016, the lock can come loose and overheat.",
+   "Lectron Vortex: 1,624, may not latch firmly. Nivion: 130, can arc. JecoEV: 24, no overheating protection and may not latch.",
+   "A recall covers units that could have the defect. It is not a count of adapters that failed. Adapters that came from a carmaker aren't in this list."
+  ],
+  "period": "April 2024 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Recalls 24E033, 24E059, 24E081, 24E093 and 25E001. Look up a recall number at nhtsa.gov/recalls.",
+  "kind": "export"
+ },
+ {
+  "id": "ora-tv",
+  "topics": [
+   "appliances/tv/repair-vs-replace"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: flat-screen TVs",
+  "lines": [
+   "Since 2013, volunteers at repair cafés logged 4,211 flat-screen TVs where the result is known.",
+   "1,318 were fixed (31%), 1,221 could be fixed but needed more work or a part (29%), and 1,672 were beyond repair (40%).",
+   "Per year: about 611 a year over 2021 to 2025; about 380 a year over 2016 to 2025.",
+   "Share fixed: 32% in 2016 to 2020, 31% in 2021 to 2025 (about the same).",
+   "Where the age was given (1,635), it was typically 8 years; the middle half were 5 to 11 years.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type. Records with an unknown result are left out.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-tv-nopic",
+  "topics": [
+   "appliances/tv/backlight-failure-diy",
+   "appliances/tv/repair-vs-replace"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: TVs with no picture or a bad backlight",
+  "lines": [
+   "Since 2013, volunteers at repair cafés logged 533 flat-screen TVs with no picture, a black screen or a backlight fault where the result is known.",
+   "112 were fixed (21%), 176 could be fixed but needed more work or a part (33%), and 245 were beyond repair (46%).",
+   "Per year: about 77 a year over 2021 to 2025; about 49 a year over 2016 to 2025.",
+   "Share fixed: 18% in 2016 to 2020, 21% in 2021 to 2025 (about the same).",
+   "Where the age was given (264), it was typically 7 years; the middle half were 5 to 10 years.",
+   "In 243 of them the notes name the backlight or its LED strips: 61 were fixed (25%).",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some. We read a random sample of 16 backlight matches; all fit.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-laptop-liquid",
+  "topics": [
+   "appliances/laptop/liquid-spill"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: laptops with a spill or water damage",
+  "lines": [
+   "Since 2013, volunteers at repair cafés logged 123 laptops with a spill or water damage where the result is known.",
+   "38 were fixed (31%), 39 could be fixed but needed more work or a part (32%), and 46 were beyond repair (37%).",
+   "Per year: about 13 a year over 2021 to 2025; about 10 a year over 2016 to 2025.",
+   "Where the age was given (65), it was typically 5 years; the middle half were 4 to 7 years.",
+   "For comparison, 58% of all 16,296 laptops brought in were fixed.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some. We read a random sample of 30 matches; 28 fit.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-phone-water",
+  "topics": [
+   "appliances/phone/water-damage-rice"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: phones that got wet",
+  "lines": [
+   "Since 2014, volunteers at repair cafés logged 89 phones that got wet where the result is known.",
+   "15 were fixed (17%), 35 could be fixed but needed more work or a part (39%), and 39 were beyond repair (44%).",
+   "Per year: about 7 a year over 2021 to 2025; about 8 a year over 2016 to 2025.",
+   "Where the age was given (46), it was typically 3 years; the middle half were 2 to 5 years.",
+   "For comparison, 59% of all 6,061 phones brought in were fixed.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some. We read a random sample of 30 matches; 29 fit.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-phone-screen",
+  "topics": [
+   "appliances/phone/screen-repair-third-party"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: phones with a screen problem",
+  "lines": [
+   "Since 2013, volunteers at repair cafés logged 1,163 phones with a screen problem where the result is known.",
+   "564 were fixed (48%), 447 could be fixed but needed more work or a part (38%), and 152 were beyond repair (13%).",
+   "Per year: about 98 a year over 2021 to 2025; about 106 a year over 2016 to 2025.",
+   "Share fixed: 49% in 2016 to 2020, 47% in 2021 to 2025 (about the same).",
+   "Where the age was given (472), it was typically 3 years; the middle half were 2 to 5 years.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-phone-battery",
+  "topics": [
+   "appliances/phone/battery-health-replacement"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: phones with a battery problem",
+  "lines": [
+   "Since 2013, volunteers at repair cafés logged 550 phones with a battery problem where the result is known.",
+   "255 were fixed (46%), 217 could be fixed but needed more work or a part (39%), and 78 were beyond repair (14%).",
+   "Per year: about 62 a year over 2021 to 2025; about 50 a year over 2016 to 2025.",
+   "Share fixed: 46% in 2016 to 2020, 48% in 2021 to 2025 (about the same).",
+   "Where the age was given (276), it was typically 5 years; the middle half were 3.5 to 7 years.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-swollen",
+  "topics": [
+   "appliances/laptop/swollen-battery-trackpad",
+   "appliances/phone/swollen-battery",
+   "appliances/laptop/swollen-battery-repair-cost"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: devices with a swollen battery",
+  "lines": [
+   "Since 2016, volunteers at repair cafés logged 104 devices with a swollen battery, mostly laptops and phones, where the result is known.",
+   "31 were fixed (30%), 47 could be fixed but needed more work or a part (45%), and 26 were beyond repair (25%).",
+   "Per year: about 14 a year over 2021 to 2025; about 9 a year over 2016 to 2025.",
+   "Where the age was given (67), it was typically 6 years; the middle half were 4 to 10 years.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some. We read a random sample of 24 matches; all fit.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-microwave",
+  "topics": [
+   "appliances/microwave/repair-or-replace",
+   "appliances/microwave/how-long-did-microwave-last"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: microwaves",
+  "lines": [
+   "Since 2014, volunteers at repair cafés logged 2,679 microwaves where the result is known.",
+   "1,255 were fixed (47%), 591 could be fixed but needed more work or a part (22%), and 833 were beyond repair (31%).",
+   "Per year: about 403 a year over 2021 to 2025; about 235 a year over 2016 to 2025.",
+   "Share fixed: 42% in 2016 to 2020, 48% in 2021 to 2025 (about the same).",
+   "Where the age was given (1,123), it was typically 9 years; the middle half were 5 to 14 years.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type. Records with an unknown result are left out.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-fridge",
+  "topics": [
+   "appliances/refrigerator/stopped-cooling-repair-or-replace"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: fridges and freezers",
+  "lines": [
+   "Since 2014, volunteers at repair cafés logged 373 fridges and freezers where the result is known.",
+   "158 were fixed (42%), 96 could be fixed but needed more work or a part (26%), and 119 were beyond repair (32%).",
+   "Per year: about 56 a year over 2021 to 2025; about 31 a year over 2016 to 2025.",
+   "Where the age was given (144), it was typically 7 years; the middle half were 3.8 to 11 years.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type. Records with an unknown result are left out. Most people can't carry a big fridge in, so small ones are likely common.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-dishwasher",
+  "topics": [
+   "appliances/dishwasher/how-long-did-dishwasher-last",
+   "appliances/dishwasher/control-board-failure"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: dishwashers",
+  "lines": [
+   "Since 2015, volunteers at repair cafés logged 153 dishwashers or dishwasher parts where the result is known.",
+   "68 were fixed (44%), 40 could be fixed but needed more work or a part (26%), and 45 were beyond repair (29%).",
+   "Per year: about 25 a year over 2021 to 2025; about 13 a year over 2016 to 2025.",
+   "Where the age was given (72), it was typically 10 years; the middle half were 5.8 to 13 years.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type. Records with an unknown result are left out.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-washer",
+  "topics": [
+   "appliances/washer/bearing-failure",
+   "appliances/washer/control-module-failure"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: washing machines",
+  "lines": [
+   "Since 2015, volunteers at repair cafés logged 154 washing machines or washing machine parts where the result is known.",
+   "75 were fixed (49%), 45 could be fixed but needed more work or a part (29%), and 34 were beyond repair (22%).",
+   "Per year: about 22 a year over 2021 to 2025; about 13 a year over 2016 to 2025.",
+   "Where the age was given (60), it was typically 10 years; the middle half were 5.8 to 15 years.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type. Records with an unknown result are left out. The entry covers every kind of washer fault.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-dryer-heat",
+  "topics": [
+   "appliances/dryer/not-heating"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: dryers that stopped heating or drying",
+  "lines": [
+   "Since 2019, volunteers at repair cafés logged 21 clothes dryers that stopped heating or drying where the result is known.",
+   "11 were fixed (52%), 5 could be fixed but needed more work or a part (24%), and 5 were beyond repair (24%).",
+   "Per year: about 4 a year over 2021 to 2025; about 2 a year over 2016 to 2025.",
+   "For all 193 clothes dryers brought in with any fault, 56% were fixed. Typical fixes were a burned-out heating element, a thermostat, a tripped heat cutoff or a dirty sensor.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some. We read every match.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-age",
+  "topics": [
+   "appliances/general/age-at-first-major-repair",
+   "appliances/warranty/failed-just-after-warranty-ended"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café records: how old home appliances were when they broke",
+  "lines": [
+   "Volunteers at repair cafés logged the age of 57,999 broken home appliances, such as vacuums, coffee makers, toasters and microwaves.",
+   "They were typically 6 years old; the middle half were 3 to 10 years.",
+   "5% were 1 year old, 10% were 2 years old and 11% were 3 years old.",
+   "Being newer made little difference: 49% of those under 3 years old were fixed, against 53% of those 5 to 10 years old.",
+   "Ages are the owner's guess. Items still under warranty usually go back to the store, so few of them show up here."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Most records have no age. Items under 1 year or over 40 years are left out.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-brand-age",
+  "topics": [
+   "appliances/general/high-end-vs-standard-lifespan"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café records: age of pricey and standard brands when they broke",
+  "lines": [
+   "Volunteers at repair cafés log the brand and age of broken appliances. Some pricey brands were older when they came in, and some weren't.",
+   "Vacuums: Miele, typically 8 years old (1,600 machines); all other named brands, 5 years (9,609).",
+   "Toasters: Dualit, 10 years (293); Smeg, 4 years (99); all named brands other than Dualit, about 6 years (2,578).",
+   "Kettles: Smeg, 3 years (59); all other named brands, 5 years (2,328).",
+   "This isn't a lifespan. People are more likely to bring in a pricey item for repair, and newer brands have fewer old machines around."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Ages are the owner's guess, and most records have no age.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "nhtsa-shop-days",
+  "topics": [
+   "cars/shop/days-in-shop-major-repair"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: how long cars sat in the shop",
+  "lines": [
+   "1,746 complaints to NHTSA since 2005 say how long the car had been in the shop or how long the owner had been without it.",
+   "Half said 3 weeks or less. The middle half were between 2 weeks and 2 months.",
+   "In complaints from 2021 to 2025 (614), half said 5 weeks or less, up from 3 weeks in 2016 to 2020 (319).",
+   "30 days or longer: 35% in 2016 to 2020, 56% in 2021 to 2025. 90 days or longer: 10%, then 21%.",
+   "Many of these cars were still in the shop when the owner wrote, so the full wait was longer.",
+   "People file these when something has gone badly wrong. NHTSA doesn't confirm each one, and an ordinary repair takes less time."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by words such as \"in the shop for 3 weeks\". We read a random sample of 40 matches; all fit. 17 copies of one identical complaint were removed.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-road-hazard",
+  "topics": [
+   "cars/tires/road-hazard-warranty-claim"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: did the road hazard plan pay for the tire?",
+  "lines": [
+   "We read every complaint to NHTSA since 2005 that names a tire and a road hazard warranty or plan. In 44 of them the owner had a plan and said what happened.",
+   "30 of the 44 got at least one tire replaced under the plan. 14 were refused.",
+   "Reasons for refusing: the plan had run out, the tread was worn, the tire was driven flat, the shop called it a defect instead of road damage, or a different shop would not take the plan.",
+   "3 owners said they still paid part of it, from $35 to about $87 a tire.",
+   "7 more owners were turned down because they had not bought the plan.",
+   "These owners wrote in because a tire failed, so this isn't a fair sample of all claims. NHTSA doesn't confirm each complaint."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Claude read and sorted these by hand. A person has not checked the sorting yet.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-abuse-denial",
+  "topics": [
+   "cars/engine/warranty-denied-track-use"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: warranty denied for abuse or hard driving",
+  "lines": [
+   "We read the complaints to NHTSA since 2005 that say a warranty claim was refused for abuse, misuse, racing or over-revving. 24 fit.",
+   "1 of the 24 said the maker later fixed the car for free, as goodwill: a 2004 Subaru Impreza with a broken transmission. The other 23 had not won when they wrote.",
+   "Most were about a clutch, transmission, rear axle or engine.",
+   "Bills or quotes ran from $2,200 for a clutch to about $19,600 for the transmission and clutch in a 2023 BMW M2.",
+   "Proof the companies pointed to included a race video on YouTube and a stored code showing 7,675 rpm for 0.6 seconds.",
+   "Owners file these complaints themselves, and we only have their side. NHTSA doesn't confirm each one."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Claude read and sorted these by hand. Refusals over oil changes or upkeep are counted on a different page. A person has not checked the sorting yet.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-oven-door-close",
+  "topics": [
+   "appliances/range/oven-door-wont-close"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: oven doors that won't close or come off",
+  "lines": [
+   "30 of the 70,000 reports in CPSC's public file are about an oven door that wouldn't close or seal, or a door or hinge that came loose.",
+   "23 said the door would not close or seal, and 9 of those blamed a hinge or spring.",
+   "10 of the 23 said escaping heat made the knobs, the front or nearby cupboards very hot.",
+   "Per year: about 1 a year over 2021 to 2025; about 1 a year over 2016 to 2025.",
+   "At least 2 owners said new hinges did not fix it for good. One could not get hinge parts at all.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Claude read every match and sorted them by hand. A person has not checked the sorting yet.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-floor-leak",
+  "topics": [
+   "appliances/leaks/subfloor-joist-damage",
+   "appliances/washer/leak-without-contents-insurance"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: floors damaged by a leaking appliance",
+  "lines": [
+   "65 of the 70,000 reports in CPSC's public file say a leaking or flooding appliance damaged a floor.",
+   "27 were refrigerators, 22 were dishwashers and 16 were washing machines.",
+   "Per year: about 5 a year over 2021 to 2025; about 4 a year over 2016 to 2025.",
+   "Few gave a price. 2 fridge leaks cost $12,000 each.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report. We read a random sample of 25 matches; 24 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "study-pubmed-30182795",
+  "topics": [
+   "pets/dogs/psilocybin"
+  ],
+  "source": "J Psychopharmacol, 2018, PubMed 30182795",
+  "source_url": "https://doi.org/10.1177/0269881118793086",
+  "title": "Poison center study: 5,883 people exposed to magic mushrooms",
+  "lines": [
+   "Hallucinations were the most common effect, in 46%.",
+   "24% were agitated and 18% had a fast heartbeat.",
+   "Seizures, overheating and coma were rare, but they did happen.",
+   "Most went home from the emergency room.",
+   "These were people, mostly 13 to 29 years old, not dogs."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39288500",
+  "topics": [
+   "pets/dogs/psilocybin"
+  ],
+  "source": "Am J Emerg Med, 2024, PubMed 39288500",
+  "source_url": "https://doi.org/10.1016/j.ajem.2024.09.038",
+  "title": "Poison center study: 36 people who ate mushroom chocolate",
+  "lines": [
+   "Nobody died. One had a seizure.",
+   "Most effects lasted 3 to 24 hours.",
+   "7 of the 36 (19%) had an uneven heartbeat.",
+   "These were people, not dogs. It doesn't cover the harm from the chocolate itself, which is worse for dogs."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38962708",
+  "topics": [
+   "pets/dogs/cooked-store-mushrooms"
+  ],
+  "source": "Front Vet Sci, 2024, PubMed 38962708",
+  "source_url": "https://doi.org/10.3389/fvets.2024.1355560",
+  "title": "Study: healthy dogs fed shiitake powder every day for 4 weeks",
+  "lines": [
+   "Their weight and body shape didn't change.",
+   "Their cholesterol went down.",
+   "It used plain dried shiitake. Mushrooms from a dinner often come with onion, garlic, butter or salt."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28512605",
+  "topics": [
+   "pets/dogs/snake-plant"
+  ],
+  "source": "J Intercult Ethnopharmacol, 2017, PubMed 28512605",
+  "source_url": "https://doi.org/10.5455/jice.20170421103553",
+  "title": "Lab study: rats given snake plant leaf extract",
+  "lines": [
+   "None of the rats died in the first day after swallowing a very large dose.",
+   "They didn't act differently either.",
+   "Injected into the belly, much smaller doses did kill.",
+   "These were rats given an extract. It doesn't say how often a dog throws up after chewing the leaves."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23500775",
+  "topics": [
+   "pets/dogs/aloe"
+  ],
+  "source": "Food Chem Toxicol, 2013, PubMed 23500775",
+  "source_url": "https://doi.org/10.1016/j.fct.2013.03.002",
+  "title": "Lab study: rats that drank aloe juice for 3 months",
+  "lines": [
+   "Juice with the bitter yellow part taken out caused no harm.",
+   "The authors say juice with that part left in has caused diarrhea and gut tumors in other studies.",
+   "These were rats that drank it daily. A dog that chews a leaf gets the bitter yellow part."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23716536",
+  "topics": [
+   "pets/dogs/milkweed-lantana-garden"
+  ],
+  "source": "Vet Rec, 2013, PubMed 23716536",
+  "source_url": "https://doi.org/10.1136/vr.101225",
+  "title": "Poison center study: plants and pets in Italy, 2000 to 2011",
+  "lines": [
+   "62% of the plant calls were about dogs and 26% were about cats.",
+   "74% of the animals had mild to moderate signs.",
+   "Where the outcome was known, 10.6% died.",
+   "Sago palm, oleander, azalea, hydrangea and poinsettia came up most.",
+   "The outcome was known in only about half of the cases. The summary doesn't give numbers for milkweed, lantana or iris."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-815231",
+  "topics": [
+   "pets/dogs/carpet-drywall"
+  ],
+  "source": "J Am Vet Med Assoc, 1976, PubMed 815231",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/815231/",
+  "title": "Study: 27 dogs with lead poisoning, 1963 to 1975",
+  "lines": [
+   "Many had eaten plaster or paint scrapings while a room was being fixed up.",
+   "Most were under 1 year old.",
+   "Throwing up and not eating were the most common gut signs. Some had seizures or went blind.",
+   "This is about old plaster and lead paint. Newer drywall has no lead in it, but paint in homes built before 1978 may."
+  ],
+  "period": "1976",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28601031",
+  "topics": [
+   "pets/dogs/pistachio-shells"
+  ],
+  "source": "Int J Surg Case Rep, 2017, PubMed 28601031",
+  "source_url": "https://doi.org/10.1016/j.ijscr.2017.05.028",
+  "title": "Case report: a baby with a pistachio shell stuck for months",
+  "lines": [
+   "He had a harsh cough and noisy breathing for three months.",
+   "X-rays and scans missed the shell.",
+   "He finally coughed it up.",
+   "This was a 6-month-old baby, not a dog. The authors say most swallowed objects pass with no harm."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26821544",
+  "topics": [
+   "pets/dogs/baby-oil-cosmetics"
+  ],
+  "source": "Indian J Pediatr, 2016, PubMed 26821544",
+  "source_url": "https://doi.org/10.1007/s12098-015-2028-4",
+  "title": "Study: 33 young children who breathed in oil while swallowing it",
+  "lines": [
+   "They got a kind of pneumonia. Most had a cough and trouble breathing.",
+   "6 of the 33 needed a breathing machine.",
+   "None died, and most had clear lung scans within 3 months.",
+   "These were children already sick enough for the hospital, not dogs."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31205738",
+  "topics": [
+   "pets/dogs/baby-oil-cosmetics",
+   "pets/cats/meat-grease-or-fat"
+  ],
+  "source": "JFMS Open Rep, 2019, PubMed 31205738",
+  "source_url": "https://doi.org/10.1177/2055116919850255",
+  "title": "Case report: three cats that were given mineral oil by mouth for years",
+  "lines": [
+   "Oil got into their lungs and caused lasting damage.",
+   "Two of the three had trouble breathing. The third showed no signs.",
+   "These cats were forced to swallow mineral oil for constipation. It isn't about a pet that licked some once."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30315665",
+  "topics": [
+   "pets/cats/meat-grease-or-fat"
+  ],
+  "source": "J Vet Intern Med, 2018, PubMed 30315665",
+  "source_url": "https://doi.org/10.1111/jvim.15317",
+  "title": "Study: 157 cats in the hospital with a swollen pancreas",
+  "lines": [
+   "122 of the 157 (77.7%) lived to go home.",
+   "Cats that waited longer to see a vet did worse.",
+   "In 87% of them, no cause was found.",
+   "The summary doesn't link any case to eating fat. All of these cats were sick enough to stay in the hospital."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32808903",
+  "topics": [
+   "pets/cats/chocolate"
+  ],
+  "source": "J Am Vet Med Assoc, 2020, PubMed 32808903",
+  "source_url": "https://doi.org/10.2460/javma.257.5.517",
+  "title": "Poison center study: 241,261 calls about dogs and cats, 2005 to 2014",
+  "lines": [
+   "14% of the calls were about cats.",
+   "Chocolate was the most common call for dogs. For cats it was lilies.",
+   "The top groups for cats were human medicine, plants and pet medicine.",
+   "The summary doesn't say how many cats ate chocolate or what happened to them."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-640940",
+  "topics": [
+   "pets/cats/ate-dog-food"
+  ],
+  "source": "J Am Vet Med Assoc, 1978, PubMed 640940",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/640940/",
+  "title": "Study: cats that were fed only dog food",
+  "lines": [
+   "They got damage at the back of the eye. Some went blind.",
+   "The dog food had little or no taurine, which cats need.",
+   "These cats lived on dog food. One bowl isn't the same thing. The summary doesn't say how many cats there were."
+  ],
+  "period": "1978",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-6738512",
+  "topics": [
+   "pets/cats/ate-dog-food"
+  ],
+  "source": "Mod Vet Pract, 1984, PubMed 6738512",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/6738512/",
+  "title": "Case report: a 13-year-old cat that had been eating dog food",
+  "lines": [
+   "Its taurine level was about a tenth of normal, and both eyes were damaged.",
+   "The damage stopped getting worse once it ate fresh meat and fish.",
+   "It could still see.",
+   "It covers one cat that ate dog food over time, not once."
+  ],
+  "period": "1984",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-12168684",
+  "topics": [
+   "pets/cats/refuses-new-food"
+  ],
+  "source": "Nutr Neurosci, 2002, PubMed 12168684",
+  "source_url": "https://doi.org/10.1080/1028415021000001799",
+  "title": "Review: how cats decide which foods they like",
+  "lines": [
+   "Some grown cats stick with the food they were raised on.",
+   "Others go for something new.",
+   "What they ate as kittens seems to decide which.",
+   "It is an overview of lab work. It doesn't say how many days cats hold out. A cat that eats nothing for a day or more needs a vet."
+  ],
+  "period": "2002",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-21164160",
+  "topics": [
+   "pets/ferrets/magnet"
+  ],
+  "source": "J Am Anim Hosp Assoc, 2011, PubMed 21164160",
+  "source_url": "https://doi.org/10.5326/JAAHA-MS-5656",
+  "title": "Case report: a dog that swallowed more than one magnet",
+  "lines": [
+   "The magnets pulled together through the gut wall and made holes in the stomach and colon.",
+   "He got a belly infection and needed surgery.",
+   "He got better.",
+   "This was a 1-year-old Yorkie, not a ferret."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25013085",
+  "topics": [
+   "pets/ferrets/hairball"
+  ],
+  "source": "Vet Rec, 2014, PubMed 25013085",
+  "source_url": "https://doi.org/10.1136/vr.102491",
+  "title": "Study: 145 rabbits with a stomach blocked by hair",
+  "lines": [
+   "They got medicine, fluids and syringe feeding, not surgery.",
+   "130 of the 145 (90%) got better, in 3 days on average.",
+   "11 died, 8 of them on the first day. 4 were put to sleep.",
+   "These were rabbits, not ferrets. The two are often treated in different ways."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-3612898",
+  "topics": [
+   "pets/guinea-pigs/potato"
+  ],
+  "source": "J Toxicol Clin Toxicol, 1987, PubMed 3612898",
+  "source_url": "https://doi.org/10.3109/15563658708992624",
+  "title": "Lab study: hamsters given dried potato sprouts",
+  "lines": [
+   "9 of 10 had severe damage to the stomach and gut.",
+   "Hamsters given sprouts with the toxin taken out were fine.",
+   "These were hamsters given sprouts, the most toxic part. It doesn't cover a bit of plain peel."
+  ],
+  "period": "1987",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25306368",
+  "topics": [
+   "pets/guinea-pigs/apple-seeds",
+   "pets/birds/fruit-pits-apple-seeds"
+  ],
+  "source": "Food Chem, 2015, PubMed 25306368",
+  "source_url": "https://doi.org/10.1016/j.foodchem.2014.08.083",
+  "title": "Lab study: how much cyanide-making chemical is in apple seeds",
+  "lines": [
+   "Seeds from 15 kinds of apple all had it. The amount varied up to four times from kind to kind.",
+   "Apple juice had very little.",
+   "It measured seeds. It didn't test what happens to an animal that eats some."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28974035",
+  "topics": [
+   "pets/guinea-pigs/apple-seeds",
+   "pets/birds/fruit-pits-apple-seeds"
+  ],
+  "source": "Nutrients, 2017, PubMed 28974035",
+  "source_url": "https://doi.org/10.3390/nu9101091",
+  "title": "Lab study: rats fed ground apple seeds for 14 days",
+  "lines": [
+   "They lost some weight and used protein less well.",
+   "Their gut bacteria and cholesterol looked better in some ways.",
+   "The summary doesn't mention any poisoning. These were rats fed ground seeds with the fat taken out, not whole seeds."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16107671",
+  "topics": [
+   "pets/birds/salty-fatty-food"
+  ],
+  "source": "J Wildl Dis, 2005, PubMed 16107671",
+  "source_url": "https://doi.org/10.7589/0090-3558-41.2.363",
+  "title": "Lab study: house sparrows given salt",
+  "lines": [
+   "Sick birds got slow and shaky and couldn't perch, often within 30 minutes.",
+   "Some died in as little as 45 minutes.",
+   "Birds that lived for 6 hours usually got better.",
+   "A small number of road salt grains was enough to be a risk.",
+   "These were wild sparrows given plain salt with no water for 6 hours, not a pet bird that ate chips."
+  ],
+  "period": "2005",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39698824",
+  "topics": [
+   "pets/birds/salty-fatty-food"
+  ],
+  "source": "J Vet Diagn Invest, 2025, PubMed 39698824",
+  "source_url": "https://doi.org/10.1177/10406387241300476",
+  "title": "Case series: 66 chickens that died of too much salt",
+  "lines": [
+   "62 of the 66 had fluid in the belly.",
+   "Feed from 5 of the 7 flocks was tested. All of it had more salt than advised.",
+   "These were chickens eating salty feed every day, not a pet bird that had one salty snack."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-6539285",
+  "topics": [
+   "pets/guinea-pigs/chocolate",
+   "pets/hamsters/chocolate",
+   "pets/rabbits/milk-chocolate"
+  ],
+  "source": "Food Chem Toxicol, 1984, PubMed 6539285",
+  "source_url": "https://doi.org/10.1016/0278-6915(84)90365-x",
+  "title": "Lab study: rats fed the chemical that makes chocolate harmful",
+  "lines": [
+   "They ate about a fifth less than usual and gained less weight.",
+   "Males had severe damage to their testicles after 7 weeks.",
+   "These were rats that ate it every day for weeks, not a pet that had one bite. It didn't test guinea pigs, hamsters or rabbits."
+  ],
+  "period": "1984",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34340804",
+  "topics": [
+   "pets/reptiles/bearded-dragon-sand-impaction"
+  ],
+  "source": "J Comp Pathol, 2021, PubMed 34340804",
+  "source_url": "https://doi.org/10.1016/j.jcpa.2021.05.004",
+  "title": "Study: why 36 bearded dragons died",
+  "lines": [
+   "Infection or swelling played a part in 25 of the 36 (69%).",
+   "Slow, long-term disease played a part in 17 (47%).",
+   "The summary doesn't say if sand or a blocked gut was a cause in any of them."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-3307731",
+  "topics": [
+   "pets/horses/sago-palm"
+  ],
+  "source": "Aust Vet J, 1987, PubMed 3307731",
+  "source_url": "https://doi.org/10.1111/j.1751-0813.1987.tb09667.x",
+  "title": "Review: farm animals poisoned by cycads, the sago palm family, in Australia",
+  "lines": [
+   "In sheep and cattle, it caused two problems: liver damage and a wobbly walk.",
+   "The wobbly walk comes from damage to the spinal cord.",
+   "This is about sheep and cattle eating wild cycads, not horses."
+  ],
+  "period": "1987",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-6318617",
+  "topics": [
+   "pets/horses/herbicide-fertilizer"
+  ],
+  "source": "Am J Vet Res, 1983, PubMed 6318617",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/6318617/",
+  "title": "Review: what weed killer does to poisonous plants in a pasture",
+  "lines": [
+   "Spraying made some poisonous plants weaker and others stronger.",
+   "For example, a common weed killer lowered the poison in wild cherry but raised it in Sudan grass.",
+   "It is about the plants. It doesn't count horses that got sick after a field was sprayed."
+  ],
+  "period": "1983",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-19236696",
+  "topics": [
+   "pets/dogs/killed-wild-animal"
+  ],
+  "source": "BMC Public Health, 2009, PubMed 19236696",
+  "source_url": "https://doi.org/10.1186/1471-2458-9-65",
+  "title": "South Carolina study: pets that tangled with animals that might have rabies, 1994 to 2004",
+  "lines": [
+   "In 83% of cases where a pet was the victim, the other animal was wild.",
+   "27.5% of those wild animals had rabies.",
+   "Skunks were the most likely to have it, at 63%.",
+   "Only about 40% of the dogs had up-to-date rabies shots.",
+   "These cases were reported to the health department. Most run-ins with squirrels or rabbits never are."
+  ],
+  "period": "2009",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27018419",
+  "topics": [
+   "prescriptions/otc/melatonin-chamomile-benadryl",
+   "prescriptions/otc/benadryl-next-day-grogginess"
+  ],
+  "source": "Hum Psychopharmacol, 2016, PubMed 27018419",
+  "source_url": "https://doi.org/10.1002/hup.2530",
+  "title": "Trial: driving the morning after Benadryl",
+  "lines": [
+   "59 people took it at bedtime and drove a simulator about 6 and a half hours later.",
+   "They had more trouble holding a steady speed than on a dummy pill.",
+   "It tested diphenhydramine, the drug in Benadryl, alone. It didn't add melatonin or chamomile."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-21105284",
+  "topics": [
+   "prescriptions/otc/melatonin-chamomile-benadryl",
+   "prescriptions/otc/benadryl-next-day-grogginess"
+  ],
+  "source": "J Clin Psychopharmacol, 2010, PubMed 21105284",
+  "source_url": "https://doi.org/10.1097/jcp.0b013e3181fa8526",
+  "title": "Brain scan study: Benadryl the morning after",
+  "lines": [
+   "12 hours after a 50 mg dose, the drug was still blocking about 45% of its targets in the brain.",
+   "The 8 men didn't say they felt sleepier than on a dummy pill.",
+   "It tested diphenhydramine alone in 8 healthy men."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22286589",
+  "topics": [
+   "diy/mold/soda-blasting",
+   "diy/mold/basement-mold-returns-after-bleach",
+   "diy/mold/diy-vs-pro-remediation"
+  ],
+  "source": "J Environ Monit, 2012, PubMed 22286589",
+  "source_url": "https://doi.org/10.1039/c2em10806b",
+  "title": "Lab test: ten ways to treat moldy drywall and pine",
+  "lines": [
+   "None of the ten got rid of all the living mold.",
+   "None removed all of the mold poisons either. A few lowered them.",
+   "The authors say keeping materials dry matters most.",
+   "The summary doesn't say if soda blasting was one of the ten."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
   "id": "report-doe-ev-cold-range-2024",
   "topics": [
    "cars/ev/cold-weather-range-loss"
@@ -17933,478 +19010,153 @@
   "read": "paper"
  },
  {
-  "id": "nhtsa-rodent-damage",
+  "id": "report-ibhs-sump-2007",
   "topics": [
-   "diy/pest/mice-in-vehicle-or-equipment"
+   "appliances/sump-pump/backup-pump-outage",
+   "appliances/sump-pump/float-switch-failure",
+   "appliances/sump-pump/flooded-anyway"
   ],
-  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
-  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
-  "title": "NHTSA complaints: mice, rats and squirrels chewing up cars",
+  "source": "Connecticut Insurance Department pamphlet, quoting an insurance industry (IBHS) study",
+  "source_url": "https://portal.ct.gov/cid/-/media/cid/waterdamagepamphletctdoipdf.pdf",
+  "title": "Insurance study: why sump pumps let basements flood",
   "lines": [
-   "903 complaints since 2005 describe damage or nests from mice, rats, squirrels or other rodents. 716 of them mention wiring, and 116 mention the fuel line or tank.",
-   "Per year: about 49 a year over 2021 to 2025; about 63 a year over 2016 to 2025. That is down 36% from 2016 to 2020.",
-   "Where an owner gave a dollar figure (210 complaints), it was typically $1,200; the middle half were $600 to $2,925.",
-   "361 blame wire coating made with soy. Owners say that; NHTSA hasn't confirmed it.",
-   "18 list a fire and 9 list a crash.",
-   "Most people never tell NHTSA about chewed wires, so this isn't how often it happens. NHTSA doesn't confirm each complaint."
+   "A power outage was the cause of 18% of the water damage cases that involved a sump pump.",
+   "Another 40% came from things like a clogged intake or a stuck float switch.",
+   "The advice is to run the pump every 2 to 3 months and change a backup battery every 2 to 3 years.",
+   "We read the state's pamphlet, not the study. It doesn't say how many cases there were, or what caused the rest."
   ],
-  "period": "2005 to December 17, 2026",
+  "period": "about 2007",
   "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Matched by words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 18 of 20 fit.",
-  "kind": "export"
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Connecticut Insurance Department",
+  "read": "paper"
  },
  {
-  "id": "nhtsa-nacs-adapter-recalls",
+  "id": "report-ibhs-shower-2007",
   "topics": [
-   "cars/ev/nacs-adapter-problems"
+   "diy/tile/shower-no-waterproof-membrane"
   ],
-  "source": "NHTSA vehicle and equipment recall file, downloaded from nhtsa.gov",
-  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
-  "title": "NHTSA recalls: adapters for charging at a Tesla plug",
+  "source": "Connecticut Insurance Department pamphlet, quoting an insurance industry (IBHS) study",
+  "source_url": "https://portal.ct.gov/cid/-/media/cid/waterdamagepamphletctdoipdf.pdf",
+  "title": "Insurance study: what goes wrong when a shower leaks",
   "lines": [
-   "Five brands of adapter have been recalled since 2024. Together that is 18,694 adapters.",
-   "EVject: 8,900, no protection against overheating. A2Z Typhoon: 8,016, the lock can come loose and overheat.",
-   "Lectron Vortex: 1,624, may not latch firmly. Nivion: 130, can arc. JecoEV: 24, no overheating protection and may not latch.",
-   "A recall covers units that could have the defect. It is not a count of adapters that failed. Adapters that came from a carmaker aren't in this list."
+   "More than half of the shower damage cases involved a faulty shower pan, the waterproof layer under the floor.",
+   "Homes more than 20 years old were 37% more likely to have shower damage.",
+   "We read the state's pamphlet, not the study. It doesn't say how many cases there were or what the repairs cost."
   ],
-  "period": "April 2024 to December 2026",
+  "period": "about 2007",
   "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Recalls 24E033, 24E059, 24E081, 24E093 and 25E001. Look up a recall number at nhtsa.gov/recalls.",
-  "kind": "export"
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Connecticut Insurance Department",
+  "read": "paper"
  },
  {
-  "id": "ora-tv",
+  "id": "report-ibhs-hose-age",
   "topics": [
-   "appliances/tv/repair-vs-replace"
+   "appliances/washer/how-old-were-hoses",
+   "appliances/washer/hose-burst-flood-cost"
   ],
-  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
-  "source_url": "https://openrepair.org/open-data/downloads/",
-  "title": "Repair café results: flat-screen TVs",
+  "source": "European Commission Joint Research Centre, 2017 report on washing machines, quoting an insurance industry (IBHS) study",
+  "source_url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107722/kjna28759enn.pdf",
+  "title": "Insurance study: how old washing machine hoses were when they failed",
   "lines": [
-   "Since 2013, volunteers at repair cafés logged 4,211 flat-screen TVs where the result is known.",
-   "1,318 were fixed (31%), 1,221 could be fixed but needed more work or a part (29%), and 1,672 were beyond repair (40%).",
-   "Per year: about 611 a year over 2021 to 2025; about 380 a year over 2016 to 2025.",
-   "Share fixed: 32% in 2016 to 2020, 31% in 2021 to 2025 (about the same).",
-   "Where the age was given (1,635), it was typically 8 years; the middle half were 5 to 11 years.",
-   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+   "Hoses that failed were 8.7 years old on average.",
+   "The report calls the supply hose the weak point when a washing machine causes water damage.",
+   "We read the report that quotes the study, not the study itself. The average doesn't show how many failed much sooner."
   ],
-  "period": "2012 to July 2026",
+  "period": "2017",
   "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Matched by product type. Records with an unknown result are left out.",
-  "kind": "export",
-  "by": "Open Repair Alliance"
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "European Commission Joint Research Centre",
+  "read": "paper"
  },
  {
-  "id": "ora-tv-nopic",
+  "id": "report-wqrf-tankless-2009",
   "topics": [
-   "appliances/tv/backlight-failure-diy",
-   "appliances/tv/repair-vs-replace"
+   "appliances/water-heater/tankless-hard-water-scaling"
   ],
-  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
-  "source_url": "https://openrepair.org/open-data/downloads/",
-  "title": "Repair café results: TVs with no picture or a bad backlight",
+  "source": "Water Quality Research Foundation, announcement of the Battelle lab study",
+  "source_url": "https://www.prnewswire.com/news-releases/independent-study-calls-softeners-one-of-the-very-best-household-energy-savers-90756264.html",
+  "title": "Lab test: tankless water heaters run on very hard water",
   "lines": [
-   "Since 2013, volunteers at repair cafés logged 533 flat-screen TVs with no picture, a black screen or a backlight fault where the result is known.",
-   "112 were fixed (21%), 176 could be fixed but needed more work or a part (33%), and 245 were beyond repair (46%).",
-   "Per year: about 77 a year over 2021 to 2025; about 49 a year over 2016 to 2025.",
-   "Share fixed: 18% in 2016 to 2020, 21% in 2021 to 2025 (about the same).",
-   "Where the age was given (264), it was typically 7 years; the middle half were 5 to 10 years.",
-   "In 243 of them the notes name the backlight or its LED strips: 61 were fixed (25%).",
-   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+   "On very hard water, scale stopped them from working after what would be 1.6 years of normal use.",
+   "On softened water, they ran as well as new for what would be 15 years.",
+   "The group that paid for the study speaks for the water softener business. The water was very hard, at 26 grains per gallon, and the heaters weren't cleaned out the way makers advise."
   ],
-  "period": "2012 to July 2026",
+  "period": "2010",
   "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some. We read a random sample of 16 backlight matches; all fit.",
-  "kind": "export",
-  "by": "Open Repair Alliance"
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Water Quality Research Foundation",
+  "read": "paper"
  },
  {
-  "id": "ora-laptop-liquid",
+  "id": "report-adac-tuv-2027",
   "topics": [
-   "appliances/laptop/liquid-spill"
+   "cars/brakes/ev-brakes-rust-seize"
   ],
-  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
-  "source_url": "https://openrepair.org/open-data/downloads/",
-  "title": "Repair café results: laptops with a spill or water damage",
+  "source": "ADAC, summary of the TÜV Report 2027 on German car inspections",
+  "source_url": "https://www.adac.de/news/tuev-report-2027/",
+  "title": "German inspections: brakes are a weak spot on electric cars",
   "lines": [
-   "Since 2013, volunteers at repair cafés logged 123 laptops with a spill or water damage where the result is known.",
-   "38 were fixed (31%), 39 could be fixed but needed more work or a part (32%), and 46 were beyond repair (37%).",
-   "Per year: about 13 a year over 2021 to 2025; about 10 a year over 2016 to 2025.",
-   "Where the age was given (65), it was typically 5 years; the middle half were 4 to 7 years.",
-   "For comparison, 58% of all 16,296 laptops brought in were fixed.",
-   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+   "It covers about 9.7 million inspections from July 2025 to June 2026.",
+   "Brakes, suspension and lights were the most common problems on electric cars.",
+   "The MG4 stood out for bad brake discs. 16.0% of them failed at 2 to 3 years old.",
+   "The Tesla Model Y failed most often of 109 models that age, at 18.5%.",
+   "One likely reason is that electric cars slow down with the motor, so the regular brakes get little use.",
+   "The failure rates cover the whole car, not only the brakes. It doesn't say how many brakes had rusted or seized."
   ],
-  "period": "2012 to July 2026",
+  "period": "2026",
   "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some. We read a random sample of 30 matches; 28 fit.",
-  "kind": "export",
-  "by": "Open Repair Alliance"
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ADAC",
+  "read": "paper"
  },
  {
-  "id": "ora-phone-water",
+  "id": "report-usfs-basement-1978",
   "topics": [
-   "appliances/phone/water-damage-rice"
+   "diy/waterproofing/gutter-extension-regrade",
+   "diy/waterproofing/drylok-basement-wall"
   ],
-  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
-  "source_url": "https://openrepair.org/open-data/downloads/",
-  "title": "Repair café results: phones that got wet",
+  "source": "U.S. Forest Service, paper on basement leaks, quoting a home builders' study",
+  "source_url": "https://research.fs.usda.gov/download/treesearch/67639.pdf",
+  "title": "Study: what caused leaks in over 130 wet basements",
   "lines": [
-   "Since 2014, volunteers at repair cafés logged 89 phones that got wet where the result is known.",
-   "15 were fixed (17%), 35 could be fixed but needed more work or a part (39%), and 39 were beyond repair (44%).",
-   "Per year: about 7 a year over 2021 to 2025; about 8 a year over 2016 to 2025.",
-   "Where the age was given (46), it was typically 3 years; the middle half were 2 to 5 years.",
-   "For comparison, 59% of all 6,061 phones brought in were fixed.",
-   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+   "85% of the leaks came after rainstorms.",
+   "The author says the most important fix is to slope the ground away from the house, at least half an inch per foot for 8 to 10 feet.",
+   "Missing or overflowing gutters made leaks worse.",
+   "Many of the leaking walls already had tar or cement coatings on the outside. When a wall cracks, the coating cracks too.",
+   "It is an old study. It didn't test Drylok or any paint used on the inside, and it doesn't give a success rate for regrading."
   ],
-  "period": "2012 to July 2026",
+  "period": "1978",
   "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some. We read a random sample of 30 matches; 29 fit.",
-  "kind": "export",
-  "by": "Open Repair Alliance"
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Forest Service",
+  "read": "paper"
  },
  {
-  "id": "ora-phone-screen",
+  "id": "report-madani-heat-pump-faults",
   "topics": [
-   "appliances/phone/screen-repair-third-party"
+   "appliances/ac/mini-split-board-failure"
   ],
-  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
-  "source_url": "https://openrepair.org/open-data/downloads/",
-  "title": "Repair café results: phones with a screen problem",
+  "source": "International Journal of Refrigeration, 2014, summary from the publisher",
+  "source_url": "https://iifiir.org/en/fridoc/a-comprehensive-study-on-the-important-faults-in-heat-pump-system-137975",
+  "title": "Study: what breaks on heat pumps while they are under warranty",
   "lines": [
-   "Since 2013, volunteers at repair cafés logged 1,163 phones with a screen problem where the result is known.",
-   "564 were fixed (48%), 447 could be fixed but needed more work or a part (38%), and 152 were beyond repair (13%).",
-   "Per year: about 98 a year over 2021 to 2025; about 106 a year over 2016 to 2025.",
-   "Share fixed: 49% in 2016 to 2020, 47% in 2021 to 2025 (about the same).",
-   "Where the age was given (472), it was typically 3 years; the middle half were 2 to 5 years.",
-   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+   "Control and electronics faults were close to the most common, and the most costly, on every type of heat pump.",
+   "That group includes circuit boards, displays, short circuits and motor protection parts.",
+   "We read only the summary. It gives no percentages, ages or prices, and it doesn't split out ductless units."
   ],
-  "period": "2012 to July 2026",
+  "period": "2014",
   "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some.",
-  "kind": "export",
-  "by": "Open Repair Alliance"
- },
- {
-  "id": "ora-phone-battery",
-  "topics": [
-   "appliances/phone/battery-health-replacement"
-  ],
-  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
-  "source_url": "https://openrepair.org/open-data/downloads/",
-  "title": "Repair café results: phones with a battery problem",
-  "lines": [
-   "Since 2013, volunteers at repair cafés logged 550 phones with a battery problem where the result is known.",
-   "255 were fixed (46%), 217 could be fixed but needed more work or a part (39%), and 78 were beyond repair (14%).",
-   "Per year: about 62 a year over 2021 to 2025; about 50 a year over 2016 to 2025.",
-   "Share fixed: 46% in 2016 to 2020, 48% in 2021 to 2025 (about the same).",
-   "Where the age was given (276), it was typically 5 years; the middle half were 3.5 to 7 years.",
-   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
-  ],
-  "period": "2012 to July 2026",
-  "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some.",
-  "kind": "export",
-  "by": "Open Repair Alliance"
- },
- {
-  "id": "ora-swollen",
-  "topics": [
-   "appliances/laptop/swollen-battery-trackpad",
-   "appliances/phone/swollen-battery",
-   "appliances/laptop/swollen-battery-repair-cost"
-  ],
-  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
-  "source_url": "https://openrepair.org/open-data/downloads/",
-  "title": "Repair café results: devices with a swollen battery",
-  "lines": [
-   "Since 2016, volunteers at repair cafés logged 104 devices with a swollen battery, mostly laptops and phones, where the result is known.",
-   "31 were fixed (30%), 47 could be fixed but needed more work or a part (45%), and 26 were beyond repair (25%).",
-   "Per year: about 14 a year over 2021 to 2025; about 9 a year over 2016 to 2025.",
-   "Where the age was given (67), it was typically 6 years; the middle half were 4 to 10 years.",
-   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
-  ],
-  "period": "2012 to July 2026",
-  "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some. We read a random sample of 24 matches; all fit.",
-  "kind": "export",
-  "by": "Open Repair Alliance"
- },
- {
-  "id": "ora-microwave",
-  "topics": [
-   "appliances/microwave/repair-or-replace",
-   "appliances/microwave/how-long-did-microwave-last"
-  ],
-  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
-  "source_url": "https://openrepair.org/open-data/downloads/",
-  "title": "Repair café results: microwaves",
-  "lines": [
-   "Since 2014, volunteers at repair cafés logged 2,679 microwaves where the result is known.",
-   "1,255 were fixed (47%), 591 could be fixed but needed more work or a part (22%), and 833 were beyond repair (31%).",
-   "Per year: about 403 a year over 2021 to 2025; about 235 a year over 2016 to 2025.",
-   "Share fixed: 42% in 2016 to 2020, 48% in 2021 to 2025 (about the same).",
-   "Where the age was given (1,123), it was typically 9 years; the middle half were 5 to 14 years.",
-   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
-  ],
-  "period": "2012 to July 2026",
-  "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Matched by product type. Records with an unknown result are left out.",
-  "kind": "export",
-  "by": "Open Repair Alliance"
- },
- {
-  "id": "ora-fridge",
-  "topics": [
-   "appliances/refrigerator/stopped-cooling-repair-or-replace"
-  ],
-  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
-  "source_url": "https://openrepair.org/open-data/downloads/",
-  "title": "Repair café results: fridges and freezers",
-  "lines": [
-   "Since 2014, volunteers at repair cafés logged 373 fridges and freezers where the result is known.",
-   "158 were fixed (42%), 96 could be fixed but needed more work or a part (26%), and 119 were beyond repair (32%).",
-   "Per year: about 56 a year over 2021 to 2025; about 31 a year over 2016 to 2025.",
-   "Where the age was given (144), it was typically 7 years; the middle half were 3.8 to 11 years.",
-   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
-  ],
-  "period": "2012 to July 2026",
-  "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Matched by product type. Records with an unknown result are left out. Most people can't carry a big fridge in, so small ones are likely common.",
-  "kind": "export",
-  "by": "Open Repair Alliance"
- },
- {
-  "id": "ora-dishwasher",
-  "topics": [
-   "appliances/dishwasher/how-long-did-dishwasher-last",
-   "appliances/dishwasher/control-board-failure"
-  ],
-  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
-  "source_url": "https://openrepair.org/open-data/downloads/",
-  "title": "Repair café results: dishwashers",
-  "lines": [
-   "Since 2015, volunteers at repair cafés logged 153 dishwashers or dishwasher parts where the result is known.",
-   "68 were fixed (44%), 40 could be fixed but needed more work or a part (26%), and 45 were beyond repair (29%).",
-   "Per year: about 25 a year over 2021 to 2025; about 13 a year over 2016 to 2025.",
-   "Where the age was given (72), it was typically 10 years; the middle half were 5.8 to 13 years.",
-   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
-  ],
-  "period": "2012 to July 2026",
-  "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Matched by product type. Records with an unknown result are left out.",
-  "kind": "export",
-  "by": "Open Repair Alliance"
- },
- {
-  "id": "ora-washer",
-  "topics": [
-   "appliances/washer/bearing-failure",
-   "appliances/washer/control-module-failure"
-  ],
-  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
-  "source_url": "https://openrepair.org/open-data/downloads/",
-  "title": "Repair café results: washing machines",
-  "lines": [
-   "Since 2015, volunteers at repair cafés logged 154 washing machines or washing machine parts where the result is known.",
-   "75 were fixed (49%), 45 could be fixed but needed more work or a part (29%), and 34 were beyond repair (22%).",
-   "Per year: about 22 a year over 2021 to 2025; about 13 a year over 2016 to 2025.",
-   "Where the age was given (60), it was typically 10 years; the middle half were 5.8 to 15 years.",
-   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
-  ],
-  "period": "2012 to July 2026",
-  "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Matched by product type. Records with an unknown result are left out. The entry covers every kind of washer fault.",
-  "kind": "export",
-  "by": "Open Repair Alliance"
- },
- {
-  "id": "ora-dryer-heat",
-  "topics": [
-   "appliances/dryer/not-heating"
-  ],
-  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
-  "source_url": "https://openrepair.org/open-data/downloads/",
-  "title": "Repair café results: dryers that stopped heating or drying",
-  "lines": [
-   "Since 2019, volunteers at repair cafés logged 21 clothes dryers that stopped heating or drying where the result is known.",
-   "11 were fixed (52%), 5 could be fixed but needed more work or a part (24%), and 5 were beyond repair (24%).",
-   "Per year: about 4 a year over 2021 to 2025; about 2 a year over 2016 to 2025.",
-   "For all 193 clothes dryers brought in with any fault, 56% were fixed. Typical fixes were a burned-out heating element, a thermostat, a tripped heat cutoff or a dirty sensor.",
-   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
-  ],
-  "period": "2012 to July 2026",
-  "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some. We read every match.",
-  "kind": "export",
-  "by": "Open Repair Alliance"
- },
- {
-  "id": "ora-age",
-  "topics": [
-   "appliances/general/age-at-first-major-repair",
-   "appliances/warranty/failed-just-after-warranty-ended"
-  ],
-  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
-  "source_url": "https://openrepair.org/open-data/downloads/",
-  "title": "Repair café records: how old home appliances were when they broke",
-  "lines": [
-   "Volunteers at repair cafés logged the age of 57,999 broken home appliances, such as vacuums, coffee makers, toasters and microwaves.",
-   "They were typically 6 years old; the middle half were 3 to 10 years.",
-   "5% were 1 year old, 10% were 2 years old and 11% were 3 years old.",
-   "Being newer made little difference: 49% of those under 3 years old were fixed, against 53% of those 5 to 10 years old.",
-   "Ages are the owner's guess. Items still under warranty usually go back to the store, so few of them show up here."
-  ],
-  "period": "2012 to July 2026",
-  "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Most records have no age. Items under 1 year or over 40 years are left out.",
-  "kind": "export",
-  "by": "Open Repair Alliance"
- },
- {
-  "id": "ora-brand-age",
-  "topics": [
-   "appliances/general/high-end-vs-standard-lifespan"
-  ],
-  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
-  "source_url": "https://openrepair.org/open-data/downloads/",
-  "title": "Repair café records: age of pricey and standard brands when they broke",
-  "lines": [
-   "Volunteers at repair cafés log the brand and age of broken appliances. Some pricey brands were older when they came in, and some weren't.",
-   "Vacuums: Miele, typically 8 years old (1,600 machines); all other named brands, 5 years (9,609).",
-   "Toasters: Dualit, 10 years (293); Smeg, 4 years (99); all named brands other than Dualit, about 6 years (2,578).",
-   "Kettles: Smeg, 3 years (59); all other named brands, 5 years (2,328).",
-   "This isn't a lifespan. People are more likely to bring in a pricey item for repair, and newer brands have fewer old machines around."
-  ],
-  "period": "2012 to July 2026",
-  "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Ages are the owner's guess, and most records have no age.",
-  "kind": "export",
-  "by": "Open Repair Alliance"
- },
- {
-  "id": "nhtsa-shop-days",
-  "topics": [
-   "cars/shop/days-in-shop-major-repair"
-  ],
-  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
-  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
-  "title": "NHTSA complaints: how long cars sat in the shop",
-  "lines": [
-   "1,746 complaints to NHTSA since 2005 say how long the car had been in the shop or how long the owner had been without it.",
-   "Half said 3 weeks or less. The middle half were between 2 weeks and 2 months.",
-   "In complaints from 2021 to 2025 (614), half said 5 weeks or less, up from 3 weeks in 2016 to 2020 (319).",
-   "30 days or longer: 35% in 2016 to 2020, 56% in 2021 to 2025. 90 days or longer: 10%, then 21%.",
-   "Many of these cars were still in the shop when the owner wrote, so the full wait was longer.",
-   "People file these when something has gone badly wrong. NHTSA doesn't confirm each one, and an ordinary repair takes less time."
-  ],
-  "period": "2005 to December 17, 2026",
-  "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Matched by words such as \"in the shop for 3 weeks\". We read a random sample of 40 matches; all fit. 17 copies of one identical complaint were removed.",
-  "kind": "export"
- },
- {
-  "id": "nhtsa-road-hazard",
-  "topics": [
-   "cars/tires/road-hazard-warranty-claim"
-  ],
-  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
-  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
-  "title": "NHTSA complaints: did the road hazard plan pay for the tire?",
-  "lines": [
-   "We read every complaint to NHTSA since 2005 that names a tire and a road hazard warranty or plan. In 44 of them the owner had a plan and said what happened.",
-   "30 of the 44 got at least one tire replaced under the plan. 14 were refused.",
-   "Reasons for refusing: the plan had run out, the tread was worn, the tire was driven flat, the shop called it a defect instead of road damage, or a different shop would not take the plan.",
-   "3 owners said they still paid part of it, from $35 to about $87 a tire.",
-   "7 more owners were turned down because they had not bought the plan.",
-   "These owners wrote in because a tire failed, so this isn't a fair sample of all claims. NHTSA doesn't confirm each complaint."
-  ],
-  "period": "2005 to December 17, 2026",
-  "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Claude read and sorted these by hand. A person has not checked the sorting yet.",
-  "kind": "export"
- },
- {
-  "id": "nhtsa-abuse-denial",
-  "topics": [
-   "cars/engine/warranty-denied-track-use"
-  ],
-  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
-  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
-  "title": "NHTSA complaints: warranty denied for abuse or hard driving",
-  "lines": [
-   "We read the complaints to NHTSA since 2005 that say a warranty claim was refused for abuse, misuse, racing or over-revving. 24 fit.",
-   "1 of the 24 said the maker later fixed the car for free, as goodwill: a 2004 Subaru Impreza with a broken transmission. The other 23 had not won when they wrote.",
-   "Most were about a clutch, transmission, rear axle or engine.",
-   "Bills or quotes ran from $2,200 for a clutch to about $19,600 for the transmission and clutch in a 2023 BMW M2.",
-   "Proof the companies pointed to included a race video on YouTube and a stored code showing 7,675 rpm for 0.6 seconds.",
-   "Owners file these complaints themselves, and we only have their side. NHTSA doesn't confirm each one."
-  ],
-  "period": "2005 to December 17, 2026",
-  "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Claude read and sorted these by hand. Refusals over oil changes or upkeep are counted on a different page. A person has not checked the sorting yet.",
-  "kind": "export"
- },
- {
-  "id": "cpsc-oven-door-close",
-  "topics": [
-   "appliances/range/oven-door-wont-close"
-  ],
-  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
-  "source_url": "https://www.saferproducts.gov/PublicSearch",
-  "title": "CPSC safety reports: oven doors that won't close or come off",
-  "lines": [
-   "30 of the 70,000 reports in CPSC's public file are about an oven door that wouldn't close or seal, or a door or hinge that came loose.",
-   "23 said the door would not close or seal, and 9 of those blamed a hinge or spring.",
-   "10 of the 23 said escaping heat made the knobs, the front or nearby cupboards very hot.",
-   "Per year: about 1 a year over 2021 to 2025; about 1 a year over 2016 to 2025.",
-   "At least 2 owners said new hinges did not fix it for good. One could not get hinge parts at all.",
-   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
-  ],
-  "period": "March 2011 to December 1, 2026",
-  "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Claude read every match and sorted them by hand. A person has not checked the sorting yet.",
-  "kind": "export"
- },
- {
-  "id": "cpsc-floor-leak",
-  "topics": [
-   "appliances/leaks/subfloor-joist-damage",
-   "appliances/washer/leak-without-contents-insurance"
-  ],
-  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
-  "source_url": "https://www.saferproducts.gov/PublicSearch",
-  "title": "CPSC safety reports: floors damaged by a leaking appliance",
-  "lines": [
-   "65 of the 70,000 reports in CPSC's public file say a leaking or flooding appliance damaged a floor.",
-   "27 were refrigerators, 22 were dishwashers and 16 were washing machines.",
-   "Per year: about 5 a year over 2021 to 2025; about 4 a year over 2016 to 2025.",
-   "Few gave a price. 2 fridge leaks cost $12,000 each.",
-   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
-  ],
-  "period": "March 2011 to December 1, 2026",
-  "counted": "2026-12-21",
-  "methods": "M4",
-  "note": "Matched by product type and by words in the report. We read a random sample of 25 matches; 24 fit.",
-  "kind": "export"
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "International Institute of Refrigeration",
+  "read": "paper"
  }
 ]
