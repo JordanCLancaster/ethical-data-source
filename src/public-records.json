@@ -6592,34 +6592,53 @@
   "source_url": "https://doi.org/10.1038/s41598-020-66015-8",
   "title": "Study: heat illness in 905,543 UK dogs",
   "lines": [
-   "Vets confirmed 395 cases of heat illness in 2016 among 905,543 dogs (0.04%). 14% of the cases were fatal.",
-   "The risk was higher in Chow Chows, Bulldogs and French Bulldogs, in dogs heavier than usual for their breed, and over the age of two.",
-   "This counts problems among all the animals in the records, so it does give a rate. Mild problems that owners never mentioned are missing."
+   "There were 395 cases of heat illness in 2016 among 905,543 dogs (0.04%). 56 of them (14%) ended in death, mostly by being put to sleep.",
+   "40% of the cases came in July.",
+   "Chow Chows, Bulldogs and French Bulldogs had the highest risk. Compared with Labradors, the odds were about 17, 14 and 6 times as high.",
+   "Dogs at or above the usual weight for their breed had 1.4 times the odds.",
+   "Dogs of 12 and up had the highest odds of any age group.",
+   "This comes from the records of 886 UK clinics, so it does give a rate. Mild cases that owners never mentioned are missing."
   ],
   "period": "2020",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-32751913",
   "topics": [
-   "pets/dogs/heat-stroke"
+   "pets/dogs/heat-stroke",
+   "pets/dogs/collapse-overheating-at-groomer"
   ],
   "source": "Animals (Basel), 2020, PubMed 32751913",
   "source_url": "https://doi.org/10.3390/ani10081324",
-  "title": "Study: what set off heat illness in 1,222 UK dogs",
+  "title": "Study: what set off 1,259 cases of heat illness in UK dogs",
   "lines": [
-   "Exercise set off 74.2% of 1,259 heat illness events. Hot surroundings caused 12.9% and hot vehicles 5.2%.",
-   "Young male dogs were more likely to get sick from exercise.",
-   "This counts problems among all the animals in the records, so it does give a rate. Mild problems that owners never mentioned are missing."
+   "The cause was written down in 879 of the 1,259 cases. Exercise set off 74% of those, being out in the heat 13% and a hot vehicle 5%.",
+   "Two thirds of the exercise cases with details came after a walk, not hard running.",
+   "40 cases (5%) happened at a vet's or a groomer's.",
+   "Of cases from 2016 to 2018, 8% set off by exercise ended in death, 11% from hot vehicles and 33% from being shut in a hot building (6 of 18).",
+   "Dogs under 8 were more likely to get sick from exercise. So were Chow Chows, Bulldogs and French Bulldogs.",
+   "Exercise cases turned up in every month of the year.",
+   "This comes from the records of 886 UK clinics, so it does give a rate. Mild cases that owners never mentioned are missing."
   ],
   "period": "2020",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-28273401",
@@ -6852,16 +6871,23 @@
   "source_url": "https://doi.org/10.1292/jvms.21-0090",
   "title": "Study: severe reactions to rabies vaccines in Japan",
   "lines": [
-   "Over 15 years Japan's government got 317 reports of severe reactions after rabies vaccines in dogs.",
-   "109 were severe allergic reactions, about 0.15 per 100,000 vaccinated dogs. 71 of those dogs died.",
-   "Only severe reactions were reported, so vomiting and other mild reactions aren't counted here.",
-   "This counts problems among all the animals in the records, so it does give a rate. Mild problems that owners never mentioned are missing."
+   "Over 15 years and 72.6 million doses, Japan's government got 317 reports of severe reactions after rabies vaccines in dogs. 171 of those dogs died.",
+   "109 were severe allergic reactions, about 0.15 per 100,000 doses. 71 of those dogs died.",
+   "The authors looked closely at 29 allergic reactions that began within an hour. 38% of those dogs vomited and 55% collapsed.",
+   "Only severe reactions had to be reported, so ordinary vomiting isn't counted here.",
+   "Vets don't report every case. The authors say the true number may be higher."
   ],
   "period": "2021",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-28263113",
@@ -7280,16 +7306,25 @@
   "source_url": "https://doi.org/10.1371/journal.pone.0233983",
   "title": "Study: objects stuck in the food pipe of 30 cats",
   "lines": [
-   "25 of 30 were sewing needles, and 5 were bones. X-rays found every one.",
-   "Vets took out 17 with forceps, 8 with surgery and 5 with a camera.",
-   "6 of the 30 cats had a complication.",
+   "25 of the 30 had swallowed a sewing needle. The other 5 had swallowed a chicken or fish bone.",
+   "In 13 of them, the needle was sticking out of the mouth.",
+   "Vets took out 17 with forceps, 8 with surgery and 5 with a camera. All 30 cats got better.",
+   "6 cats had a complication, such as a needle poking through the food pipe or an abscess.",
+   "All were 2 or younger. The owner saw 22 of the 30 swallow it.",
+   "The study only took cats whose object showed up on an X-ray, so it can't say how often X-rays miss one.",
    "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
   ],
   "period": "2020",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-39419082",
@@ -7531,15 +7566,22 @@
   "title": "Study: emergency room visits for pool chemical injuries",
   "lines": [
    "An estimated 13,508 people went to U.S. emergency rooms with pool chemical injuries from 2015 to 2017.",
+   "The most common way to get hurt was breathing in fumes or dust, often while opening a container.",
+   "94% were treated or checked and sent home. No deaths were recorded.",
    "36% were under 18. At least 56% were hurt at a home.",
-   "Two thirds of the injuries happened between Memorial Day weekend and Labor Day.",
-   "This is an estimate from a sample of hospitals. People who never went to an emergency room are missing."
+   "About two thirds of the visits came between Memorial Day weekend and Labor Day.",
+   "This is an estimate from 298 cases at a sample of hospitals. People who never went to an emergency room are missing."
   ],
   "period": "2019",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-25199969",
@@ -7591,16 +7633,23 @@
   "source_url": "https://doi.org/10.7326/0003-4819-158-7-201304020-00004",
   "title": "Study: 6,579 people who tried a statin again after side effects",
   "lines": [
-   "Doctors recorded a statin side effect in 18,778 of 107,835 people (17%).",
-   "Of 6,579 who tried a statin again within a year, 92.2% were still taking one 12 months after the side effect.",
+   "Doctors' notes blamed a statin for a problem in 18,778 of 107,835 people (17%). Muscle pain was the most common kind.",
+   "Of 6,579 who stopped and then tried a statin again within a year, 92% were on one 12 months after the problem.",
    "2,721 went back to the same statin. 1,295 of them (48%) were still on it a year later.",
-   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+   "Of 3,858 who tried a different statin, 13% had a second problem written down.",
+   "People who tried again weren't picked at random, so they may have had milder trouble. All were patients of two Boston hospitals."
   ],
   "period": "2013",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-24016512",
@@ -7611,16 +7660,23 @@
   "source_url": "https://doi.org/10.1016/j.ahj.2013.06.004",
   "title": "Study: 1,605 people sent to a clinic because they couldn't take a statin",
   "lines": [
-   "72.5% could take a statin after all, over a typical follow-up of 31 months.",
-   "1,014 took one every day, 149 took one on some days only and 442 stopped.",
-   "Cholesterol fell less on some-days dosing (21%) than on daily dosing (28%).",
-   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+   "All of them had already had trouble with at least two statins.",
+   "72.5% could take one after all, over a typical follow-up of 31 months. 1,014 took it every day and 149 took it on some days only. The other 442 stopped.",
+   "Three quarters of the people on some-days dosing were taking rosuvastatin.",
+   "LDL (\"bad\") cholesterol fell 28% on daily dosing, 21% on some-days dosing and 8% with no statin.",
+   "This was one heart clinic looking back at its own records. It wasn't a trial, so other care they got may explain some of the difference."
   ],
   "period": "2013",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-30632102",
@@ -7672,16 +7728,23 @@
   "source_url": "https://doi.org/10.1111/dom.14725",
   "title": "Trial: weight after stopping semaglutide",
   "lines": [
-   "327 people were followed for a year after stopping. They had lost 17.3% of their weight on semaglutide over 68 weeks.",
-   "A year after stopping they had regained two thirds of what they lost, which left them 5.6% below where they started.",
-   "Most of the gains in blood pressure, blood sugar and similar measures slid back toward where they began.",
-   "People in the trial also stopped the diet and exercise coaching that came with it. One study can't tell you what will happen to you."
+   "228 people had been on semaglutide for 68 weeks and 99 had been on a dummy shot. All stopped, and the study followed them for a year.",
+   "The semaglutide group had lost 17.3% of their weight. A year after stopping, they had regained two thirds of that.",
+   "That left them 5.6% below where they started. 48% were still at least 5% lighter.",
+   "Blood pressure went back to where it began. Blood sugar and some cholesterol numbers stayed slightly better.",
+   "They also lost the diet and exercise coaching that came with the trial.",
+   "Three of the authors worked for the drug's maker, Novo Nordisk. One study can't tell you what will happen to you."
   ],
   "period": "2022",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-38078870",
@@ -7760,15 +7823,22 @@
   "lines": [
    "Both groups took the same total iron, 100 mg at a time. One took it daily for 90 days and the other every other day for 180 days.",
    "Iron stores ended up the same: a ferritin of 43.8 with daily pills and 44.8 with every other day.",
-   "On days they took iron, stomach side effects were 56% more common in the daily group.",
-   "After 6 months, 11.4% of the daily group and 3.0% of the other group were low in iron.",
+   "In the first 3 months, women taking it daily had stomach trouble on 9.5% of days, against 7.2% for every other day.",
+   "Stomach pain and nausea were more common with daily pills. Constipation was about the same.",
+   "Daily pills filled iron stores faster, so every other day may be too slow for someone who is quite anemic.",
    "The women were young, lived in Switzerland and had low iron stores. One study can't tell you what will happen to you."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-25700159",
@@ -7784,14 +7854,21 @@
   "lines": [
    "43 trials were combined. The odds of stomach side effects were 2.3 times as high on ferrous sulfate as on a dummy pill.",
    "They were 3 times as high as with iron given into a vein.",
-   "In pregnancy they were 3.3 times as high as in the comparison groups, though those trials varied a lot.",
-   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+   "About 12% of people on ferrous sulfate got constipated, 11% felt sick to their stomach and 8% had diarrhea.",
+   "Lower doses and slow-release pills didn't clearly cause less trouble.",
+   "Iron can turn stools black. So people could often tell they weren't on the dummy pill, which may have changed what they reported.",
+   "We redid the math from the paper's own tables and got the same answers."
   ],
   "period": "2015",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-15448977",
@@ -7862,15 +7939,23 @@
   "source_url": "https://doi.org/10.1371/journal.pone.0116212",
   "title": "Trial: people who say they are sensitive to aspartame",
   "lines": [
-   "Volunteers ate bars with and without aspartame, not knowing which was which. None of the symptoms they rated differed between the two.",
-   "People who called themselves sensitive reported more symptoms with both bars, most of all at the first visit.",
-   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+   "48 people who said they were sensitive to aspartame, and 48 who weren't, ate bars with and without it. They didn't know which was which.",
+   "Headache was no more common after the aspartame bar. Neither was any of the other 13 symptoms, once the authors checked them one by one.",
+   "The people who called themselves sensitive reported more symptoms with both bars, most of all at the first visit.",
+   "Each bar had 100 mg of aspartame, about one can of diet soda. The study looked at 4 hours, not at long-term use.",
+   "Many people who feared aspartame wouldn't take part, so the most sensitive may be missing."
   ],
   "period": "2015",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-34934897",
@@ -7881,16 +7966,23 @@
   "source_url": "https://doi.org/10.1093/cdn/nzab133",
   "title": "Survey: 2,029 people eating a carnivore diet",
   "lines": [
-   "3.1% to 5.5% reported stomach or bowel symptoms, depending on the symptom.",
-   "95% said their overall health had improved.",
-   "Among those who gave recent blood tests, LDL (\"bad\") cholesterol was very high, at 172 on average.",
-   "People had been on the diet for a typical 14 months. Anyone who quit because it made them ill would be missing, and all of this is what they reported about themselves."
+   "5.5% said diarrhea was new or worse since they started. 3.1% said the same about constipation.",
+   "Of 531 who already had stomach or bowel trouble, 97% said it had cleared up or got better.",
+   "LDL (\"bad\") cholesterol was typically 172 on the diet, up from 126 before it.",
+   "They were recruited from carnivore diet groups online and had been on it for at least 6 months, typically 14. Anyone who quit because it made them ill is missing.",
+   "Everything here is what people said about themselves. Nobody was examined."
   ],
   "period": "2021",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-12534535",
@@ -8214,16 +8306,25 @@
   "source_url": "https://doi.org/10.1111/jvim.15972",
   "title": "Study: 71 dogs with an enlarged heart and what they ate",
   "lines": [
-   "Among dogs with the heart disease DCM that ate a nontraditional diet, such as grain-free, those switched to another food lived longer. The typical time was 337 days, against 215 days for those that weren't switched.",
-   "Their hearts also improved more on ultrasound.",
-   "The authors say more research is needed on whether diet causes DCM.",
+   "56 of the 71 dogs were eating a nontraditional food, such as grain-free or one high in peas or lentils.",
+   "Dogs on those foods that were switched typically lived 337 days. Those that weren't switched lived 215.",
+   "Dogs that had been eating ordinary food with grain typically lived 435 days, but there were only 15 of them.",
+   "At the last check, 10 of the 31 switched dogs were alive, and none of the 25 that weren't switched.",
+   "Many switched dogs also got a taurine supplement. The authors say the study can't prove that food caused the disease.",
+   "Two of the authors have taken money from big pet food companies.",
    "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
   ],
   "period": "2021",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-33741312",
@@ -11437,17 +11538,24 @@
   "source_url": "https://doi.org/10.1016/j.lana.2024.100769",
   "title": "Study: Salmonella from pig ear dog treats, 2015 to 2019",
   "lines": [
-   "154 people in 34 states got sick.",
-   "Of 97 asked, 65 (67%) had touched pig ear treats.",
-   "Testing found Salmonella in 137 pig ear treats and in 4 dogs.",
+   "154 people in 34 states got sick. 35 of 133 went to the hospital, and nobody died.",
+   "Of 97 asked, 65 (67%) had handled pig ear treats.",
+   "Testing found Salmonella in 137 pig ear samples. Three of the treats had a label saying they were irradiated to kill germs.",
+   "5 of 47 people said their own dog got sick after eating the treats. Of 10 dogs tested after owners complained, 4 had Salmonella.",
    "Most of the germs from sick people (77%) could resist three or more kinds of antibiotics.",
-   "It counts sick people with a lab test. The study doesn't say how many dogs got sick."
+   "It only counts people with a lab test, so the true number was likely higher."
   ],
   "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-18631234",
@@ -11478,16 +11586,23 @@
   "source_url": "https://doi.org/10.1111/jsap.13488",
   "title": "Study: germs in 190 dogs fed raw or cooked food",
   "lines": [
-   "Salmonella turned up in the stool of 8 raw-fed dogs and in none of the others.",
+   "Salmonella turned up in the stool of 8 of 114 raw-fed dogs (7%) and in none of the 76 others.",
    "E. coli that resists antibiotics was in 54% of the raw-fed dogs and 17% of the others.",
-   "The authors warn that small children, older people and people with weak immune systems in the home could be at risk.",
-   "The study checked for germs and not for sickness. The dogs were in the U.K. in 2015."
+   "The authors say people should wash their hands and clean the kitchen after handling raw dog food.",
+   "The study checked for germs and not for sickness.",
+   "Owners signed up through social media, and the samples are from the U.K. in 2015."
   ],
   "period": "2022",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-16478425",
@@ -11555,16 +11670,22 @@
   "source_url": "https://doi.org/10.1016/j.prevetmed.2003.10.001",
   "title": "Study: 972 shelter dogs given a kennel cough vaccine in the nose",
   "lines": [
-   "Dogs given either kennel cough vaccine didn't sneeze, cough or have a runny nose more than dogs given the comparison vaccine.",
-   "Within 30 days, 10.7% and 10.2% of those dogs coughed, against 13.5% in the comparison group.",
+   "Dogs got one of two kennel cough vaccines in the nose, or drops with no vaccine in them.",
+   "In the first 3 days, about 1% of the dogs or fewer coughed or sneezed in every group. The vaccines were no different from the plain drops.",
+   "Within 30 days, 10.7% and 10.2% of the vaccinated dogs coughed, against 13.5% with plain drops. That gap could be chance.",
    "Each extra day in the shelter raised the chance of coughing by 3%.",
-   "Shelter dogs meet more germs than most pets. The comparison group also got drops in the nose."
+   "Shelter staff knew which drops each dog got. Shelter dogs also meet more germs than most pets."
   ],
   "period": "2004",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "open"
+  }
  },
  {
   "id": "study-pubmed-20123482",
@@ -11677,16 +11798,23 @@
   "source_url": "https://doi.org/10.3390/pathogens15020200",
   "title": "Study: 22 cats with bird flu in Poland",
   "lines": [
-   "All 22 cats died or were put to sleep, usually within 3 days of the first signs.",
-   "6 of them never went outside and had been fed raw poultry.",
-   "They started with fever, low energy and not eating. Trouble breathing and seizures came next.",
+   "All 22 cats died or were put to sleep. By our count from the paper's table, 14 of them died within 3 days of the first signs. The longest took a week.",
+   "13 of the 22 had been fed raw poultry. 6 of those never went outside.",
+   "The meat was never tested, so the authors can't prove it was the source.",
+   "They started with fever, low energy and not eating. 20 of the 22 then had trouble breathing, and many had seizures, wobbliness or uneven pupils.",
    "Only cats with a lab test are counted, so milder cases could have been missed. The outbreak was in 2023."
   ],
   "period": "2026",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-29430681",
@@ -11716,15 +11844,23 @@
   "source_url": "https://doi.org/10.1177/20551169221104551",
   "title": "Case report: two cats that swallowed ibuprofen",
   "lines": [
-   "Both cats, who were siblings, had severe kidney failure 3 days after eating it.",
-   "After 5 days of hospital care their kidney tests were normal, and both recovered fully.",
-   "This is only two cats, both treated in a hospital."
+   "The two brothers had swallowed parts of 400 mg tablets. Nobody knows how much.",
+   "They were vomiting and not eating. By 3 days after, both had severe kidney failure.",
+   "They got fluids and stomach medicine in the hospital. Kidney tests were back to normal after 5 days for one cat and 7 days for the other.",
+   "Both were still well a year later.",
+   "This is only two cats, both treated in a hospital. Other cats have died from ibuprofen."
   ],
   "period": "2022",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-8585668",
@@ -11754,16 +11890,24 @@
   "source_url": "https://doi.org/10.1111/jvim.70057",
   "title": "Lab study: bromethalin rat poison in 100 cats and 123 dogs",
   "lines": [
-   "Tests confirmed the poison in 60% of the cats, against 25% of the dogs.",
-   "24 of the 25 cats examined after death had brain damage that fit it.",
+   "Tests found the poison in 60% of the cats, against 25% of the dogs.",
+   "Only 1 owner of those 60 cats knew the cat had been near the poison.",
+   "The cats that tested positive were often dull or confused, wobbly, unable to stand or partly paralyzed. 5 of 49 were found dead.",
+   "24 of the 25 cats examined after death had brain or spinal cord damage that fit it.",
    "Cases sent to the lab went from 59 in 2010 to 2016 up to 164 in 2017 to 2023.",
-   "These samples came from pets already thought to be poisoned, all sent to one California lab."
+   "Vets already suspected poison in these pets, and most had died. So this can't say how many cats live."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-1119084",
@@ -11814,16 +11958,24 @@
   "source_url": "https://doi.org/10.3390/ani14040599",
   "title": "Study: 25 horses poisoned by acorns",
   "lines": [
-   "11 of the 25 horses (44%) lived.",
-   "13 of the 14 that died did so in the first 48 hours.",
-   "Signs included low energy, diarrhea and colic. Bloody diarrhea was a bad sign.",
-   "All of the horses were sick enough to go to a hospital in France. The number of cases changes a lot from year to year."
+   "11 of the 25 horses (44%) lived. 13 of the 14 that died did so in the first 48 hours.",
+   "All were on pasture, and all got sick between September 19 and October 29.",
+   "Every one had low energy. 17 had diarrhea and 7 had colic.",
+   "All 6 horses with bloody diarrhea died.",
+   "Older horses did worse. 12 of 16 over age 13 died, against 2 of 9 younger ones.",
+   "All of these horses were sick enough to go to a hospital in France. Nobody tested for the acorn poison itself, so the cause was the vets' best judgment."
   ],
   "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-24917312",
@@ -11856,14 +12008,21 @@
   "title": "Study: beer before wine or wine before beer, in 90 people",
   "lines": [
    "Beer, wine, both, or either order: the hangovers were equally bad.",
+   "Everyone drank to about the same level, a breath alcohol of about 0.12%.",
    "Feeling very drunk and vomiting were the best signs that a bad hangover was coming.",
-   "The 90 people were aged 19 to 40 and drank only beer and wine, no liquor."
+   "The 90 people were aged 19 to 40. They drank lager and white wine only, no liquor or red wine, and they knew what they were drinking."
   ],
   "period": "2019",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-20028364",
@@ -11874,16 +12033,23 @@
   "source_url": "https://doi.org/10.1111/j.1530-0277.2009.01116.x",
   "title": "Study: bourbon or vodka hangovers",
   "lines": [
-   "People felt worse the next morning after bourbon than after the same level of vodka.",
+   "People felt worse the morning after bourbon than after the same level of vodka. On a scale of 0 to 7, bourbon averaged 1.9 and vodka 1.4.",
    "Both drinks slowed their reactions and hurt their sleep about equally.",
-   "Bourbon has far more congeners, the extra compounds made while alcohol ages.",
-   "One study can't tell you what will happen to you. The people in it may differ from you in health, age or how much they were exposed."
+   "Bourbon has about 37 times the congeners, extra compounds made while the drink is fermented and aged.",
+   "The 95 people were aged 21 to 33. Each had one kind of liquor on one night, and a drink with almost no alcohol on another.",
+   "Most of the bourbon drinkers guessed what they had, which may have swayed how they felt."
   ],
   "period": "2010",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-18412754",
@@ -11935,15 +12101,23 @@
   "source_url": "https://doi.org/10.3390/nu10122010",
   "title": "Study: how much allulose healthy adults could take",
   "lines": [
-   "Diarrhea, bloating and stomach pain were more common with allulose than with the same amount of sugar.",
-   "Bad diarrhea started at 0.5 grams for each kilogram of body weight in one sitting. That is about 34 grams for a 150-pound person.",
-   "The adults were young and healthy, and the study wasn't randomized. Your own limit may be lower."
+   "At 0.5 grams for each kilogram of body weight in one sitting, 13 of 29 people had diarrhea. 4 of them had it badly. With the same amount of sugar it was 4 of 29.",
+   "That is about 34 grams for a 150-pound person. Bloating and stomach pain were more common too.",
+   "At smaller amounts, diarrhea was about as common as with sugar, or less.",
+   "In a second test it was spread through the day. One person had bad bloating at 0.8 grams per kilogram, and several people had bad symptoms at 1.0.",
+   "The adults were young and healthy, the study wasn't randomized, and a food company supplied the drinks. Your own limit may be lower."
   ],
   "period": "2018",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-38099623",
@@ -12115,17 +12289,25 @@
   ],
   "source": "Sci Rep, 2024, PubMed 39738317",
   "source_url": "https://doi.org/10.1038/s41598-024-81670-x",
-  "title": "Study: coffee and stomach trouble in 3,362 adults",
+  "title": "Study: coffee, caffeine and indigestion in 3,362 adults in Iran",
   "lines": [
-   "14.5% had regular indigestion, such as fullness or stomach pain.",
-   "People who drank more coffee or had more caffeine were no more likely to have it.",
-   "The study is from Iran, and the authors say heavy coffee drinkers still need studying. It didn't ask about an empty stomach."
+   "14.5% often had indigestion, such as feeling too full or stomach pain.",
+   "People who drank coffee at least once a week were not clearly more likely to have it than people who drank none.",
+   "Few people drank much coffee. The top group, once a week or more, was only 287 people. So this can't settle what several cups a day does.",
+   "People whose stomachs hurt may already have cut back on coffee.",
+   "It didn't ask about coffee on an empty stomach."
   ],
   "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-38987755",
@@ -12136,16 +12318,24 @@
   "source_url": "https://doi.org/10.1186/s12937-024-00975-9",
   "title": "Review: side effects of fasting diets in 1,365 adults",
   "lines": [
-   "Across 15 trials, people on fasting diets had no more headaches or tiredness than the comparison groups.",
-   "They quit about as often too.",
-   "One kind, eating only later in the day, showed slightly more dizziness, but that could be chance.",
-   "Everyone was overweight and signed up for a trial. People with diabetes or a past eating disorder should ask a doctor before fasting."
+   "Across 15 trials, people on fasting diets had no more headaches, tiredness or dizziness than the comparison groups.",
+   "While fasting, 14.5% reported tiredness, 13.5% headaches, 10.2% constipation, 9.8% dizziness and 7.8% diarrhea.",
+   "Eating only later in the day went with slightly more dizziness, but that could be chance.",
+   "They quit about as often as the others too.",
+   "The trials ran 7 weeks to a year, so they don't show the first days on their own.",
+   "People with diabetes or a past eating disorder should ask a doctor before fasting."
   ],
   "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-24456909",
@@ -12216,16 +12406,23 @@
   "source_url": "https://doi.org/10.1097/HJH.0000000000001405",
   "title": "Review: what happened after people stopped blood pressure pills",
   "lines": [
-   "Blood pressure stayed below the treatment cutoff in 38% of people at 6 months, 40% at 1 year and 26% at 2 years or later.",
+   "Blood pressure stayed below the study's cutoff in 38% of people at 6 months, 40% at 1 year and 26% at 2 years or later.",
+   "The cutoffs varied a lot, and some old studies allowed a top number as high as 200. Fewer people would pass by today's cutoffs.",
    "People on a single drug, or with lower blood pressure to begin with, did better.",
    "Side effects after stopping were mostly minor, such as headache or a pounding heart.",
-   "A doctor picked and watched the people in these studies. They took many different drugs, not only amlodipine."
+   "Doctors picked and watched the people in these studies. They took many different drugs, not only amlodipine."
   ],
   "period": "2017",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-11836774",
