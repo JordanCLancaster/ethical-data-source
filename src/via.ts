@@ -33,14 +33,18 @@ export const viaField = (value: string) => {
 };
 /** Carry the tag through the pages between an AI app and a sent report: our topic, guide and report links, and the forms. */
 export async function viaPage(req: Request, res: Response): Promise<Response> {
-  if (req.method !== "GET") return res;
-  const url = new URL(req.url), via = viaOf(url.searchParams.get("via"));
+  const url = new URL(req.url);
+  // The search form carries this optional tag to matching-topic links; actual
+  // report POSTs must take their choice from the submitted checkbox, not the URL.
+  if (req.method !== "GET" && !(req.method === "POST" && url.pathname === "/report/search")) return res;
+  const via = viaOf(url.searchParams.get("via"));
   if (!via) return res;
   const to = res.headers.get("location");
   if (to && /^\/(t|report|guides)(\/|\?|#|$)/.test(to)) { const h = new Headers(res.headers); h.set("location", withVia(to, via)); return new Response(null, { status: res.status, headers: h }); }
   if (!(res.headers.get("content-type") ?? "").includes("text/html")) return res;
   const html = (await res.text())
     .replace(/href="(\/(?:t|report|guides)(?=[\/?#"])[^"]*)"/g, (_m, u: string) => `href="${withVia(u.replace(/&amp;/g, "&"), via).replace(/&/g, "&amp;")}"`)
+    .replace(/(<form method="post" action=")(\/report\/search)(?=")/g, (_m, prefix, action) => prefix + withVia(action, via))
     .replace(/<form method="post" action="\/(?:report|t\/[^"]*)"[^>]*>/g, (m) => m + viaField(via));
   const h = new Headers(res.headers); h.delete("content-length");
   return new Response(html, { status: res.status, headers: h });
