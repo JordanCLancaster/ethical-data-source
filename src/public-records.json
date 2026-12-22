@@ -16120,16 +16120,25 @@
   "source_url": "https://doi.org/10.1038/s41467-025-60091-y",
   "title": "Study: 470,142 driver reviews of U.S. charging stations",
   "lines": [
-   "Drivers in cities and in poorer areas reported more broken chargers than others.",
-   "Most of the trouble was with hardware and other technical failures.",
-   "Poorer areas also had 64% fewer public stations per person.",
-   "These are reviews from an app. Drivers may be more likely to write one when something goes wrong."
+   "Of the stations listed, only 61% turned out to be truly open to anyone: 27% had restrictions like customers or employees only, 10% charged for parking on top, and 2% were under repair.",
+   "Drivers in cities and in poorer areas left worse reviews than drivers elsewhere.",
+   "Of the complaints, 47% were hardware and technical failures: dead chargers, broken screens, card readers and plugs.",
+   "22% were about restrictions and blocked spots, 13% about apps and connectivity, 13% about slow charging, waits and support, and 5% about price.",
+   "Poorer areas also had 64% fewer public stations within 3 miles per person, and 73% fewer counting only renters in apartment buildings.",
+   "Fast chargers are only about a fifth of all the public ports.",
+   "These are reviews from an app, collected in October 2022, and sorted by a language model. Drivers may be more likely to write one when something goes wrong."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-31007415",
@@ -16786,15 +16795,26 @@
   "source_url": "https://pubmed.ncbi.nlm.nih.gov/24319320/",
   "title": "Review: health risks of mothballs in the home",
   "lines": [
-   "Naphthalene, a chemical in many mothballs, gets into the air indoors.",
-   "The authors say misuse in homes keeps coming up.",
-   "This is an overview, not a count of people who got sick."
+   "Mothballs are 99.9% naphthalene, and it turns to vapor at room temperature, so it gets into the air indoors.",
+   "One box released inside a home can hold the air at about 200 micrograms per cubic metre for a year. A typical home sits below 1.",
+   "In 2008, U.S. poison centers took 1,445 calls about naphthalene repellents. Most were children under 6, and about 20% needed medical care. No one died that year.",
+   "In 2006 the National Pesticide Information Center logged 769 reports, and 60% of them involved using the product against its label, such as scattering them in ducts or crawlspaces.",
+   "People with G6PD deficiency are far more vulnerable: in one review of 24 children with it who were hospitalized for blood breakdown, 14 had been around mothballs.",
+   "Babies have been harmed by clothes and blankets stored with mothballs, without eating anything.",
+   "When blood breakdown happens it usually starts a day or two after exposure, not at once.",
+   "This is a review, so it gathers other people's counts rather than making its own."
   ],
   "period": "2011",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "epa-ids-seresto",
