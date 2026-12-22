@@ -12471,18 +12471,26 @@
   ],
   "source": "Clin Toxicol (Phila), 2024, PubMed 39263698",
   "source_url": "https://doi.org/10.1080/15563650.2024.2390139",
-  "title": "Poison center study: 85,104 people exposed to chlorine or chloramine gas",
+  "title": "Poison center study: 75,186 people exposed to chlorine or chloramine gas",
   "lines": [
-   "Poison centers took 8,385 of these calls in 2015 and 13,503 in 2022.",
-   "85% happened at home.",
-   "About 2% went into the hospital. 26 people died.",
-   "Chlorine and chloramine gas form when some cleaners are mixed. People who never called a poison center aren't counted."
+   "Poison centers took 7,156 of these calls in 2015 and 12,019 in 2022, a 68% rise.",
+   "85% happened at home, and 97% were accidents.",
+   "Coughing or choking was the most common complaint (36%), then a sore throat (19%) and trouble breathing (15%).",
+   "About 2% went into the hospital, 0.2% needed a breathing machine, and 26 people died.",
+   "Work exposures were worse than home ones: 47% went to an emergency room, against 13% at home.",
+   "Chlorine and chloramine gas form when some cleaners are mixed. People who never called a poison center aren't counted, and nobody measured how much gas there was."
   ],
   "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-22357403",
@@ -12513,16 +12521,25 @@
   "source_url": "https://doi.org/10.1001/jamainternmed.2021.1063",
   "title": "Study: U.S. deaths from methylene chloride, 1980 to 2018",
   "lines": [
-   "60 deaths were tied to paint strippers.",
-   "Bathtub or bathroom stripping made up 5% of the work deaths before 2000 and 62% after.",
+   "85 people died, 74 of them at work. Paint strippers were behind 60 of the deaths.",
+   "Deaths kept happening at about the same rate after the 1997 safety rule as before, about 2 a year.",
+   "Where the setting was known, 23 of the 67 work deaths were in a bathroom, and bathrooms made up a growing share over time.",
+   "Of the work deaths after 2000 in the building trades, 17 of 18 were bathroom jobs, most of them refinishing a tub.",
+   "Of the 40 people whose protection was recorded, 22 wore no respirator and the other 18 wore one that can't hold out this chemical.",
    "Poison centers logged 37,201 people who were exposed and lived.",
-   "The deaths come from public reports, so some may be missing. Rules on this chemical have changed since."
+   "The deaths come from public reports, so some are likely missing. Consumer sale of these paint strippers was banned at the end of 2019, but work use was not."
   ],
   "period": "2021",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-36631840",
@@ -12534,15 +12551,21 @@
   "title": "Survey: scented candles and health in 472 users",
   "lines": [
    "72 of the 472 people who burned scented candles (15%) said they got headaches.",
-   "8.9% had shortness of breath and 7.8% had a cough.",
+   "8.9% had shortness of breath and 7.8% had a cough. 0.8% had an asthma attack.",
    "Burning one for more than an hour didn't clearly raise the chance of a headache.",
-   "All were university students in Saudi Arabia, reporting on themselves."
+   "All were non-smoking university students in Saudi Arabia, reporting on themselves, and nobody asked what was in the candles."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-27896043",
@@ -12554,14 +12577,21 @@
   "title": "Survey: scented products and health in 1,098 adults",
   "lines": [
    "33% said scented products had given them a health problem, such as a migraine or an asthma attack.",
-   "16.4% said this of air fresheners.",
+   "16.4% said this of air fresheners and deodorizers in particular, and 19.4% of being near someone wearing a fragrance.",
+   "7.7% had lost a work day or a job in the past year over it.",
    "The survey is from Australia, and people reported on themselves. It covers all scented products and not candles alone."
   ],
   "period": "2017",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-17563494",
@@ -12613,14 +12643,22 @@
   "title": "Study: adding silica dust to bed bug treatment in 21 apartments",
   "lines": [
    "With silica dust and non-chemical steps, bed bug counts fell 99% in 6 months. With the non-chemical steps alone they fell 89%.",
+   "At 6 months, 9 of the 10 dusted apartments were down to no more than one bug, against 5 of the 11 others.",
    "Bed bugs were gone completely from 40% of the dusted apartments and 36% of the others.",
-   "Trained people did the work and came back every month."
+   "Trained people did the work and came back every month, using about 8 grams of dust per apartment in all.",
+   "Where it failed, clutter the resident wouldn't clear or badly infested furniture was usually the reason."
   ],
   "period": "2020",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-39052011",
@@ -12632,16 +12670,26 @@
   "source_url": "https://doi.org/10.1051/parasite/2024040",
   "title": "Lab study: which dusts kill bed bugs",
   "lines": [
-   "Diatomaceous earth from a pest company worked. The kind sold in a supermarket or for cat litter didn't.",
-   "Talc and baking soda didn't work either.",
+   "Diatomaceous earth from a pest control company killed every bug. The kind sold in a supermarket for insects killed 15%.",
+   "The kind sold as cat litter conditioner took the full 10 days of constant contact to kill them all, and killed half or fewer when the bugs only walked through it once.",
+   "Silica dust (CimeXa) and Sommieres earth killed them fastest, most within a day or two.",
+   "Green clay and baking soda did almost nothing. Talc killed them all, but only after 10 days of constant contact.",
+   "Under a microscope, the supermarket and cat litter products had melted, fused shells, which is probably why they failed.",
+   "None of the dusts repelled the bugs, so they walked into it.",
    "The authors warn that breathing in diatomaceous earth can hurt the lungs.",
-   "This was done in a lab in Europe. Bugs in a home can hide from the dust."
+   "This was bugs in dishes in a lab in France, not a home. In a home the bugs can hide where the dust isn't."
   ],
   "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-28217039",
@@ -12653,16 +12701,23 @@
   "source_url": "https://doi.org/10.1007/s10340-016-0784-1",
   "title": "Study: drying dust against bed bugs in 11 dorm rooms",
   "lines": [
-   "Silica dust worked better than diatomaceous earth in the lab.",
-   "In real rooms, dust alone cleared none of 6.",
-   "Dust plus carbon dioxide gas, which draws the bugs out, cleared all 5.",
-   "Researchers did the work in student rooms. Releasing carbon dioxide indoors can be dangerous."
+   "Silica dust worked better than diatomaceous earth in the lab. The lightest dusting killed every bug within 5 days.",
+   "In 11 infested student rooms, dust alone cleared none of the 6 rooms it was used in.",
+   "Dust plus dry ice, which gives off carbon dioxide and draws the bugs out, cleared all 5 of its rooms.",
+   "Clutter and extra hiding places cut the kill in half, and dusting only part of the floor cut it further.",
+   "Researchers did the work, and the rooms stood empty about 10 days first. Dry ice indoors is not safe to copy without care."
   ],
   "period": "2017",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-30010998",
@@ -13426,18 +13481,26 @@
   ],
   "source": "PLoS One, 2020, PubMed 32053619",
   "source_url": "https://doi.org/10.1371/journal.pone.0228146",
-  "title": "Study: 12 dogs that chewed cooked beef bones for two weeks",
+  "title": "Study: 12 dogs given cooked beef bones to chew for 13 days",
   "lines": [
-   "No teeth broke, and no bone got stuck.",
-   "Four dogs had sore gums, and two had bits of bone between their teeth.",
-   "The bones cleaned off nearly 90% of the tartar.",
-   "Only 12 beagles were tested, for 13 days. The bones were pressure-cooked in a lab."
+   "Chewing spongy bone took off about 90% of the tartar in 13 days, and hard bone about 65%. Most of it came off in the first 3 days.",
+   "No tooth or root broke, and X-rays after showed no damage.",
+   "Among the dogs given spongy bone, 4 had gum injuries and 2 had a piece of bone wedged between their teeth.",
+   "One tooth was pulled on the last day, in a dog that already had a loose tooth and bone loss there before the study.",
+   "Bones only clean the part of the tooth you can see, not under the gumline.",
+   "Only 12 beagles, for 13 days. The bones were cut to size, pressure-cooked and taken away each day."
   ],
   "period": "2020",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-30761310",
@@ -13448,16 +13511,23 @@
   "source_url": "https://doi.org/10.3389/fvets.2018.00339",
   "title": "Lab study: how hard a dog has to bite to break a tooth",
   "lines": [
-   "It took about 1,281 newtons on average, or 288 pounds of force, to break the big upper chewing tooth.",
-   "The authors say an average dog can bite that hard.",
-   "In 17 of the 24 breaks, the nerve inside the tooth was exposed.",
-   "The test used teeth from dogs that had died. It didn't test any brand of chew."
+   "It took 1,281 newtons on average, about 288 pounds of force, to break the big upper chewing tooth, and 306 newtons in the weakest tooth tested.",
+   "The authors say an average dog can bite that hard, so a chew that doesn't give way below that force can break a tooth.",
+   "In 17 of the 24 breaks, the nerve inside the tooth was exposed, which hurts and needs treatment.",
+   "The test used 24 teeth from dogs that had died, pressed by a steel rod. It didn't test any brand of chew.",
+   "The work was paid for by a pet treat maker (Mars)."
   ],
   "period": "2018",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-10691585",
@@ -14031,15 +14101,23 @@
   "source_url": "https://doi.org/10.3390/toxins5030556",
   "title": "Report: three dogs that died after an algae bloom in the Netherlands",
   "lines": [
-   "All three had been exposed to blue-green algae scum on one lake in fall 2011.",
-   "The scum and the vomit of one dog both held microcystin, a poison the algae make.",
+   "All three had been at one lake in the Netherlands during an algae bloom in the fall of 2011.",
+   "The one that ate scum off the shore vomited, grew weak and died in 4 to 5 hours. A puppy that only swam in it died in 12 to 16 hours.",
+   "The scum and the vomit of one dog both held microcystin, a liver poison the algae make.",
+   "The scum was among the most poisonous ever measured anywhere.",
    "Only dogs that died were reported. Dogs that swam there and were fine aren't counted."
   ],
   "period": "2013",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-36914100",
@@ -14090,16 +14168,23 @@
   "source_url": "https://doi.org/10.1111/jvim.15784",
   "title": "Case report: a dog that breathed in a liquid laxative",
   "lines": [
-   "A small amount of a polyethylene glycol solution went into the dog's lungs.",
-   "It seemed fine at first, then quickly ran low on oxygen.",
-   "Vets washed out its lungs, and it recovered fully.",
+   "About 20 mL of a polyethylene glycol solution went into the dog's lungs as it was being tube-fed.",
+   "Within half an hour its blood oxygen was down to 80%, because the solution pulls water into the airways.",
+   "Vets suctioned and washed out its lungs, and more than 200 mL came back out.",
+   "It needed oxygen for about a day and was back to normal within two, and was still well 15 months later.",
    "The harm came from breathing the liquid in, not from swallowing it. This is only one dog, so it can't show how often this happens."
   ],
   "period": "2020",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-9111719",
@@ -14154,16 +14239,24 @@
   "source_url": "https://doi.org/10.4314/ovj.v8i4.17",
   "title": "Case report: a dog that licked off zinc oxide cream for days",
   "lines": [
-   "The cream had been put on for sores from diarrhea, and the dog ate a lot of it over time.",
-   "It became very anemic, weak and stopped eating.",
-   "It got supportive care and recovered fully.",
+   "The cream was Sudocrem, 15% zinc oxide, put on five times a day for sores from diarrhea. About half a 250 g tub was gone in a week.",
+   "The owners had seen cream on the dog's nose but didn't know it mattered.",
+   "Its blood count fell to a quarter of normal, it passed red urine and it collapsed.",
+   "A blood test later showed zinc about ten times the top of the normal range.",
+   "It got a transfusion and supportive care, went home in 3 days and was normal within a month.",
    "This dog ate the cream over many days, not once. This is only one dog, so it can't show how often this happens."
   ],
   "period": "2018",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-20045836",
@@ -14676,16 +14769,23 @@
   "source_url": "https://doi.org/10.1186/s13028-024-00737-x",
   "title": "Case report: a kitten burned by a mold remover",
   "lines": [
-   "The spray held 5% benzalkonium chloride, which is also used in some home fragrances.",
-   "The kitten had bad burns in its mouth and on its skin and needed a feeding tube.",
-   "It spent 10 days in the hospital and was well 3 weeks after exposure.",
-   "This was a mold remover, not potpourri. This is only one kitten, so it can't show how often this happens."
+   "The product was an antifungal spray with 5% benzalkonium chloride, also found in some disinfectants and home fragrances. Some spilled on the floor and the kitten walked in it.",
+   "Its tongue swelled so much it couldn't shut its mouth, and it had burns on its tongue, palate and back legs.",
+   "It needed a feeding tube, which came out 9 days after the first visit, and the burns had healed by 3 weeks.",
+   "Cats are known to react badly to this chemical even at 1.5% to 2%.",
+   "This was a kitten that stepped in a spill, not a potpourri warmer. This is only one kitten, so it can't show how often this happens."
   ],
   "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-29270305",
