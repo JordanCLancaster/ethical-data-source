@@ -5941,16 +5941,18 @@
   "source_url": "https://doi.org/10.3389/fvets.2026.1812885",
   "title": "Study: grapes and raisins in 31,425 dogs and 1,030 cats",
   "lines": [
-   "Records from many clinics gave 31,425 likely cases in dogs and 1,030 in cats. 0.9% of the dogs and 11.8% of the cats died.",
-   "Fresh grapes went with more deaths than raisins and other processed fruit: 3.47 times the risk in dogs and 3.13 times in cats.",
-   "Cases clustered in December. Emptying the stomach was the treatment most strongly linked to survival.",
+   "Records from many clinics gave 31,425 likely cases in dogs. 295 of them (0.9%) died.",
+   "Fresh grapes: 171 of 9,799 dogs died (1.7%). Raisins and other dried or cooked grapes: 97 of 19,366 (0.5%).",
+   "Of 1,030 cats, 122 (11.8%) died.",
+   "Old dogs died most often: 9.8% of those over 11, against 0.2% of those 2 or younger. The records don't prove grapes caused each death.",
+   "Emptying the stomach was the treatment most strongly linked to survival. 77% of the dogs had that done.",
    "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
   ],
   "period": "2026",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-33128493",
@@ -6002,16 +6004,18 @@
   "source_url": "https://doi.org/10.1111/jvim.16603",
   "title": "Study: treatment of 434 dogs after ibuprofen-type overdoses",
   "lines": [
-   "99% of the 434 dogs lived. They were treated with IV fluids, fluids plus a fat infusion, or plasma exchange.",
+   "225 of the 434 dogs had swallowed ibuprofen. 224 of those lived.",
+   "Overall, 429 of 434 (99%) lived. The other 4 deaths were dogs that swallowed carprofen, a dog pain medicine.",
+   "46% of the ibuprofen dogs already had stomach signs, such as vomiting, when they arrived.",
+   "77% of the ibuprofen dogs had swallowed enough to put their kidneys at risk.",
    "Getting to the vet later, and not having vomiting induced, went with worse illness.",
-   "Ibuprofen caused worse signs than carprofen, a dog pain medicine.",
-   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
+   "All of these dogs got hospital care, such as IV fluids. These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-41142969",
@@ -6274,15 +6278,16 @@
   "title": "Study: 26 dogs followed after metaldehyde slug bait poisoning",
   "lines": [
    "21 of 26 dogs (81%) lived. 17 had seizures, and 12 of those lived.",
-   "Vets followed 9 dogs for at least 3 years. None had another seizure.",
-   "All 11 dogs given activated charcoal and all 4 made to vomit survived.",
+   "Signs came on fast: within 6 hours in 15 of 19 dogs. 4 dogs with seizures died within 24 hours of getting to the hospital.",
+   "All 11 dogs that could still swallow activated charcoal lived. 9 of the 15 that didn't get it lived, and many of those were already too sick to swallow.",
+   "Vets followed 9 dogs for years afterward. None had another seizure.",
    "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-41104280",
@@ -6294,16 +6299,18 @@
   "source_url": "https://doi.org/10.3389/fvets.2025.1622800",
   "title": "Study: 61 dogs that ate iron-based slug bait or fertilizer",
   "lines": [
-   "60 of the 61 dogs had eaten iron EDTA slug bait. One had eaten a plant fertilizer that contains it.",
-   "20 dogs (33%) had no signs before they arrived. Vomiting (21), sleepiness (16) and diarrhea (15) were the most common signs.",
-   "19 dogs (31%) went on to serious organ trouble. The authors call the outlook good with prompt treatment.",
+   "56 of the 61 dogs (92%) went home. 2 were put to sleep, 1 died, and 2 moved to another vet.",
+   "16 dogs never got sick at all.",
+   "Vomiting (21), sleepiness (16) and diarrhea (15) were the most common signs before they arrived.",
+   "19 dogs (31%) went on to serious organ trouble.",
+   "60 of the 61 had eaten iron EDTA slug bait. One had eaten a plant fertilizer that contains it.",
    "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-8944802",
@@ -6696,16 +6703,16 @@
   "source_url": "https://doi.org/10.4142/jvs.2019.20.e39",
   "title": "Study: medicine instead of surgery for pyometra in 174 dogs",
   "lines": [
-   "All 174 dogs got better on medicines (aglepristone and cloprostenol).",
-   "15 (8.6%) had the infection come back.",
+   "All 174 dogs got better on medicines (aglepristone and cloprostenol), plus antibiotics.",
+   "15 (8.6%) had the infection come back, about 13 months later on average.",
    "The study was about whether dogs could still have puppies afterward. It didn't compare them with dogs that had surgery.",
    "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
   ],
   "period": "2019",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-17173533",
@@ -6735,15 +6742,17 @@
   "source_url": "https://doi.org/10.3390/ani15040579",
   "title": "Study: 130 dogs that had surgery for bloat (GDV) in Italy",
   "lines": [
-   "86.4% of the 130 dogs lived.",
+   "Vets knew what happened to 118 of the dogs. 102 (86%) lived.",
+   "8 died during surgery, and 7 more while recovering. One died over 6 months later when the bloat came back.",
+   "About half had some problem during or after surgery.",
    "A quarter were German Shepherds. The most common age was 5 to 10 years.",
    "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-34989433",
@@ -6937,14 +6946,16 @@
   "title": "Study: 12,412 dogs treated for bite wounds",
   "lines": [
    "11,799 of 12,412 dogs (95%) lived to go home. 125 (1%) died and 488 (4%) were put to sleep.",
+   "For 284 of the 488 put to sleep, the cost of care was all or part of the reason.",
+   "Dogs with both crushing injuries and puncture wounds did worst. 86% of them lived, against 96% with only one kind.",
    "Head or spine injuries went with worse outcomes.",
    "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
   ],
   "period": "2026",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-36701222",
@@ -10676,16 +10687,18 @@
   "source_url": "https://doi.org/10.1093/jee/toae291",
   "title": "Study: store-bought and professional roach baits, in the lab and at home",
   "lines": [
-   "In the lab, every bait killed more than 80% of German cockroaches within 14 days, store brands included.",
-   "In real homes the store brands were less reliable. Hot Shot liquid stations cut trap counts within a month, Combat gel took longer, and Combat stations never showed a drop.",
-   "The study compared them with the gels professionals use, including Advion Evolution.",
-   "The summary gives no home results in numbers for the professional gels, and bait results vary with how bad the problem is."
+   "In the lab, every bait killed at least 80% of German cockroaches, store brands included.",
+   "In 32 real homes, the professional gels cut trap counts within 1 month, and they were still down at 4 months.",
+   "Hot Shot liquid stations did that too. Combat gel took 2 months. Combat stations never showed a clear drop.",
+   "The professional gels were Vendetta Nitro, Advion Evolution and Maxforce, used one after another. So it can't say how Advion did alone.",
+   "Cost per home: about $18 for Combat gel, $31 for either kind of station and $114 for the professional gels.",
+   "These were apartments with a lot of roaches. Results vary with how bad the problem is."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-16813325",
@@ -10865,16 +10878,17 @@
   "title": "Study: 129 dogs with a bone stuck in the throat or stomach",
   "lines": [
    "45 dogs had a bone stuck in the food pipe. Vets freed 42 of them without surgery, and 3 needed an operation.",
+   "Of 26 of those that vets could follow up, 8 had problems later. 2 of the 8 were put to sleep.",
    "84 had a bone in the stomach. Vets left 62 of those in place to dissolve, and no problems were reported.",
    "Scopes removed the stomach bone in 20 of 22 tries.",
    "The longer a bone was stuck in the food pipe, the more likely it was to damage the lining.",
    "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
   ],
   "period": "2022",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-34986116",
@@ -10928,16 +10942,18 @@
   "source_url": "https://doi.org/10.1111/vec.12875",
   "title": "Study: 114 dogs with something stuck in the throat",
   "lines": [
+   "Bones were the most common (38 dogs), then rawhide (23), food or treats (21), dental chews (9) and fishhooks (8).",
+   "109 of the 114 dogs lived to go home.",
    "Vets got the object out with a scope in 95% of the dogs.",
-   "22% had a problem afterward.",
+   "22% had a problem afterward. 4 dogs had their food pipe scar and narrow.",
    "Dogs whose object was stuck for more than 24 hours had worse damage and more serious problems.",
    "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
   ],
   "period": "2019",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-31355726",
@@ -13333,13 +13349,14 @@
    "Out of about 19.6 million people given Paxlovid worldwide, the maker received 966 reports of a possible drug mix problem.",
    "In the U.S., 77% of those reports weren't serious.",
    "A cholesterol drug (simvastatin) and a transplant drug (tacrolimus) came up most.",
-   "The study was done by Pfizer, which makes Paxlovid. Most problems are never reported, and the summary doesn't mention cold medicines."
+   "The paper names no cold or cough medicine among the drugs reported.",
+   "The study was done by Pfizer, which makes Paxlovid. Most problems are never reported."
   ],
   "period": "2024",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-1926887",
@@ -14491,16 +14508,18 @@
   "source_url": "https://doi.org/10.14202/vetworld.2023.1940-1951",
   "title": "Hospital study: 166 cats treated for poisoning",
   "lines": [
-   "Vets never found out what the poison was in 48.2% of the cats.",
-   "Rat poison (21.1%) and toxic plants (12.0%) were next.",
-   "88.6% of the cats lived.",
+   "147 of the 166 cats (88.6%) lived. 16 were put to sleep and 3 died.",
+   "Vets never found out what the poison was in 48.2% of the cats. 90% of those cats lived.",
+   "Rat poison came next (35 cats). 31 of the 35 lived.",
+   "Toxic plants made up 12.0%.",
+   "More than half of the cats that lived were fully well when they went home.",
    "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-8621317",
@@ -14883,14 +14902,16 @@
   "title": "Review: 92 deaths from caffeine alone",
   "lines": [
    "The authors searched for published deaths where caffeine was the only cause and found 92.",
+   "27 were ruled accidents. Of those, 9 came from caffeine products sold without a prescription and 3 from hospital medicine mistakes. For 10, no reason was given.",
+   "The paper doesn't count measuring mistakes on their own.",
    "They say it has become easy to buy pure caffeine powder and pills online.",
-   "These are only deaths that someone wrote up. The summary doesn't say how many were measuring mistakes."
+   "These are only deaths that someone wrote up."
   ],
   "period": "2018",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-29884665",
@@ -15474,13 +15495,13 @@
    "49 homes had finished their clean-up and 24 were still working on it.",
    "Homes still being fixed had much more mold and dust in the air.",
    "People in those homes had more doctor-diagnosed allergies.",
-   "The summary doesn't compare owners who did the work themselves with hired crews."
+   "The paper doesn't compare owners who did the work themselves with hired crews. The city made contractors get certified."
   ],
   "period": "2012",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-43137928",
@@ -15596,16 +15617,16 @@
   "title": "Repair center study: about 11,000 broken washers and dishwashers",
   "lines": [
    "Common washer faults were the electronics, shock absorbers and bearings, doors, carbon brushes and pumps.",
-   "Bad bearings, drums and electronics were the least likely to be repaired.",
-   "Doors and carbon brushes were the most likely to be repaired.",
+   "Broken electronics were fixed 50% of the time. Bad bearings were fixed 24% of the time, and drums and tubs 27%.",
+   "For 78% of the washers not fixed, the owner decided the repair cost too much. About 15% couldn't be fixed.",
    "Washers that weren't repaired were 12.6 years old on average.",
-   "The repairs were done in Europe, where most washers are front loaders. The summary doesn't give repair prices."
+   "The repairs were done in Europe, where most washers are front loaders. The paper doesn't list repair prices."
   ],
   "period": "2019",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-34970071",
@@ -15616,15 +15637,18 @@
   "source_url": "https://doi.org/10.1089/ees.2021.0047",
   "title": "Lab test: seven kinds of devices that claim to stop scale",
   "lines": [
-   "Results ran from no scale stopped at all to 100% stopped.",
-   "The test covered regular softeners, magnets, electric devices, salt-free media and added chemicals.",
-   "The summary doesn't say which device got which score. The test lasted about 5 days with lab-made hard water."
+   "With lab-made hard water, a regular salt softener stopped 99.8% of the scale. An electric deionizer stopped 99%.",
+   "Two kinds of cartridge that add a chemical (phosphate or citric acid) stopped about half.",
+   "A magnet stopped 5% and an electric field device 4%.",
+   "A salt-free device that turns hardness into crystals was tested twice. It stopped 52% once and 12% the other time.",
+   "With real well water, the magnet stopped 28% and the electric field device 16%.",
+   "Each test lasted about 5 days, and most were run only once or twice."
   ],
   "period": "2021",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-14972075",
@@ -15781,14 +15805,14 @@
    "Wounds came open in 17 of the 87 dogs (19.5%) within 10 days.",
    "Most of those were mild, and none needed more surgery.",
    "All of them healed within a month.",
-   "4 of the 17 dogs needed extra medicine.",
-   "The dogs were healthy adults. The summary doesn't say how long it took them to eat normally."
+   "Owners of 3 dogs told the vet that eating hurt. All 3 were among the dogs whose wounds had come open.",
+   "The dogs were healthy adults. The paper doesn't say how long it took them to eat normally."
   ],
   "period": "2026",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-17265903",
@@ -17017,14 +17041,15 @@
   "title": "Study: air in the home and breathing trouble in 348 dogs and cats",
   "lines": [
    "Cats in homes with a high level of fine particles were about 4 times as likely to have a breathing illness.",
-   "Dogs with a breathing illness were more likely to live with burning incense, 30% against 13%.",
-   "It measured particles in the air. The summary doesn't mention air fresheners, oil diffusers or mold."
+   "Dogs with a breathing illness were more likely to live with burning incense, 30% against 13%. That link was no longer clear once age, weight and the weather were counted in.",
+   "It asked about household chemicals such as paint and found no clear link for dogs or cats.",
+   "It didn't ask about plug-in air fresheners, oil diffusers or mold."
   ],
   "period": "2018",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-36464681",
@@ -17284,15 +17309,16 @@
   "title": "Survey: flooding in 3,842 Detroit homes, 2012 to 2020",
   "lines": [
    "54% said rain had flooded their home at some point.",
+   "88% of the homes that flooded had also had a sewer backup. So had 36% of the homes that hadn't flooded.",
    "Homes with a cracked basement wall or a roof in poor shape were more likely to flood.",
    "Renters reported it more than owners.",
-   "The summary doesn't say which homes had a sump pump."
+   "The paper never mentions sump pumps, so it can't say how well they worked."
   ],
   "period": "2021",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "nhtsa-rodent-damage",
@@ -17980,14 +18006,15 @@
   "lines": [
    "122 of the 157 (77.7%) lived to go home.",
    "Cats that waited longer to see a vet did worse.",
-   "In 87% of them, no cause was found.",
-   "The summary doesn't link any case to eating fat. All of these cats were sick enough to stay in the hospital."
+   "In 87% of them, no cause was found. The paper doesn't link any case to fatty food.",
+   "121 of 154 cats ate only dry store-bought food. What they usually ate made no clear difference to who lived.",
+   "All of these cats were sick enough to stay in the hospital."
   ],
   "period": "2018",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-32808903",
@@ -18157,15 +18184,17 @@
   "source_url": "https://doi.org/10.3390/nu9101091",
   "title": "Lab study: rats fed ground apple seeds for 14 days",
   "lines": [
+   "All the rats lived.",
    "They lost some weight and used protein less well.",
    "Their gut bacteria and cholesterol looked better in some ways.",
-   "The summary doesn't mention any poisoning. These were rats fed ground seeds with the fat taken out, not whole seeds."
+   "Their food was 0.24% amygdalin, the part of apple seeds that can turn into cyanide.",
+   "These were rats fed ground seeds with the fat taken out, not whole seeds. Other animals may not handle it the same way."
   ],
   "period": "2017",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-16107671",
@@ -19252,16 +19281,16 @@
   "source_url": "https://doi.org/10.7759/cureus.92454",
   "title": "Review: hair loss and GLP-1 drugs, 5 studies with 2,905 adults",
   "lines": [
-   "The studies didn't agree.",
-   "Some reported hair loss as a side effect.",
-   "Others reported hair growing back.",
-   "Most of the patients took tirzepatide. The summary doesn't say how many lost hair or how long it lasted."
+   "In the largest study, about 5% of people on tirzepatide lost hair, against 0.9% on a dummy shot (97 of 1,896 against 6 of 643).",
+   "In another, 35 people on a GLP-1 lost hair, about 14%. For 29 it got worse, and 1 got it back during the study.",
+   "Three other reports describe hair growing back. Two of those were about one person each.",
+   "The largest study ran about a year and a half. The review doesn't say how long regrowth takes."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-40036031",
@@ -20579,17 +20608,18 @@
   "source_url": "https://doi.org/10.3390/nu11040855",
   "title": "Survey: 872 regular pre-workout users",
   "lines": [
-   "54% had side effects, including skin reactions, heart effects and nausea.",
-   "Women had them more often than men.",
-   "14% took two or more servings at once.",
-   "18% took it more than once a day.",
-   "It was a social media survey. The summary doesn't split the 54% by symptom."
+   "54% had side effects.",
+   "Skin reactions such as itching, flushing or a rash came first (34%).",
+   "26% had nausea, and 23% had a racing heart or other heart effects.",
+   "19% felt light-headed and 15% felt dizzy.",
+   "14% took two or more servings at once. 18% took it more than once a day.",
+   "It was a social media survey, so people with a bad time may have been more likely to answer."
   ],
   "period": "2019",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-22139410",
@@ -20983,14 +21013,17 @@
   "title": "Review: vitamin B6 and nerve problems",
   "lines": [
    "High B6, usually from supplements, can cause numbness and tingling.",
-   "People said they felt better after stopping it.",
-   "The summary doesn't give a safe dose or say how long recovery takes."
+   "In one group of 16 people who took a lot of it, everyone got better after stopping. None of them got all the way back to normal.",
+   "In another study, most people with nerve trouble from an unknown cause kept slowly getting worse after stopping.",
+   "In tuberculosis patients, those given 200 mg a day were 2.8 times as likely to get nerve problems as those given 150 mg.",
+   "The paper gives 100 mg a day as the U.S. upper limit for adults.",
+   "The studies are small and don't agree on how much is too much. Ask your doctor before stopping a vitamin they told you to take."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-33809274",
@@ -21333,15 +21366,16 @@
   "title": "Case report: an 84-year-old man with confusion, tiredness and nightmares on metoprolol",
   "lines": [
    "It had gone on for 4 weeks.",
-   "He also had trouble walking and sleeping.",
+   "He also had trouble walking and sleeping. He said it started soon after each dose.",
    "Doctors ruled out heart and brain causes.",
-   "It is one case, and the summary doesn't say how he did afterward. Don't stop metoprolol suddenly. Ask your doctor."
+   "His doctor lowered the dose, then took him off it slowly. The symptoms went away.",
+   "It is one case, and another heart medicine had been stopped too. Don't stop metoprolol suddenly. Ask your doctor."
   ],
   "period": "2020",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-26054031",
@@ -22573,14 +22607,15 @@
   "title": "Trial: melatonin, magnesium and B vitamins for insomnia, 60 people",
   "lines": [
    "After 3 months their insomnia score fell from 15 to 10.5.",
-   "It didn't fall in the group that took nothing extra.",
-   "The summary doesn't mention a placebo, so people probably knew what they were taking."
+   "It didn't fall in the 30 people who took nothing extra.",
+   "The paper doesn't describe a dummy pill, so people probably knew what they were taking.",
+   "Everyone in it had turned down sleeping pills and already liked supplements. That can make a product look better than it is."
   ],
   "period": "2019",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-1506258",
@@ -23993,16 +24028,17 @@
   "source_url": "https://doi.org/10.1097/PRS.0000000000012772",
   "title": "Ultrasound study: where lip filler ends up, 126 people",
   "lines": [
-   "In most treated people the filler was in the lip muscle, often not where it was meant to go.",
-   "Filler put in with straight up-and-down shots went deeper and showed signs of moving.",
-   "Lips differ a lot from person to person, and that changed how the filler sat.",
-   "The summary doesn't say how many had filler that moved, or how long after."
+   "52 of the 126 people had filler. In 27 of them (52%), it had spread past where it was meant to go.",
+   "With straight up-and-down shots, it spread in 22 of 30 people (73%).",
+   "With shots placed sideways, it spread in 5 of 21 (24%).",
+   "It was often in the lip muscle instead of just under the skin.",
+   "Each person was scanned once, so it can't show how long the spreading took."
   ],
   "period": "2026",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-30636365",
@@ -25597,15 +25633,16 @@
   "title": "Study: what set off carbon monoxide alarms in London housing",
   "lines": [
    "An engineer checked every alarm. There were 106 in about six months, in 22,831 homes.",
-   "About 35% came from a problem with a gas appliance.",
+   "In 40 of 104 (38%), the alarm was the problem: it was faulty, had a low battery or was in a bad spot.",
+   "In 30%, the cooker was faulty. In 10%, it was the boiler.",
    "About 11% came from cooking done the wrong way.",
-   "The summary doesn't say what caused the rest, and it doesn't mention cleaners or paint."
+   "An alarm could have more than one cause. The paper doesn't mention cleaners or paint. Always treat an alarm as real until it has been checked."
   ],
   "period": "2013",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-19086014",
@@ -26327,14 +26364,16 @@
   "lines": [
    "All 56 lived, and none got the worst kind of belly infection.",
    "18 had swallowed string or something like it.",
-   "String cases took longer in surgery, cost more, and had more infected cuts.",
+   "String cases took longer in surgery. 43% of them got an infected cut, against 4% of the others.",
+   "The whole visit cost about $3,380 on average for string and $2,510 for other things.",
+   "Cats had been sick for 2 days, typically, before they came in.",
    "It is one teaching hospital, and only cats that made it to surgery."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-38969492",
@@ -26370,14 +26409,15 @@
    "359 dogs had a reaction. That is about 6 in 1,000.",
    "244 had skin signs, and 160 had stomach signs such as vomiting.",
    "83% of reactions started within 12 hours.",
-   "41 dogs had a severe allergic reaction, always within an hour. One dog died.",
-   "It covers combination shots, not rabies shots, and the summary doesn't split out lepto."
+   "69% of the dogs that reacted weighed 5 kilograms (11 pounds) or less.",
+   "41 dogs had a severe allergic reaction, always within an hour. The kind of shot, with or without lepto, made no clear difference.",
+   "One dog died. The study covers combination shots, not rabies shots."
   ],
   "period": "2012",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-28545521",
@@ -26448,15 +26488,18 @@
   "source_url": "https://doi.org/10.1186/s13071-017-2469-x",
   "title": "Study: 197 dogs given Credelio for three months",
   "lines": [
-   "Fleas dropped by more than 99% by day 30.",
-   "By day 90, every dog on it was free of fleas.",
-   "The summary gives no count of side effects, and we didn't check who paid for the study."
+   "Fleas dropped by more than 99% by day 30. By day 90, every dog on it was free of fleas.",
+   "24% of the Credelio dogs had some health problem during the 3 months. So did 27% of dogs on a similar pill, NexGard.",
+   "5% of the Credelio dogs had stomach trouble such as vomiting or diarrhea, against 7% on NexGard.",
+   "Two Credelio dogs died. One already had heart and lung disease and turned out to have a tumor. The other, age 13, had trouble breathing, and nobody could find out why.",
+   "The authors say none of the problems came from Credelio.",
+   "The copy we read doesn't show who paid for the study."
   ],
   "period": "2017",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-32485788",
@@ -26703,23 +26746,25 @@
  {
   "id": "study-pubmed-37057032",
   "topics": [
-   "pets/dogs/cooked-store-mushrooms"
+   "pets/dogs/cooked-store-mushrooms",
+   "pets/dogs/wild-mushroom-yard"
   ],
   "source": "Vet Rec Open, 2023, PubMed 37057032",
   "source_url": "https://doi.org/10.1002/vro2.60",
   "title": "Study: 421 dogs that ate mushrooms in Norway, 2011 to 2022",
   "lines": [
    "98.6% lived.",
-   "45% of the time the mushroom turned out not to be poisonous.",
+   "45% of the time the mushroom turned out not to be poisonous. A quarter of those dogs still threw up or got other mild signs.",
+   "119 dogs ate a kind that upsets the stomach. 61% of them never got sick.",
    "64% were looked after at home. 33% were treated in a hospital.",
    "The deaths came from wild mushrooms such as fly agaric and destroying angel.",
-   "These are mushrooms from yards and woods, from calls to a poison center. Plain store mushrooms are a different thing."
+   "These came from calls to a poison center in Norway. Plain store mushrooms are a different thing."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-39209303",
@@ -28516,14 +28561,15 @@
   "lines": [
    "Eleven volunteers drank grapefruit juice three times a day for 3 days.",
    "It raised blood levels of two of the test drugs, midazolam and simvastatin. It also slowed how the body clears some others.",
-   "Dextromethorphan, the cough medicine, was tested too. The summary reports no effect of grapefruit on it.",
-   "It measured drug levels, not side effects. Ask a pharmacist about your own medicines."
+   "The peak level of dextromethorphan, the cough medicine, was 1.7 times as high after grapefruit juice.",
+   "The authors still say grapefruit doesn't block the main way the body breaks that medicine down.",
+   "It measured drug levels in 11 healthy people, not side effects. Ask a pharmacist about your own medicines."
   ],
   "period": "2026",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "cpsc-notice-samsung-ranges",
@@ -29274,22 +29320,24 @@
  {
   "id": "study-pubmed-41069716",
   "topics": [
-   "pets/dogs/cooked-bone-treat-splinter"
+   "pets/dogs/cooked-bone-treat-splinter",
+   "pets/dogs/sock"
   ],
   "source": "J Adv Vet Anim Res, 2025, PubMed 41069716",
   "source_url": "https://doi.org/10.5455/javar.2025.l924",
   "title": "Study: 261 dogs with something stuck in the food pipe or stomach",
   "lines": [
-   "111 had it in the food pipe, mostly bones and dried dog treats. Nearly all of those were small dogs.",
-   "Most were fixed with a camera tube. 4 of the 111 needed surgery.",
-   "With full follow-up, 3 of 56 died after the camera tube and 3 of 4 after surgery.",
+   "Bones came first (72 dogs). Socks and other fabric came to 32, and dried dog treats to 26.",
+   "30 of the 32 with a sock or fabric had it in the stomach.",
+   "Of the dogs with something in the stomach that were followed up, none died, with a camera tube or with surgery.",
+   "111 had it in the food pipe, mostly bones and dried treats. With full follow-up, 3 of 56 died after the camera tube and 3 of 4 after surgery.",
    "It only counts dogs with something stuck. It doesn't say if the bones were cooked."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-34219763",
@@ -29615,16 +29663,17 @@
   "source_url": "https://doi.org/10.1371/journal.pone.0293302",
   "title": "Study: 572 people followed after Paxlovid in Toronto",
   "lines": [
-   "More than 70% took another medicine that mixes badly with it and needed a plan for that.",
+   "70% took another medicine that mixes badly with it and needed a plan for that.",
+   "Of 840 risky mixes, 21 (2.5%) were with allergy medicines (antihistamines). Some nighttime cold medicines contain one.",
    "62% had at least one side effect, most often a bad taste or stomach trouble.",
    "95% finished all 5 days.",
-   "It covers all medicines, mostly prescriptions. The summary doesn't mention NyQuil or DayQuil."
+   "It covers all medicines, mostly prescriptions. It doesn't name NyQuil or DayQuil."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-37953113",
@@ -31308,16 +31357,16 @@
   "source_url": "https://doi.org/10.1038/s41467-025-58014-y",
   "title": "Study: 1,023 home heat pumps tracked for two years",
   "lines": [
-   "About 10% of the systems were too big for the house. About 1% were too small.",
+   "About 7% to 11% of the systems looked too big for the house. About 1% looked too small.",
    "17% of the air-source units fell short of the efficiency standard. So did 2% of the ground-source ones.",
-   "The authors want someone to check how a unit runs after it goes in.",
-   "The homes were in Central Europe. The summary doesn't say if the big units made rooms less comfortable or more humid."
+   "The authors say many installers go too big so customers won't complain, and that this can make the system work less well.",
+   "The homes were in Central Europe. The study measured energy use, not how comfortable or humid the rooms were."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-35067493",
@@ -33582,16 +33631,17 @@
   "source_url": "https://doi.org/10.1002/vms3.1147",
   "title": "Case report: a dog that ate a massive dose of caffeine",
   "lines": [
-   "The dog was a 12-year-old Border Terrier. It soon had a racing heart and shaking.",
+   "The dog was a 12-year-old Border Terrier that got into caffeine tablets. It soon had a racing heart and shaking.",
    "Vets cleaned its blood with a machine for 6 hours. That took out 89% of the caffeine.",
    "It still had an uneven heartbeat and needed heart medicine for the next week.",
-   "It is one dog, and the dose was far more than coffee grounds or tea bags would give most dogs. The summary we read doesn't name what it ate."
+   "Another dog in the home seemed to have eaten some too. It had only mild signs and got better.",
+   "The dose was far more than tea bags or coffee grounds would give most dogs."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "report-cr-prius-refurbished-life",
@@ -35582,13 +35632,14 @@
    "They took 250 mg of magnesium (bisglycinate) a day or a dummy pill.",
    "After 4 weeks, sleep trouble scores fell 3.9 points with magnesium and 2.3 points with the dummy pill.",
    "The authors call that a small effect.",
-   "The summary we read says nothing about dreams, vivid or not. It only shows what happened to sleep overall."
+   "People were asked about side effects. Nobody listed vivid dreams. There were 2 complaints with magnesium and 7 with the dummy pill.",
+   "It lasted only 4 weeks, and the paper doesn't say anyone was asked about dreams directly."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  },
  {
   "id": "study-pubmed-17020139",
@@ -35706,13 +35757,14 @@
   "lines": [
    "They checked the blood for signs of allergy to 34 things. Those included molds and other fungi, pollen, dust mites and bugs.",
    "31 of the 34 sick cats reacted to at least one thing. So did 11 of the 14 healthy cats.",
-   "Cats with one kind of lung trouble reacted more to dust mites.",
-   "It did not look at the cats' homes. The summary we read has no separate number for mold. A blood reaction does not prove what is making a cat sick."
+   "Reactions to molds and other fungi were rare: 13 in all among the 34 sick cats and 2 among the 14 healthy ones. That gap could be chance.",
+   "Dust mites were the most common trigger. 23 of the 34 sick cats reacted to one kind.",
+   "It did not look for mold in the cats' homes. A blood reaction does not prove what is making a cat sick."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
+  "counted": "2026-12-22",
   "methods": "M4 M8 M9",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper"
  }
 ]

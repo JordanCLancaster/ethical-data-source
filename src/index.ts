@@ -462,7 +462,7 @@ main h1{font-size:clamp(1.5rem,5.5vw,2rem);margin:4px 0}
 `;
 
 const ORIGIN = "https://ethicaldatasource.com";
-const SITE_UPDATED = "2026-12-21"; // bump when page content changes (sitemap lastmod)
+const SITE_UPDATED = "2026-12-22"; // bump when page content changes (sitemap lastmod)
 const OG_ALT = "Ed's Ethical Data Source logo: an owl with glasses holding a pencil and a clipboard, next to the words \"What happened to others when it happened to them?\"";
 // Pages without a canonical link don't know their own address, so ogUrl() fills this in from the request.
 const OG_URL_SLOT = "<!--og:url-->";
