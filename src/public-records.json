@@ -25508,5 +25508,1202 @@
   "period": "October 2018 to June 2020",
   "counted": "2026-12-21",
   "kind": "agency-notice"
+ },
+ {
+  "id": "study-pubmed-8506487",
+  "topics": [
+   "diy/exposure/bleach-vinegar-fumes",
+   "diy/exposure/mixed-cleaners-unknown",
+   "diy/exposure/bleach-ammonia-fumes"
+  ],
+  "source": "South Med J, 1993, PubMed 8506487",
+  "source_url": "https://doi.org/10.1097/00007611-199306000-00013",
+  "title": "Study: 216 people who breathed gas from mixing cleaners at home",
+  "lines": [
+   "200 of them felt better within 6 hours. 16 felt sick for longer.",
+   "145 were treated at home. 71 got more medical care.",
+   "70 had a chest x-ray, and one x-ray showed a problem.",
+   "One person had to stay in the hospital. He already had lung trouble and a cold.",
+   "These people called one poison center in one year. People with no symptoms, and the very worst cases, may not have called."
+  ],
+  "period": "1993",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20825787",
+  "topics": [
+   "diy/exposure/car-running-attached-garage"
+  ],
+  "source": "Am J Emerg Med, 2011, PubMed 20825787",
+  "source_url": "https://doi.org/10.1016/j.ajem.2009.09.010",
+  "title": "Study: 59 home poisonings from a car left running in the garage",
+  "lines": [
+   "They were 8% of the 837 carbon monoxide poisonings in US news stories over two and a half years.",
+   "29% of the people whose age was given were over 80.",
+   "15 of the 17 people over 80 were found dead.",
+   "It counts cases that made the news, so mild ones are missing and the deaths look more common than they are."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-15149044",
+  "topics": [
+   "diy/exposure/car-running-attached-garage"
+  ],
+  "source": "J Air Waste Manag Assoc, 2004, PubMed 15149044",
+  "source_url": "https://doi.org/10.1080/10473289.2004.10470931",
+  "title": "Study: car fumes that leak from the garage into 16 homes",
+  "lines": [
+   "After a cold start, 13% to 85% of the fuel vapors measured in the house came from the garage.",
+   "After a hot car was parked and shut off, it was 9% to 71%.",
+   "It used one 1993 car at 16 homes in Ottawa in winter. It measured the air, not how people felt."
+  ],
+  "period": "2004",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-8765117",
+  "topics": [
+   "diy/exposure/co-alarm-no-symptoms",
+   "diy/exposure/co-symptoms-furnace-water-heater"
+  ],
+  "source": "Am J Emerg Med, 1996, PubMed 8765117",
+  "source_url": "https://doi.org/10.1016/S0735-6757(96)90159-X",
+  "title": "Study: 101 emergency calls about possible carbon monoxide at home",
+  "lines": [
+   "Crews found carbon monoxide in 69% of the homes.",
+   "In homes with an alarm, 13% of the people had symptoms.",
+   "In homes with no alarm, 63% did, and the level was about five times higher.",
+   "It is from the 1990s and one area. People with no alarm mostly called because they already felt sick."
+  ],
+  "period": "1996",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23690806",
+  "topics": [
+   "diy/exposure/co-alarm-chemical-trigger",
+   "diy/exposure/co-alarm-no-symptoms"
+  ],
+  "source": "J Environ Public Health, 2013, PubMed 23690806",
+  "source_url": "https://doi.org/10.1155/2013/735952",
+  "title": "Study: what set off carbon monoxide alarms in London housing",
+  "lines": [
+   "An engineer checked every alarm. There were 106 in about six months, in 22,831 homes.",
+   "About 35% came from a problem with a gas appliance.",
+   "About 11% came from cooking done the wrong way.",
+   "The summary doesn't say what caused the rest, and it doesn't mention cleaners or paint."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-19086014",
+  "topics": [
+   "diy/exposure/paint-thinner-indoors"
+  ],
+  "source": "J Appl Toxicol, 2009, PubMed 19086014",
+  "source_url": "https://doi.org/10.1002/jat.1408",
+  "title": "Test: 8 people who breathed paint thinner vapor in steps",
+  "lines": [
+   "Their eyes, nose and throat started to feel it at a low level, 50 milligrams in each cubic meter of air.",
+   "At the highest levels, regular thinner slightly dulled how they felt. The low-odor kind didn't.",
+   "The low-odor kind bothered them less overall.",
+   "They were healthy adults who breathed each level for 10 minutes. A closed room for hours can be worse."
+  ],
+  "period": "2009",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20219188",
+  "topics": [
+   "diy/exposure/slept-in-freshly-painted-room",
+   "diy/exposure/neighbor-paint-fumes-apartment"
+  ],
+  "source": "Environ Res, 2010, PubMed 20219188",
+  "source_url": "https://doi.org/10.1016/j.envres.2010.02.011",
+  "title": "Study: home paint fumes and 19,000 pregnancies in Denmark",
+  "lines": [
+   "45% of the mothers had breathed paint fumes at home while pregnant.",
+   "Their babies were not smaller or born earlier than the others.",
+   "It only looked at birth size and timing. It doesn't cover headaches or paint used at work."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24366354",
+  "topics": [
+   "diy/exposure/spray-foam-insulation-symptoms",
+   "diy/exposure/spray-foam-odor-after-removal"
+  ],
+  "source": "Curr Opin Pulm Med, 2014, PubMed 24366354",
+  "source_url": "https://doi.org/10.1097/MCP.0000000000000029",
+  "title": "Review: people exposed to the chemicals in spray foam",
+  "lines": [
+   "5% to 15% of workers exposed to them get health problems.",
+   "Nobody knows the share for people at home.",
+   "Once a person becomes allergic, small amounts can set it off. Skin contact is the main way it starts.",
+   "The workers handle these chemicals for years. Cured foam in a house is a different exposure."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-7452848",
+  "topics": [
+   "diy/exposure/spray-foam-odor-after-removal",
+   "diy/insulation/spray-foam-odor"
+  ],
+  "source": "JAMA, 1981, PubMed 7452848",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/7452848/",
+  "title": "Study: foam insulation and sick households, 1981",
+  "lines": [
+   "Homes with urea formaldehyde foam often had more formaldehyde in the air than work limits allow. People there had mild to disabling symptoms.",
+   "At that time, the authors knew of no reports of people getting sick from polyurethane foam in a home.",
+   "It is from 1981, before foam was commonly sprayed inside homes. Reports about spray foam have come in since."
+  ],
+  "period": "1981",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23962958",
+  "topics": [
+   "diy/exposure/gas-stove-air-quality-worry"
+  ],
+  "source": "Int J Epidemiol, 2013, PubMed 23962958",
+  "source_url": "https://doi.org/10.1093/ije/dyt150",
+  "title": "Study: gas cooking and childhood asthma, 41 studies",
+  "lines": [
+   "Children in homes that cook with gas had 32% higher odds of asthma.",
+   "More nitrogen dioxide in the air went with more wheezing.",
+   "It shows a link across many homes. It can't say what caused one child's asthma."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24028857",
+  "topics": [
+   "diy/exposure/mold-in-wall-long-term",
+   "diy/exposure/mold-apartment-air-test"
+  ],
+  "source": "J Allergy Clin Immunol, 2013, PubMed 24028857",
+  "source_url": "https://doi.org/10.1016/j.jaci.2013.07.028",
+  "title": "Study: damp homes and a stuffy, runny nose, 31 studies",
+  "lines": [
+   "People in homes that smelled of mold had about twice the odds.",
+   "Where people could see mold, the odds were 82% higher.",
+   "It shows a link, not proof. A mold smell was a stronger sign than mold people could see."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-42640496",
+  "topics": [
+   "diy/exposure/mold-in-wall-long-term",
+   "diy/mold/diy-vs-pro-remediation"
+  ],
+  "source": "Am J Respir Crit Care Med, 2026, PubMed 42640496",
+  "source_url": "https://doi.org/10.1093/ajrccm/aamag441",
+  "title": "Study: asthma ER visits after New York City public housing fixed mold",
+  "lines": [
+   "ER visits for asthma were 19% lower than expected. That is about 2,200 fewer visits a year.",
+   "Buildings where mold complaints dropped the most had the biggest gains.",
+   "Complaints still rose after very heavy rain.",
+   "It compared buildings, not people. It can't show what happened to one household."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23877912",
+  "topics": [
+   "diy/exposure/mold-in-wall-long-term",
+   "diy/exposure/mold-after-leak-flood"
+  ],
+  "source": "Evid Based Child Health, 2013, PubMed 23877912",
+  "source_url": "https://doi.org/10.1002/ebch.1914",
+  "title": "Review: did fixing damp, moldy buildings help? 8 studies, 6,538 people",
+  "lines": [
+   "Adults wheezed less and had fewer stuffy, runny noses after their homes were repaired.",
+   "Children had fewer urgent doctor visits after a full repair.",
+   "In schools the repairs made little clear difference.",
+   "The repairs ranged from full renovation to only cleaning. Some of the evidence was weak."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20070193",
+  "topics": [
+   "diy/exposure/mold-after-leak-flood"
+  ],
+  "source": "Annu Rev Public Health, 2010, PubMed 20070193",
+  "source_url": "https://doi.org/10.1146/annurev.publhealth.012809.103643",
+  "title": "Review: mold and illness after hurricanes Katrina and Rita",
+  "lines": [
+   "Homes that had more than 3 feet of water grew the most mold.",
+   "Studies up to 2010 found no rise in illness from it.",
+   "The authors discuss why that might be, since other studies link damp homes to breathing trouble."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20948880",
+  "topics": [
+   "diy/exposure/mold-after-leak-flood",
+   "diy/exposure/mold-apartment-air-test"
+  ],
+  "source": "J Allergy (Cairo), 2010, PubMed 20948880",
+  "source_url": "https://doi.org/10.1155/2010/510380",
+  "title": "Study: mold allergy tests in New Orleans after Katrina",
+  "lines": [
+   "34% of the patients had damp or mold at home. Half had done repair work.",
+   "10% tested positive for a mold allergy.",
+   "Those with more mold at home were no more likely to be allergic to it.",
+   "They were patients at one allergy clinic."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16270726",
+  "topics": [
+   "diy/mold/pro-remediation-failed-clearance",
+   "diy/exposure/mold-apartment-air-test"
+  ],
+  "source": "Allergy Asthma Proc, 2005, PubMed 16270726",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/16270726/",
+  "title": "Study: mold counts in 50 normal homes and one moldy home",
+  "lines": [
+   "The normal homes had 300 to 1,200 spores in each cubic meter of air.",
+   "The moldy home reached 2,800. After the clean-up it fell to 800.",
+   "The person living there stopped having allergy symptoms.",
+   "Only one moldy home was followed. Counts depend on the test, the season and the outdoor air."
+  ],
+  "period": "2005",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29039816",
+  "topics": [
+   "diy/mold/bathroom-mold-recurs-ventilation",
+   "diy/roofing/poor-ventilation-roof-mold"
+  ],
+  "source": "Int J Environ Res Public Health, 2017, PubMed 29039816",
+  "source_url": "https://doi.org/10.3390/ijerph14101241",
+  "title": "Study: damp damage in 10,112 homes in Norway",
+  "lines": [
+   "Inspectors found damp or mold damage in 31% of them.",
+   "4% had the worst grade.",
+   "Crawl spaces and basements were hit most, then attics with no insulation. Bathrooms were fifth.",
+   "It counts damage found by inspectors. It doesn't test which fix works."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-4073038",
+  "topics": [
+   "diy/exposure/fiberglass-itch-insulation",
+   "diy/exposure/fiberglass-rash-despite-cover"
+  ],
+  "source": "Am J Ind Med, 1985, PubMed 4073038",
+  "source_url": "https://doi.org/10.1002/ajim.4700080420",
+  "title": "Study: itching from glass fiber",
+  "lines": [
+   "About 25% of ordinary people got a rash when the fibers were taped to their skin.",
+   "Barrier creams didn't prevent it.",
+   "Some workers got used to it, but lost that after a month off.",
+   "It is from 1985 and is mostly about factory workers. It doesn't say how long one bad itch lasts."
+  ],
+  "period": "1985",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26354370",
+  "topics": [
+   "diy/exposure/plug-in-air-freshener-symptoms"
+  ],
+  "source": "J Toxicol Sci, 2015, PubMed 26354370",
+  "source_url": "https://doi.org/10.2131/jts.40.535",
+  "title": "Review: what air fresheners put in the air",
+  "lines": [
+   "They give off chemicals that can bother the eyes, nose and lungs.",
+   "Some of these react with ozone indoors and make formaldehyde.",
+   "The authors say it is still unclear how much they harm people.",
+   "It is about the chemicals. It doesn't count people who felt sick or got better."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23230259",
+  "topics": [
+   "diy/exposure/nonstick-pan-overheated-fumes"
+  ],
+  "source": "BMJ Case Rep, 2012, PubMed 23230259",
+  "source_url": "https://doi.org/10.1136/bcr-2012-007790",
+  "title": "Case report: a man who breathed fumes from an overheated nonstick pan",
+  "lines": [
+   "He was 29, and had a fever, a dry cough and trouble breathing.",
+   "A scan showed changes in both lungs.",
+   "He was much better within 2 days in the hospital.",
+   "It is one case, and he breathed in a lot of fumes."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-19622543",
+  "topics": [
+   "diy/exposure/radon-diy-mitigation",
+   "diy/exposure/radon-after-mitigation"
+  ],
+  "source": "Radiat Prot Dosimetry, 2009, PubMed 19622543",
+  "source_url": "https://doi.org/10.1093/rpd/ncp112",
+  "title": "Review: which radon fixes work",
+  "lines": [
+   "Every method lowered radon at least a little.",
+   "A fan that pulls air from under the floor works better, and for longer, than sealing cracks or airing out the house.",
+   "The authors suggest testing again about every 5 years.",
+   "It is a review for the Canadian government. Results depend on the house and the soil."
+  ],
+  "period": "2009",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-1863451",
+  "topics": [
+   "diy/exposure/radon-diy-mitigation"
+  ],
+  "source": "J Air Waste Manage Assoc, 1991, PubMed 1863451",
+  "source_url": "https://doi.org/10.1080/10473289.1991.10466873",
+  "title": "Study: radon fixes tried in 15 homes in the Northwest",
+  "lines": [
+   "Sealing gaps in the basement did little.",
+   "Blowing air under the floor worked best in these homes.",
+   "In five houses with tight basements, raising the air pressure in the basement worked.",
+   "It is from 1991, on loose, gravelly soil. In many other places, pulling air out from under the floor is the usual fix."
+  ],
+  "period": "1991",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10492346",
+  "topics": [
+   "diy/exposure/radon-diy-mitigation",
+   "diy/exposure/radon-lived-years-high"
+  ],
+  "source": "Health Phys, 1999, PubMed 10492346",
+  "source_url": "https://doi.org/10.1097/00004032-199910000-00007",
+  "title": "Survey: 1,113 New York households with high radon",
+  "lines": [
+   "About 60% did something about it.",
+   "Powered fans worked better than opening windows or sealing cracks.",
+   "Work by contractors lowered radon more than work people did themselves.",
+   "Cost was the main reason people held back.",
+   "It is from 1995 and 1996, and it relies on what people reported."
+  ],
+  "period": "1999",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17429300",
+  "topics": [
+   "diy/exposure/radon-2-to-4",
+   "diy/exposure/radon-short-term-above-4"
+  ],
+  "source": "Health Phys, 2007, PubMed 17429300",
+  "source_url": "https://doi.org/10.1097/01.HP.0000254862.50407.4a",
+  "title": "Survey: did Vermont homeowners with high radon fix it?",
+  "lines": [
+   "43% did.",
+   "The rest mostly gave cost, or not being worried, as the reason.",
+   "People with newer homes, or worried about the sale price, were more likely to fix it.",
+   "These homes were above the action level of 4, so it can only hint at what people under 4 do."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38936399",
+  "topics": [
+   "diy/exposure/radon-home-purchase"
+  ],
+  "source": "J Public Health Manag Pract, 2024, PubMed 38936399",
+  "source_url": "https://doi.org/10.1097/PHH.0000000000002002",
+  "title": "Survey: did radon change what home buyers did?",
+  "lines": [
+   "Buyers who knew radon can harm health were 1.7 times as likely to say it affected their decision as buyers who knew about lead.",
+   "Buyers knew more about radon, and did more about it, than lead.",
+   "It asked recent buyers. It doesn't say how many walked away from a house."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32460249",
+  "topics": [
+   "diy/exposure/radon-retest-differs"
+  ],
+  "source": "J Radiol Prot, 2020, PubMed 32460249",
+  "source_url": "https://doi.org/10.1088/1361-6498/ab96d6",
+  "title": "Test: how well home radon monitors agree",
+  "lines": [
+   "Six home models were tested. Readings were off by 2% to 15%.",
+   "Repeat readings from the same model varied by 1% to 24%.",
+   "They did worse near the action level than at high levels.",
+   "It was a lab test of digital monitors sold to homeowners, not mail-in kits."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2354048",
+  "topics": [
+   "diy/exposure/radon-after-mitigation"
+  ],
+  "source": "J Air Waste Manage Assoc, 1990, PubMed 2354048",
+  "source_url": "https://doi.org/10.1080/10473289.1990.10466719",
+  "title": "Study: 14 homes checked for two years after a radon fix",
+  "lines": [
+   "Radon crept back up in most of them.",
+   "People had turned fans off because of the noise, or vents were blocked by leaves or closed.",
+   "It is from 1990, with older systems in Washington and Idaho."
+  ],
+  "period": "1990",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26467736",
+  "topics": [
+   "diy/pest/bed-bug-heat-treatment"
+  ],
+  "source": "Insects, 2011, PubMed 26467736",
+  "source_url": "https://doi.org/10.3390/insects2030412",
+  "title": "Lab test: how hot it takes to kill bed bugs",
+  "lines": [
+   "Adults died at about 119°F (48°C). Eggs needed about 131°F (55°C).",
+   "At 113°F (45°C) adults took about 95 minutes to die, and eggs lived through 7 hours.",
+   "It was done in a lab. In a real room, cool spots inside furniture and walls are what let bugs live."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37115096",
+  "topics": [
+   "diy/pest/bed-bug-heat-treatment"
+  ],
+  "source": "Int J Environ Health Res, 2024, PubMed 37115096",
+  "source_url": "https://doi.org/10.1080/09603123.2023.2205106",
+  "title": "Test: heat on 5,400 bed bugs hidden in household items",
+  "lines": [
+   "In the open, all died within 60 minutes at 122°F (50°C).",
+   "Under cloth, furniture or a mattress, it took 60 minutes at 140°F (60°C).",
+   "Under a blanket, it took 120 minutes at that heat.",
+   "The bugs came from homes in Paris, but the test was done in a lab. It covered adults, not eggs."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-19496428",
+  "topics": [
+   "diy/pest/bed-bug-total-cost",
+   "diy/pest/bed-bug-replace-furniture-encasements",
+   "diy/pest/bed-bug-diatomaceous-earth"
+  ],
+  "source": "J Med Entomol, 2009, PubMed 19496428",
+  "source_url": "https://doi.org/10.1603/033.046.0322",
+  "title": "Study: clearing bed bugs from 16 apartments",
+  "lines": [
+   "Every apartment got mattress covers and steam. Half also got diatomaceous earth and traps under the furniture legs. Half got a spray.",
+   "After 10 weeks, half the apartments in each group had no bed bugs left.",
+   "Counts fell 98% with the dust and 90% with the spray.",
+   "It cost about $463 to $482 for each apartment.",
+   "It is from 2009, so prices are higher now. The covers were never tested alone."
+  ],
+  "period": "2009",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25644070",
+  "topics": [
+   "diy/pest/bed-bug-total-cost",
+   "diy/pest/bed-bug-chemical-spray-visits"
+  ],
+  "source": "Pest Manag Sci, 2016, PubMed 25644070",
+  "source_url": "https://doi.org/10.1002/ps.3982",
+  "title": "Study: treating a whole apartment complex for bed bugs",
+  "lines": [
+   "55 apartments had bed bugs. The managers didn't know about 71% of them.",
+   "Crews came every two weeks until three visits in a row found none.",
+   "After a year, the share of apartments with bed bugs fell from 15% to 2.2%.",
+   "Every apartment was checked, which most buildings never do."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-42925408",
+  "topics": [
+   "diy/pest/formosan-termite-treatment"
+  ],
+  "source": "J Econ Entomol, 2026, PubMed 42925408",
+  "source_url": "https://doi.org/10.1093/jee/toag316",
+  "title": "Field study: baiting 11 Formosan termite colonies",
+  "lines": [
+   "All 11 were wiped out, in about 1.8 months on average.",
+   "One bait station and about one tube of bait was enough for each colony.",
+   "It was in two industrial parks in Taiwan, with experts checking every month."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27018439",
+  "topics": [
+   "diy/pest/formosan-termite-treatment",
+   "diy/pest/termite-bond-renewal-cost"
+  ],
+  "source": "J Econ Entomol, 2016, PubMed 27018439",
+  "source_url": "https://doi.org/10.1093/jee/tow051",
+  "title": "Field study: termite bait in a New Orleans park, 2010 to 2014",
+  "lines": [
+   "Bait cleared every colony they could find.",
+   "New termites showed up 6 to 12 months later, mostly from the edges.",
+   "Bait left in the stations killed the new ones too.",
+   "It was a 32-acre park, not a house. It shows why stations need to stay in place and be checked."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22606824",
+  "topics": [
+   "diy/pest/termite-bait-vs-liquid"
+  ],
+  "source": "J Econ Entomol, 2012, PubMed 22606824",
+  "source_url": "https://doi.org/10.1603/ec11027",
+  "title": "Field study: 122 termite colonies baited across the United States",
+  "lines": [
+   "All of them were wiped out within a year.",
+   "63% were gone within three months.",
+   "77% needed two tubes of bait or less.",
+   "It tested one professional bait that isn't sold as a store stake. It didn't compare bait with liquid."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37156234",
+  "topics": [
+   "diy/pest/termite-diy-bait-stakes"
+  ],
+  "source": "J Econ Entomol, 2023, PubMed 37156234",
+  "source_url": "https://doi.org/10.1093/jee/toad077",
+  "title": "Field study: stakes in the ground missed the termites in Florida",
+  "lines": [
+   "Asian subterranean termites ignored all 83 stations in the ground.",
+   "Bait stations fixed right on the infested spots wiped out the colonies in about 6 to 8 weeks.",
+   "It is about one kind of termite in south Florida, and professional stations, not store stakes."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31712806",
+  "topics": [
+   "diy/pest/termite-liquid-trench-diy"
+  ],
+  "source": "J Econ Entomol, 2020, PubMed 31712806",
+  "source_url": "https://doi.org/10.1093/jee/toz293",
+  "title": "Lab test: does a flood ruin termite treatment in the soil?",
+  "lines": [
+   "Fipronil and bifenthrin still killed termites after a week under water, except at the lowest dose for one of them.",
+   "Imidacloprid in sand killed fewer termites after a flood.",
+   "The authors say a home may need a new treatment after a flood.",
+   "It was done in small containers in a lab, not around a house."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40895412",
+  "topics": [
+   "diy/pest/mice-bucket-trap",
+   "diy/pest/mice-steel-wool-sealing"
+  ],
+  "source": "J Allergy Clin Immunol Glob, 2025, PubMed 40895412",
+  "source_url": "https://doi.org/10.1016/j.jacig.2025.100539",
+  "title": "Study: traps and bait for mice in 18 New Jersey apartment buildings",
+  "lines": [
+   "Mouse allergen in kitchens fell 35% to 97% with traps and bait.",
+   "In two of the three cities it rose a lot in buildings that got only the usual pest control.",
+   "Sealing holes on top of traps and bait made no difference in how many apartments had mice.",
+   "Bedrooms did not improve.",
+   "It measured mouse allergen in dust. Nobody tested bucket traps."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-15104193",
+  "topics": [
+   "diy/pest/mice-steel-wool-sealing"
+  ],
+  "source": "Ann Allergy Asthma Immunol, 2004, PubMed 15104193",
+  "source_url": "https://doi.org/10.1016/S1081-1206(10)61777-2",
+  "title": "Study: sealing holes, cleaning and trapping in 18 Boston homes with mice",
+  "lines": [
+   "Holes were filled with copper mesh, and homes got cleaning, traps and low-toxicity poison.",
+   "After 5 months, mouse allergen in the kitchen was down 79%. In homes left alone it went up.",
+   "All the steps were done together, so it can't show what sealing did alone."
+  ],
+  "period": "2004",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10592955",
+  "topics": [
+   "pets/dogs/antifreeze"
+  ],
+  "source": "Vet Hum Toxicol, 1999, PubMed 10592955",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/10592955/",
+  "title": "Study: 510 animals around antifreeze, 1995 to 1997",
+  "lines": [
+   "Where the ending was known, 59% never got sick.",
+   "28% died or were put to sleep.",
+   "Most got to it from a spill, a leak or an engine flush, at or near home.",
+   "The cases come from calls to one poison center. 98% were dogs and cats. Antifreeze can kill quickly, so a pet that licked it needs a vet right away."
+  ],
+  "period": "1999",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23796480",
+  "topics": [
+   "pets/dogs/adderall"
+  ],
+  "source": "Top Companion Anim Med, 2013, PubMed 23796480",
+  "source_url": "https://doi.org/10.1053/j.tcam.2013.03.002",
+  "title": "Review: Adderall poisoning in dogs, with 3 cases",
+  "lines": [
+   "Signs are hyperactivity, overheating, a fast heart, shaking and seizures.",
+   "How a dog does depends on how bad the signs are, and how long they have gone on, when it gets to the vet.",
+   "The three dogs had eaten large amounts. The summary doesn't say how each one did."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37350262",
+  "topics": [
+   "pets/cats/string-hanging-from-mouth-or-bottom"
+  ],
+  "source": "J Feline Med Surg, 2023, PubMed 37350262",
+  "source_url": "https://doi.org/10.1177/1098612X231178140",
+  "title": "Study: 56 cats that had surgery for something they swallowed",
+  "lines": [
+   "All 56 lived, and none got the worst kind of belly infection.",
+   "18 had swallowed string or something like it.",
+   "String cases took longer in surgery, cost more, and had more infected cuts.",
+   "It is one teaching hospital, and only cats that made it to surgery."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38969492",
+  "topics": [
+   "pets/cats/string-hanging-from-mouth-or-bottom"
+  ],
+  "source": "Vet Surg, 2024, PubMed 38969492",
+  "source_url": "https://doi.org/10.1111/vsu.14125",
+  "title": "Study: string or solid objects stuck in cats, 2012 to 2023",
+  "lines": [
+   "Cats with string did as well as cats with solid objects.",
+   "Vets got the string out through one small cut in 20 of 24 tries.",
+   "Three cats were put to sleep during surgery and two died or were put to sleep after.",
+   "It covers cats that needed surgery at one teaching hospital."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22264736",
+  "topics": [
+   "pets/dogs/sick-a-week-after-vaccine",
+   "pets/dogs/lepto-vaccine-reaction",
+   "pets/dogs/vomiting-after-rabies-vaccine"
+  ],
+  "source": "Vet Immunol Immunopathol, 2012, PubMed 22264736",
+  "source_url": "https://doi.org/10.1016/j.vetimm.2011.12.023",
+  "title": "Survey: vaccine reactions in 57,300 dogs in Japan",
+  "lines": [
+   "359 dogs had a reaction. That is about 6 in 1,000.",
+   "244 had skin signs, and 160 had stomach signs such as vomiting.",
+   "83% of reactions started within 12 hours.",
+   "41 dogs had a severe allergic reaction, always within an hour. One dog died.",
+   "It covers combination shots, not rabies shots, and the summary doesn't split out lepto."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28545521",
+  "topics": [
+   "pets/dogs/lepto-vaccine-reaction"
+  ],
+  "source": "BMC Vet Res, 2017, PubMed 28545521",
+  "source_url": "https://doi.org/10.1186/s12917-017-1056-x",
+  "title": "Study: dogs after a four-strain lepto shot",
+  "lines": [
+   "23% had mild signs in the 5 days after the first shot, and 10% after the second.",
+   "All of them were mild and went away.",
+   "Blood tests and heart scans didn't change.",
+   "It was a small group of healthy dogs that vets watched closely."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-8306654",
+  "topics": [
+   "pets/cats/lethargic-after-vaccines"
+  ],
+  "source": "Cornell Vet, 1993, PubMed 8306654",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/8306654/",
+  "title": "Study: reactions in cats after a combination vaccine",
+  "lines": [
+   "About 3% had some reaction in the 21 days after the shot.",
+   "Reactions included tiredness, not eating, pain, fever and sneezing.",
+   "Two brands had the same rate.",
+   "It is from 1993, at 42 vet clinics, and it used older vaccines."
+  ],
+  "period": "1993",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17725587",
+  "topics": [
+   "pets/cats/fight-abscess",
+   "pets/cats/convenia-injection-reaction"
+  ],
+  "source": "J Small Anim Pract, 2007, PubMed 17725587",
+  "source_url": "https://doi.org/10.1111/j.1748-5827.2007.00390.x",
+  "title": "Study: 217 cats treated for abscesses and infected wounds",
+  "lines": [
+   "Cats got either Convenia shots or antibiotic pills for two weeks. Both worked in every cat counted.",
+   "Some needed another round.",
+   "Only cats with a confirmed infection were counted. The summary gives no side effect numbers."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29089063",
+  "topics": [
+   "pets/dogs/credelio-reaction"
+  ],
+  "source": "Parasit Vectors, 2017, PubMed 29089063",
+  "source_url": "https://doi.org/10.1186/s13071-017-2469-x",
+  "title": "Study: 197 dogs given Credelio for three months",
+  "lines": [
+   "Fleas dropped by more than 99% by day 30.",
+   "By day 90, every dog on it was free of fleas.",
+   "The summary gives no count of side effects, and we didn't check who paid for the study."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32485788",
+  "topics": [
+   "pets/dogs/nexgard-reaction",
+   "pets/dogs/credelio-reaction"
+  ],
+  "source": "Vet Med Sci, 2020, PubMed 32485788",
+  "source_url": "https://doi.org/10.1002/vms3.285",
+  "title": "Survey: flea and tick pills and reported problems in dogs",
+  "lines": [
+   "1,594 people in it had used a flea treatment, and 83% of those got a pill in the NexGard and Credelio family.",
+   "Two of three owners who used any flea treatment reported a problem.",
+   "US and European regulators had similar numbers of reports, but seizures and deaths were reported 7 to 10 times more often outside the US.",
+   "Owners chose to answer, so people whose dogs had trouble are over-counted. The paper was later corrected."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41253276",
+  "topics": [
+   "pets/dogs/spay-incision-licked-or-opened",
+   "pets/dogs/too-active-after-spay"
+  ],
+  "source": "Vet J, 2025, PubMed 41253276",
+  "source_url": "https://doi.org/10.1016/j.tvjl.2025.106496",
+  "title": "Study: infected cuts in 208 dogs after a keyhole spay",
+  "lines": [
+   "15 dogs got an infected cut. 12 were shallow and 3 were deep.",
+   "Not wearing the cone the right way raised the risk.",
+   "So did surgery that ran past 46 minutes.",
+   "It covers keyhole surgery in Spain. It didn't look at running or jumping."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2058184",
+  "topics": [
+   "prescriptions/otc/benadryl-cream-plus-tablets"
+  ],
+  "source": "DICP, 1991, PubMed 2058184",
+  "source_url": "https://doi.org/10.1177/106002809102500204",
+  "title": "Case report: 3 children with chickenpox and too much Benadryl cream",
+  "lines": [
+   "The cream was put on most of their skin. Two of them also took it by mouth.",
+   "They acted strangely, and saw and heard things that weren't there.",
+   "All were back to normal within a day of stopping.",
+   "They had open sores and a lot of cream. A small dab on normal skin is different."
+  ],
+  "period": "1991",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16450574",
+  "topics": [
+   "prescriptions/otc/benadryl-plus-sudafed",
+   "prescriptions/otc/claritin-after-benadryl"
+  ],
+  "source": "Allergy Asthma Proc, 2005, PubMed 16450574",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/16450574/",
+  "title": "Study: 650 people on an allergy pill plus a decongestant",
+  "lines": [
+   "They took desloratadine, a close relative of Claritin, with pseudoephedrine, the drug in Sudafed.",
+   "Together they worked better than either alone.",
+   "The most common side effects were trouble sleeping, headache and a dry mouth.",
+   "It didn't test Benadryl, which makes people sleepier than these allergy pills."
+  ],
+  "period": "2005",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27748955",
+  "topics": [
+   "prescriptions/otc/oral-decongestant-rebound",
+   "prescriptions/otc/multisymptom-for-one-symptom"
+  ],
+  "source": "Cochrane Database Syst Rev, 2016, PubMed 27748955",
+  "source_url": "https://doi.org/10.1002/14651858.CD009612.pub2",
+  "title": "Review: decongestants for a cold",
+  "lines": [
+   "Side effects were as common on a fake pill (126 in 1,000 people) as on a decongestant (125 in 1,000).",
+   "Several doses may clear a stuffy nose a little in adults.",
+   "The studies were short. They say nothing about using pills for weeks and then stopping."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40580050",
+  "topics": [
+   "prescriptions/otc/phenylephrine-spray-rebound"
+  ],
+  "source": "J Pharm Pract, 2026, PubMed 40580050",
+  "source_url": "https://doi.org/10.1177/08971900251350510",
+  "title": "Review: does nose spray cause rebound stuffiness?",
+  "lines": [
+   "Oxymetazoline showed no rebound after 7 days, and good studies found none for up to 4 weeks at the label dose.",
+   "Xylometazoline showed none for up to 10 days.",
+   "The authors found no studies of phenylephrine spray.",
+   "It is about using it as the label says. Many people use more, or for longer."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24323370",
+  "topics": [
+   "prescriptions/otc/sleep-aid-in-pregnancy"
+  ],
+  "source": "Am J Perinatol, 2014, PubMed 24323370",
+  "source_url": "https://doi.org/10.1055/s-0033-1358772",
+  "title": "Study: doxylamine, the drug in Unisom, and birth defects",
+  "lines": [
+   "It looked again at studies with 14,624 women who took it while pregnant.",
+   "Birth defects were no more common, and no less common, than in women who didn't.",
+   "They took it for morning sickness, not sleep. A pharmacist or doctor can check a product, since some sleep aids hold a different drug."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41327197",
+  "topics": [
+   "prescriptions/otc/sleep-aid-in-pregnancy"
+  ],
+  "source": "BMC Med, 2025, PubMed 41327197",
+  "source_url": "https://doi.org/10.1186/s12916-025-04497-x",
+  "title": "Study: nausea drugs in pregnancy and child development, 630,904 children",
+  "lines": [
+   "The mothers of 1,383 had taken doxylamine and 12,013 had taken dimenhydrinate, a relative of Benadryl.",
+   "Nausea drugs overall showed no substantial link to development problems.",
+   "It looked at nausea, not sleep. Few mothers took doxylamine, so small risks could be missed."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28562262",
+  "topics": [
+   "prescriptions/otc/multisymptom-for-one-symptom",
+   "prescriptions/otc/benadryl-plus-robitussin"
+  ],
+  "source": "Pediatrics, 2017, PubMed 28562262",
+  "source_url": "https://doi.org/10.1542/peds.2016-3070",
+  "title": "Study: 3,251 cases of children who got sick from cold and cough medicine",
+  "lines": [
+   "67% had got into it by themselves. 13% were dosing mistakes.",
+   "Signs included a fast heart, sleepiness, and seeing things.",
+   "20 children died. None had been given a normal dose.",
+   "It covers children, and only cases that were reported. Problems were rare next to the number of doses sold."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28800246",
+  "topics": [
+   "other/food/raw-chicken-in-car-for-hours",
+   "other/food/raw-chicken-left-out-overnight-then-cooked",
+   "other/food/frozen-chicken-thawed-on-counter"
+  ],
+  "source": "J Food Prot, 2017, PubMed 28800246",
+  "source_url": "https://doi.org/10.4315/0362-028X.JFP-17-097",
+  "title": "Study: Salmonella in raw chicken that got warm in the package",
+  "lines": [
+   "Chicken was kept for 3 days at 59°F (15°C) instead of 6 hours in the fridge. Raw parts with Salmonella went from 11% to 41%.",
+   "Cooked chicken that picked it up from the raw parts went from 10% to 52%.",
+   "The amount of germs on the raw parts also rose.",
+   "It is a lab test and a computer model. It didn't track who got sick."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9874337",
+  "topics": [
+   "other/food/frozen-chicken-thawed-on-counter"
+  ],
+  "source": "J Food Prot, 1998, PubMed 9874337",
+  "source_url": "https://doi.org/10.4315/0362-028x-61.12.1609",
+  "title": "Lab test: a common chicken germ after freezing and thawing",
+  "lines": [
+   "Campylobacter lived through freezing and repeated thawing on chicken skin.",
+   "After thawing, it grew quickly past the limit Australia allows.",
+   "The germ was added on purpose, in a lab. Cooking chicken all the way through kills it."
+  ],
+  "period": "1998",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31500704",
+  "topics": [
+   "other/food/cooked-chicken-left-out-overnight"
+  ],
+  "source": "Food Microbiol, 2020, PubMed 31500704",
+  "source_url": "https://doi.org/10.1016/j.fm.2019.103285",
+  "title": "Lab test: how fast a food poisoning germ grows in cooked chicken",
+  "lines": [
+   "Clostridium perfringens grew between about 59°F and 123°F (15°C to 50°C).",
+   "It grew fastest near 109°F (43°C), which is chicken that is still cooling down.",
+   "It is a growth model. It doesn't say how many people get sick from chicken left out."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
  }
 ]
