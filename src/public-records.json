@@ -21272,16 +21272,24 @@
   "source_url": "https://doi.org/10.1186/s40621-025-00617-6",
   "title": "US poison centers: 232 children under 6 who ate delta-8",
   "lines": [
-   "Half were about 3 or younger.",
-   "76% became very sleepy or hard to wake.",
-   "The more they ate for their weight, the worse and longer it was.",
+   "Half were about 3 or younger, and the commonest age was 2.",
+   "Three quarters had some loss of consciousness: 47% drowsy, 26% waking only to a loud voice or pain, and 2% who couldn't be woken.",
+   "The more they ate for their weight, the worse and longer it was. A third met the study's test for severe poisoning, needing oxygen, fluids, sedation or a breathing tube.",
+   "83 of the 232 were admitted to hospital, 33 of them to intensive care. Of those whose illness was timed, more than half were ill for over 8 hours.",
+   "The middle dose was 6.7 mg for every kilogram the child weighed. A single package can hold up to 1,000 mg.",
+   "The authors suggest watching any child closely above 1.7 mg per kilogram, but two children got severely ill below that, so the dose is a guide and not a cutoff for going to hospital.",
    "If a child ate one, call Poison Help at 1-800-222-1222. Call 911 if they are hard to wake or breathing slowly."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-37217977",
@@ -21290,19 +21298,28 @@
   ],
   "source": "J Cannabis Res, 2023, PubMed 37217977",
   "source_url": "https://doi.org/10.1186/s42238-023-00191-y",
-  "title": "Study: 2,184 bad reactions to delta-8 described on Reddit",
+  "title": "Study: an estimated 2,184 bad reactions to delta-8 described on Reddit",
   "lines": [
    "16% were anxiety.",
-   "16% were coughing.",
+   "15% were coughing.",
    "9% were paranoia.",
    "Overall they looked like reactions to regular cannabis.",
-   "The shares come from a sample of posts. People who had a bad time are more likely to post."
+   "About 1 in 5 of the reports described something the researchers rated serious.",
+   "Over the same period the FDA's own system held 326 delta-8 reports in all. By the last quarter, the Reddit posts outnumbered FDA reports about 5 to 1.",
+   "\"Accidental overdose\" was the fourth most common complaint, which the authors tie to these products not being dose-tested.",
+   "The number is an estimate: researchers read a random 10,000 of 65,200 posts and scaled up. People who had a bad time are more likely to post."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-31137991",
@@ -21314,15 +21331,24 @@
   "source_url": "https://doi.org/10.1161/JAHA.118.011318",
   "title": "Trial: 34 healthy young adults drank 32 oz of energy drink in an hour",
   "lines": [
-   "Their blood pressure went up more than on a placebo drink.",
-   "A heart timing measure (QT) got 6 to 8 milliseconds longer than on placebo.",
+   "34 healthy adults aged 18 to 40 drank 32 oz of one of two energy drinks, or a placebo drink, on separate days without knowing which.",
+   "Their blood pressure went up more than on the placebo drink: about 6 mm Hg higher at its peak.",
+   "A heart timing measure (QT) got 6 to 8 milliseconds longer than on placebo, and stayed that way for the whole 4 hours rather than passing off.",
+   "Two people's QT went up by more than 50 ms on both drinks. Nobody on the placebo did, and nobody's QT reached the 500 ms danger line.",
+   "Nine and eight people had a top blood pressure reading of 140 or more afterwards, against two on the placebo.",
+   "Both brands did the same thing, so it isn't one product.",
    "They were healthy and were watched for 4 hours. Chest pain, fainting or an uneven heartbeat needs emergency care."
   ],
   "period": "2019",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-24019267",
@@ -21354,15 +21380,22 @@
   "source_url": "https://doi.org/10.3389/fpsyg.2024.1270246",
   "title": "Review: caffeine and anxiety in healthy people",
   "lines": [
-   "Caffeine raised anxiety.",
-   "The effect was much larger above 400 mg.",
-   "It pools studies that differ a lot from each other. It covers all caffeine, not only pills or energy drinks."
+   "Caffeine raised anxiety across all 8 studies, which together had 546 people.",
+   "The much larger effect above 400 mg comes from a comparison the authors made after the fact, dropping 4 of the 8 studies until the rest agreed with each other. That can make the gap look bigger than it is.",
+   "The studies disagreed with each other a great deal. The authors say the range of doses tested was too narrow to work out a dose-response curve.",
+   "It covers all caffeine, not only pills or energy drinks. It doesn't follow anyone long enough to say what happens with daily use."
   ],
   "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "open",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-26781580",
@@ -21373,15 +21406,24 @@
   "source_url": "https://doi.org/10.1002/hup.2513",
   "title": "Review of 14 studies: alcohol with and without energy drinks",
   "lines": [
-   "People who mix the two drink more than people who don't mix.",
+   "People who mix the two drink more than people who don't mix: more on a typical night, and more on their heaviest night.",
    "The same person drank about as much on nights with the mix as on nights without it.",
-   "It counts how much people drank, not injuries or how drunk they felt."
+   "On their heaviest nights, the same people actually drank fewer drinks when mixing than when drinking alcohol alone.",
+   "So the difference looks like who mixes rather than what mixing does.",
+   "It is 11 surveys and interviews, mostly of university students aged 18 to 30, asked what they typically drink. It counts drinks, not injuries or how drunk they felt.",
+   "Four of this review's authors declare research funding or consulting work from Red Bull."
   ],
   "period": "2016",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-36764046",
@@ -21411,16 +21453,24 @@
   "source_url": "https://doi.org/10.1177/2050313X241261157",
   "title": "Case report: a healthy 25-year-old had a heart attack after dry scooping",
   "lines": [
-   "He had used the product with water for 8 months.",
-   "Three days after he began dry scooping, a clot blocked a main heart artery.",
-   "Doctors opened it with a stent.",
+   "He had used the product with water for 8 months, two scoops a day, which is already above the label.",
+   "On the third day of dry scooping, about an hour after his workout, a clot completely blocked the main artery down the front of his heart.",
+   "Doctors opened it with a balloon and a stent. His arteries showed no furring or tearing, just the clot.",
+   "Four weeks later he was back to normal, with slight residual weakness in the front wall of the heart.",
+   "The powder held caffeine plus theophylline, guarana and other stimulants.",
    "It is one case and can't prove the powder caused it. Chest pain needs a 911 call."
   ],
   "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-31014016",
@@ -21503,14 +21553,21 @@
    "It lowered depression symptoms a little.",
    "It helped more in people who already had symptoms.",
    "Trials longer than 24 weeks found little or no effect.",
-   "It didn't change anxiety either way.",
+   "It didn't change anxiety either way, across the 7 trials that measured it.",
+   "The trials disagreed with each other a great deal, and 14 of the 31 were rated high risk of bias, so the size of the effect is uncertain.",
    "The authors say more good trials are needed."
   ],
   "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-35268051",
@@ -21521,15 +21578,24 @@
   "source_url": "https://doi.org/10.3390/nu14051076",
   "title": "Review: vitamin D and sleep, 19 studies",
   "lines": [
-   "In the 3 best trials, people slept better on vitamin D than on a placebo.",
-   "Results for sleep disorders were mixed.",
-   "It looked at whether vitamin D helps sleep. It didn't look for people it kept awake."
+   "In the 3 trials whose numbers could be combined, sleep quality scores were about 2 points better on vitamin D than on placebo.",
+   "Those 3 were short, 8 to 12 weeks, used high doses, and were done in people on methadone treatment, people already sleeping badly, and people with fibromyalgia.",
+   "The trials that found a benefit were the short ones. The long ones, 6 months to 5 years, found nothing.",
+   "One trial found the opposite: postmenopausal women losing weight who brought their vitamin D levels up on 2,000 IU a day slept worse.",
+   "Two trials looked specifically at whether vitamin D caused sleep problems and found no difference from placebo.",
+   "Results for sleep disorders, apnea, sleepiness and restless legs were mixed, and there were too few studies to combine."
   ],
   "period": "2022",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-36960692",
@@ -21542,14 +21608,23 @@
   "title": "Trial: 13 college dancers took creatine or a placebo for 6 weeks",
   "lines": [
    "Body water went up by about 1 lb on creatine.",
-   "Lean mass on the scan went up by about 4 lb.",
-   "All of them were women, and only 7 took creatine. The scan counts water as lean mass."
+   "Lean mass on the scan went up by about 4 lb, more than the water gain can explain.",
+   "Total body weight went up only about 1.5 lb, because fat went down about 2 lb at the same time. The fat loss happened in the placebo group too, so that was the dancing.",
+   "All of them were women, and only 7 took creatine. The scan counts water as lean mass.",
+   "Nothing about strength, jumping or sprinting improved more on creatine than on the placebo.",
+   "No side effects were reported."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-40265319",
