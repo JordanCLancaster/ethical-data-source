@@ -24,9 +24,9 @@ test("every link in every tool, in the text and on the card, carries the tag",as
 test("the tag follows the visitor through links and forms, says so, and can be left out",async()=>{
   for(const p of ["/t/pets/dogs/raisins","/report?topic=pets%2Fdogs%2Fsock"]){
     const h=await (await get(p+(p.includes("?")?"&":"?")+"via=claude")).text();
-    assert.equal((h.match(/name="via" value="claude"/g)||[]).length,1,p);assert.match(h,/You came here from Claude/);
-    assert.ok(h.indexOf("You came here from Claude")<h.indexOf('id="consent-box"'),p);assert.match(h,new RegExp(`<a href="${p.replace(/[?]/g,"\\?")}">Leave it out`));
-    const plain=await (await get(p)).text();assert.doesNotMatch(plain,/name="via"|You came here from/);
+    assert.equal((h.match(/name="via" value="claude"/g)||[]).length,1,p);assert.match(h,/<input type="checkbox" name="via" value="claude" checked>/);
+    assert.ok(h.indexOf("Include the app name (Claude)")<h.indexOf('id="consent-box"'),p);assert.match(h,/Uncheck to leave it out/);
+    const plain=await (await get(p)).text();assert.doesNotMatch(plain,/name="via"|Include the app name/);
   }
   const g=await (await get("/guides/dog-ate-grapes-or-raisins?via=chatgpt")).text();assert.match(g,/href="\/t\/pets\/dogs\/raisins\?via=chatgpt#survey"/);assert.match(g,/rel="canonical" href="https:\/\/ethicaldatasource\.com\/guides\/dog-ate-grapes-or-raisins"/);
   assert.doesNotMatch(await (await get('/t/pets/dogs/raisins?via="><script>x')).text(),/name="via"/);
@@ -42,6 +42,16 @@ test("the tag survives the survey, including its check-your-answers page, and th
   const names=h=>[...new Set([...h.matchAll(/<input type="radio" name="(a_[a-z0-9_]+)" value="([^"]+)"/g)].map(m=>m[1]))];
   const page=await (await get("/t/pets/dogs/raisins?via=grok")).text(),first=n=>page.match(new RegExp(`name="${n}" value="([^"]+)"`))[1];
   const f={mode:"done",via:"grok",age_ok:"1",consent_ok:"1",release_ok:"1",t0:String(Date.now()-600000),outcome:first("outcome"),care:first("care"),lasting:first("lasting"),...Object.fromEntries(names(page).map(n=>[n,first(n)]))};
-  let {r,e}=await send("/t/pets/dogs/raisins",{...f,t0:String(Date.now()-500)});assert.match(await r.text(),/name="via" value="grok"/);assert.equal(e.raw.length,0);
+  let {r,e}=await send("/t/pets/dogs/raisins",{...f,t0:String(Date.now()-500)});assert.match(await r.text(),/<input type="checkbox" name="via" value="grok" checked>/);assert.equal(e.raw.length,0);
+  const {via,...withoutVia}=f;({e}=await send("/t/pets/dogs/raisins",{...withoutVia,checked:"1"}));assert.equal(e.raw[0].via,undefined);
   ({e}=await send("/t/pets/dogs/raisins",f));assert.equal(e.raw[0].via,"grok");
+});
+
+test("search retains attribution and final unselected report POST stores no tag",async()=>{
+ const landing=await (await get("/report?via=chatgpt")).text();
+ assert.match(landing,/action="\/report\/search\?via=chatgpt"/);
+ const {r}=await send("/report/search?via=chatgpt",{q:"Dog swallowed a sock"});
+ const results=await r.text();assert.match(results,/href="\/t\/pets\/dogs\/sock\?via=chatgpt"/);
+ const {e}=await send("/report?via=chatgpt",{topic:"pets/dogs/sock",outcome:"fine",age_ok:"1",consent_ok:"1"});
+ assert.equal(e.raw[0].via,undefined);
 });
