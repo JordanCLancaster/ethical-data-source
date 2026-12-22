@@ -26,3 +26,24 @@ test("topic forms and links keep the known attribution without forcing it", asyn
   assert.match(html, /href="\/report\?topic=a&amp;via=grok"/);
   assert.match(html, /type="checkbox" name="via" value="grok" checked/);
 });
+
+test("search retains the tag on POST results and matching topic links", async () => {
+  const headers = { "content-type":"text/html" };
+  const start = new Request("https://ethicaldatasource.com/report?via=claude");
+  const startHtml = await (await viaPage(start,new Response('<form method="post" action="/report/search"><input name="q"></form>', {headers}))).text();
+  assert.match(startHtml, /action="\/report\/search\?via=claude"/);
+  const search = new Request("https://ethicaldatasource.com/report/search?via=claude",{method:"POST",body:"q=synthetic"});
+  const results = await (await viaPage(search,new Response('<a href="/t/a">Topic</a><a href="/report?new=1">New</a>',{headers}))).text();
+  assert.match(results, /href="\/t\/a\?via=claude"/);
+  assert.match(results, /href="\/report\?new=1&amp;via=claude"/);
+});
+test("redirected topics preserve tags but an unselected raw report POST does not reinsert one", async () => {
+  // Production uses relative Location headers.
+  const relative = await viaPage(new Request("https://ethicaldatasource.com/t/old?via=gemini"),new Response(null,{status:302,headers:{location:"/t/new"}}));
+  assert.equal(relative.headers.get("location"), "/t/new?via=gemini");
+  const draft = new Response('<form method="post" action="/report"><input name="story"></form>',{headers:{"content-type":"text/html"}});
+  const rawPost = new Request("https://ethicaldatasource.com/report?via=gemini", {method:"POST",body:"story=synthetic"});
+  const result = await viaPage(rawPost,draft);
+  assert.equal(result,draft);
+  assert.doesNotMatch(await result.text(), /name="via"/);
+});
