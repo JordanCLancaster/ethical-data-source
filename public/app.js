@@ -366,6 +366,22 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
     button.addEventListener("click", maps);
     input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); maps(); } });
   });
+  // Share buttons: the sheet's own script and styles load on the first tap.
+  var shareReady;
+  document.addEventListener("click", function (e) {
+    var button = e.target.closest && e.target.closest("[data-share-url]"); if (!button) return;
+    e.preventDefault();
+    shareReady = shareReady || new Promise(function (ok, no) {
+      var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/share.css";
+      css.onload = css.onerror = function () { var js = document.createElement("script"); js.src = "/share.js"; js.onload = ok; js.onerror = no; document.head.appendChild(js); };
+      document.head.appendChild(css);
+    });
+    shareReady.then(function () { window.EDShare.open(button); }).catch(function () {
+      shareReady = null; // offline or blocked: fall back to the phone's own share menu, or copy
+      if (navigator.share) navigator.share({ title: button.dataset.shareTitle, url: button.dataset.shareUrl }).catch(function () {});
+      else window.prompt("Copy this link:", button.dataset.shareUrl);
+    });
+  });
   document.querySelectorAll("[data-topic-share]").forEach(function (button) {
     button.addEventListener("click", async function () {
       var status = button.parentElement.querySelector(".share-status"), url = button.dataset.topicShare;

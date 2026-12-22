@@ -170,4 +170,25 @@ html.lx .site-design h1,html.lx .site-design h2,html.lx .site-design h3{font-fam
 .site-design .find-follow a{display:inline-flex;align-items:center;min-height:44px}
 .site-design .care-primary .red{gap:7px}
 @media(max-width:420px){.site-design .question-entry .btn{font-size:.86rem;padding-inline:8px}.site-design .question-alternatives{gap:1px 8px}.site-design .question-alternatives .small{font-size:.78rem}}
+/* Share buttons (21 Dec 2026). The share sheet itself is styled in /share.css, loaded when it opens. */
+.site-design .share-open{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 13px;border:1px solid var(--slate);border-radius:999px;background:var(--surface);color:var(--slate);font:750 .95rem/1.2 Atkinson,system-ui,sans-serif;cursor:pointer}
+html.lx .site-design .share-open{font-family:inherit}
+.site-design .share-open:hover{background:var(--slate-paper)}
+.site-design .share-open .ic{width:18px;height:18px}
+.site-design .share-open.share-main{background:var(--slate);color:#fff;min-height:48px;padding-inline:20px;font-size:1.03rem}
+.site-design .share-open.share-main:hover{background:#22384a}
+.site-design .share-bar{display:flex;justify-content:flex-end;margin:0;padding:10px 0 8px}
+.site-design .share-bar:empty{display:none}
+.site-design .topic-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.site-design .topic-top .topic-tag{margin:0}
+.site-design .ask-others{margin:18px 0 4px;padding:14px 16px 6px;background:#eaf1ec;border:1px solid var(--line);border-left:4px solid #244c42;border-radius:5px}
+.site-design .ask-others h2{font-size:1.37rem;margin:0 0 4px}
+.site-design .ask-others p{margin:0 0 10px;max-width:60ch}
+.site-design .asked{margin:0 0 16px;padding:14px 16px 8px;background:#eaf1ec;border:1px solid var(--line);border-left:4px solid #244c42;border-radius:5px}
+.site-design .asked h2{font-size:1.37rem;margin:0 0 4px}
+.site-design .asked p{margin:0 0 10px}
+.site-design .asked-go{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.site-design .asked-go .btn{min-height:48px;display:inline-flex;align-items:center}
+.site-design .asked-go .share-open{border-radius:999px;min-height:48px}
+@media print{.share-open,.ask-others,.share-bar{display:none!important}}
 `;

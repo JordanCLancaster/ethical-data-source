@@ -1,3 +1,4 @@
+import { SHARE_SLOT, sharable, topicShareData, pageShareData, shareButton, askOthers, askedBox } from "./share";
 import { FOLLOW_UP_STATUS, PET_DEATH_INTERVALS, PET_TIMELINE_FIELDS, petTimeline } from "./report-timeline";
 import makeQrCode from "qrcode-generator";
 import { accountTotp, FACTOR_SCHEMA } from "./account-totp";
@@ -466,19 +467,27 @@ const OG_ALT = "Ed's Ethical Data Source logo: an owl with glasses holding a pen
 // Pages without a canonical link don't know their own address, so ogUrl() fills this in from the request.
 const OG_URL_SLOT = "<!--og:url-->";
 const NO_PREVIEW = /^\/(admin|my|account|search|api|f|verify)(\/|$)/;
+const unesc = (t: string) => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, "&");
 async function ogUrl(req: Request, res: Response): Promise<Response> {
   if (!res.headers.get("content-type")?.startsWith("text/html")) return res;
   const html = await res.text();
   const path = new URL(req.url).pathname.replace(/\/+$/, "") || "/";
   const tag = res.status === 200 && !NO_PREVIEW.test(path) ? `<meta property="og:url" content="${ORIGIN}${esc(path)}">` : "";
-  return new Response(html.replace(OG_URL_SLOT, () => tag), { status: res.status, statusText: res.statusText, headers: res.headers });
+  // The share button only goes on public pages someone can open from a link (never on private pages or after a form is sent).
+  const shareTitle = html.match(/<title>([^<]*?)(?: \| Ed's Ethical Data Source)?<\/title>/)?.[1] ?? "";
+  const share = tag && req.method === "GET" && sharable(path) ? shareButton(pageShareData(ORIGIN, path, unesc(shareTitle))) : "";
+  return new Response(html.replace(OG_URL_SLOT, () => tag).replace(SHARE_SLOT, () => share), { status: res.status, statusText: res.statusText, headers: res.headers });
 }
 function page(title: string, body: string, desc = "Real outcomes from people it already happened to.", head = ""): Response {
   const canonical = head.match(/<link rel="canonical" href="([^"]+)">/)?.[1];
+  // Topic pages have their own preview picture (scripts/share-cards.mjs); every other page uses the site's.
+  const card = head.match(/^<!--card:([^|]+)\|([^>]*)-->/);
+  const img = `${ORIGIN}${card ? card[1] : "/brand/og.png"}`, imgAlt = card ? card[2] : esc(OG_ALT);
+  if (card) head = head.slice(card[0].length);
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} | Ed's Ethical Data Source</title><link rel="icon" type="image/svg+xml" href="/brand/ed.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0C4A6E"><meta name="apple-mobile-web-app-title" content="Ed's EDS"><meta name="theme-color" content="#0C4A6E"><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ed's Ethical Data Source"><meta property="og:type" content="website"><meta property="og:image" content="${ORIGIN}/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(OG_ALT)}">${canonical ? `<meta property="og:url" content="${canonical}">` : OG_URL_SLOT}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${ORIGIN}/brand/og.png"><meta name="twitter:image:alt" content="${esc(OG_ALT)}">${head}<style>${CSS}${SITE_DESIGN}</style><script src="/app.js" defer></script></head><body class="site-design"><a class="skip" href="#main">Skip to content</a>
+<title>${esc(title)} | Ed's Ethical Data Source</title><link rel="icon" type="image/svg+xml" href="/brand/ed.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0C4A6E"><meta name="apple-mobile-web-app-title" content="Ed's EDS"><meta name="theme-color" content="#0C4A6E"><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ed's Ethical Data Source"><meta property="og:type" content="website"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${imgAlt}">${canonical ? `<meta property="og:url" content="${canonical}">` : OG_URL_SLOT}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}"><meta name="twitter:image:alt" content="${imgAlt}">${head}<style>${CSS}${SITE_DESIGN}</style><script src="/app.js" defer></script></head><body class="site-design"><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><a class="logo" href="/"><span class="logoed">${ED_SVG}</span>Ed's Ethical Data Source</a><nav class="nav" aria-label="Main"><a href="/explore">${icon("search")}<span>Search</span></a><a href="/report">${icon("pen-line")}<span class="lg">Add a report</span><span class="sm">Add report</span></a><a href="/anonymous">${icon("hat-glasses")}<span>Anonymous</span></a><a href="/account">${icon("circle-user")}<span>Account</span></a></nav></div></header>
-<main class="wrap" id="main" tabindex="-1">${body}</main>
+<main class="wrap" id="main" tabindex="-1">${body.includes("site-topic") ? "" : `<div class="share-bar">${SHARE_SLOT}</div>`}${body}</main>
 <footer><div class="wrap"><div style="display:flex;align-items:center;gap:14px;margin-bottom:10px"><span style="font-weight:700;color:#FFFEFA;font-size:20px">Ed's Ethical Data Source</span></div>
 <p class="small" style="color:#B6C2CF">Reports from people it already happened to. We never ask anyone to test anything. This is not medical, veterinary or legal advice. In an emergency, call 911.</p>
 <p class="small" style="color:#FDF3DC">We're new and growing fast, so we may get things wrong. Spot a problem or have an idea? <a href="/feedback">Tell us</a>.</p>
@@ -822,6 +831,7 @@ function topicAnswer(topic: Topic): string {
   if (topic.l === "pets") return '<p class="editorial-answer">If your animal is in trouble now, call a veterinarian or an emergency animal hospital.</p>';
   return `<p class="editorial-answer">${esc(topic.q)}</p>`;
 }
+const ASK_LINE = "Ask them to answer too. Only the topic is in the link. Your own answers never are.";
 function topicShare(topic: Topic) {
   const canonical = ORIGIN + "/t/" + topic.t.split("/").map(encodeURIComponent).join("/");
   return `<div class="topic-tools"><span><button class="share-topic" type="button" data-topic-share="${esc(canonical)}">${icon("link")} Copy topic link</button> <span class="share-status" role="status"></span></span></div>`;
@@ -853,6 +863,8 @@ function topicEditorial(sum: Sum, min: number, topic: string) {
 <p>Start now or after it’s over. No account needed.</p><p><a href="#survey"><strong>Start a report</strong></a></p></section></div>`;
 }
 
+// Preview pictures exist for every built-in topic. Topics people started themselves use the site's picture until one is drawn.
+const topicCard = (t: Topic) => TOPIC_MAP.has(t.t) ? `<!--card:/og/t/${t.t}.png|${esc(`Has this happened to you? ${t.ti}`)}-->` : "";
 async function topicPage(req: Request, env: Env, slug: string, url: URL) {
   const topic = await findTopicAny(env, slug);
   if (!topic) return notFound();
@@ -901,11 +913,13 @@ ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`,
   // sitemap, only when it shows real data: a public-record entry, or enough reports to publish numbers
   // (MIN_REPORTS_TO_PUBLISH). Empty topic pages stay live and linked from hubs and search, with "noindex, follow".
   const pub = await refRecordsBox(env, topic.t);
-  const res = page(topic.ti, `<article class="site-topic"><p class="topic-tag"><a href="/${esc(topic.l)}">${esc(LANES[topic.l] ?? topic.l)}</a></p>
+  const shared = topicShareData(ORIGIN, topic);
+  const res = page(topic.ti, `<article class="site-topic"><div class="topic-top"><p class="topic-tag"><a href="/${esc(topic.l)}">${esc(LANES[topic.l] ?? topic.l)}</a></p>${shareButton(shared)}</div>
 <h1>${esc(topic.t === "pets/dogs/single-grape" ? "Dog ate grapes" : topic.ti)}</h1>${topicAnswer(topic)}
-${topicHelp(topic)}${firstSteps(topic)}${pub}${topicEditorial(sum, min, topic.t)}${topicShare(topic)}
+${topicHelp(topic)}${firstSteps(topic)}${url.searchParams.get("from") === "share" ? askedBox(shared) : ""}${pub}${topicEditorial(sum, min, topic.t)}
 <details class="report-accordion" id="survey"${url.hash === "#survey" || url.searchParams.has("from") ? " open" : ""}><summary>Answer the topic questions</summary>${answer}</details>
-<p class="small">${topic.t === PORCH_THEFT_TOPIC ? "" : `<a href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a> · `}<a href="/report?new=1&lane=${esc(topic.l)}">Start a different topic</a></p></article>`, topic.q, topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
+<p class="small">${topic.t === PORCH_THEFT_TOPIC ? "" : `<a href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a> · `}<a href="/report?new=1&lane=${esc(topic.l)}">Start a different topic</a></p>
+${askOthers(shared, "Know someone this happened to?", "Ask them to answer too. The more people who do, the more this page can tell everyone.")}${topicShare(topic)}</article>`, topic.q, topicCard(topic) + topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
   return privateContribution(pub || sum.n >= min ? res : withRobots(res, "noindex, follow"));
 }
 
@@ -958,7 +972,7 @@ async function porchSubmit(req: Request, env: Env, f: FormData): Promise<Respons
   const code=rand(20);await tokPut(env,`code:${await sha(code)}`,id);
   const link=await linkReportIfChosen(req,env,f,id);
   return page("Report awaiting review",`<h1>Report awaiting review</h1><p>Thanks. These answers are not public and haven’t been sent to police.</p>
-<p>Save this private code to check the status or delete your report.</p><div class="code">${code}</div><p><a href="/my">Manage your report</a>. ${reportAccountReceipt(link)}</p>`);
+<p>Save this private code to check the status or delete your report.</p><div class="code">${code}</div><p><a href="/my">Manage your report</a>. ${reportAccountReceipt(link)}</p>${askOthers(topicShareData(ORIGIN, TOPIC_MAP.get(PORCH_THEFT_TOPIC)!), "Know someone this happened to?", ASK_LINE)}`);
 }
 
 async function topicSubmit(req: Request, env: Env, slug: string) {
@@ -1042,7 +1056,8 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   } else {
     const tsum = await topicSum(env, topic.t);
     result = `<h2 style="margin-top:0">We don't have enough reports from cases like yours yet</h2>
-<p>You're one of the first. So far on this topic: ${tsum.n} report${tsum.n === 1 ? "" : "s"}, too few to show a result safely. Your answers just brought it closer for the next person.</p>`;
+<p>You're one of the first. So far on this topic: ${tsum.n} report${tsum.n === 1 ? "" : "s"}, too few to show a result safely. Your answers just brought it closer for the next person.</p>
+<p>Know someone else this happened to? Ask them to answer too. Your own answers are never in the link.</p><p>${shareButton(topicShareData(ORIGIN, topic), "Ask others", "share-main")}</p>`;
   }
   const yours = `<details class="yours"><summary>Your answers</summary><ul class="list">${set.qs.map((q) => `<li>${esc(q.q)} <strong>${esc(label(q.id))}</strong></li>`).join("")}</ul></details>`;
   const optin = `<form method="post" action="/f/${tok}" class="card followup"><h2 style="margin-top:0">${mode === "now" ? "Tell us how it turns out" : "Can we check back later?"}</h2>
@@ -1054,7 +1069,8 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   return page(`Your result: ${topic.ti}`, `${banner(topic, topic.l)}<h1>${esc(topic.ti)}</h1>
 <section class="card">${result}${yours}<p class="warn">${esc(riskWarning(topic.l))}</p>${CAVEAT}</section>
 ${optin}
-<div class="card"><h2 style="margin-top:0">Your private code</h2><p>Save it. You can use it to update or delete what you just told us, and we can't show it again.</p><div class="code">${code}</div><p class="small">Use it at <a href="/my">ethicaldatasource.com/my</a>. ${reportAccountReceipt(accountLink)}</p></div>`);
+<div class="card"><h2 style="margin-top:0">Your private code</h2><p>Save it. You can use it to update or delete what you just told us, and we can't show it again.</p><div class="code">${code}</div><p class="small">Use it at <a href="/my">ethicaldatasource.com/my</a>. ${reportAccountReceipt(accountLink)}</p></div>
+${res.enough ? askOthers(topicShareData(ORIGIN, topic), "Know someone this happened to?", ASK_LINE) : ""}`);
 }
 
 // ---------------- guides (articles) ----------------
@@ -1851,7 +1867,7 @@ async function submitReport(req: Request, env: Env) {
 <p class="small">Use it at <a href="/my">ethicaldatasource.com/my</a>. ${reportAccountReceipt(accountLink)}</p>
 ${t ? `${status === "held" ? "<p>This report isn’t in the public counts while it’s in review.</p>" : "<p>New reports are added to the counts in batches a few times a day.</p>"}<p><a class="btn" href="/t/${t.t}">Back to the topic</a></p>`
      : `<p>This is a new topic. It goes to review, and your report is kept with it.</p>`}
-<p class="small">Your experience helps the next person in the same spot.</p></div>`);
+<p class="small">Your experience helps the next person in the same spot.</p></div>${t ? askOthers(topicShareData(ORIGIN, t), "Know someone this happened to?", ASK_LINE) : ""}`);
 }
 
 async function myPage(req: Request, env: Env) {
@@ -2359,6 +2375,7 @@ The public website code is open at [github.com/JordanCLancaster/ethical-data-sou
 
 ## Icons
 - Lucide icons, under the ISC License. Copyright Lucide Contributors.
+- App logos on the share buttons come from Simple Icons, under CC0 1.0. The logos belong to their owners, who don't sponsor or endorse this site.
 
 ## Artwork
 - Ed the owl was drawn for this site.

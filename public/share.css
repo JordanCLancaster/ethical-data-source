@@ -1,0 +1,47 @@
+/* Share sheet: slides up from the bottom on phones, sits in the middle on bigger screens. */
+html.share-lock{overflow:hidden}
+.share-sheet{border:0;padding:0;background:transparent;color:#142723;max-width:none;max-height:none;width:min(100%,560px);margin:auto;font-size:1rem;line-height:1.45}
+.share-sheet::backdrop{background:rgba(10,26,34,.55)}
+.share-box{background:#fff;border-radius:14px;padding:16px 20px 18px;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;position:relative}
+.share-head{display:flex;align-items:center;gap:8px;margin:0 0 2px}
+.share-sheet .share-head h2{flex:1;margin:0;font:700 1.45rem/1.2 Georgia,serif;outline:0}
+.share-sheet button,.share-sheet textarea{font:inherit;color:inherit}
+.share-x{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;cursor:pointer;margin-right:-8px}
+.share-head .share-x:first-child{margin:0 0 0 -10px}
+.share-x:hover{background:#e5ece7}
+.share-sheet svg{width:24px;height:24px;flex:none}
+.share-sheet svg.brand{fill:currentColor}
+.share-sheet svg.line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share-what{margin:0 0 10px;color:#435753}
+.share-label{display:block;font-weight:700;margin-bottom:4px}
+.share-sheet textarea#share-msg{display:block;width:100%;box-sizing:border-box;border:1px solid #70857c;border-radius:7px;padding:9px 11px;background:#fff;resize:vertical;min-height:6.2em}
+.share-hint,.share-note{margin:4px 0 10px;color:#435753;font-size:.89rem}
+.share-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.share-copy,.share-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 16px;border-radius:999px;border:1px solid #304b61;background:#fff;font-weight:700!important;cursor:pointer;flex:1 1 150px}
+.share-sheet .share-copy{color:#304b61}
+.share-copy:hover{background:#e2eaf1}
+.share-copy svg{width:19px;height:19px}
+.share-sheet .share-go{background:#304b61;color:#fff}
+.share-go:hover{background:#22384a}.share-go:disabled{opacity:.7;cursor:progress}
+.share-apps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:4px}
+.share-apps li{margin:0}
+.share-sheet .share-app{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;box-sizing:border-box;min-height:88px;padding:9px 4px;border:0;border-radius:10px;background:transparent;color:#142723;text-decoration:none;font-size:.89rem;line-height:1.2;text-align:center;cursor:pointer}
+.share-app:hover{background:#eaf0eb}
+.share-ic{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#304b61;color:#fff}
+.share-b-facebook{background:#0866FF}.share-b-instagram{background:#C62F6B}.share-b-snapchat{background:#FFFC00;color:#111}.share-b-whatsapp{background:#128C4A}.share-b-x{background:#000}.share-b-telegram{background:#1E7FB8}.share-b-reddit{background:#D93A00}.share-b-nextdoor{background:#1B5E20}.share-b-threads{background:#000}.share-b-bluesky{background:#0A66D6}
+.share-say{margin:8px 0 0;min-height:1.45em;font-weight:700;color:#1d5a45}
+.share-manual{flex:1 1 100%;box-sizing:border-box;width:100%;min-height:44px;padding:6px 10px}
+.share-off{position:absolute;opacity:0;pointer-events:none;height:1px;width:1px}
+.share-story{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;margin-top:8px}
+.share-story img{width:168px;height:auto;aspect-ratio:9/16;border-radius:10px;border:1px solid #b6c3bb;background:#e2eaf1}
+.share-story ol{margin:0 0 12px;padding-left:1.25em}.share-story li{margin-bottom:7px}
+.share-story .share-go,.share-story .share-copy{width:100%;margin-bottom:8px;box-sizing:border-box}
+.share-sheet :is(a,button,textarea,input):focus-visible{outline:3px solid #275d6b;outline-offset:2px}
+@media(max-width:599px){
+ .share-sheet{width:100%;margin:auto 0 0}
+ .share-box{border-radius:16px 16px 0 0;max-height:92dvh;padding:12px 16px calc(18px + env(safe-area-inset-bottom))}
+ .share-apps{grid-template-columns:repeat(4,1fr)}
+ .share-story{grid-template-columns:112px 1fr;gap:12px}.share-story img{width:112px}
+}
+@media(max-width:339px){.share-apps{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:no-preference){.share-sheet[open]{animation:share-in .2s ease-out}@keyframes share-in{from{transform:translateY(24px);opacity:.4}}}
