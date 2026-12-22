@@ -22609,5 +22609,1005 @@
   "methods": "M4 M8",
   "kind": "study",
   "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17422485",
+  "topics": [
+   "pets/cats/acetaminophen-tylenol"
+  ],
+  "source": "Can Vet J, 1984, PubMed 17422485",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/17422485/",
+  "title": "Case report: a young cat that swallowed acetaminophen (Tylenol)",
+  "lines": [
+   "It turned yellow, breathed fast, got cold, and its head and neck swelled up.",
+   "Treatment started late and the cat died.",
+   "It is one case, from 1984. Even one pill can kill a cat. Call a vet or ASPCA Poison Control at 888-426-4435 right away."
+  ],
+  "period": "1984",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30139544",
+  "topics": [
+   "pets/dogs/blood-pressure-pill"
+  ],
+  "source": "Vet Clin North Am Small Anim Pract, 2018, PubMed 30139544",
+  "source_url": "https://doi.org/10.1016/j.cvsm.2018.06.002",
+  "title": "Review: pets that swallow amlodipine and similar blood pressure pills",
+  "lines": [
+   "Signs can take many hours to show up.",
+   "The main ones are tiredness, very low blood pressure and an uneven heartbeat.",
+   "How it turns out depends on the dose and on how fast treatment starts.",
+   "It is a review by animal poison experts and gives no survival rate. A pet that looks fine at first can still get sick, so call right away."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24739031",
+  "topics": [
+   "pets/dogs/copperhead-bite",
+   "pets/dogs/snake-bite-no-antivenom"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2014, PubMed 24739031",
+  "source_url": "https://doi.org/10.1111/vec.12139",
+  "title": "Study: 38 dogs bitten by pit vipers in Florida",
+  "lines": [
+   "5 of the 38 died (13%).",
+   "39% had blood that wasn't clotting well when they arrived.",
+   "4 of the 5 that died had blood that hardly clotted at all.",
+   "32 dogs got antivenom and 6 didn't.",
+   "Pit vipers include rattlesnakes, cottonmouths and copperheads. The summary doesn't split the deaths by snake or by antivenom."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31129161",
+  "topics": [
+   "pets/dogs/snake-bite-swelling-weeks-later"
+  ],
+  "source": "Toxicon, 2019, PubMed 31129161",
+  "source_url": "https://doi.org/10.1016/j.toxicon.2019.05.013",
+  "title": "Case report: three dogs that got worse again after antivenom",
+  "lines": [
+   "Their blood clotted normally at first, then stopped clotting properly again.",
+   "All three needed more antivenom.",
+   "All three went home.",
+   "These were severe bites in Florida, and the relapse came within days, not weeks."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31995582",
+  "topics": [
+   "pets/dogs/opioid-pill"
+  ],
+  "source": "PLoS One, 2020, PubMed 31995582",
+  "source_url": "https://doi.org/10.1371/journal.pone.0227701",
+  "title": "Study: poison center calls about dogs and opioids, 2006 to 2014",
+  "lines": [
+   "Calls were more common in counties where doctors prescribed more opioids.",
+   "Younger and smaller dogs came up more often.",
+   "The share of calls about opioids fell over those years.",
+   "It shows which dogs get into opioids, not how they did afterward. A sleepy dog with slow breathing needs an emergency vet."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9262672",
+  "topics": [
+   "pets/dogs/insulin-pen"
+  ],
+  "source": "J Am Vet Med Assoc, 1997, PubMed 9262672",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/9262672/",
+  "title": "Study: 28 diabetic dogs and cats given too much insulin",
+  "lines": [
+   "8 were dogs and 20 were cats.",
+   "4 of them showed no signs even though their blood sugar was low.",
+   "In 7 of the 8 dogs, a mistake or another illness helped cause it.",
+   "These pets were already on insulin. A healthy dog that chews a pen isn't covered, but looking fine doesn't mean its blood sugar is fine."
+  ],
+  "period": "1997",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-15887382",
+  "topics": [
+   "pets/dogs/licked-cane-or-colorado-river-toad",
+   "pets/dogs/toad-unsure-if-toxic"
+  ],
+  "source": "Aust Vet J, 2004, PubMed 15887382",
+  "source_url": "https://doi.org/10.1111/j.1751-0813.2004.tb12598.x",
+  "title": "Study: 90 dogs treated for cane toad poisoning in Australia",
+  "lines": [
+   "96% survived.",
+   "78% drooled a lot.",
+   "63% had red gums.",
+   "31% had seizures.",
+   "Small dogs made up 76% of the cases.",
+   "These dogs all got to an emergency vet. Dogs that never got there aren't counted."
+  ],
+  "period": "2004",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41564560",
+  "topics": [
+   "pets/dogs/licked-cane-or-colorado-river-toad"
+  ],
+  "source": "J Am Vet Med Assoc, 2026, PubMed 41564560",
+  "source_url": "https://doi.org/10.2460/javma.25.10.0676",
+  "title": "Study: 208 dogs treated for Colorado River toad poisoning in Arizona",
+  "lines": [
+   "206 of the 208 went home (99%).",
+   "88% had nerve signs such as wobbling or seizures.",
+   "77% had trouble breathing and 75% had heart changes.",
+   "84% of cases came in summer.",
+   "Rinsing the mouth quickly helped, and the vets advise doing it as soon as possible.",
+   "These dogs all got to an emergency vet. Wipe or rinse the mouth so the water runs out, not down the throat, and go."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-7103206",
+  "topics": [
+   "pets/birds/nonstick-pan-overheated"
+  ],
+  "source": "Am J Vet Res, 1982, PubMed 7103206",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/7103206/",
+  "title": "Lab study: parakeets that breathed fumes from an overheated nonstick coating",
+  "lines": [
+   "The fumes badly damaged and bled into their lungs.",
+   "Parakeets exposed to a hot plain aluminum pan were used for comparison.",
+   "It was a lab test from 1982. It doesn't say how hot a home pan has to get."
+  ],
+  "period": "1982",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32020932",
+  "topics": [
+   "pets/dogs/diaper-cream-zinc",
+   "pets/birds/zinc-metal-item"
+  ],
+  "source": "Can Vet J, 2020, PubMed 32020932",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/32020932/",
+  "title": "Case report: two dogs poisoned by zinc from swallowed metal",
+  "lines": [
+   "Both had anemia, dark urine and an inflamed pancreas.",
+   "One had a metal object in its stomach and died.",
+   "The other had swallowed coins. Vets took them out, and its blood recovered within 3 days.",
+   "These were dogs that swallowed metal, not cream, and not birds."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-7056681",
+  "topics": [
+   "pets/horses/red-maple-leaves"
+  ],
+  "source": "J Am Vet Med Assoc, 1982, PubMed 7056681",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/7056681/",
+  "title": "Case report: four horses that ate wilted red maple leaves in Georgia",
+  "lines": [
+   "They got sick 3 to 4 days later.",
+   "Three of the four died, 5 to 7 days after eating the leaves.",
+   "Their gums turned yellow or blue, and their blood and urine turned brown.",
+   "It is from 1982. Call a vet right away if a horse may have eaten wilted leaves."
+  ],
+  "period": "1982",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-7263466",
+  "topics": [
+   "pets/horses/red-maple-leaves"
+  ],
+  "source": "J Am Vet Med Assoc, 1981, PubMed 7263466",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/7263466/",
+  "title": "Report: 11 horses with sudden anemia on 7 New York farms, 1975 to 1979",
+  "lines": [
+   "7 of the 11 died.",
+   "On two farms, horses had been seen eating fallen red maple branches.",
+   "Two ponies fed about 2 lb of leaves and bark each got sick within 2 days and died.",
+   "On most of the farms, nobody saw what the horses ate."
+  ],
+  "period": "1981",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31699425",
+  "topics": [
+   "pets/horses/sago-palm"
+  ],
+  "source": "Am J Emerg Med, 2020, PubMed 31699425",
+  "source_url": "https://doi.org/10.1016/j.ajem.2019.158446",
+  "title": "Texas poison centers: 192 people exposed to sago palm, 2000 to 2018",
+  "lines": [
+   "56% swallowed some and 34% had it on the skin.",
+   "9% vomited.",
+   "79% were looked after at home.",
+   "These were people. Horses, dogs and cattle can eat far more of it, and it can destroy their livers."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38616548",
+  "topics": [
+   "pets/dogs/flea-tick-chew-tremors-seizure",
+   "pets/dogs/bravecto-reaction",
+   "pets/dogs/simparica-trio-reaction",
+   "pets/cats/isoxazoline-cat-reaction"
+  ],
+  "source": "Vet Rec, 2024, PubMed 38616548",
+  "source_url": "https://doi.org/10.1002/vetr.4149",
+  "title": "Poison centers in the UK and Netherlands: 79 dogs and cats with nerve signs after a flea and tick drug",
+  "lines": [
+   "Shaking and seizures were the most common signs.",
+   "Most cases involved Bravecto (fluralaner) or Simparica (sarolaner).",
+   "It happened at normal doses as well as overdoses.",
+   "All 22 animals whose outcome was known recovered.",
+   "The outcome wasn't known for 57 of the 79. Poison centers hear about the worse cases."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40417367",
+  "topics": [
+   "pets/dogs/librela-injection-reaction"
+  ],
+  "source": "Front Vet Sci, 2025, PubMed 40417367",
+  "source_url": "https://doi.org/10.3389/fvets.2025.1581490",
+  "title": "Study: joint and bone problems reported after Librela, European records and 19 dogs",
+  "lines": [
+   "Torn ligaments, broken bones and swollen or infected joints were reported about 9 times as often as with six other pain drugs combined.",
+   "A panel of 18 experts reviewed 19 dogs. All agreed that Librela probably sped up the joint damage.",
+   "Reports can rise because a drug is new or in the news. It can't say how many dogs are affected."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35622759",
+  "topics": [
+   "pets/dogs/collapse-overheating-at-groomer"
+  ],
+  "source": "Vet Sci, 2022, PubMed 35622759",
+  "source_url": "https://doi.org/10.3390/vetsci9050231",
+  "title": "Study: what makes heat illness deadly in UK dogs",
+  "lines": [
+   "Exercise was the most common trigger.",
+   "Dogs trapped somewhere hot, such as a car, got sicker.",
+   "Older dogs and flat-faced dogs were more likely to die.",
+   "The middle temperature on those days was only about 62°F.",
+   "It covers all heat illness, not only at groomers."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23417078",
+  "topics": [
+   "pets/dogs/ate-recalled-food-aflatoxin"
+  ],
+  "source": "J Vet Diagn Invest, 2013, PubMed 23417078",
+  "source_url": "https://doi.org/10.1177/1040638713477409",
+  "title": "Outbreak report: 65 farm dogs fed moldy corn meal",
+  "lines": [
+   "60 of the 65 died.",
+   "The ones examined were yellow, bleeding and had stopped eating.",
+   "The corn held about 80 times more aflatoxin than US rules allow in pet food.",
+   "These dogs ate badly contaminated corn as a main part of their food, not store-bought kibble."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40427317",
+  "topics": [
+   "pets/cats/raw-food-bird-flu"
+  ],
+  "source": "Animals (Basel), 2025, PubMed 40427317",
+  "source_url": "https://doi.org/10.3390/ani15101441",
+  "title": "Review: bird flu (H5N1) in cats, 21 studies",
+  "lines": [
+   "Among cats tested in 8 studies, 0.7% had it.",
+   "In 35 published cases, 74% died.",
+   "Breathing trouble and nerve signs were the main ones.",
+   "Published cases lean toward the worst ones. It doesn't say how many caught it from raw food."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-19121174",
+  "topics": [
+   "pets/dogs/swallowed-stick-or-stick-injury"
+  ],
+  "source": "Vet Surg, 2008, PubMed 19121174",
+  "source_url": "https://doi.org/10.1111/j.1532-950X.2008.00448.x",
+  "title": "Study: 41 dogs with a fresh stick injury in the mouth or throat",
+  "lines": [
+   "27 were hurt in the throat and 14 in the food pipe.",
+   "5 of the 14 with a food pipe wound died.",
+   "Vets found pieces of wood in 11 of the dogs with deep wounds.",
+   "One dog that didn't have surgery needed wood taken out 3 months later.",
+   "These dogs were sent to a specialist hospital, so mild cases are missing."
+  ],
+  "period": "2008",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10999451",
+  "topics": [
+   "pets/dogs/swallowed-stick-or-stick-injury"
+  ],
+  "source": "Vet Surg, 2000, PubMed 10999451",
+  "source_url": "https://doi.org/10.1053/jvet.2000.9140",
+  "title": "Study: 50 dogs with a stick or other injury in the throat, 1979 to 1999",
+  "lines": [
+   "Every dog seen soon after the injury got better.",
+   "Only 62% of the dogs seen late did.",
+   "X-rays and cameras often missed the wood.",
+   "These dogs were sent to one university hospital, so mild cases are missing."
+  ],
+  "period": "2000",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-11505803",
+  "topics": [
+   "pets/dogs/swallowed-rock",
+   "pets/dogs/swallowed-piece-of-chew-toy",
+   "pets/dogs/stuffed-toy",
+   "pets/dogs/avocado-pit"
+  ],
+  "source": "Berl Munch Tierarztl Wochenschr, 2001, PubMed 11505803",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/11505803/",
+  "title": "Study: 103 dogs with a blocked gut",
+  "lines": [
+   "Stones, plastic and rubber were the most common things found.",
+   "Most were blocked in the middle of the small intestine.",
+   "Dogs under 2 years old were affected most, and did better after surgery.",
+   "Of those that died after surgery, most died the next day.",
+   "Every dog here was already blocked, so it doesn't say how many pass things on their own."
+  ],
+  "period": "2001",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36990453",
+  "topics": [
+   "pets/cats/string-or-thread-swallowed"
+  ],
+  "source": "J Small Anim Pract, 2023, PubMed 36990453",
+  "source_url": "https://doi.org/10.1111/jsap.13606",
+  "title": "Study: 17 dogs and cats that swallowed a needle, pin or nail and were watched, not operated on",
+  "lines": [
+   "15 of the 17 passed it without trouble.",
+   "It took about 2.5 days on average.",
+   "The other 2 had surgery. All 17 survived.",
+   "They were stable and were X-rayed again and again at a hospital. A needle with thread on it is more dangerous and wasn't part of this."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-19411645",
+  "topics": [
+   "pets/dogs/ivermectin-heartworm-herding-breed"
+  ],
+  "source": "J Am Anim Hosp Assoc, 2009, PubMed 19411645",
+  "source_url": "https://doi.org/10.5326/0450106",
+  "title": "Study: poison center cases of dogs and ivermectin, 1998 to 2005",
+  "lines": [
+   "Some dogs got sick at lower doses than vets had expected.",
+   "That included breeds that aren't known to be sensitive.",
+   "These doses are far above the amount in a monthly heartworm pill. The summary gives no survival rate."
+  ],
+  "period": "2009",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37975186",
+  "topics": [
+   "pets/cats/solensia-injection-reaction"
+  ],
+  "source": "J Feline Med Surg, 2023, PubMed 37975186",
+  "source_url": "https://doi.org/10.1177/1098612X231198416",
+  "title": "Case report: five cats that scratched themselves raw after Solensia",
+  "lines": [
+   "It began 3 to 18 days after a shot.",
+   "The sores were on the head and neck, not where the shot went in.",
+   "Three cats got another shot, and all three reacted again.",
+   "It is five cats. It doesn't show how often it happens."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41742572",
+  "topics": [
+   "pets/cats/solensia-injection-reaction"
+  ],
+  "source": "J Vet Intern Med, 2026, PubMed 41742572",
+  "source_url": "https://doi.org/10.1093/jvimsj/aalag003",
+  "title": "Study: 5,248 FDA reports about Solensia",
+  "lines": [
+   "Itching, hair loss, sores and other skin problems were reported most.",
+   "Skin ulcers stood out most compared with other drugs.",
+   "Joint problems and weakness also came up, and they aren't on the label.",
+   "These are reports, not proof. They don't show how often it happens."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40018984",
+  "topics": [
+   "pets/dogs/apoquel-side-effects"
+  ],
+  "source": "J Vet Pharmacol Ther, 2025, PubMed 40018984",
+  "source_url": "https://doi.org/10.1111/jvp.13503",
+  "title": "Review: Apoquel safety, from lab studies to reports since 2013",
+  "lines": [
+   "Diarrhea, poor appetite and low energy were reported most.",
+   "Each was rare compared with how many dogs take it.",
+   "In one comparison, dogs on Apoquel got cancer no more often than dogs on other allergy drugs.",
+   "It is a favorable review of the drug. Check who wrote and paid for it before you lean on it."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34180084",
+  "topics": [
+   "pets/dogs/cytopoint-injection-reaction"
+  ],
+  "source": "Vet Dermatol, 2021, PubMed 34180084",
+  "source_url": "https://doi.org/10.1111/vde.12984",
+  "title": "Trial: one Cytopoint shot or salt water for itchy dogs",
+  "lines": [
+   "Side effects were about as common with Cytopoint as with salt water.",
+   "After 28 days itching was down 58% with Cytopoint and 22% with salt water.",
+   "It lasted 28 days after one shot. Rare reactions wouldn't show up."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16898110",
+  "topics": [
+   "pets/dogs/porcupine-quills",
+   "pets/dogs/quills-surfacing-days-later"
+  ],
+  "source": "Can Vet J, 2006, PubMed 16898110",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/16898110/",
+  "title": "Study: 296 dogs with porcupine quills, 1998 to 2002",
+  "lines": [
+   "The longer the wait before seeing a vet, the more problems they had.",
+   "Most problems showed up in the first 3 weeks.",
+   "The number of quills didn't matter, and neither did antibiotics.",
+   "All of these dogs went to a vet."
+  ],
+  "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33332752",
+  "topics": [
+   "pets/dogs/quills-surfacing-days-later"
+  ],
+  "source": "Vet Ophthalmol, 2021, PubMed 33332752",
+  "source_url": "https://doi.org/10.1111/vop.12851",
+  "title": "Study: 17 dogs that lost an eye to a porcupine quill",
+  "lines": [
+   "Some eye problems started weeks after the porcupine, and some started years after.",
+   "The quill often couldn't be seen from the outside.",
+   "These are the worst cases. A sore or cloudy eye after a porcupine needs a vet, even much later."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25695561",
+  "topics": [
+   "pets/dogs/birth-control-hormones"
+  ],
+  "source": "J Am Anim Hosp Assoc, 2015, PubMed 25695561",
+  "source_url": "https://doi.org/10.5326/JAAHA-MS-6247",
+  "title": "Case report: six dogs that lost hair from an owner's hormone cream",
+  "lines": [
+   "It started about 5.5 months after the owner began using the cream.",
+   "Five of the six also showed signs of too much female hormone.",
+   "All six got better within 5.5 months after the owner stopped.",
+   "These dogs were around a skin cream for months. It isn't about a dog that swallowed a pack of pills."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39551481",
+  "topics": [
+   "pets/dogs/fertilizer-plant-food",
+   "pets/dogs/ate-organic-fertilizer"
+  ],
+  "source": "Aust Vet J, 2025, PubMed 39551481",
+  "source_url": "https://doi.org/10.1111/avj.13388",
+  "title": "Study: 73 dogs that ate iron-based slug bait in Australia",
+  "lines": [
+   "69 of the 73 went home (95%).",
+   "Vomiting, diarrhea and odd-colored poop were the main signs.",
+   "54 of them got a drug that pulls iron out of the body.",
+   "It is slug bait, which holds more iron than most plant food. These dogs all got to a hospital."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9934922",
+  "topics": [
+   "pets/dogs/groggy-after-dental-anesthesia",
+   "pets/dogs/senior-dog-dental-anesthesia-outcome",
+   "pets/dogs/tiny-dog-slow-anesthesia-recovery"
+  ],
+  "source": "J Am Anim Hosp Assoc, 1999, PubMed 9934922",
+  "source_url": "https://doi.org/10.5326/15473317-35-1-13",
+  "title": "Study: 2,556 dogs and 683 cats put under in one year at a teaching hospital",
+  "lines": [
+   "0.43% of the dogs died and 0.43% of the cats did.",
+   "12% of the dogs had some problem during it.",
+   "Low blood pressure was the most common one, in 7%.",
+   "It is from 1999 and covers every kind of surgery, often in sick animals. The summary doesn't split it by age or size."
+  ],
+  "period": "1999",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10825947",
+  "topics": [
+   "pets/dogs/cough-voice-change-after-intubation"
+  ],
+  "source": "J Am Vet Med Assoc, 2000, PubMed 10825947",
+  "source_url": "https://doi.org/10.2460/javma.2000.216.1592",
+  "title": "Study: 20 cats with a torn windpipe after a breathing tube",
+  "lines": [
+   "It showed up 5 hours to 12 days after the procedure.",
+   "18 of the 20 got better. Two died.",
+   "15 got better without surgery.",
+   "These are cats with a rare injury, not dogs with a mild cough. Puffy, crackly skin on the neck or hard breathing needs an emergency vet."
+  ],
+  "period": "2000",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31037739",
+  "topics": [
+   "pets/dogs/incontinence-after-spay"
+  ],
+  "source": "J Small Anim Pract, 2019, PubMed 31037739",
+  "source_url": "https://doi.org/10.1111/jsap.13014",
+  "title": "Study: leaking urine in 427 UK female dogs compared with 1,708 without it",
+  "lines": [
+   "Spayed dogs were about 3 times as likely to leak.",
+   "Older and heavier dogs leaked more.",
+   "The age at which they were spayed made no clear difference.",
+   "It compares dogs with and without the problem, so it doesn't give the chance for one dog."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9888109",
+  "topics": [
+   "pets/dogs/incontinence-after-spay"
+  ],
+  "source": "J Small Anim Pract, 1998, PubMed 9888109",
+  "source_url": "https://doi.org/10.1111/j.1748-5827.1998.tb03709.x",
+  "title": "Survey: 809 female dogs and leaking urine",
+  "lines": [
+   "22 of the 809 leaked urine.",
+   "Spayed dogs were about 8 times as likely to leak as dogs that weren't spayed.",
+   "That still came to fewer than 2 in 100 spayed dogs a year.",
+   "It is from 1998 and relies on what owners reported."
+  ],
+  "period": "1998",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31421500",
+  "topics": [
+   "pets/dogs/weight-gain-after-spay-neuter"
+  ],
+  "source": "Prev Vet Med, 2019, PubMed 31421500",
+  "source_url": "https://doi.org/10.1016/j.prevetmed.2019.104730",
+  "title": "Study: overweight dogs at 8 vet clinics in Denmark",
+  "lines": [
+   "Neutered males were more likely to be overweight than males that weren't neutered.",
+   "Females were at risk whether they were spayed or not.",
+   "Dogs that ran free in the yard were less likely to be overweight.",
+   "It checked dogs once, so it doesn't show weight before and after."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34425609",
+  "topics": [
+   "pets/dogs/jerky-treat-illness"
+  ],
+  "source": "Tierarztl Prax Ausg K Kleintiere Heimtiere, 2021, PubMed 34425609",
+  "source_url": "https://doi.org/10.1055/a-1514-6014",
+  "title": "Case report from Germany: six dogs with kidney trouble (Fanconi syndrome), 2018 to 2019",
+  "lines": [
+   "Food was the likely cause in five of the six.",
+   "The dogs the vets could follow got better after the jerky treats were stopped.",
+   "Only three dogs were followed. It is one small clinic."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28381666",
+  "topics": [
+   "pets/dogs/jerky-treat-illness"
+  ],
+  "source": "J Vet Med Sci, 2017, PubMed 28381666",
+  "source_url": "https://doi.org/10.1292/jvms.17-0043",
+  "title": "Case report from Japan: two dogs fed chicken jerky from China for years",
+  "lines": [
+   "Both lost weight, drank a lot and peed a lot.",
+   "Their kidneys were leaking sugar.",
+   "Both recovered fully after the treats were stopped.",
+   "It is two dogs that ate large amounts for years."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27256028",
+  "topics": [
+   "pets/dogs/bordetella-vaccine-sneezing-cough"
+  ],
+  "source": "Vet J, 2016, PubMed 27256028",
+  "source_url": "https://doi.org/10.1016/j.tvjl.2016.04.004",
+  "title": "Trial: nose drops or a mouth vaccine for kennel cough in 48 puppies",
+  "lines": [
+   "After they were exposed to the germ, puppies that got the nose drops got the least sick.",
+   "The mouth vaccine helped less. Those puppies sneezed as much as puppies with no vaccine.",
+   "It measured protection, not reactions to the vaccine itself."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30077439",
+  "topics": [
+   "pets/cats/ate-mushroom"
+  ],
+  "source": "Vet Clin North Am Small Anim Pract, 2018, PubMed 30077439",
+  "source_url": "https://doi.org/10.1016/j.cvsm.2018.06.008",
+  "title": "Review: mushroom poisoning in dogs and cats",
+  "lines": [
+   "Most toxic mushrooms cause an illness that passes by itself.",
+   "Amanita mushrooms can destroy the liver and kill.",
+   "Most cases are never matched to a mushroom, because few tests exist.",
+   "It gives no survival rate. Take a photo or a piece of the mushroom to the vet."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-11958467",
+  "topics": [
+   "pets/dogs/coyote-attack",
+   "pets/dogs/dog-fight-puncture-wounds"
+  ],
+  "source": "J Vet Med A Physiol Pathol Clin Med, 2002, PubMed 11958467",
+  "source_url": "https://doi.org/10.1046/j.1439-0442.2002.jv416.x",
+  "title": "Study: 185 dogs and 11 cats bitten by dogs",
+  "lines": [
+   "Small dogs, 22 lb or less, were bitten most and had more wounds.",
+   "Only pets bitten in the chest or belly died.",
+   "These were dog bites, not coyotes. Small holes on the outside can hide deep damage."
+  ],
+  "period": "2002",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32077513",
+  "topics": [
+   "pets/dogs/dog-fight-puncture-wounds",
+   "pets/dogs/coyote-attack"
+  ],
+  "source": "Vet Surg, 2020, PubMed 32077513",
+  "source_url": "https://doi.org/10.1111/vsu.13402",
+  "title": "Study: 123 dogs bitten in the chest by another dog",
+  "lines": [
+   "25 of them needed chest surgery.",
+   "Broken ribs or air around the lungs made surgery much more likely.",
+   "Fluid around the lungs or an infected wound made death more likely.",
+   "The summary doesn't say how many died. Any chest bite needs an X-ray, even if the hole looks small."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-21827594",
+  "topics": [
+   "pets/birds/alcohol"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2011, PubMed 21827594",
+  "source_url": "https://doi.org/10.1111/j.1476-4431.2011.00652.x",
+  "title": "Case report: a dog in a coma after alcohol",
+  "lines": [
+   "It had seizures and dangerously low body temperature.",
+   "Nine hours of normal care barely helped.",
+   "Cleaning its blood with a dialysis machine brought it back quickly.",
+   "It is one dog with a very high level. Birds are far smaller, so a sip can be a lot."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33921455",
+  "topics": [
+   "pets/cats/plastic-wrapper",
+   "pets/cats/sock-or-fabric-fuzz"
+  ],
+  "source": "Animals (Basel), 2021, PubMed 33921455",
+  "source_url": "https://doi.org/10.3390/ani11041101",
+  "title": "Owner survey: 534 UK cats that chew or eat things that aren't food",
+  "lines": [
+   "43% did it at 6 months old.",
+   "31% still did it at 18 months.",
+   "Most stuck to one kind of material.",
+   "It counts how often cats do it, not what happened after they swallowed something."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17239731",
+  "topics": [
+   "pets/dogs/chewed-desiccant-or-calcium-chloride-packet",
+   "pets/dogs/ice-melt-paw-irritation"
+  ],
+  "source": "J Emerg Med, 2007, PubMed 17239731",
+  "source_url": "https://doi.org/10.1016/j.jemermed.2006.05.030",
+  "title": "Case report: a person's skin burned by calcium chloride ice melt",
+  "lines": [
+   "The skin and the tissue under it died.",
+   "Calcium chloride gets hot when it mixes with water, and it can also damage skin directly.",
+   "It is one person. Rinse a dog's paws or mouth with plenty of water."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27017964",
+  "topics": [
+   "pets/dogs/clipper-burn-after-grooming",
+   "pets/dogs/injured-at-groomer"
+  ],
+  "source": "Vet Dermatol, 2016, PubMed 27017964",
+  "source_url": "https://doi.org/10.1111/vde.12298",
+  "title": "Case report: a dog that died from a skin infection after grooming",
+  "lines": [
+   "A 3-year-old Great Dane had painful sores along its back within a day.",
+   "A germ that resists many antibiotics had spread to its blood.",
+   "It got worse despite strong treatment and was put to sleep.",
+   "This is rare. Most dogs with this problem get better on antibiotics. Painful bumps and a fever after a bath need a vet."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17132260",
+  "topics": [
+   "pets/dogs/decaf-tea-bags"
+  ],
+  "source": "J Anal Toxicol, 2006, PubMed 17132260",
+  "source_url": "https://doi.org/10.1093/jat/30.8.611",
+  "title": "Lab study: how much caffeine is in decaf coffee",
+  "lines": [
+   "Ten decaf coffees from different shops had 0 to 14 mg of caffeine in 16 oz.",
+   "Starbucks decaf had about 12 to 13 mg in 16 oz.",
+   "Regular brewed coffee has many times more.",
+   "It tested coffee, not tea bags, and no dogs. Swallowed tea bags can also get stuck."
+  ],
+  "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23321887",
+  "topics": [
+   "pets/cats/peace-lily-chewed",
+   "pets/cats/unknown-houseplant-eaten"
+  ],
+  "source": "N Z Med J, 2012, PubMed 23321887",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/23321887/",
+  "title": "New Zealand poison center: the plants people call about most",
+  "lines": [
+   "Peace lily was number five on the list.",
+   "The top 15 plants made up about 25% of all plant calls.",
+   "Serious reactions were rare.",
+   "These calls were about people, many of them children, not cats."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35869755",
+  "topics": [
+   "pets/dogs/single-grape",
+   "pets/cats/grapes-or-raisins"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2022, PubMed 35869755",
+  "source_url": "https://doi.org/10.1111/vec.13234",
+  "title": "Report: six dogs with kidney failure after cream of tartar or tamarind",
+  "lines": [
+   "Two had eaten cream of tartar and four had eaten tamarind.",
+   "Treatment started late for all of them.",
+   "Four were put to sleep. Nobody knows how the other two did.",
+   "The authors think the same acid is what makes grapes poisonous.",
+   "None of these dogs ate grapes. It is about why grapes may be poisonous, not how many are safe."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
  }
 ]
