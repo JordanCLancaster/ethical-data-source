@@ -7137,29 +7137,6 @@
   "read": "abstract"
  },
  {
-  "id": "study-pubmed-35681840",
-  "topics": [
-   "pets/dogs/sock",
-   "pets/dogs/rubber-ball",
-   "pets/dogs/plastic-toy-pieces",
-   "pets/dogs/stuffed-toy",
-   "pets/dogs/swallowed-piece-of-chew-toy"
-  ],
-  "source": "Animals (Basel), 2022, PubMed 35681840",
-  "source_url": "https://doi.org/10.3390/ani12111376",
-  "title": "Study: what vets took out of 72 dogs",
-  "lines": [
-   "Children's toys were the most common object (14%), then metal or coins (13%), cloth (13%), socks (8%), balls (8%) and plastic (8%).",
-   "56% of the objects came out with a camera through the mouth. 44% of the dogs had surgery.",
-   "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
-  ],
-  "period": "2022",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
-  "kind": "study",
-  "read": "abstract"
- },
- {
   "id": "study-pubmed-40179970",
   "topics": [
    "pets/dogs/foreign-body-surgery",
@@ -14345,26 +14322,6 @@
   "read": "abstract"
  },
  {
-  "id": "study-pubmed-17764432",
-  "topics": [
-   "pets/cats/household-mold-exposure"
-  ],
-  "source": "J Am Vet Med Assoc, 2007, PubMed 17764432",
-  "source_url": "https://doi.org/10.2460/javma.231.5.731",
-  "title": "Case report: two cats from a home with black mold",
-  "lines": [
-   "Both cats bled into their lungs while under anesthesia for a dental cleaning. Both died.",
-   "Their home was badly moldy after storm damage 7 months earlier.",
-   "Old blood samples held a marker of the black mold Stachybotrys.",
-   "This is only two cats, and both had been put under. It doesn't show what mold does to a cat day to day."
-  ],
-  "period": "2007",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
-  "kind": "study",
-  "read": "abstract"
- },
- {
   "id": "study-pubmed-25217381",
   "topics": [
    "pets/cats/toilet-bowl-cleaner-water",
@@ -16221,465 +16178,6 @@
   "read": "abstract"
  },
  {
-  "id": "report-doe-ev-cold-range-2024",
-  "topics": [
-   "cars/ev/cold-weather-range-loss"
-  ],
-  "source": "U.S. Department of Energy, program record on electric cars in cold weather",
-  "source_url": "https://www.energy.gov/sites/default/files/2024-10/Impact_of_Cold_Ambient_Temperature_on_BEV_Performance_v15_TechEditFinal_12Sep2024__0.pdf",
-  "title": "Lab test: how much range electric cars lost in the cold",
-  "lines": [
-   "At 20°F, electric cars lost 41% of their range on average with the cabin kept at 72°F.",
-   "A gas car in the same test lost 10%.",
-   "At 0°F, the loss was about half. It ran from 39% on steady highway drives to 59% in city driving with a lot of idling.",
-   "Warming up the car while it was plugged in saved 9% to 20% of the energy on a short city trip at 20°F.",
-   "This was a small set of 2019 and 2020 cars on indoor rollers. Newer cars with a heat pump may lose less."
-  ],
-  "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "U.S. Department of Energy",
-  "read": "paper"
- },
- {
-  "id": "report-caa-ev-winter-2025",
-  "topics": [
-   "cars/ev/cold-weather-range-loss",
-   "cars/ev/cold-weather-range-loss-ford-mach-e-vw-id4",
-   "cars/ev/cold-weather-charging-slow"
-  ],
-  "source": "CAA, winter test of electric cars, February 2025",
-  "source_url": "https://www.caa.ca/news/caa-conducts-road-test-of-ev-range-charge-in-winter-conditions/",
-  "title": "Road test: 13 electric cars driven until empty in a Canadian winter",
-  "lines": [
-   "It was 5°F to 19°F. The cars went 14% to 39% less far than their official range.",
-   "Ford Mustang Mach-E: 208 miles, 31% less than official.",
-   "Volkswagen ID.4: 210 miles, 20% less than official.",
-   "At a fast charger, 15 minutes added as little as 12 miles for one car and as much as 127 miles for another.",
-   "Only one car of each model was tested. The official range is the Canadian one. Some news stories gave 28% for the ID.4, but the club's own page says 20%."
-  ],
-  "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "Canadian Automobile Association",
-  "read": "paper"
- },
- {
-  "id": "report-inl-ev-cold-charging-2018",
-  "topics": [
-   "cars/ev/cold-weather-charging-slow"
-  ],
-  "source": "Idaho National Laboratory, study of fast charging in cold weather",
-  "source_url": "https://inl.gov/feature-story/ev-charging-in-cold-temperatures-could-pose-challenges-for-drivers/",
-  "title": "Study: about 500 fast charges of electric taxis in New York City",
-  "lines": [
-   "It covered charges from 15°F to 103°F.",
-   "After 30 minutes, a battery at 32°F held 36% less charge than one at 77°F.",
-   "In the coldest weather, charging was about three times slower.",
-   "All the cars were Nissan Leafs. Many newer cars can warm the battery before a fast charge, and this study didn't test that."
-  ],
-  "period": "2020",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "Idaho National Laboratory",
-  "read": "paper"
- },
- {
-  "id": "report-geotab-ev-battery-2025",
-  "topics": [
-   "cars/ev/battery-range-loss-by-age",
-   "cars/ev/battery-range-loss-first-year"
-  ],
-  "source": "Geotab, electric car battery health study",
-  "source_url": "https://www.geotab.com/blog/ev-battery-health/",
-  "title": "Company study: battery loss in more than 22,700 electric cars and vans",
-  "lines": [
-   "Batteries lost 2.3% of their capacity a year on average, across 21 models.",
-   "At that pace, a battery has about 82% left after 8 years.",
-   "Many lost more in the first year or two, then slowed down.",
-   "Those that used powerful fast chargers often lost 3.0% a year. Those that rarely fast charged lost 1.5%.",
-   "Geotab sells tracking for company fleets, so these are mostly work vehicles. It doesn't say how the car's battery health number was worked out."
-  ],
-  "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "Geotab",
-  "read": "paper"
- },
- {
-  "id": "report-p3-ev-battery-2024",
-  "topics": [
-   "cars/ev/battery-health-high-mileage",
-   "cars/ev/battery-range-loss-first-year"
-  ],
-  "source": "P3 Group and Aviloo, battery aging in practice",
-  "source_url": "https://www.p3-group.com/wp-content/uploads/2024/11/241125_Whitepaper_SOH_EN.pdf",
-  "title": "Company study: battery tests of more than 7,000 electric cars",
-  "lines": [
-   "Most batteries still held over 80% of their charge after 200,000 kilometers (about 124,000 miles).",
-   "The loss was steepest in the first 30,000 kilometers (about 19,000 miles), then slowed down.",
-   "Battery health varied a lot between cars with the same mileage.",
-   "Few cars had gone past 124,000 miles, and cars whose battery had already died aren't in the data. Aviloo sells battery tests."
-  ],
-  "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "P3 Group",
-  "read": "paper"
- },
- {
-  "id": "report-arxiv-ev-battery-readout-2026",
-  "topics": [
-   "cars/ev/used-ev-battery-health-check",
-   "cars/ev/battery-warranty-claim-capacity"
-  ],
-  "source": "arXiv 2603.21592, March 2026",
-  "source_url": "https://arxiv.org/abs/2603.21592",
-  "title": "Study: does the car's own battery health number match the real battery?",
-  "lines": [
-   "The team followed 1,114 electric cars from five makers for 375 days.",
-   "Cars of the same model differed by 12% to 25% in real capacity.",
-   "On most cars, the health number the car reports barely matched the real capacity.",
-   "Of the worst 10% of batteries, 93% were not flagged by the car.",
-   "The cars were all in South Korea, and their owners chose to take part. Other makers may report better numbers."
-  ],
-  "period": "2026",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "Published study",
-  "read": "paper"
- },
- {
-  "id": "report-adac-phev-battery-2025",
-  "topics": [
-   "cars/phev/battery-range-loss"
-  ],
-  "source": "ADAC, plug-in hybrid battery study with Aviloo",
-  "source_url": "https://presse.adac.de/meldungen/adac-ev/technik/adac-studie-zu-plug-in-hybriden-batterien-altern-sehr-unterschiedlich.html",
-  "title": "Motoring club study: 28,500 battery tests of plug-in hybrids",
-  "lines": [
-   "The more a car was driven on electricity, the faster its battery aged.",
-   "Mercedes batteries aged little on average. Many Mitsubishi batteries lost a lot early, then slowed down.",
-   "The club says a used one should still have at least 88% at 62,000 miles and 80% at 124,000 miles.",
-   "Those figures are the club's advice for buyers, not averages. The cars were tested in Europe, and Aviloo sells battery tests."
-  ],
-  "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "ADAC",
-  "read": "paper"
- },
- {
-  "note": "The second car has its own report from the same test program (car 0462).",
-  "id": "report-inl-prius-battery-2012",
-  "topics": [
-   "cars/hybrid/battery-lifespan-miles"
-  ],
-  "source": "U.S. Department of Energy, 2010 Toyota Prius battery test results",
-  "source_url": "https://www.energy.gov/sites/default/files/2014/02/f8/batterygenIIIprius6063.pdf",
-  "title": "Government test: two 2010 Prius batteries after 160,000 miles",
-  "lines": [
-   "One battery had lost 19% of its capacity. The other had lost 20%.",
-   "Both cars reached 160,000 miles in under 3 years, on their first battery.",
-   "Only two cars were tested. Batteries also wear out with age, and these were only about 3 years old."
-  ],
-  "period": "2013",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "U.S. Department of Energy",
-  "read": "paper"
- },
- {
-  "id": "report-nrel-hpwh-cost-2016",
-  "topics": [
-   "appliances/water-heater/heat-pump-running-cost",
-   "appliances/water-heater/heat-pump-cold-basement"
-  ],
-  "source": "National Renewable Energy Laboratory, heat pump water heaters in the Northeast",
-  "source_url": "https://doi.org/10.2172/1239736",
-  "title": "Field study: 14 heat pump water heaters in Massachusetts and Rhode Island",
-  "lines": [
-   "They cost $84 to $423 a year to run, or $181 on average.",
-   "A plain electric heater in the same homes would have cost $396 on average.",
-   "One basement was below 50°F from December to April. That heater ran mostly on plain electric heat and saved much less.",
-   "The costs use the U.S. electricity price from 2011, 11.7 cents a unit, so yours will be higher. Newer models may do better in the cold."
-  ],
-  "period": "2016",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "National Renewable Energy Laboratory",
-  "read": "paper"
- },
- {
-  "id": "report-nrel-hpwh-noise-2016",
-  "topics": [
-   "appliances/water-heater/heat-pump-noise"
-  ],
-  "source": "National Renewable Energy Laboratory, owner survey on heat pump water heaters",
-  "source_url": "https://doi.org/10.2172/1239736",
-  "title": "Field study: what 11 owners said about heat pump water heater noise",
-  "lines": [
-   "2 of 11 owners said the noise had been a problem.",
-   "4 of 11 had run out of hot water at some point.",
-   "8 of 11 had noticed lower energy bills, and all of them were happy with the heater.",
-   "This is a small survey, and the heaters were models from about 2010 to 2012."
-  ],
-  "period": "2016",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "National Renewable Energy Laboratory",
-  "read": "paper"
- },
- {
-  "id": "report-asu-salt-free-2014",
-  "topics": [
-   "appliances/water-softener/salt-free-results"
-  ],
-  "source": "WateReuse Research Foundation, alternatives to salt water softeners",
-  "source_url": "https://waterboards.ca.gov/water_issues/programs/grants_loans/water_recycling/research/ion_exchange_water_softeners.pdf",
-  "title": "Lab test: how much scale salt-free systems stopped",
-  "lines": [
-   "The crystal type, called TAC, cut scale by 89% to 97%.",
-   "Magnetic and electric types cut it by about 43% to 51%.",
-   "A regular salt softener cut it by 94%.",
-   "Each test ran for 21 days with real water from Arizona. It measured scale on a heater, not how soft the water felt or how long the system lasted."
-  ],
-  "period": "2014",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "WateReuse Research Foundation",
-  "read": "paper"
- },
- {
-  "id": "report-fpl-deck-finish-2001",
-  "topics": [
-   "diy/deck/deck-stain-peeling-first-year",
-   "diy/deck/deck-stain-brand-durability",
-   "diy/deck/deck-stain-guarantee-claim",
-   "diy/deck/deck-stain-cedar-vs-pt"
-  ],
-  "source": "U.S. Forest Service, test of deck finishes",
-  "source_url": "https://research.fs.usda.gov/treesearch/5862",
-  "title": "Outdoor test: 32 deck finishes left in the weather in Oregon",
-  "lines": [
-   "By 21 months, the finishes no longer kept water out well.",
-   "By 39 months, all 32 were in poor shape.",
-   "The authors say 2 to 3 years should be seen as excellent for a finish like this on an open deck.",
-   "These were clear and lightly tinted finishes on cedar and Douglas fir. Solid stains and pressure-treated pine weren't tested, and products have changed since 2001."
-  ],
-  "period": "2001",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "U.S. Forest Service",
-  "read": "paper"
- },
- {
-  "id": "report-ibhs-shingle-age-2023",
-  "topics": [
-   "diy/roofing/shingle-actual-lifespan"
-  ],
-  "source": "IBHS, shingle roofs after the 2020 Midwest windstorm",
-  "source_url": "https://www.lcc.mn.gov/hcpi/background/1.%20Risk%20Mitigation%20and%20Property%20Resilience%20to%20Natural%20Hazards,%20and%20the%20Effect%20on%20Insurance/1%20-%20IBHS%20ShinglePerformanceMidwestDerecho_Report.pdf",
-  "title": "Storm study: shingle roof age and wind damage on 669 Iowa homes",
-  "lines": [
-   "A roof more than 10 years old had about a 25% chance of visible damage.",
-   "A roof 3 to 6 years old had about a 5% chance.",
-   "The biggest jumps came at 7 to 8 years and at 9 to 10 years.",
-   "This was one storm with gusts of 85 to 120 miles an hour. It shows how age weakens shingles, not how many years a roof lasts in normal weather."
-  ],
-  "period": "2023",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "Insurance Institute for Business & Home Safety",
-  "read": "paper"
- },
- {
-  "id": "report-nist-shingle-age-2026",
-  "topics": [
-   "diy/roofing/shingle-actual-lifespan"
-  ],
-  "source": "NIST, roof age and shingle damage in Hurricane Laura",
-  "source_url": "https://www.nist.gov/publications/effects-roof-age-asphalt-shingle-performance-during-high-wind-events",
-  "title": "Storm study: shingle roof age and damage in Hurricane Laura",
-  "lines": [
-   "Older roofs had more damage where the wind was about the same.",
-   "Damage went up clearly at around 8 years.",
-   "Older roofs that slope on all four sides did worse than other shapes of the same age.",
-   "The authors say 8 years fits this one storm and isn't a general rule. Damage was judged from photos taken from the air."
-  ],
-  "period": "2026",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "National Institute of Standards and Technology",
-  "read": "paper"
- },
- {
-  "id": "report-bsc-unvented-roof-2015",
-  "topics": [
-   "diy/roofing/poor-ventilation-roof-mold"
-  ],
-  "source": "U.S. Department of Energy, field test of roofs without vents",
-  "source_url": "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/unvented-roofs-asphalt-shingles-cold-hothumid.pdf",
-  "title": "Field test: seven roof sections near Chicago over one winter",
-  "lines": [
-   "The section with normal vents stayed dry enough to be safe.",
-   "All the other sections got wet enough in spring for mold to grow.",
-   "When they were opened up, the ones with fiberglass had wet wood and mold. The ones with cellulose had only small problems.",
-   "These were test sections over a garage, watched for one winter. A real attic can be damp for other reasons, such as a bath fan that blows into it."
-  ],
-  "period": "2015",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "U.S. Department of Energy",
-  "read": "paper"
- },
- {
-  "id": "report-ornl-sealed-attic-2016",
-  "topics": [
-   "diy/insulation/spray-foam-roof-leak-trapped-water"
-  ],
-  "source": "Oak Ridge National Laboratory, spray foam attics in Charleston",
-  "source_url": "https://doi.org/10.2172/1344250",
-  "title": "Field test: attics sealed with spray foam in a hot, humid climate",
-  "lines": [
-   "The air in the sealed attics got very damp on hot afternoons, over 80% to 90% humidity.",
-   "In the attic with open-cell foam, the roof wood was slightly wet and had water marks.",
-   "The attic with closed-cell foam was drier. The normal vented attic dried out as it warmed up.",
-   "This was one test building in Charleston, South Carolina. No roof leak was tested, so it doesn't show whether foam hides one."
-  ],
-  "period": "2016",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "Oak Ridge National Laboratory",
-  "read": "paper"
- },
- {
-  "id": "report-ftc-ultrasonic-2001",
-  "topics": [
-   "diy/pest/mice-ultrasonic-repeller"
-  ],
-  "source": "FTC, warning to sellers of ultrasonic pest devices",
-  "source_url": "https://www.ftc.gov/news-events/news/press-releases/2001/05/ftc-warns-manufacturers-retailers-ultrasonic-pest-control-devices",
-  "title": "Government warning to makers of plug-in pest repellers",
-  "lines": [
-   "The agency sent letters to more than 60 makers and sellers.",
-   "It said claims to get rid of mice or bugs must be backed by scientific evidence.",
-   "It had already acted against six companies over such claims from 1985 to 1997.",
-   "This is about what sellers claimed. The agency didn't test the devices, and it is from 2001."
-  ],
-  "period": "2001",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "U.S. Federal Trade Commission",
-  "read": "paper"
- },
- {
-  "id": "report-whitford-ultrasonic-2018",
-  "topics": [
-   "diy/pest/mice-ultrasonic-repeller"
-  ],
-  "source": "Vertebrate Pest Conference, 2018",
-  "source_url": "https://escholarship.org/uc/item/3239b3cj",
-  "title": "Home test: one ultrasonic repeller in an old farmhouse",
-  "lines": [
-   "With the device on, 11 mice were caught over three seasons.",
-   "With it off, 91 were caught over three matching seasons.",
-   "The author notes that earlier studies found such devices did little or nothing.",
-   "This was one house, the author's own, with one brand and snap traps set the whole time. The maker promotes this author's work on its website."
-  ],
-  "period": "2018",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "Published study",
-  "read": "paper"
- },
- {
-  "id": "report-epa-seresto-review-2023",
-  "topics": [
-   "pets/dogs/seresto-collar-reaction",
-   "pets/dogs/flea-collar-caught-strangulation",
-   "pets/cats/flea-collar-neck-hair-loss"
-  ],
-  "source": "EPA, review of Seresto collar reports, July 2023",
-  "source_url": "https://downloads.regulations.gov/EPA-HQ-OPP-2021-0625-0013/content.pdf",
-  "title": "Government review: what EPA found when it read Seresto collar reports",
-  "lines": [
-   "EPA checked 1,477 reports for a cause. In 13 deaths, 4 dogs and 9 cats, it said the collar was probably or definitely to blame.",
-   "All 13 were strangled or injured by the collar, often because it didn't release when it should have.",
-   "Itching was the most common problem in dogs, in 54% of about 49,000 reports.",
-   "In cats, hair changes under the collar came up in 32% of about 16,000 reports.",
-   "Many death reports had too little detail to judge. In 2024, EPA's own watchdog said the review didn't prove the collar is safe enough."
-  ],
-  "period": "2023",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "U.S. Environmental Protection Agency",
-  "read": "paper"
- },
- {
-  "id": "report-epa-spot-on-2010",
-  "topics": [
-   "pets/dogs/topical-flea-skin-burn-hair-loss",
-   "pets/dogs/advantage-advantix-reaction"
-  ],
-  "source": "EPA, review of flea and tick drops for pets, 2010",
-  "source_url": "https://19january2025snapshot.epa.gov/pets/epa-evaluation-pet-spot-products-analysis-and-plans-reducing-harmful-effects",
-  "title": "Government review: problems reported after flea and tick drops",
-  "lines": [
-   "Skin, stomach and nerve problems were the most common.",
-   "Small breeds were hit harder than big ones with some products.",
-   "Most cases were minor, but some pets died.",
-   "Cats getting dog drops by mistake was a big part of the problem.",
-   "It looked at reports from 2008, and labels have changed since. The page gives no counts."
-  ],
-  "period": "2010",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "U.S. Environmental Protection Agency",
-  "read": "paper"
- },
- {
-  "id": "report-fsec-oversized-2014",
-  "topics": [
-   "appliances/heat-pump/oversized-unit"
-  ],
-  "source": "Florida Solar Energy Center, test of heat pump size",
-  "source_url": "https://www.aceee.org/files/proceedings/2014/data/papers/1-371.pdf",
-  "title": "Lab house test: a right-sized heat pump against one that was too big",
-  "lines": [
-   "With a basic one-speed heat pump, the right size used about 10% less power for cooling.",
-   "With a variable-speed one, the bigger unit used about 7% less.",
-   "Humidity stayed about the same: 50% with the right size and 49% with the big one-speed unit.",
-   "This was one test house in Florida with no family living in it. The bigger unit was about 55% too large."
-  ],
-  "period": "2014",
-  "counted": "2026-12-21",
-  "methods": "M4 M8",
-  "kind": "report",
-  "by": "Florida Solar Energy Center",
-  "read": "paper"
- },
- {
   "id": "epa-ids-seresto",
   "topics": [
    "pets/dogs/seresto-collar-reaction",
@@ -17217,6 +16715,1263 @@
   "counted": "2026-12-21",
   "methods": "M4",
   "note": "Matched by product name or active ingredient. Reports sent in as totals and reports sent in one by one are added together. Years go by when EPA got the totals.",
+  "kind": "export"
+ },
+ {
+  "id": "study-pubmed-1749055",
+  "topics": [
+   "pets/cats/pothos-philodendron-chewed",
+   "pets/dogs/pothos",
+   "pets/dogs/monstera",
+   "pets/dogs/dumbcane-alocasia",
+   "pets/rabbits/pothos"
+  ],
+  "source": "J Toxicol Clin Toxicol, 1991, PubMed 1749055",
+  "source_url": "https://doi.org/10.3109/15563659109025745",
+  "title": "Poison center study: 188 children who bit philodendron or dumb cane",
+  "lines": [
+   "Only 4 of the 188 (2.1%) had any symptoms.",
+   "Those started within 5 minutes and went away soon.",
+   "Nobody had a badly swollen mouth or throat.",
+   "These were mostly babies, not pets. Pothos and monstera are in the same plant family and have the same kind of crystals."
+  ],
+  "period": "1991",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10509443",
+  "topics": [
+   "pets/dogs/dumbcane-alocasia"
+  ],
+  "source": "Vet Hum Toxicol, 1999, PubMed 10509443",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/10509443/",
+  "title": "Poison center study: 10,796 people exposed to dumb cane",
+  "lines": [
+   "About 35% of the reports listed a symptom.",
+   "A sore mouth was the most common, in 18%.",
+   "Nobody died or had a blocked airway.",
+   "These were people, not dogs."
+  ],
+  "period": "1999",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-21034756",
+  "topics": [
+   "pets/cats/peace-lily-chewed",
+   "pets/cats/holiday-cactus-eaten",
+   "pets/dogs/kalanchoe-jade-succulents",
+   "pets/guinea-pigs/houseplant-unknown"
+  ],
+  "source": "Toxicol Appl Pharmacol, 2011, PubMed 21034756",
+  "source_url": "https://doi.org/10.1016/j.taap.2010.10.022",
+  "title": "Poison center study: the plants people call about most",
+  "lines": [
+   "Peace lily came first. Jade plant, pothos and Christmas cactus were also in the top 12.",
+   "Only 8% of plant cases were treated at a clinic or hospital.",
+   "About 1 in 1,000 were severe.",
+   "An upset stomach was the most common symptom.",
+   "These were people, mostly young children, not pets."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22188528",
+  "topics": [
+   "pets/dogs/cfl-bulb"
+  ],
+  "source": "Indoor Air, 2012, PubMed 22188528",
+  "source_url": "https://doi.org/10.1111/j.1600-0668.2011.00764.x",
+  "title": "Lab test: mercury in the air after a CFL bulb breaks",
+  "lines": [
+   "The worst bulb put out a high level of mercury at first. Bulbs with a different kind of mercury gave off far less.",
+   "Airing out the room cut it a lot within 20 minutes.",
+   "The authors expect harm only if the mess isn't cleaned up right away.",
+   "This was about people breathing the air. It doesn't cover a dog that swallows glass or licks up the powder. LED bulbs have no mercury."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22142629",
+  "topics": [
+   "pets/dogs/cfl-bulb"
+  ],
+  "source": "Regul Toxicol Pharmacol, 2012, PubMed 22142629",
+  "source_url": "https://doi.org/10.1016/j.yrtph.2011.11.008",
+  "title": "Study: how risky the mercury in one broken CFL bulb is",
+  "lines": [
+   "For most of the cases it looked at, harm was unlikely, even with no cleanup.",
+   "Levels were lower when the room was aired out and cleaned.",
+   "A few cases did go over the safe limit.",
+   "These are estimates for people, including toddlers, not dogs."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10673460",
+  "topics": [
+   "pets/dogs/suspected-brown-recluse-bite",
+   "pets/dogs/unknown-bite-lump"
+  ],
+  "source": "Dermatol Online J, 1999, PubMed 10673460",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/10673460/",
+  "title": "Review: how often \"brown recluse bites\" are something else",
+  "lines": [
+   "The spider lives mostly in the south-central Midwest. A few close relatives live in the Southwest.",
+   "Outside those areas, blaming a sore on this spider is most often wrong.",
+   "The spider is rarely seen or caught when the bite happens.",
+   "This is about people, and it is an overview, not a count of cases."
+  ],
+  "period": "1999",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-12495200",
+  "topics": [
+   "pets/dogs/suspected-brown-recluse-bite"
+  ],
+  "source": "J Med Entomol, 2002, PubMed 12495200",
+  "source_url": "https://doi.org/10.1603/0022-2585-39.6.948",
+  "title": "Study: a lived-in home with 2,055 brown recluse spiders",
+  "lines": [
+   "The spiders were caught in one Kansas house in 6 months. At least 400 were big enough to bite.",
+   "Nobody living there was bitten.",
+   "Two other homes with 30 and 45 of the spiders had no bites either.",
+   "It covers the people in three homes. It doesn't mention pets."
+  ],
+  "period": "2002",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-42738503",
+  "topics": [
+   "pets/dogs/cat-poop"
+  ],
+  "source": "Animals (Basel), 2026, PubMed 42738503",
+  "source_url": "https://doi.org/10.3390/ani16172715",
+  "title": "Study: gut health of 23 dogs that eat poop and 21 that don't",
+  "lines": [
+   "The two groups had about the same gut bacteria.",
+   "Germs that cause illness were rare in both groups.",
+   "These were healthy dogs, and the study isn't about cat poop or litter. It didn't look at worms."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24824368",
+  "topics": [
+   "pets/dogs/freeze-dried-treat-recall"
+  ],
+  "source": "Foodborne Pathog Dis, 2014, PubMed 24824368",
+  "source_url": "https://doi.org/10.1089/fpd.2014.1748",
+  "title": "FDA study: germs in 1,056 pet foods and treats",
+  "lines": [
+   "Among 576 raw foods, jerky treats and exotic pet feeds, 66 had Listeria and 15 had Salmonella.",
+   "Of the 66, 32 had the kind of Listeria that makes people sick.",
+   "Among 480 dry and semi-moist foods, only 2 tested positive.",
+   "The summary doesn't give a number for freeze-dried treats alone. It doesn't say if any pet got sick."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22551080",
+  "topics": [
+   "pets/dogs/freeze-dried-treat-recall"
+  ],
+  "source": "Zoonoses Public Health, 2012, PubMed 22551080",
+  "source_url": "https://doi.org/10.1111/j.1863-2378.2012.01491.x",
+  "title": "Study: Salmonella in 60 raw pet foods from stores",
+  "lines": [
+   "4 of the 60 (7%) had Salmonella.",
+   "They came frozen, dehydrated or freeze-dried.",
+   "None of the stores warned buyers about germs.",
+   "It was a small test in one city area. The summary doesn't say which kind had the germs."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38335723",
+  "topics": [
+   "pets/dogs/raccoon-fight-rabies-rules"
+  ],
+  "source": "J Am Vet Med Assoc, 2024, PubMed 38335723",
+  "source_url": "https://doi.org/10.2460/javma.23.11.0625",
+  "title": "Texas study: 1,218 unvaccinated animals exposed to rabies",
+  "lines": [
+   "They got a rabies shot right away, 90 days shut in, and boosters in weeks 3 and 8.",
+   "99.8% never got rabies. The 3 that did were all under 12 weeks old.",
+   "Another 925 animals were put to sleep instead of going through this.",
+   "These are Texas rules, and other states differ. Dogs whose shots are up to date usually have easier rules."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-21155679",
+  "topics": [
+   "pets/dogs/raccoon-fight-rabies-rules"
+  ],
+  "source": "J Am Vet Med Assoc, 2010, PubMed 21155679",
+  "source_url": "https://doi.org/10.2460/javma.237.12.1395",
+  "title": "Texas study: 769 dogs and 245 other animals exposed to rabies, 2000 to 2009",
+  "lines": [
+   "None had been vaccinated before.",
+   "After a shot, 90 days of isolation and two boosters, none of the 1,014 got rabies.",
+   "These are Texas rules, and other states differ."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17764432",
+  "topics": [
+   "pets/cats/household-mold-exposure",
+   "pets/dogs/black-mould-exposure"
+  ],
+  "source": "J Am Vet Med Assoc, 2007, PubMed 17764432",
+  "source_url": "https://doi.org/10.2460/javma.231.5.731",
+  "title": "Case report: two cats from a moldy home that bled in the lungs",
+  "lines": [
+   "Both were being put under for a teeth cleaning when it started.",
+   "One died about a day and a half later. The other died after about two weeks.",
+   "A test of their blood found a marker for toxic black mold.",
+   "The home had been badly moldy since storm damage 7 months before.",
+   "These were two cats. It can't show how often this happens, or that mold alone was the cause."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29681128",
+  "topics": [
+   "pets/cats/plug-in-air-freshener",
+   "pets/cats/essential-oil-diffuser-in-room"
+  ],
+  "source": "J Vet Intern Med, 2018, PubMed 29681128",
+  "source_url": "https://doi.org/10.1111/jvim.15143",
+  "title": "Study: air in the home and breathing trouble in 348 dogs and cats",
+  "lines": [
+   "Cats in homes with a high level of fine particles were about 4 times as likely to have a breathing illness.",
+   "Dogs with a breathing illness were more likely to live with burning incense, 30% against 13%.",
+   "It measured particles in the air. The summary doesn't mention air fresheners, oil diffusers or mold."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36464681",
+  "topics": [
+   "pets/dogs/not-eating-after-tooth-extractions",
+   "pets/dogs/anxious-itchy-after-dental"
+  ],
+  "source": "J Vet Dent, 2023, PubMed 36464681",
+  "source_url": "https://doi.org/10.1177/08987564221141999",
+  "title": "Survey: owners of 55 dogs that had all their teeth pulled",
+  "lines": [
+   "95% said their dog was just as keen to eat as before, or keener.",
+   "52.7% of the dogs went on eating the same food.",
+   "92.7% said their dog's mouth seemed more comfortable.",
+   "2 dogs were less keen to eat, and 1 lost interest in food.",
+   "Only 55 of 168 owners answered. The survey didn't ask about itching or anxious behavior in the dog."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32130638",
+  "topics": [
+   "pets/fish/soap-cleaner-in-tank"
+  ],
+  "source": "Environ Sci Pollut Res Int, 2020, PubMed 32130638",
+  "source_url": "https://doi.org/10.1007/s11356-020-08212-6",
+  "title": "Lab study: how the soaps in household cleaners hurt fish",
+  "lines": [
+   "The kind most common in cleaners was the more deadly of the two kinds tested.",
+   "It also damaged the gills of fish that survived for 28 days.",
+   "The fish were African catfish in a lab. The summary doesn't give the amount that kills."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30521447",
+  "topics": [
+   "pets/cats/glow-stick-chewed"
+  ],
+  "source": "Med J Aust, 2018, PubMed 30521447",
+  "source_url": "https://doi.org/10.5694/mja18.01032",
+  "title": "Poison center study: 2,918 people exposed to glow sticks",
+  "lines": [
+   "Serious problems were very rare.",
+   "94% were 14 or younger.",
+   "December had over four times as many calls as usual.",
+   "These were people in Australia, not cats."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22087722",
+  "topics": [
+   "pets/cats/cold-medicine-decongestant",
+   "pets/dogs/cold-flu-medicine"
+  ],
+  "source": "J Am Vet Med Assoc, 2011, PubMed 22087722",
+  "source_url": "https://doi.org/10.2460/javma.239.11.1463",
+  "title": "Poison center study: 170 dogs that ate too much phenylpropanolamine",
+  "lines": [
+   "169 of the 170 lived.",
+   "39% never had any signs.",
+   "Others were restless, threw up, or had tremors.",
+   "Most stayed at the vet for about 18 hours.",
+   "These were dogs. The drug is related to the decongestants in cold pills, but it isn't the same one."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24329521",
+  "topics": [
+   "other/food/expired-dry-snacks-cereal"
+  ],
+  "source": "Int J Food Sci Nutr, 2014, PubMed 24329521",
+  "source_url": "https://doi.org/10.3109/09637486.2013.866638",
+  "title": "Taste test: canned white rice up to 30 years old",
+  "lines": [
+   "All 18 samples scored above the middle of the scale, whatever their age.",
+   "All but one were fine for everyday meals, according to more than half the tasters.",
+   "The vitamins didn't hold up as well as the taste.",
+   "It tested plain rice sealed in cans. Cereal, chips and crackers have fats that go stale much sooner."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31271318",
+  "topics": [
+   "prescriptions/otc/claritin-after-benadryl"
+  ],
+  "source": "Clin Toxicol (Phila), 2020, PubMed 31271318",
+  "source_url": "https://doi.org/10.1080/15563650.2019.1634812",
+  "title": "Poison center study: 5,980 children who took too much of a newer allergy medicine",
+  "lines": [
+   "There were no deaths and no severe symptoms.",
+   "About 9% had symptoms, mostly mild sleepiness or restlessness.",
+   "These children in France took one medicine alone. It doesn't cover taking Benadryl on top."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2137139",
+  "topics": [
+   "pets/cats/peruvian-lily-alstroemeria"
+  ],
+  "source": "J Am Acad Dermatol, 1990, PubMed 2137139",
+  "source_url": "https://doi.org/10.1016/0190-9622(90)70007-5",
+  "title": "Study: florists who got hand rashes from Peruvian lily",
+  "lines": [
+   "15 of 57 flower workers (26%) had had a hand rash in the past year.",
+   "Skin tests pointed to a chemical in Peruvian lily.",
+   "These were people who handled the flowers every day, not cats. It says nothing about eating it."
+  ],
+  "period": "1990",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2137323",
+  "topics": [
+   "pets/cats/tulip-chewed"
+  ],
+  "source": "Arch Dermatol, 1990, PubMed 2137323",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/2137323/",
+  "title": "Study: \"tulip fingers\" in people who sort bulbs",
+  "lines": [
+   "5 of 9 workers had it, proved by a skin test.",
+   "It is an allergic rash from a chemical in tulips.",
+   "These were people who handled bulbs all day, not cats. It says nothing about eating them."
+  ],
+  "period": "1990",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28763273",
+  "topics": [
+   "pets/ferrets/foam-cushion",
+   "pets/ferrets/rubber-band-balloon",
+   "pets/ferrets/eraser",
+   "pets/ferrets/door-stop-chair-stopper",
+   "pets/ferrets/bottle-nipple-pacifier"
+  ],
+  "source": "J Am Vet Med Assoc, 2017, PubMed 28763273",
+  "source_url": "https://doi.org/10.2460/javma.251.4.451",
+  "title": "Case report: three ferrets with something stuck in the throat",
+  "lines": [
+   "They had been off their food or throwing up for 4 days to 2 weeks.",
+   "One had the objects pulled out with a scope. The other two needed a narrowed food pipe widened.",
+   "All three got better.",
+   "Two went back to normal food. One stayed on soft food for 2 years.",
+   "It covers only three ferrets. The summary doesn't say what they had swallowed."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-15305744",
+  "topics": [
+   "pets/birds/onion-garlic"
+  ],
+  "source": "J Vet Diagn Invest, 2004, PubMed 15305744",
+  "source_url": "https://doi.org/10.1177/104063870401600411",
+  "title": "Study: geese that ate green onions",
+  "lines": [
+   "Birds in two flocks died after being fed green onions.",
+   "In a test with three geese, their red blood cells dropped over 21 days.",
+   "Their livers were damaged too.",
+   "These were geese that ate a lot of onion for weeks, not a pet bird that had one bite."
+  ],
+  "period": "2004",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35681840",
+  "topics": [
+   "pets/dogs/sock",
+   "pets/dogs/rubber-ball",
+   "pets/dogs/plastic-toy-pieces",
+   "pets/dogs/stuffed-toy",
+   "pets/dogs/swallowed-piece-of-chew-toy",
+   "pets/dogs/avocado-pit"
+  ],
+  "source": "Animals (Basel), 2022, PubMed 35681840",
+  "source_url": "https://doi.org/10.3390/ani12111376",
+  "title": "Study: 72 dogs treated for something stuck in the gut",
+  "lines": [
+   "A peach pit was the cause in 7% of them.",
+   "In 56% of cases, a scope got the object out. The rest needed surgery.",
+   "All of these dogs already had a blockage. Dogs that passed a pit on their own aren't in it. It doesn't list avocado pits."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33744581",
+  "topics": [
+   "diy/exposure/adhesive-caulk-fumes"
+  ],
+  "source": "Sci Total Environ, 2021, PubMed 33744581",
+  "source_url": "https://doi.org/10.1016/j.scitotenv.2021.145169",
+  "title": "Lab study: fumes from 210 building glues and sealants",
+  "lines": [
+   "All-purpose glue gave off the most by far, over 15 times as much as wall primer.",
+   "Sealants gave off about four times as much as tile glue.",
+   "The products were sold in China. It measured fumes, not how people felt."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34300113",
+  "topics": [
+   "appliances/sump-pump/flooded-anyway"
+  ],
+  "source": "Int J Environ Res Public Health, 2021, PubMed 34300113",
+  "source_url": "https://doi.org/10.3390/ijerph18147659",
+  "title": "Survey: flooding in 3,842 Detroit homes, 2012 to 2020",
+  "lines": [
+   "54% said rain had flooded their home at some point.",
+   "Homes with a cracked basement wall or a roof in poor shape were more likely to flood.",
+   "Renters reported it more than owners.",
+   "The summary doesn't say which homes had a sump pump."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "report-doe-ev-cold-range-2024",
+  "topics": [
+   "cars/ev/cold-weather-range-loss"
+  ],
+  "source": "U.S. Department of Energy, program record on electric cars in cold weather",
+  "source_url": "https://www.energy.gov/sites/default/files/2024-10/Impact_of_Cold_Ambient_Temperature_on_BEV_Performance_v15_TechEditFinal_12Sep2024__0.pdf",
+  "title": "Lab test: how much range electric cars lost in the cold",
+  "lines": [
+   "At 20°F, electric cars lost 41% of their range on average with the cabin kept at 72°F.",
+   "A gas car in the same test lost 10%.",
+   "At 0°F, the loss was about half. It ran from 39% on steady highway drives to 59% in city driving with a lot of idling.",
+   "Warming up the car while it was plugged in saved 9% to 20% of the energy on a short city trip at 20°F.",
+   "This was a small set of 2019 and 2020 cars on indoor rollers. Newer cars with a heat pump may lose less."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Department of Energy",
+  "read": "paper"
+ },
+ {
+  "id": "report-caa-ev-winter-2025",
+  "topics": [
+   "cars/ev/cold-weather-range-loss",
+   "cars/ev/cold-weather-range-loss-ford-mach-e-vw-id4",
+   "cars/ev/cold-weather-charging-slow"
+  ],
+  "source": "CAA, winter test of electric cars, February 2025",
+  "source_url": "https://www.caa.ca/news/caa-conducts-road-test-of-ev-range-charge-in-winter-conditions/",
+  "title": "Road test: 13 electric cars driven until empty in a Canadian winter",
+  "lines": [
+   "It was 5°F to 19°F. The cars went 14% to 39% less far than their official range.",
+   "Ford Mustang Mach-E: 208 miles, 31% less than official.",
+   "Volkswagen ID.4: 210 miles, 20% less than official.",
+   "At a fast charger, 15 minutes added as little as 12 miles for one car and as much as 127 miles for another.",
+   "Only one car of each model was tested. The official range is the Canadian one. Some news stories gave 28% for the ID.4, but the club's own page says 20%."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Canadian Automobile Association",
+  "read": "paper"
+ },
+ {
+  "id": "report-inl-ev-cold-charging-2018",
+  "topics": [
+   "cars/ev/cold-weather-charging-slow"
+  ],
+  "source": "Idaho National Laboratory, study of fast charging in cold weather",
+  "source_url": "https://inl.gov/feature-story/ev-charging-in-cold-temperatures-could-pose-challenges-for-drivers/",
+  "title": "Study: about 500 fast charges of electric taxis in New York City",
+  "lines": [
+   "It covered charges from 15°F to 103°F.",
+   "After 30 minutes, a battery at 32°F held 36% less charge than one at 77°F.",
+   "In the coldest weather, charging was about three times slower.",
+   "All the cars were Nissan Leafs. Many newer cars can warm the battery before a fast charge, and this study didn't test that."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Idaho National Laboratory",
+  "read": "paper"
+ },
+ {
+  "id": "report-geotab-ev-battery-2025",
+  "topics": [
+   "cars/ev/battery-range-loss-by-age",
+   "cars/ev/battery-range-loss-first-year"
+  ],
+  "source": "Geotab, electric car battery health study",
+  "source_url": "https://www.geotab.com/blog/ev-battery-health/",
+  "title": "Company study: battery loss in more than 22,700 electric cars and vans",
+  "lines": [
+   "Batteries lost 2.3% of their capacity a year on average, across 21 models.",
+   "At that pace, a battery has about 82% left after 8 years.",
+   "Many lost more in the first year or two, then slowed down.",
+   "Those that used powerful fast chargers often lost 3.0% a year. Those that rarely fast charged lost 1.5%.",
+   "Geotab sells tracking for company fleets, so these are mostly work vehicles. It doesn't say how the car's battery health number was worked out."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Geotab",
+  "read": "paper"
+ },
+ {
+  "id": "report-p3-ev-battery-2024",
+  "topics": [
+   "cars/ev/battery-health-high-mileage",
+   "cars/ev/battery-range-loss-first-year"
+  ],
+  "source": "P3 Group and Aviloo, battery aging in practice",
+  "source_url": "https://www.p3-group.com/wp-content/uploads/2024/11/241125_Whitepaper_SOH_EN.pdf",
+  "title": "Company study: battery tests of more than 7,000 electric cars",
+  "lines": [
+   "Most batteries still held over 80% of their charge after 200,000 kilometers (about 124,000 miles).",
+   "The loss was steepest in the first 30,000 kilometers (about 19,000 miles), then slowed down.",
+   "Battery health varied a lot between cars with the same mileage.",
+   "Few cars had gone past 124,000 miles, and cars whose battery had already died aren't in the data. Aviloo sells battery tests."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "P3 Group",
+  "read": "paper"
+ },
+ {
+  "id": "report-arxiv-ev-battery-readout-2026",
+  "topics": [
+   "cars/ev/used-ev-battery-health-check",
+   "cars/ev/battery-warranty-claim-capacity"
+  ],
+  "source": "arXiv 2603.21592, March 2026",
+  "source_url": "https://arxiv.org/abs/2603.21592",
+  "title": "Study: does the car's own battery health number match the real battery?",
+  "lines": [
+   "The team followed 1,114 electric cars from five makers for 375 days.",
+   "Cars of the same model differed by 12% to 25% in real capacity.",
+   "On most cars, the health number the car reports barely matched the real capacity.",
+   "Of the worst 10% of batteries, 93% were not flagged by the car.",
+   "The cars were all in South Korea, and their owners chose to take part. Other makers may report better numbers."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Published study",
+  "read": "paper"
+ },
+ {
+  "id": "report-adac-phev-battery-2025",
+  "topics": [
+   "cars/phev/battery-range-loss"
+  ],
+  "source": "ADAC, plug-in hybrid battery study with Aviloo",
+  "source_url": "https://presse.adac.de/meldungen/adac-ev/technik/adac-studie-zu-plug-in-hybriden-batterien-altern-sehr-unterschiedlich.html",
+  "title": "Motoring club study: 28,500 battery tests of plug-in hybrids",
+  "lines": [
+   "The more a car was driven on electricity, the faster its battery aged.",
+   "Mercedes batteries aged little on average. Many Mitsubishi batteries lost a lot early, then slowed down.",
+   "The club says a used one should still have at least 88% at 62,000 miles and 80% at 124,000 miles.",
+   "Those figures are the club's advice for buyers, not averages. The cars were tested in Europe, and Aviloo sells battery tests."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ADAC",
+  "read": "paper"
+ },
+ {
+  "note": "The second car has its own report from the same test program (car 0462).",
+  "id": "report-inl-prius-battery-2012",
+  "topics": [
+   "cars/hybrid/battery-lifespan-miles"
+  ],
+  "source": "U.S. Department of Energy, 2010 Toyota Prius battery test results",
+  "source_url": "https://www.energy.gov/sites/default/files/2014/02/f8/batterygenIIIprius6063.pdf",
+  "title": "Government test: two 2010 Prius batteries after 160,000 miles",
+  "lines": [
+   "One battery had lost 19% of its capacity. The other had lost 20%.",
+   "Both cars reached 160,000 miles in under 3 years, on their first battery.",
+   "Only two cars were tested. Batteries also wear out with age, and these were only about 3 years old."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Department of Energy",
+  "read": "paper"
+ },
+ {
+  "id": "report-nrel-hpwh-cost-2016",
+  "topics": [
+   "appliances/water-heater/heat-pump-running-cost",
+   "appliances/water-heater/heat-pump-cold-basement"
+  ],
+  "source": "National Renewable Energy Laboratory, heat pump water heaters in the Northeast",
+  "source_url": "https://doi.org/10.2172/1239736",
+  "title": "Field study: 14 heat pump water heaters in Massachusetts and Rhode Island",
+  "lines": [
+   "They cost $84 to $423 a year to run, or $181 on average.",
+   "A plain electric heater in the same homes would have cost $396 on average.",
+   "One basement was below 50°F from December to April. That heater ran mostly on plain electric heat and saved much less.",
+   "The costs use the U.S. electricity price from 2011, 11.7 cents a unit, so yours will be higher. Newer models may do better in the cold."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "National Renewable Energy Laboratory",
+  "read": "paper"
+ },
+ {
+  "id": "report-nrel-hpwh-noise-2016",
+  "topics": [
+   "appliances/water-heater/heat-pump-noise"
+  ],
+  "source": "National Renewable Energy Laboratory, owner survey on heat pump water heaters",
+  "source_url": "https://doi.org/10.2172/1239736",
+  "title": "Field study: what 11 owners said about heat pump water heater noise",
+  "lines": [
+   "2 of 11 owners said the noise had been a problem.",
+   "4 of 11 had run out of hot water at some point.",
+   "8 of 11 had noticed lower energy bills, and all of them were happy with the heater.",
+   "This is a small survey, and the heaters were models from about 2010 to 2012."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "National Renewable Energy Laboratory",
+  "read": "paper"
+ },
+ {
+  "id": "report-asu-salt-free-2014",
+  "topics": [
+   "appliances/water-softener/salt-free-results"
+  ],
+  "source": "WateReuse Research Foundation, alternatives to salt water softeners",
+  "source_url": "https://waterboards.ca.gov/water_issues/programs/grants_loans/water_recycling/research/ion_exchange_water_softeners.pdf",
+  "title": "Lab test: how much scale salt-free systems stopped",
+  "lines": [
+   "The crystal type, called TAC, cut scale by 89% to 97%.",
+   "Magnetic and electric types cut it by about 43% to 51%.",
+   "A regular salt softener cut it by 94%.",
+   "Each test ran for 21 days with real water from Arizona. It measured scale on a heater, not how soft the water felt or how long the system lasted."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "WateReuse Research Foundation",
+  "read": "paper"
+ },
+ {
+  "id": "report-fpl-deck-finish-2001",
+  "topics": [
+   "diy/deck/deck-stain-peeling-first-year",
+   "diy/deck/deck-stain-brand-durability",
+   "diy/deck/deck-stain-guarantee-claim",
+   "diy/deck/deck-stain-cedar-vs-pt"
+  ],
+  "source": "U.S. Forest Service, test of deck finishes",
+  "source_url": "https://research.fs.usda.gov/treesearch/5862",
+  "title": "Outdoor test: 32 deck finishes left in the weather in Oregon",
+  "lines": [
+   "By 21 months, the finishes no longer kept water out well.",
+   "By 39 months, all 32 were in poor shape.",
+   "The authors say 2 to 3 years should be seen as excellent for a finish like this on an open deck.",
+   "These were clear and lightly tinted finishes on cedar and Douglas fir. Solid stains and pressure-treated pine weren't tested, and products have changed since 2001."
+  ],
+  "period": "2001",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Forest Service",
+  "read": "paper"
+ },
+ {
+  "id": "report-ibhs-shingle-age-2023",
+  "topics": [
+   "diy/roofing/shingle-actual-lifespan"
+  ],
+  "source": "IBHS, shingle roofs after the 2020 Midwest windstorm",
+  "source_url": "https://www.lcc.mn.gov/hcpi/background/1.%20Risk%20Mitigation%20and%20Property%20Resilience%20to%20Natural%20Hazards,%20and%20the%20Effect%20on%20Insurance/1%20-%20IBHS%20ShinglePerformanceMidwestDerecho_Report.pdf",
+  "title": "Storm study: shingle roof age and wind damage on 669 Iowa homes",
+  "lines": [
+   "A roof more than 10 years old had about a 25% chance of visible damage.",
+   "A roof 3 to 6 years old had about a 5% chance.",
+   "The biggest jumps came at 7 to 8 years and at 9 to 10 years.",
+   "This was one storm with gusts of 85 to 120 miles an hour. It shows how age weakens shingles, not how many years a roof lasts in normal weather."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Insurance Institute for Business & Home Safety",
+  "read": "paper"
+ },
+ {
+  "id": "report-nist-shingle-age-2026",
+  "topics": [
+   "diy/roofing/shingle-actual-lifespan"
+  ],
+  "source": "NIST, roof age and shingle damage in Hurricane Laura",
+  "source_url": "https://www.nist.gov/publications/effects-roof-age-asphalt-shingle-performance-during-high-wind-events",
+  "title": "Storm study: shingle roof age and damage in Hurricane Laura",
+  "lines": [
+   "Older roofs had more damage where the wind was about the same.",
+   "Damage went up clearly at around 8 years.",
+   "Older roofs that slope on all four sides did worse than other shapes of the same age.",
+   "The authors say 8 years fits this one storm and isn't a general rule. Damage was judged from photos taken from the air."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "National Institute of Standards and Technology",
+  "read": "paper"
+ },
+ {
+  "id": "report-bsc-unvented-roof-2015",
+  "topics": [
+   "diy/roofing/poor-ventilation-roof-mold"
+  ],
+  "source": "U.S. Department of Energy, field test of roofs without vents",
+  "source_url": "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/unvented-roofs-asphalt-shingles-cold-hothumid.pdf",
+  "title": "Field test: seven roof sections near Chicago over one winter",
+  "lines": [
+   "The section with normal vents stayed dry enough to be safe.",
+   "All the other sections got wet enough in spring for mold to grow.",
+   "When they were opened up, the ones with fiberglass had wet wood and mold. The ones with cellulose had only small problems.",
+   "These were test sections over a garage, watched for one winter. A real attic can be damp for other reasons, such as a bath fan that blows into it."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Department of Energy",
+  "read": "paper"
+ },
+ {
+  "id": "report-ornl-sealed-attic-2016",
+  "topics": [
+   "diy/insulation/spray-foam-roof-leak-trapped-water"
+  ],
+  "source": "Oak Ridge National Laboratory, spray foam attics in Charleston",
+  "source_url": "https://doi.org/10.2172/1344250",
+  "title": "Field test: attics sealed with spray foam in a hot, humid climate",
+  "lines": [
+   "The air in the sealed attics got very damp on hot afternoons, over 80% to 90% humidity.",
+   "In the attic with open-cell foam, the roof wood was slightly wet and had water marks.",
+   "The attic with closed-cell foam was drier. The normal vented attic dried out as it warmed up.",
+   "This was one test building in Charleston, South Carolina. No roof leak was tested, so it doesn't show whether foam hides one."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Oak Ridge National Laboratory",
+  "read": "paper"
+ },
+ {
+  "id": "report-ftc-ultrasonic-2001",
+  "topics": [
+   "diy/pest/mice-ultrasonic-repeller"
+  ],
+  "source": "FTC, warning to sellers of ultrasonic pest devices",
+  "source_url": "https://www.ftc.gov/news-events/news/press-releases/2001/05/ftc-warns-manufacturers-retailers-ultrasonic-pest-control-devices",
+  "title": "Government warning to makers of plug-in pest repellers",
+  "lines": [
+   "The agency sent letters to more than 60 makers and sellers.",
+   "It said claims to get rid of mice or bugs must be backed by scientific evidence.",
+   "It had already acted against six companies over such claims from 1985 to 1997.",
+   "This is about what sellers claimed. The agency didn't test the devices, and it is from 2001."
+  ],
+  "period": "2001",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Federal Trade Commission",
+  "read": "paper"
+ },
+ {
+  "id": "report-whitford-ultrasonic-2018",
+  "topics": [
+   "diy/pest/mice-ultrasonic-repeller"
+  ],
+  "source": "Vertebrate Pest Conference, 2018",
+  "source_url": "https://escholarship.org/uc/item/3239b3cj",
+  "title": "Home test: one ultrasonic repeller in an old farmhouse",
+  "lines": [
+   "With the device on, 11 mice were caught over three seasons.",
+   "With it off, 91 were caught over three matching seasons.",
+   "The author notes that earlier studies found such devices did little or nothing.",
+   "This was one house, the author's own, with one brand and snap traps set the whole time. The maker promotes this author's work on its website."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Published study",
+  "read": "paper"
+ },
+ {
+  "id": "report-epa-seresto-review-2023",
+  "topics": [
+   "pets/dogs/seresto-collar-reaction",
+   "pets/dogs/flea-collar-caught-strangulation",
+   "pets/cats/flea-collar-neck-hair-loss"
+  ],
+  "source": "EPA, review of Seresto collar reports, July 2023",
+  "source_url": "https://downloads.regulations.gov/EPA-HQ-OPP-2021-0625-0013/content.pdf",
+  "title": "Government review: what EPA found when it read Seresto collar reports",
+  "lines": [
+   "EPA checked 1,477 reports for a cause. In 13 deaths, 4 dogs and 9 cats, it said the collar was probably or definitely to blame.",
+   "All 13 were strangled or injured by the collar, often because it didn't release when it should have.",
+   "Itching was the most common problem in dogs, in 54% of about 49,000 reports.",
+   "In cats, hair changes under the collar came up in 32% of about 16,000 reports.",
+   "Many death reports had too little detail to judge. In 2024, EPA's own watchdog said the review didn't prove the collar is safe enough."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Environmental Protection Agency",
+  "read": "paper"
+ },
+ {
+  "id": "report-epa-spot-on-2010",
+  "topics": [
+   "pets/dogs/topical-flea-skin-burn-hair-loss",
+   "pets/dogs/advantage-advantix-reaction"
+  ],
+  "source": "EPA, review of flea and tick drops for pets, 2010",
+  "source_url": "https://19january2025snapshot.epa.gov/pets/epa-evaluation-pet-spot-products-analysis-and-plans-reducing-harmful-effects",
+  "title": "Government review: problems reported after flea and tick drops",
+  "lines": [
+   "Skin, stomach and nerve problems were the most common.",
+   "Small breeds were hit harder than big ones with some products.",
+   "Most cases were minor, but some pets died.",
+   "Cats getting dog drops by mistake was a big part of the problem.",
+   "It looked at reports from 2008, and labels have changed since. The page gives no counts."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Environmental Protection Agency",
+  "read": "paper"
+ },
+ {
+  "id": "report-ftc-smart-support-2024",
+  "topics": [
+   "appliances/smart-home/nest-gen1-gen2-end-of-support",
+   "appliances/smart-home/device-discontinued",
+   "appliances/general/smart-appliance-problems"
+  ],
+  "source": "FTC staff paper on software updates for smart devices, November 2024",
+  "source_url": "https://www.ftc.gov/news-events/news/press-releases/2024/11/smart-products-surveyed-fail-provide-consumers-information-how-long-companies-will-provide-software",
+  "title": "Government study: do makers say how long a smart device will get updates?",
+  "lines": [
+   "For 161 of 184 products (nearly 89%), the maker's own page didn't say.",
+   "For 124 of them, a basic web search didn't turn it up either.",
+   "When updates stop, a device can lose its smart features or stop working.",
+   "It checked what makers tell buyers. It didn't count how many devices were shut off, and it isn't about one brand."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Federal Trade Commission",
+  "read": "paper"
+ },
+ {
+  "id": "report-ftc-class-actions-2019",
+  "topics": [
+   "appliances/general/class-action-payout-received"
+  ],
+  "source": "FTC staff report, Consumers and Class Actions, September 2019",
+  "source_url": "https://www.ftc.gov/system/files/documents/reports/consumers-class-actions-retrospective-analysis-settlement-campaigns/class_action_fairness_report.pdf",
+  "title": "Government study: who got paid in 149 class actions",
+  "lines": [
+   "In a typical case, 9% of the people who got a notice sent in a claim.",
+   "The typical payout was $69. About a quarter of cases offered $200 or more.",
+   "In a typical case, 93% of claims were approved.",
+   "When checks went out, 94% were cashed in a typical case.",
+   "Most of these cases were from 2013 to 2015, and they cover all kinds of products, not just appliances."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Federal Trade Commission",
+  "read": "paper"
+ },
+ {
+  "id": "report-ntsb-tires-2015",
+  "topics": [
+   "cars/tires/tire-recall-never-notified",
+   "cars/tires/spare-tire-old-failed"
+  ],
+  "source": "NTSB special investigation on passenger tire safety, 2015",
+  "source_url": "https://www.ntsb.gov/safety/safety-studies/Documents/SIR1502.pdf",
+  "title": "Government investigation: why recalled and old tires stay on cars",
+  "lines": [
+   "Only about 20% of recalled tires are typically sent back.",
+   "Tire makers can only write to owners whose tires are registered. Independent shops, which sell most tires, register 10% or less.",
+   "Tires wear out with age, even a spare that has never been used.",
+   "Two of the crashes it looked into involved tires that were 10 and 12 years old.",
+   "The recall figures are from 2009 to 2013. It couldn't say how much age alone raises the risk of a crash."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "National Transportation Safety Board",
+  "read": "paper"
+ },
+ {
+  "id": "report-fannie-useful-life-2019",
+  "topics": [
+   "diy/siding/siding-lifespan-by-material",
+   "appliances/sump-pump/brand-longevity",
+   "appliances/water-softener/lifespan"
+  ],
+  "source": "Fannie Mae, estimated useful life tables, August 2019",
+  "source_url": "https://multifamily.fanniemae.com/media/document/pdf/appendix-f-estimated-useful-life-tables",
+  "title": "Lender's guide: how many years parts of a building are expected to last",
+  "lines": [
+   "Siding: vinyl 25 years, wood 20, aluminum 40, cement board 45, brick or stucco 50 or more.",
+   "Sump pump in a home: 7 years.",
+   "Water softener: 15 years.",
+   "These are planning averages for apartment buildings, not a study of real failures. It doesn't compare brands, and care and weather change them a lot."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Fannie Mae",
+  "read": "paper"
+ },
+ {
+  "id": "report-jdpower-home-charging-2026",
+  "topics": [
+   "cars/ev/home-charger-install-problems"
+  ],
+  "source": "J.D. Power, 2026 home charging study",
+  "source_url": "https://www.jdpower.com/sites/default/files/file/2026-03-23/2026019%20U.S.%20EVX%20Home%20Charging.pdf",
+  "title": "Survey: home charging problems from 5,399 electric car owners",
+  "lines": [
+   "Wall-mounted Level 2 chargers had 44 problems for every 100 chargers, up from 39 a year before.",
+   "Even so, owners were happiest with that kind. It scored 733 out of 1,000.",
+   "A Level 1 cord plugged into a normal outlet scored lowest, at 569.",
+   "It counts problems with using the charger, such as app and internet trouble. It doesn't list problems with installing it."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "J.D. Power",
+  "read": "paper"
+ },
+ {
+  "id": "report-sandia-lfp-nmc-2020",
+  "topics": [
+   "cars/ev/lfp-vs-nmc-degradation"
+  ],
+  "source": "Sandia National Laboratories, battery aging study, 2020",
+  "source_url": "https://doi.org/10.1149/1945-7111/abae37",
+  "title": "Government lab test: LFP batteries against NMC and NCA",
+  "lines": [
+   "LFP cells lasted about 2,500 to 9,000 full charges before dropping to 80%.",
+   "NMC cells lasted about 200 to 2,500. NCA cells lasted about 250 to 1,500.",
+   "Heat wore out LFP cells faster. NMC cells lasted longer when warm than when cold.",
+   "Going all the way from empty to full wore out every kind faster, but LFP the least.",
+   "These were small store-bought cells in a lab, one brand of each, not car packs. Most LFP cells were still going, so their numbers are estimates."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Sandia National Laboratories",
+  "read": "paper"
+ },
+ {
+  "id": "report-fcc-oig-complaints-2020",
+  "topics": [
+   "other/telecom/fcc-complaint-outcome"
+  ],
+  "source": "FCC inspector general, audit of consumer complaints, May 2020",
+  "source_url": "https://www.fcc.gov/sites/default/files/18-aud-12-08_cgb_icc_05152020.pdf",
+  "title": "Government audit: what happened to complaints sent to the FCC",
+  "lines": [
+   "The FCC got 387,716 complaints in its 2018 budget year.",
+   "61% of them were never sent on to a phone, TV or internet company. Most of those were about unwanted calls.",
+   "When one was sent on, the company answered within 30 days 97% of the time.",
+   "The FCC doesn't track how many complaints ended with the problem fixed.",
+   "This covers 2017 and 2018. The FCC disagreed with part of the audit."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "FCC Office of Inspector General",
+  "read": "paper"
+ },
+ {
+  "id": "report-ftc-nixing-the-fix-2021",
+  "topics": [
+   "appliances/phone/screen-repair-third-party",
+   "appliances/phone/battery-health-replacement"
+  ],
+  "source": "FTC, Nixing the Fix, report to Congress, May 2021",
+  "source_url": "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf",
+  "title": "Government report: is it worse to have a phone fixed by an independent shop?",
+  "lines": [
+   "Phone makers gave the agency no data showing that repairs by other shops lead to injuries.",
+   "Some iPhone features, such as the one that adjusts screen color, can stop working after another shop swaps the screen.",
+   "Phone batteries are often glued in, so taking one out without the right tools can puncture it.",
+   "A maker can't cancel your whole warranty just because another shop put in a battery.",
+   "It gives no failure rate for either kind of shop. Some states have passed repair laws since then."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Federal Trade Commission",
+  "read": "paper"
+ },
+ {
+  "id": "report-fda-propecia-label",
+  "topics": [
+   "prescriptions/finasteride/stopping-hair-outcome"
+  ],
+  "source": "DailyMed, FDA-approved label for Propecia (finasteride 1 mg)",
+  "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9e7329eb-39f1-4f84-a0bb-91daffaba1c3",
+  "title": "FDA-approved label: what happens to hair after stopping finasteride",
+  "lines": [
+   "The label says the gains go away within 12 months of stopping.",
+   "In one trial, 48 men took it for a year and then a dummy pill for a year. They lost the hair they had gained.",
+   "It covers men with male pattern hair loss who took 1 mg a day. Talk to the doctor who prescribed it before you stop."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. National Library of Medicine",
+  "read": "paper"
+ },
+ {
+  "id": "report-fsec-oversized-2014",
+  "topics": [
+   "appliances/heat-pump/oversized-unit"
+  ],
+  "source": "Florida Solar Energy Center, test of heat pump size",
+  "source_url": "https://www.aceee.org/files/proceedings/2014/data/papers/1-371.pdf",
+  "title": "Lab house test: a right-sized heat pump against one that was too big",
+  "lines": [
+   "With a basic one-speed heat pump, the right size used about 10% less power for cooling.",
+   "With a variable-speed one, the bigger unit used about 7% less.",
+   "Humidity stayed about the same: 50% with the right size and 49% with the big one-speed unit.",
+   "This was one test house in Florida with no family living in it. The bigger unit was about 55% too large."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Florida Solar Energy Center",
+  "read": "paper"
+ },
+ {
+  "id": "nhtsa-rodent-damage",
+  "topics": [
+   "diy/pest/mice-in-vehicle-or-equipment"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: mice, rats and squirrels chewing up cars",
+  "lines": [
+   "903 complaints since 2005 describe damage or nests from mice, rats, squirrels or other rodents. 716 of them mention wiring, and 116 mention the fuel line or tank.",
+   "Per year: about 49 a year over 2021 to 2025; about 63 a year over 2016 to 2025. That is down 36% from 2016 to 2020.",
+   "Where an owner gave a dollar figure (210 complaints), it was typically $1,200; the middle half were $600 to $2,925.",
+   "361 blame wire coating made with soy. Owners say that; NHTSA hasn't confirmed it.",
+   "18 list a fire and 9 list a crash.",
+   "Most people never tell NHTSA about chewed wires, so this isn't how often it happens. NHTSA doesn't confirm each complaint."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by words in the complaint, because NHTSA has no field for this problem. We read a random sample of matched complaints; at least 18 of 20 fit.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-nacs-adapter-recalls",
+  "topics": [
+   "cars/ev/nacs-adapter-problems"
+  ],
+  "source": "NHTSA vehicle and equipment recall file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA recalls: adapters for charging at a Tesla plug",
+  "lines": [
+   "Five brands of adapter have been recalled since 2024. Together that is 18,694 adapters.",
+   "EVject: 8,900, no protection against overheating. A2Z Typhoon: 8,016, the lock can come loose and overheat.",
+   "Lectron Vortex: 1,624, may not latch firmly. Nivion: 130, can arc. JecoEV: 24, no overheating protection and may not latch.",
+   "A recall covers units that could have the defect. It is not a count of adapters that failed. Adapters that came from a carmaker aren't in this list."
+  ],
+  "period": "April 2024 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Recalls 24E033, 24E059, 24E081, 24E093 and 25E001. Look up a recall number at nhtsa.gov/recalls.",
   "kind": "export"
  }
 ]
