@@ -83,7 +83,7 @@ test("a study earns the green mark only after its whole paper was checked, and i
   const env = { CORE: { batch: async () => [], prepare() { return { bind() { return this; }, first: async () => null, all: async () => ({ results: [] }), run: async () => ({ success: true }) }; } }, VAULT: { get: async (k) => k.startsWith("mig:") ? "done" : null, put: async () => {} }, MIN_REPORTS_TO_PUBLISH: "10" };
   const get = async (p) => (await worker.fetch(new Request("https://ethicaldatasource.com" + p), env)).text();
   const page = await get("/t/pets/dogs/ibuprofen");
-  assert.match(page, /<details class="verif vok"><summary aria-label="Checked by Claude Opus 5\.6, 12\/22\/2026\./);
+  assert.match(page, /<details class="verif vok"><summary aria-label="Checked by Claude Opus \d[\d.]*, 12\/22\/2026\./);
   assert.match(page, /An AI did this check and can miss things/);
   const open = records.find((r) => r.check?.result === "open");
   const held = await get("/t/" + open.topics[0]);

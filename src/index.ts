@@ -1133,7 +1133,7 @@ function howWeCheck() {
 <p class="small">Point at a status, or tap it, to see who checked, the date, which checks ran and any notes. A confirmed status means these checks found nothing disqualifying on that date. It doesn't prove the study is right.</p>
 <h2 style="font-size:20px">What a full check of a study covers</h2>
 <ul>
-<li>An AI model, such as Claude Opus 5.6, reads the whole paper. A study we could only read as a summary stays pending.</li>
+<li>An AI model reads the whole paper, and the check names which one and when. A study we could only read as a summary stays pending.</li>
 <li>It works out the paper's key numbers again and looks for totals, percentages and test results that can't be right.</li>
 <li>It looks for signs of made-up or copied data, and checks that the paper isn't marked as retracted.</li>
 <li>It compares each line we show with the paper. If a line is off, we fix it.</li>
