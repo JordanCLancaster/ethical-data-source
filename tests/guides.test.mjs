@@ -1,0 +1,25 @@
+import assert from "node:assert/strict";
+import { build } from "esbuild";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+const load=async(entry)=>{const {outputFiles:[f]}=await build({entryPoints:[entry],external:["node:crypto"],bundle:true,format:"esm",loader:{".md":"text"},write:false});return import("data:text/javascript;base64,"+Buffer.from(f.contents).toString("base64"));};
+const {default:worker}=await load("src/index.ts");const {ARTICLES}=await load("src/articles.ts");
+const topics=JSON.parse(readFileSync("src/topics.json","utf8")),ids=new Set(topics.map(t=>t.t));
+const env=(rows=[])=>({CORE:{batch:async()=>[],prepare(sql){return {bind(){return this},first:async()=>null,run:async()=>({success:true}),all:async()=>({results:/FROM topics WHERE lane=\?/.test(sql)?rows:[]})}}},VAULT:{get:async k=>k.startsWith("mig:")?"done":null,put:async()=>{}}});
+const get=(p,rows)=>worker.fetch(new Request("https://ethicaldatasource.com"+p),env(rows));
+test("every guide points at real topics, cites its sources, and gives no dose", async()=>{
+  for(const a of ARTICLES){
+    for(const t of [a.topic,...(a.related??[])])assert.ok(ids.has(t),`${a.slug}: ${t}`);
+    assert.ok(a.sources.length>=1,a.slug);assert.ok(a.description.length<=170,`${a.slug}: ${a.description.length}`);
+    assert.doesNotMatch(a.body+a.short,/\b\d+(\.\d+)?\s?(mg|ml|mcg|g)\b/i,a.slug);
+    const r=await get("/guides/"+a.slug);assert.equal(r.status,200);const html=await r.text();
+    for(const s of a.sources)assert.ok(html.includes(s.url.replace(/&/g,"&amp;")),s.url);
+    assert.match(html,new RegExp(`See what happened to ${a.topic.startsWith("pets/cats/")?"cats":"dogs"} like yours`));
+    assert.match(html,/Not yet reviewed by a veterinarian/);
+  }
+});
+test("no topic shows an internal note, even when the database copy is old", async()=>{
+  for(const t of topics)assert.doesNotMatch(t.ti+" "+t.q,/\(restricted|no detail\)/i,t.t);
+  const html=await (await get("/food",[{topic:"other/food/caffeine-pills-powder",title:"Caffeine pills or powder",question:"(restricted, no detail)"}])).text();
+  assert.doesNotMatch(html,/restricted, no detail/);assert.match(html,/Caffeine pills or powder/);
+});

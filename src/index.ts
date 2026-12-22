@@ -151,6 +151,8 @@ function topicRows(list: TRow[], counts: Record<string, number>, min: number, sh
   return `<ul class="trows">${list.map((r) => {
     const lane = r.lane ?? r.topic.split("/")[0];
     const place = shelfOf(r.topic) ?? lane, m = placeMeta(place);
+    // Built-in topics show the wording in topics.json; the database copy can be older.
+    const own = TOPIC_MAP.get(r.topic); if (own) r = { ...r, title: own.ti, question: own.q.replace(/^["\u201c]|["\u201d]$/g, "") };
     const n = counts[r.topic] ?? 0;
     const badge = n >= min ? `<span class="tb ok">${icon("bar-chart-3", "ic ic-sm")}Has a result</span>` : n > 0 ? `<span class="tb grow">${icon("users", "ic ic-sm")}Growing</span>` : ""; // no badge on empty topics: it was on every row and cost a line each
     return `<li><a class="trow" href="/t/${r.topic}" style="--bg:${m.bg};--fg:${m.fg}"><span class="tt"><span class="ttl">${esc(r.title)}</span>${r.question ? `<span class="tq">${esc(r.question)}</span>` : ""}<span class="tbs">${showArea ? `<span class="tb area">${esc(placeName(place))}</span>` : ""}${n ? `<span class="tb">${n} report${n === 1 ? "" : "s"}</span>` : ""}${badge}</span></span>${icon("chevron-right", "ic chev")}</a></li>`;
@@ -1508,7 +1510,7 @@ ${fromShare ? askedBox(shared, answerUrl) : askLine(answerUrl)}
 <p class="pub">${icon("shield-check", "ic ic-sm")} ${esc(PUBLISHER_LINE)}</p>
 <div class="quick"><strong>The short answer</strong><p>${esc(a.short)}</p></div>
 ${md(a.body).replace('<div class="md card">', '<div class="md">')}
-<div class="card cta"><h2 style="margin-top:0">See what happened to dogs like yours</h2><p>Answer a few quick questions. Your answers decide which result you see, and they help the next person.</p><a class="btn" href="/t/${a.topic}#survey">Answer the questions</a></div>
+<div class="card cta"><h2 style="margin-top:0">See what happened to ${a.topic.startsWith("pets/cats/") ? "cats" : "dogs"} like yours</h2><p>Answer a few quick questions. Your answers decide which result you see, and they help the next person.</p><a class="btn" href="/t/${a.topic}#survey">Answer the questions</a></div>
 ${rel.length ? `<h2>Related topics</h2>${topicRows(rel, counts, min)}` : ""}
 <h2>Sources</h2><ul class="list">${(await Promise.all(a.sources.map(async (s) => `<li>${await verifBadge(env, s.url, s.note)} <a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>. <span class="small">${esc(s.note)}</span></li>`))).join("")}</ul>
 <p class="small">Written by the Ed's Ethical Data Source team and checked against the sources above. Not yet reviewed by a veterinarian. Published ${esc(a.published)}, updated ${esc(a.updated)}. This is general information, not veterinary, medical or legal advice.</p></article>${CAVEAT}`;

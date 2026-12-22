@@ -121,4 +121,94 @@ Our counts come only from people who tell us what happened to their own dog. Siz
       { name: "American Kennel Club: Intestinal blockage in dogs", url: "https://www.akc.org/expert-advice/health/intestinal-blockage-in-dogs", note: "Vomiting as the most common sign; when to contact the vet." },
     ],
   },
+  {
+    slug: "dog-ate-grapes-or-raisins",
+    title: "My dog ate grapes or raisins: how dangerous is it, and what to do",
+    description: "What records of 31,425 dogs show after grapes or raisins, the warning signs and timing, what a vet does, and why getting them out early matters.",
+    topic: "pets/dogs/raisins", lane: "pets", related: ["pets/dogs/single-grape", "pets/cats/grapes-or-raisins"],
+    published: "2026-12-22", updated: "2026-12-22",
+    short: "Call your vet or a pet poison line now, even if your dog seems fine. Most dogs in the studies lived, but every one of them had been taken to a vet, and grapes and raisins can cause kidney failure. Nobody can tell you an amount that is safe for every dog.",
+    body: `## Why grapes and raisins are a problem
+In some dogs they damage the kidneys. The leading suspect is tartaric acid, a natural acid in the fruit. How much is in a grape varies, so two dogs can eat the same number and end up very differently. Raisins, currants and sultanas count too, and so do foods made with them, like fruitcake and trail mix.
+
+## What the records show
+The largest study so far looked at emergency clinic records in the UK from 2018 to 2024.
+- It found **31,425 likely cases in dogs**. 295 of them (0.9%) died or were put to sleep.
+- Fresh grapes: 1.7% died. Raisins and other dried or cooked grapes: 0.5%. The dried-fruit cases also got more treatment, so this doesn't prove raisins are safer.
+- Dogs over 11 died most often: 9.8%, against 0.2% of dogs 2 or younger.
+- **22% of the dog cases came in December.**
+
+Two smaller studies fit with that. In one, 138 of 139 dogs lived, and 8 of the 120 that had blood tests had a kidney injury. In the other, all 606 dogs lived to go home.
+
+These numbers come from dogs that got to a vet. They can't tell you what happens to a dog that stays home.
+
+## Signs and timing
+- **Within 6 to 12 hours:** vomiting or diarrhea, then tiredness and not eating.
+- **Within 1 to 3 days:** in the worst cases the kidneys stop working, and the dog makes little or no pee. Most dogs that reach that point don't survive.
+
+A dog can look fine at first and still be in trouble, so don't wait for signs.
+
+## What to do right now
+- **Call your vet, an emergency vet, or a pet poison line.** Tell them what was eaten, roughly how much, when, and your dog's weight.
+- **Ask before trying anything at home.** Vets have medicine made for bringing it up safely.
+- Keep the packet, and move the rest out of reach.
+
+## What a vet usually does
+The first step is getting the fruit out, usually by making the dog vomit. In the large study, that was the treatment most strongly linked to survival, though dogs that arrive early may do better anyway. It can still be worth going later: in one study, fruit was still coming up more than 12 hours after it was eaten. After that a vet may give fluids through a vein and check the kidneys with blood tests.
+
+## What other owners reported
+Our counts come only from people who tell us what happened to their own dog. If this happened to you before, your answers help the next person decide.`,
+    sources: [
+      { name: "Grape ingestion in dogs and cats, 64 UK emergency centers (Front Vet Sci, 2026)", url: "https://doi.org/10.3389/fvets.2026.1812885", note: "31,425 dogs, 295 deaths (0.9%); fresh 1.7%, dried or cooked 0.5%; 9.8% over age 11; 22.0% of dog cases in December; emptying the stomach most strongly linked to survival, cause not proven." },
+      { name: "Merck Veterinary Manual: Grape, Raisin, and Tamarind Toxicosis in Dogs (C. Hayes, DVM; reviewed Sep 2024)", url: "https://www.merckvetmanual.com/toxicology/food-hazards/grape-raisin-and-tamarind-vitis-spp-tamarindus-spp-toxicosis-in-dogs", note: "Tartaric acid is the proposed cause and varies; vomiting or diarrhea in 6 to 12 hours; kidney failure in 24 to 72 hours; prompt emptying of the stomach." },
+      { name: "139 dogs that ate grapes or raisins (J Vet Emerg Crit Care, 2020)", url: "https://doi.org/10.1111/vec.12905", note: "138 lived, 1 died; 8 of 120 with blood tests had a kidney injury." },
+      { name: "606 dogs at UK emergency clinics (J Vet Emerg Crit Care, 2021)", url: "https://doi.org/10.1111/vec.13025", note: "All 606 lived to go home; fruit found in vomit more than 12 hours after eating." },
+    ],
+  },
+  {
+    slug: "cat-ate-lily",
+    title: "My cat ate a lily or got pollen on its fur: what to do now",
+    description: "Why lilies can shut down a cat's kidneys, which ones are dangerous, why the first 18 hours matter, and what three studies of cats show.",
+    topic: "pets/cats/lily-petal-or-flower-eaten", lane: "pets", related: ["pets/cats/lily-pollen-on-fur-or-nose", "pets/cats/lily-vase-water", "pets/cats/lily-bouquet-in-home-not-seen-eating"],
+    published: "2026-12-22", updated: "2026-12-22",
+    short: "This is an emergency. Go to a vet now and don't wait for signs. Any part of a true lily or daylily can cause kidney failure in a cat, including the pollen and the vase water. Cats treated early usually live. After about 18 hours without treatment, the kidney damage is usually permanent.",
+    body: `## Which lilies are dangerous
+- **Dangerous to a cat's kidneys:** true lilies (Easter, Asiatic, Japanese show and stargazer lilies) and daylilies.
+- **Every part counts:** stem, leaves, flowers, pollen and the water in the vase. Licking a few grains of pollen off the fur can be enough.
+- **Lilies in name only:** calla and peace lilies don't cause kidney failure in cats, but can still make them sick. **Lily of the valley** is different again: it can cause a dangerous heart rhythm, so treat that as an emergency too.
+
+Not sure which one you have? Treat it as dangerous until a vet says otherwise.
+
+## Signs and timing
+- **First 12 hours:** drooling, vomiting, not eating, being quieter than usual.
+- **1 to 3 days:** kidney failure.
+
+## What to do right now
+- **Go to your vet or an emergency vet.** Call on the way.
+- **Take the plant or a photo of it,** kept where your cat can't reach it.
+- Tell them when it could have happened, even if you only found chewed leaves or pollen.
+
+## What a vet usually does
+If it was recent, a vet may make the cat vomit to get the plant out. Then it's usually fluids through a vein to protect the kidneys, with blood tests to watch them.
+
+## What the records show
+- **25 cats treated within 48 hours of eating a lily:** all 25 lived to go home. Of the 23 kept on fluids, 17 had normal kidney tests the whole time.
+- **112 cats seen after contact with lilies:** close to half had a kidney injury. Every cat kept in the hospital lived. Survival was lower among cats treated without a hospital stay.
+- **57 cats whose owners called a poison line:** 87% had no signs or brief signs that passed, and 5% were put to sleep for kidney failure. 93% had been seen by a vet quickly. Only 27% of owners had known lilies were poisonous to cats.
+
+Nearly all of these cats were seen by a vet. They can't tell you what happens to a cat that stays home.
+
+## Can dogs get this too?
+Lilies don't cause kidney failure in dogs, though a dog may get an upset stomach.
+
+## What other owners reported
+Our counts come only from people who tell us what happened to their own cat. If this happened to you before, your answers help the next person.`,
+    sources: [
+      { name: "FDA: Lovely Lilies and Curious Cats: A Dangerous Combination (2021)", url: "https://www.fda.gov/animal-veterinary/animal-health-literacy/lovely-lilies-and-curious-cats-dangerous-combination", note: "Which lilies are dangerous; every part, pollen and vase water; signs in 0 to 12 hours; kidney failure in 24 to 72 hours; delay of 18 hours or more." },
+      { name: "UC Davis School of Veterinary Medicine: Lily toxicity in cats (updated Apr 2026)", url: "https://healthtopics.vetmed.ucdavis.edu/node/1496", note: "Bring the plant or a picture; vomiting if recent; IV fluids; dogs don't develop kidney failure." },
+      { name: "25 cats treated after eating lilies (J Am Vet Med Assoc, 2013)", url: "https://doi.org/10.2460/javma.242.8.1110", note: "All 25 lived to go home; 17 of 23 kept on fluids had normal kidney tests throughout." },
+      { name: "112 cats, hospital against outpatient care (J Am Vet Med Assoc, 2025)", url: "https://doi.org/10.2460/javma.24.05.0355", note: "Kidney injury in 45 of 96 hospital cats and 7 of 16 outpatients; all hospital cats lived." },
+      { name: "57 cats exposed to lilies at home (J Am Anim Hosp Assoc, 2011)", url: "https://doi.org/10.5326/JAAHA-MS-5629", note: "87% no signs or brief signs; 5% put to sleep for kidney failure; 93% prompt care; 27% of owners knew." },
+    ],
+  },
 ];
