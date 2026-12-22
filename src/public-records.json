@@ -30414,5 +30414,442 @@
   "kind": "report",
   "by": "Epyx",
   "read": "paper"
+ },
+ {
+  "id": "report-bay-area-ac-leaks-2026",
+  "topics": [
+   "appliances/ac/evaporator-coil-leak",
+   "appliances/ac/r22-system-leak",
+   "appliances/ac/repeated-recharges"
+  ],
+  "source": "Environmental Research Letters, 2026",
+  "source_url": "https://doi.org/10.1088/1748-9326/ae74e3",
+  "title": "Field study: 126 leaking home air conditioners in the San Francisco Bay Area",
+  "lines": [
+   "About 3% of central air units a year leaked enough to need a service call.",
+   "When a leak was found, about 30% of the refrigerant was gone on average.",
+   "Systems on old R-22 had lost more than newer ones on R-410A: 26% against 18% for the middle system.",
+   "Most leaks were in the outdoor unit or the indoor coil. How old the unit was made no clear difference.",
+   "It is one repair company in a mild climate. It does not say how many systems leaked again after a refill."
+  ],
+  "period": "2023 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "PSE Healthy Energy and Stanford University",
+  "read": "paper"
+ },
+ {
+  "id": "report-squaretrade-laptops-2009",
+  "topics": [
+   "appliances/laptop/liquid-spill",
+   "other/warranty/extended-warranty-laptop-phone"
+  ],
+  "source": "SquareTrade, November 2009",
+  "source_url": "https://www.squaretrade.com/htm/pdf/SquareTrade_laptop_reliability_1109.pdf",
+  "title": "Warranty company records: how many of 30,000 laptops broke",
+  "lines": [
+   "About 31% broke within 3 years, by its estimate.",
+   "20.4% stopped working on their own. 10.6% had an accident, such as a drop or a spill.",
+   "By brand, laptops that failed on their own ran from 15.6% (Asus) to 25.6% (HP).",
+   "It is old, and it comes from a company that sells laptop warranties. It does not count spills apart from drops."
+  ],
+  "period": "2006 to 2009",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "SquareTrade",
+  "read": "paper"
+ },
+ {
+  "id": "report-fsec-spray-foam-attics",
+  "topics": [
+   "diy/insulation/spray-foam-roof-leak-trapped-water"
+  ],
+  "source": "University of Central Florida energy lab, 2022",
+  "source_url": "https://publications.energyresearch.ucf.edu/wp-content/uploads/2023/04/FSEC-PF-1275-23.pdf",
+  "title": "Field study: roof wood above spray foam in six Florida homes",
+  "lines": [
+   "The roof wood stayed dry most of the year. In winter it got damper, up to about 18% water.",
+   "No mold, stains or soft wood turned up in any of the homes.",
+   "All six had open-cell foam and were nearly new.",
+   "None of the roofs was known to leak, so it does not show what happens when rain gets in above the foam."
+  ],
+  "period": "2017 to 2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "University of Central Florida",
+  "read": "paper"
+ },
+ {
+  "id": "report-ibhs-water-heater-claims",
+  "topics": [
+   "appliances/water-heater/tank-leak-flood"
+  ],
+  "source": "Insurance Institute for Business & Home Safety study from 2007, as set out by the Pacific Northwest National Laboratory in 2013",
+  "source_url": "https://efiling.energy.ca.gov/GetDocument.aspx?tn=74366",
+  "title": "Insurance study: 700 claims for water heater leaks",
+  "lines": [
+   "The heaters that failed were 10.7 years old on average. They ranged from 1 to 30 years.",
+   "69% of the claims came from a leaking or burst tank. 10% came from the supply line.",
+   "The damage cost $4,444 on average, after the part the owner paid.",
+   "Costs are from before 2008 and would be higher now. We read a government lab's summary, not the insurance study itself."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Pacific Northwest National Laboratory",
+  "read": "paper"
+ },
+ {
+  "id": "report-nhtsa-tire-aging-2007",
+  "topics": [
+   "cars/tires/old-tires-good-tread-failure",
+   "cars/tires/spare-tire-old-failed"
+  ],
+  "source": "NHTSA, Research Report to Congress on Tire Aging, August 2007",
+  "source_url": "https://www.regulations.gov/document/NHTSA-2005-21276-0042",
+  "title": "Government study: old tires, spares and heat",
+  "lines": [
+   "One big insurer found that 84% of its tire claims in five hot states were for tires more than 6 years old.",
+   "Those five states had 27% of its customers but 77% of its tire claims.",
+   "Spare tires age too, only a little slower than the tires on the road.",
+   "Over 30% of the spares checked in Phoenix were low on air.",
+   "It does not say how many old tires never had trouble, so it cannot give the odds for one tire."
+  ],
+  "period": "2002 to 2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. National Highway Traffic Safety Administration",
+  "read": "paper"
+ },
+ {
+  "id": "report-cr-ev-charging-2025",
+  "topics": [
+   "cars/ev/charger-payment-refused",
+   "cars/ev/charging-session-billed-wrong"
+  ],
+  "source": "Consumer Reports EV Charging Community survey, 2025",
+  "source_url": "https://www.consumerreports.org/cars/hybrids-evs/most-common-ev-charging-problems-and-how-to-avoid-them-a1108537217/",
+  "title": "Driver survey: what goes wrong at public chargers",
+  "lines": [
+   "About 1 in 5 charging stops had a problem.",
+   "23% of the stops with a problem had trouble with paying.",
+   "In 19% of the problems, the payment went through but the charger never started.",
+   "Tesla had the fewest stops with a problem (4%). Shell Recharge had the most (48%).",
+   "It is 1,230 drivers who signed up to report. It does not count wrong charges on a bill."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Consumer Reports",
+  "read": "paper"
+ },
+ {
+  "id": "report-jdpower-public-charging-2026",
+  "topics": [
+   "cars/ev/charger-payment-refused"
+  ],
+  "source": "JD Power 2026 U.S. Electric Vehicle Experience Public Charging Study, August 2026",
+  "source_url": "https://www.jdpower.com/business/press-releases/2026-u-s-electric-vehicle-experience-evx-public-charging-study/",
+  "title": "Driver survey: how often people leave a public charger without a charge",
+  "lines": [
+   "12% of visits ended with no charge. That is the lowest since the study began.",
+   "A year before it was 14%.",
+   "Drivers were less happy with paying at slower public chargers than the year before.",
+   "It does not say how many of the failed visits were because of payment."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "JD Power",
+  "read": "paper"
+ },
+ {
+  "id": "report-houzz-budget-2026",
+  "topics": [
+   "diy/cost/kitchen-remodel-actual-vs-budget"
+  ],
+  "source": "2026 U.S. Houzz & Home Study, April 2026",
+  "source_url": "https://www.houzz.com/magazine/2026-u-s-houzz-and-home-study-renovation-trends-stsetivw-vs~185090855",
+  "title": "Homeowner survey: who went over budget on a remodel",
+  "lines": [
+   "Three in four homeowners set a budget.",
+   "37% went over it. 35% landed on it.",
+   "35% picked nicer materials than planned, and 31% added work partway through.",
+   "It covers 10,176 remodels of every kind, not just kitchens, and only people who use Houzz."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Houzz",
+  "read": "paper"
+ },
+ {
+  "id": "report-fsis-molds-on-food",
+  "topics": [
+   "other/food/moldy-bread-bite",
+   "other/food/moldy-hard-cheese",
+   "other/food/moldy-soft-cheese-or-yogurt"
+  ],
+  "source": "USDA Food Safety and Inspection Service, Molds on Food",
+  "source_url": "https://www.fsis.usda.gov/sites/default/files/media_file/2021-02/Molds_on_Food.pdf",
+  "title": "Government advice: when moldy food has to go",
+  "lines": [
+   "Bread and baked goods: throw them out. Mold can run below what you see.",
+   "Hard cheese: cut off at least 1 inch around and below the mold, and the rest can be used.",
+   "Soft cheese, yogurt and sour cream: throw them out.",
+   "A few molds make poisons that can make you sick. Some set off allergies or breathing trouble, so do not sniff it.",
+   "This is advice, not a count of people who ate it. It does not say how often anyone gets sick."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "USDA Food Safety and Inspection Service",
+  "read": "paper"
+ },
+ {
+  "id": "report-fsis-food-dates",
+  "topics": [
+   "other/food/expired-canned-food",
+   "other/food/bulging-or-leaking-can-eaten"
+  ],
+  "source": "USDA Food Safety and Inspection Service, Food Product Dating",
+  "source_url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating",
+  "title": "Government advice: cans past their date, and swollen cans",
+  "lines": [
+   "The date is about taste, not safety. Food past it should still be safe if it was stored right and has not spoiled.",
+   "Tomatoes, fruit and other acidic cans keep their best taste for 12 to 18 months. Meat and vegetables keep it for 2 to 5 years.",
+   "Throw out any can that is swollen, dented or rusted.",
+   "Baby formula is different: do not use it after its date.",
+   "This is advice, not a count of people who ate old cans."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "USDA Food Safety and Inspection Service",
+  "read": "paper"
+ },
+ {
+  "id": "report-usfa-dryer-fires-2020",
+  "topics": [
+   "appliances/dryer/when-was-vent-last-cleaned",
+   "appliances/dryer/dryer-fire"
+  ],
+  "source": "U.S. Fire Administration, fire reports from 2018 to 2020",
+  "source_url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/appliance-and-electrical",
+  "title": "Government fire records: dryers that were not cleaned",
+  "lines": [
+   "Not cleaning the dryer was the top cause of home dryer fires, at 31%.",
+   "The numbers come from what fire departments wrote down after each fire.",
+   "It does not say when those dryers or vents were last cleaned."
+  ],
+  "period": "2018 to 2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Fire Administration",
+  "read": "paper"
+ },
+ {
+  "id": "report-yale-brands-2027",
+  "topics": [
+   "appliances/general/high-end-vs-standard-lifespan"
+  ],
+  "source": "Yale Appliance service records, sales from November 2025 to October 2026",
+  "source_url": "https://blog.yaleappliance.com/the-least-serviced-most-reliable-appliance-brands",
+  "title": "Store service records: first-year repairs on pricey and standard appliances",
+  "lines": [
+   "Of all the brands it ranked, 7.3% of machines needed service in the first year. LG had the least (4.4%).",
+   "The high-end kinds needed the most: 21% of built-in fridges and 18% of pro ranges.",
+   "Miele, a pricey brand, was fourth best at 6.3%.",
+   "It is one store in New England that sells these brands. It covers the first year, not how long they last."
+  ],
+  "period": "2025 to 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Yale Appliance",
+  "read": "paper"
+ },
+ {
+  "id": "report-rtings-tv-longevity-2025",
+  "topics": [
+   "appliances/tv/backlight-failure-diy",
+   "appliances/tv/repair-vs-replace"
+  ],
+  "source": "RTINGS, three-year TV test, November 2025",
+  "source_url": "https://www.rtings.com/tv/learn/longevity-failures",
+  "title": "Lab test: about 100 TVs left running for three years",
+  "lines": [
+   "20 of them died, and 24 more partly failed.",
+   "Bad backlights were the most common problem. 34% of the LED sets lost at least one light.",
+   "Sets with the light along the edge or straight behind the screen, and no local dimming, had the most trouble. Almost 60% had some kind of failure.",
+   "Most dead sets could not be brought back. Parts are often glued together.",
+   "Most ran about 18,000 hours, far more than a normal home puts on a TV."
+  ],
+  "period": "2022 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "RTINGS",
+  "read": "paper"
+ },
+ {
+  "id": "report-gba-drylok-test-2018",
+  "topics": [
+   "diy/waterproofing/drylok-basement-wall"
+  ],
+  "source": "GreenBuildingAdvisor, March 2018",
+  "source_url": "https://www.greenbuildingadvisor.com/article/wingnut-real-world-testing-of-basement-waterproofing",
+  "title": "Home test: three coatings on concrete block with water behind them",
+  "lines": [
+   "Bare block leaked heavily.",
+   "Block with two coats of Drylok Extreme still seeped with a bit more than 2 feet of water behind it. A third coat on the wet spots did not stop it.",
+   "Two other coatings, Koster NB1 and Xypex, stopped the water after about two weeks and some extra steps.",
+   "It is one test by one builder, with one column of block for each product."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "GreenBuildingAdvisor",
+  "read": "paper"
+ },
+ {
+  "id": "report-behr-deckover-settlement",
+  "topics": [
+   "diy/deck/deck-stain-guarantee-claim"
+  ],
+  "source": "Top Class Actions page on the Behr DeckOver settlement",
+  "source_url": "https://topclassactions.com/lawsuit-settlements/closed-settlements/behr-deckover-resurfacer-class-action-settlement/",
+  "title": "What a peeling deck coating paid: the Behr DeckOver settlement",
+  "lines": [
+   "It covered people who bought DeckOver from September 2012 to June 2018.",
+   "They could claim a refund for the coating, plus some of the cost to strip or fix the deck.",
+   "They had to show proof of the purchase and of the repair costs. Claims closed by January 2020.",
+   "Checks went out in April 2020, for as much as $3,060.",
+   "Behr denied doing anything wrong. The page does not say how many people were paid."
+  ],
+  "period": "2018 to 2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Top Class Actions",
+  "read": "paper"
+ },
+ {
+  "id": "report-cr-oven-glass-2026",
+  "topics": [
+   "appliances/range/oven-door-glass-shattered",
+   "appliances/range/oven-glass-shattered-warranty-outcome"
+  ],
+  "source": "Consumer Reports, May 2026",
+  "source_url": "https://www.consumerreports.org/product-safety/shattered-glass-in-range-oven-doors-a8345900362/",
+  "title": "Consumer Reports count: oven doors that shattered",
+  "lines": [
+   "It found nearly 400 reports sent to the government from January 2025 to March 2026, and more than 40 people hurt.",
+   "263 were Frigidaire, 63 GE and 35 Whirlpool.",
+   "They were most common 4 to 6 years after purchase, when the warranty is over.",
+   "Samsung said it fixes the glass for free, in or out of warranty. The other big makers did not offer that.",
+   "People report these on their own. It does not adjust for how many of each brand are in homes."
+  ],
+  "period": "2025 to 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Consumer Reports",
+  "read": "paper"
+ },
+ {
+  "id": "report-fcc-carrier-complaints-2002",
+  "topics": [
+   "other/telecom/fcc-complaint-outcome"
+  ],
+  "source": "Federal Communications Commission, FCC 02-46, February 2002",
+  "source_url": "https://docs.fcc.gov/public/attachments/FCC-02-46A1.pdf",
+  "title": "Government sample: phone company complaints that ended in money back",
+  "lines": [
+   "The FCC pulled a random sample of complaints from late 2001.",
+   "79% were settled with a credit or refund, and the person did not write back unhappy.",
+   "It is an old sample, of phone companies only. It does not say how many complaints were in it."
+  ],
+  "period": "2001",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Federal Communications Commission",
+  "read": "paper"
+ },
+ {
+  "id": "report-coned-gas-reports-2014",
+  "topics": [
+   "diy/exposure/gas-smell-no-leak-found"
+  ],
+  "source": "Habitat magazine, September 2014, quoting Con Edison",
+  "source_url": "https://www.habitatmag.com/Archive2/314-September-2014/The-Smell-of-Gas",
+  "title": "New York gas company: how many gas reports turn out not to be gas",
+  "lines": [
+   "Con Edison said it gets about 33,000 reports of gas leaks a year.",
+   "40% turned out not to be a natural gas leak. The other 60% were.",
+   "The advice stays the same: get out, then call the gas company or 911.",
+   "It is one company and one year, as told to a magazine."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Habitat magazine",
+  "read": "paper"
+ },
+ {
+  "id": "report-rodent-car-claims-2025",
+  "topics": [
+   "diy/pest/mice-in-vehicle-or-equipment"
+  ],
+  "source": "Chicago Sun-Times, November 2026, quoting State Farm and the Insurance Information Institute",
+  "source_url": "https://chicago.suntimes.com/outdoors/2026/11/12/rats-mice-squirrels-nest-inside-vehicle-engine-compartments-damage-insurance",
+  "title": "Insurers: what rodent damage to a car costs",
+  "lines": [
+   "State Farm said it paid about $3,900 on average for a car damaged by rodents in 2025.",
+   "Small repairs run about $500 to $1,000. Bigger ones run $1,000 to $6,000.",
+   "About 100,000 claims a year in the U.S. are for chewed wiring, an insurance trade group said.",
+   "These are insurance claims, so small repairs that people paid for themselves are missing."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Chicago Sun-Times",
+  "read": "paper"
+ },
+ {
+  "id": "report-uc-ipm-house-mouse",
+  "topics": [
+   "diy/pest/mice-dryer-sheets-home-remedies"
+  ],
+  "source": "University of California pest notes, House Mouse, revised July 2025",
+  "source_url": "https://ipm.ucanr.edu/legacy_assets/PDF/PESTNOTES/pnhousemouse.pdf",
+  "title": "University advice: what gets mice out, and what does not",
+  "lines": [
+   "Sealing every gap bigger than a quarter inch works best and lasts longest.",
+   "Snap traps are a good first step when there are only a few mice.",
+   "There is little proof that plug-in sound or magnetic gadgets drive mice out. Mice get used to the noise.",
+   "It does not test dryer sheets, mint or mothballs. This is advice, not a count."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "University of California",
+  "read": "paper"
  }
 ]
