@@ -30026,22 +30026,26 @@
   "topics": [
    "appliances/sump-pump/brand-longevity",
    "appliances/water-softener/lifespan",
-   "diy/siding/siding-lifespan-by-material"
+   "diy/siding/siding-lifespan-by-material",
+   "appliances/sump-pump/lifespan-high-water-table",
+   "appliances/water-heater/tankless-lifespan-by-brand",
+   "appliances/water-softener/resin-replacement"
   ],
   "source": "International Association of Certified Home Inspectors, life expectancy chart",
-  "source_url": "https://www.portseattle.org/sites/default/files/2025-02/SEA-SIPP%20Technical%20Report%20Appendix%20C%20Life%20Expectancy%20of%20Building%20Materials.pdf",
-  "title": "Home inspectors' chart: years to expect from a sump pump, softener and siding",
+  "source_url": "https://nachi.org/life-expectancy",
+  "title": "Home inspectors: about how long pumps, softeners and tankless heaters last",
   "lines": [
    "Sump pump: 7 years.",
-   "Water softener: 20 years.",
-   "Vinyl siding: 60 years. Fiber cement and brick: 100 or more. Aluminum: 25 to 40 or more.",
-   "These are rules of thumb for normal use and care, not a count of real failures. It does not compare brands."
+   "Tankless water heater: 10 years. A regular tank heater: 6 to 12 years.",
+   "Water softener: 20 years. That is the whole unit, not the resin beads inside.",
+   "It has no brand names. The numbers assume normal use and upkeep, and a pump that runs all the time will likely wear out sooner.",
+   "The chart does not show the data behind its numbers."
   ],
   "period": "Undated",
   "counted": "2026-12-21",
   "methods": "M4 M8",
   "kind": "report",
-  "by": "InterNACHI",
+  "by": "International Association of Certified Home Inspectors",
   "read": "paper"
  },
  {
@@ -31307,5 +31311,881 @@
   "kind": "report",
   "by": "Merck Veterinary Manual",
   "read": "paper"
+ },
+ {
+  "id": "study-pubmed-40121195",
+  "topics": [
+   "appliances/heat-pump/oversized-unit"
+  ],
+  "source": "Nat Commun, 2025, PubMed 40121195",
+  "source_url": "https://doi.org/10.1038/s41467-025-58014-y",
+  "title": "Study: 1,023 home heat pumps tracked for two years",
+  "lines": [
+   "About 10% of the systems were too big for the house. About 1% were too small.",
+   "17% of the air-source units fell short of the efficiency standard. So did 2% of the ground-source ones.",
+   "The authors want someone to check how a unit runs after it goes in.",
+   "The homes were in Central Europe. The summary doesn't say if the big units made rooms less comfortable or more humid."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35067493",
+  "topics": [
+   "pets/dogs/hind-leg-weakness-after-anesthesia"
+  ],
+  "source": "J Vet Med Sci, 2022, PubMed 35067493",
+  "source_url": "https://doi.org/10.1292/jvms.21-0289",
+  "title": "Trial: 98 dogs given a spinal-area numbing shot for back leg surgery",
+  "lines": [
+   "Eight hours later, 16 of 52 dogs checked still had some trouble sensing where their back feet were.",
+   "It was 3 of 26 with the shot in one spot and 13 of 26 with the shot one level higher.",
+   "One dog still had it at 24 hours. It was gone by 36 hours.",
+   "No dog had nerve damage.",
+   "These dogs had an epidural for leg surgery. A dental cleaning usually does not use one, so this may not explain an old dog weak after a dental."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40607349",
+  "topics": [
+   "pets/dogs/disoriented-pacing-after-dental"
+  ],
+  "source": "Front Vet Sci, 2025, PubMed 40607349",
+  "source_url": "https://doi.org/10.3389/fvets.2025.1623761",
+  "title": "Study: how 139 dogs and 45 cats acted while waking up from anesthesia",
+  "lines": [
+   "57% had at least one odd sign, such as thrashing, crying or paddling their legs.",
+   "14% had four or more signs at once.",
+   "Uncoordinated movement was the most common, at 41%.",
+   "No link was found to the animal or the drugs used.",
+   "It covers only the wake-up period at the clinic, after all kinds of procedures. It says nothing about dogs still pacing days later."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "report-ndsu-sump-pump",
+  "topics": [
+   "appliances/sump-pump/lifespan-high-water-table",
+   "appliances/sump-pump/gfci-tripped",
+   "appliances/sump-pump/frozen-discharge",
+   "appliances/sump-pump/float-switch-failure",
+   "appliances/sump-pump/backup-pump-outage"
+  ],
+  "source": "North Dakota State University Extension, Sump Pump Questions, reviewed 2021",
+  "source_url": "https://www.ag.ndsu.edu/PUBLICATIONS/home-farm/sump-pump-questions",
+  "title": "University advice: sump pump life, tripped outlets, frozen pipes and backups",
+  "lines": [
+   "Life: it depends on how often the pump runs. Some makers say to change the switch and float every 2 years and the pump every 5.",
+   "Tripped outlets: lightning has tripped safety outlets (GFCI) in big storms, and basements flooded. This guide says to skip that kind of outlet for the pump. Your local code may require one, so check first.",
+   "Frozen pipe: newer pumps shut off when they overheat and can restart after 15 to 30 minutes. Clear the ice while you wait.",
+   "Switch: a floating switch can tangle or get pinned if the pit is under 18 inches wide.",
+   "Backup: a battery pump sits a little higher and starts if the main pump quits or the power goes out.",
+   "This is advice from a farm engineer, not a count of pumps."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "North Dakota State University Extension",
+  "read": "paper"
+ },
+ {
+  "id": "report-cee-tankless-2010",
+  "topics": [
+   "appliances/water-heater/tankless-temperature-swings",
+   "appliances/water-heater/tank-vs-tankless-choice"
+  ],
+  "source": "Center for Energy and Environment, Actual Savings and Performance of Natural Gas Tankless Water Heaters, 2010",
+  "source_url": "https://www.mncee.org/sites/default/files/report-files/Actual-Savings-and-Performance-of-Natural-Gas-Tankless-Water-Heaters.pdf",
+  "title": "Study: 10 Minnesota homes that switched between tank and tankless each month",
+  "lines": [
+   "Steady heat in one shower: 94% liked the tankless, against 67% for the tank.",
+   "Waiting for hot water: 72% were unhappy with the tankless, against 22% for the tank.",
+   "With several taps on at once, 44% liked each kind.",
+   "In separate talks with 10 tankless owners, 3 said they got a burst of cold water between hot ones.",
+   "The tankless used 37% less energy to heat water. It would take 20 to 40 years to pay for itself.",
+   "It is a small, old study, and newer models may do better."
+  ],
+  "period": "December 2008 to June 2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Center for Energy and Environment",
+  "read": "paper"
+ },
+ {
+  "id": "report-ge-softener-checks",
+  "topics": [
+   "appliances/water-softener/stopped-softening"
+  ],
+  "source": "GE Appliances support page, Water Softener: Not Softening the Water",
+  "source_url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=21058",
+  "title": "GE: what to check when a softener stops softening",
+  "lines": [
+   "Look for a salt bridge. That is a hard crust in the salt tank with a gap under it. Break it up with a broom handle.",
+   "Check that it has power, that the salt is at least a quarter full and that the bypass is not on.",
+   "Check for a clogged nozzle or a pinched drain hose.",
+   "It does not mention worn-out resin. This is what the maker says. It gives no count of how often it happens."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "GE Appliances",
+  "read": "paper"
+ },
+ {
+  "id": "report-ge-new-oven-smell",
+  "topics": [
+   "diy/exposure/new-oven-burn-off-smell"
+  ],
+  "source": "GE Appliances support page, Smoke and Odor from a New Oven",
+  "source_url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17099",
+  "title": "GE: a new oven can smoke and smell for the first few uses",
+  "lines": [
+   "It comes from new parts, insulation or shipping tape getting hot.",
+   "It should stop after the first few uses.",
+   "To speed it up, GE says to run self-clean for at least 3 hours, or bake at 500 degrees for 45 minutes if there is no self-clean.",
+   "Move pet birds out of the room first. Oven fumes can hurt them.",
+   "The page does not talk about people feeling ill. This is what the maker says. It gives no count of how often it happens."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "GE Appliances",
+  "read": "paper"
+ },
+ {
+  "id": "report-whirlpool-new-oven-smell",
+  "topics": [
+   "diy/exposure/new-oven-burn-off-smell"
+  ],
+  "source": "Whirlpool product help, Odors and Smells of Newly Installed Range or Oven",
+  "source_url": "https://producthelp.whirlpool.com/Cooking/Wall_Ovens_and_Ranges/Product_Info/Oven_Cleaning_and_Care/Odors_and_Smells_of_Newly_Installed_Range_or_Oven",
+  "title": "Whirlpool: the new oven smell fades, but some people should stay out",
+  "lines": [
+   "It comes from hot insulation, factory oil and tape glue. Whirlpool says it is not toxic to people.",
+   "Anyone with asthma, breathing trouble or bad reactions to smells should stay out of the kitchen while it burns off.",
+   "Bake at 350 degrees for 60 minutes with nothing inside, with the fan on and windows open. Do it once or twice more if the smell stays.",
+   "Heavy dark smoke is not normal. It usually means tape, cardboard or plastic was left inside.",
+   "The fumes can kill pet birds, so move them far away first.",
+   "This is what the maker says. It gives no count of how often it happens."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Whirlpool",
+  "read": "paper"
+ },
+ {
+  "id": "report-nj-mixing-cleaners",
+  "topics": [
+   "diy/exposure/bleach-rubbing-alcohol",
+   "diy/exposure/bleach-vinegar-fumes"
+  ],
+  "source": "New Jersey Department of Health, Hazard Alert: Mixing Bleach with Other Cleaning Products",
+  "source_url": "https://www.nj.gov/health/workplacehealthandsafety/occupational-health-surveillance/Hazard_Alert-Mixing-Cleaners.pdf",
+  "title": "State health alert: bleach with rubbing alcohol, vinegar or drain cleaner",
+  "lines": [
+   "Bleach and rubbing alcohol make chloroform. It can cause dizziness, nausea, headaches and passing out.",
+   "Bleach and an acid, such as vinegar, give off gas that burns the eyes and lungs.",
+   "A plumber who poured drain cleaner on bleach went to the ER, coughing and wheezing.",
+   "A restaurant worker with asthma breathed fumes from bleach and a lime remover, and later died.",
+   "It is two work cases and a warning. It does not say how many people get sick. If you feel ill, get to fresh air and call Poison Control at 1-800-222-1222."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "New Jersey Department of Health",
+  "read": "paper"
+ },
+ {
+  "id": "report-wa-doh-bleach",
+  "topics": [
+   "diy/exposure/bleach-peroxide-oxygen-cleaner"
+  ],
+  "source": "Washington State Department of Health, Dangers of Mixing Bleach with Cleaners",
+  "source_url": "https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers",
+  "title": "State health advice: bleach reacts with hydrogen peroxide",
+  "lines": [
+   "Peroxide is on its list of things that react with bleach, along with some oven cleaners and bug killers.",
+   "It does not say what symptoms that mix causes. It gives symptoms only for bleach with ammonia or acids.",
+   "If you feel ill after any mix, call a doctor or 911.",
+   "It is a warning, not a count of people who got sick."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Washington State Department of Health",
+  "read": "paper"
+ },
+ {
+  "id": "report-tcna-grout-sealer",
+  "topics": [
+   "diy/tile/grout-sealer-worth-it",
+   "diy/tile/sealed-grout-stained-anyway"
+  ],
+  "source": "Tile Council of North America, Cleaning Grout",
+  "source_url": "https://tcnatile.com/resource-center/faq/cleaning-grout/",
+  "title": "Tile trade group: what grout sealer does and does not do",
+  "lines": [
+   "It says sealing regular cement grout is a good idea, because the grout soaks up stains.",
+   "Sealer that soaks in repels water. Only the pricier kinds also repel oil, so a greasy spill can still stain.",
+   "Sealer that sits on top blocks almost everything, but foot traffic wears it off.",
+   "Once a stain gets in, a soaked-in sealer can make it a little harder to clean out.",
+   "Epoxy grout needs no sealer.",
+   "This is advice from a trade group. It gives no test results or count."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Tile Council of North America",
+  "read": "paper"
+ },
+ {
+  "id": "report-stoneworld-corner-joint",
+  "topics": [
+   "diy/tile/grout-crack-shower-base-joint"
+  ],
+  "source": "Scott Carothers, in Stone World, November 2021",
+  "source_url": "https://www.stoneworld.com/articles/95151-when-to-use-grout-or-sealant-at-inside-corners-on-tile-installations",
+  "title": "Trade magazine: why grout cracks where two surfaces meet",
+  "lines": [
+   "Grout is hard, so it cracks in any joint that moves.",
+   "The tile industry handbook calls for a flexible joint at every inside corner, not grout.",
+   "Silicone and urethane sealants are the kinds he names. The joint should be at least 1/8 inch wide and have no grout left in it.",
+   "He writes about wall corners, not the shower base. It is trade advice, not a count of how many repairs held."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Stone World",
+  "read": "paper"
+ },
+ {
+  "id": "report-nachi-efflorescence",
+  "topics": [
+   "diy/mold/efflorescence-vs-mold"
+  ],
+  "source": "International Association of Certified Home Inspectors, Efflorescence for Inspectors",
+  "source_url": "https://nachi.org/efflorescence.htm",
+  "title": "Home inspectors: how to tell salt on a basement wall from mold",
+  "lines": [
+   "Pinch it. Salt turns to powder between your fingers, and mold does not.",
+   "Wet it. Salt dissolves in water, and mold does not.",
+   "Look at the color. Salt is white, yellow or brown. Pink, purple or black is not salt.",
+   "Salt means water is moving through the wall, so find where the water comes from.",
+   "These are rules of thumb. It gives no count of how often people get it wrong."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "International Association of Certified Home Inspectors",
+  "read": "paper"
+ },
+ {
+  "id": "report-ndsu-mold-or-salt",
+  "topics": [
+   "diy/mold/efflorescence-vs-mold"
+  ],
+  "source": "North Dakota State University Extension, Is It Mold or Isn't It?, May 2009",
+  "source_url": "https://www.ag.ndsu.edu/news/newsreleases/2009/may-4-2009/is-it-mold-or-isn2019t-it",
+  "title": "University advice: some basement \"mold\" is mineral salt",
+  "lines": [
+   "Put a few drops of water on it. If it dissolves, it is likely salt.",
+   "If not, try a few drops of vinegar. If that dissolves it, it is likely a harmless mineral.",
+   "If neither one works, it may be mold.",
+   "Wet soil pushes water through the concrete. The water dries and leaves the salt behind.",
+   "It was written after floods in North Dakota. It does not say how many homes had which."
+  ],
+  "period": "2009",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "North Dakota State University Extension",
+  "read": "paper"
+ },
+ {
+  "id": "report-rustoleum-epoxyshield",
+  "topics": [
+   "diy/floors/garage-epoxy-peeling",
+   "diy/floors/garage-epoxy-lifting-cold-moisture"
+  ],
+  "source": "Rust-Oleum, EpoxyShield garage floor coating data sheet, 2021",
+  "source_url": "https://www.rustoleum.com/-/media/C7688395F9754B759CE0016190FD050E.ashx",
+  "title": "Kit maker: what can stop a garage floor coating from sticking",
+  "lines": [
+   "Damp floor: tape down a 2-foot square of plastic for 24 hours. Water drops under it mean the slab is too wet to coat.",
+   "Cold: the air, floor and coating should all be 60 to 85 degrees.",
+   "Old sealer: drip water on the floor. If it beads up, the coating may not stick.",
+   "New concrete needs at least 28 days. Wait 3 days before you drive on the coating.",
+   "The sheet does not say how long the coating lasts or how often it peels. It comes from the company that sells it."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Rust-Oleum",
+  "read": "paper"
+ },
+ {
+  "id": "report-stainmaster-lvp-guide",
+  "topics": [
+   "diy/floors/lvp-sun-heat",
+   "diy/floors/lvp-buckling-gaps"
+  ],
+  "source": "Novalis, StainMaster vinyl plank installation guide and warranty, 2024",
+  "source_url": "https://pdf.lowes.com/productdocuments/53b80784-c641-4221-baf4-2c661d61f309/67729041.pdf",
+  "title": "Flooring maker: sun and heat damage to vinyl plank is not covered",
+  "lines": [
+   "The floor is made for 40 to 90 degrees. Long hours of direct sun can push it past 90.",
+   "The warranty leaves out warping, cracking, curling and joints that fail from sun or other heat.",
+   "It also leaves out damage when the floor had no room to grow. It needs a gap of at least 1/4 inch at the walls, or 1/2 inch in big rooms.",
+   "This is one maker's guide. It does not say how often floors buckle."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Novalis",
+  "read": "paper"
+ },
+ {
+  "id": "report-gba-906-homes",
+  "topics": [
+   "diy/insulation/spray-foam-vs-cellulose"
+  ],
+  "source": "Bruce Harley's 2005 study, as reported by Green Building Advisor",
+  "source_url": "https://www.greenbuildingadvisor.com/question/open-cell-vs-cellulose",
+  "title": "Study: air leaks in 906 new homes with foam, cellulose or fiberglass",
+  "lines": [
+   "Spray foam homes leaked the least air, at 0.26 of the home's air an hour.",
+   "Cellulose homes were close, at 0.31. Fiberglass batt homes were at 0.38.",
+   "The homes were in Massachusetts and Rhode Island, and were finished in 2004.",
+   "Careful builders may just pick foam or cellulose more often. It does not cover cost, smell or regrets.",
+   "We read a summary by an editor there, not the original article."
+  ],
+  "period": "2004",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Green Building Advisor",
+  "read": "paper"
+ },
+ {
+  "id": "report-angi-bowing-wall",
+  "topics": [
+   "diy/cost/bowing-basement-wall-bracing"
+  ],
+  "source": "Angi, bowing basement wall cost guide, 2026",
+  "source_url": "https://www.angi.com/articles/typical-price-beams-support-bowing-wall.htm",
+  "title": "Cost guide: what bracing a bowing basement wall runs",
+  "lines": [
+   "For a 20-foot wall, anchors run about $1,600 to $2,800.",
+   "Steel or carbon fiber straps run about $1,700 to $5,000.",
+   "Straightening the wall and adding straps runs about $6,800 to $11,000.",
+   "A wall bowed in more than 6 inches will likely need to be replaced.",
+   "Angi sells leads to contractors and does not say how many jobs these prices come from. It does not say if braced walls kept moving."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Angi",
+  "read": "paper"
+ },
+ {
+  "id": "report-google-nest-end",
+  "topics": [
+   "appliances/smart-home/nest-gen1-gen2-end-of-support",
+   "appliances/smart-home/device-discontinued"
+  ],
+  "source": "Google, End of support for Nest Learning Thermostats (1st and 2nd gen)",
+  "source_url": "https://support.google.com/googlehome/answer/16233096?hl=en",
+  "title": "Google: what still works on a 1st or 2nd generation Nest",
+  "lines": [
+   "Since October 25, 2025, these thermostats no longer connect to the Nest or Google Home app.",
+   "Still works: changing the settings on the thermostat itself, and any schedule already set.",
+   "Gone: phone control, alerts, voice assistants, Home/Away Assist and security updates.",
+   "Nest smoke alarms no longer tell these thermostats to shut off the heat.",
+   "Owners were emailed a discount on a new one. Google does not say how many people were affected."
+  ],
+  "period": "October 2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Google",
+  "read": "paper"
+ },
+ {
+  "id": "report-foodsafety-power-outage",
+  "topics": [
+   "other/food/food-after-power-outage"
+  ],
+  "source": "FoodSafety.gov, Avoid Foodborne Illness During Temporary Power Outages",
+  "source_url": "https://www.foodsafety.gov/blog/avoid-foodborne-illness-during-temporary-power-outages",
+  "title": "Federal advice: how long food lasts when the power is out",
+  "lines": [
+   "Fridge: up to 4 hours if you keep the door shut.",
+   "Full freezer: up to 48 hours. Half full: 24 hours.",
+   "After 4 hours, throw out meat, fish, eggs and leftovers.",
+   "Don't taste food to see if it is safe.",
+   "These are safety rules, not a count of people who got sick."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "FoodSafety.gov",
+  "read": "paper"
+ },
+ {
+  "id": "report-ndsu-sell-by-dates",
+  "topics": [
+   "other/food/expired-milk",
+   "other/food/expired-yogurt",
+   "other/food/expired-eggs"
+  ],
+  "source": "North Dakota State University Extension, Deciphering \"Sell By\" Dates, 2014",
+  "source_url": "https://www.ag.ndsu.edu/ndnc/food-nutrition/foodwise/news/deciphering-sell-by-dates",
+  "title": "University advice: how long milk, yogurt and eggs last past the date",
+  "lines": [
+   "Milk: 5 to 7 days past the sell-by date, if it stayed cold.",
+   "Yogurt: 7 to 10 days past the date.",
+   "Eggs: 3 to 5 weeks past the date.",
+   "Weeks or months past the date is well outside these ranges.",
+   "It is advice from a food specialist, not a count of people who got sick."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "North Dakota State University Extension",
+  "read": "paper"
+ },
+ {
+  "id": "report-ohio-state-pantry-dates",
+  "topics": [
+   "other/food/expired-dry-snacks-cereal"
+  ],
+  "source": "Ohio State University food pantry, Understanding Product Dates, 2026",
+  "source_url": "https://msrc.osu.edu/documents/SU26_MSRC_FoodPantry_UnderstandingProductDates%20(1).pdf",
+  "title": "Campus food pantry: how long it hands out snacks past the date",
+  "lines": [
+   "Cereal: 1 year.",
+   "Crackers, nuts and granola bars: 1 year.",
+   "Chips and popcorn: 6 months.",
+   "It never hands out baby formula or baby food past the date.",
+   "These are one pantry's rules, based on USDA advice. They are not a study."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Ohio State University",
+  "read": "paper"
+ },
+ {
+  "id": "report-ifas-chlorine-fish",
+  "topics": [
+   "pets/fish/no-dechlorinator"
+  ],
+  "source": "University of Florida IFAS Extension, Chlorine: Friend or Foe?",
+  "source_url": "https://ask.ifas.ufl.edu/publication/FA171",
+  "title": "University guide: tap water chlorine and fish",
+  "lines": [
+   "It says even a trace of chlorine can kill fish.",
+   "Many cities use chloramine, which is chlorine mixed with ammonia. It is also very toxic to fish.",
+   "Bubbling air through the water for 24 hours clears plain chlorine. It may not clear all of the chloramine.",
+   "Water conditioner works in about 3 to 5 minutes. For chloramine, pick one that also handles ammonia.",
+   "It is a teaching guide. It does not say how many fish live after a missed dose."
+  ],
+  "period": "2010, reviewed 2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "University of Florida IFAS Extension",
+  "read": "paper"
+ },
+ {
+  "id": "report-pdsa-guinea-pig-diet",
+  "topics": [
+   "pets/guinea-pigs/onion",
+   "pets/guinea-pigs/rhubarb",
+   "pets/guinea-pigs/grass-clippings"
+  ],
+  "source": "PDSA, Your guinea pigs' diet",
+  "source_url": "https://www.pdsa.org.uk/guineapigdiet",
+  "title": "UK vet charity: onion, rhubarb and lawn clippings for guinea pigs",
+  "lines": [
+   "Onion, garlic, chives and rhubarb are on its do-not-feed list. They can be poisonous or upset the stomach.",
+   "Lawn clippings start to rot fast and can make guinea pigs very ill. Fresh grass is fine.",
+   "If yours ate one of these, call your vet.",
+   "It is advice from vets. It does not say how many guinea pigs got sick."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "PDSA",
+  "read": "paper"
+ },
+ {
+  "id": "report-rvc-guinea-pig-plants",
+  "topics": [
+   "pets/guinea-pigs/privet",
+   "pets/guinea-pigs/rhubarb",
+   "pets/guinea-pigs/houseplant-unknown"
+  ],
+  "source": "Royal Veterinary College, Feeding Your Guinea Pig, March 2020",
+  "source_url": "https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/documents/guinea-pig-feeding-guidelines-RVC-March2020.pdf",
+  "title": "UK vet school: plants that are poisonous to guinea pigs",
+  "lines": [
+   "Privet and rhubarb are both on its list of poisonous plants.",
+   "So are yew, foxglove, daffodil, tulip, lily of the valley and hyacinth.",
+   "The list covers garden and wild plants. It does not cover most houseplants.",
+   "It does not say what the signs are, how much it takes or how many got sick."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Royal Veterinary College",
+  "read": "paper"
+ },
+ {
+  "id": "report-merck-ferret-objects",
+  "topics": [
+   "pets/ferrets/foam-cushion",
+   "pets/ferrets/rubber-band-balloon",
+   "pets/ferrets/eraser",
+   "pets/ferrets/door-stop-chair-stopper",
+   "pets/ferrets/bottle-nipple-pacifier",
+   "pets/ferrets/cleaning-product"
+  ],
+  "source": "Merck Veterinary Manual, Special Considerations for Ferrets",
+  "source_url": "https://www.merckvetmanual.com/all-other-pets/ferrets/special-considerations-for-ferrets",
+  "title": "Vet manual: ferrets that swallow foam, erasers and rubber",
+  "lines": [
+   "Ferrets like to chew foam, pencil erasers, rubber bands, balloons, door stops and other soft things.",
+   "They can choke, or the piece can block the gut.",
+   "A blockage can kill. It usually needs emergency surgery.",
+   "They can also open cabinets and twist off bottle caps, so it warns to lock up cleaners. It does not say what happens if one gets into them.",
+   "This is general advice from a vet manual, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Merck Veterinary Manual",
+  "read": "paper"
+ },
+ {
+  "id": "report-merck-ferret-stomach",
+  "topics": [
+   "pets/ferrets/hairball",
+   "pets/ferrets/foam-cushion",
+   "pets/ferrets/eraser"
+  ],
+  "source": "Merck Veterinary Manual, Other Noninfectious Diseases of Ferrets",
+  "source_url": "https://www.merckvetmanual.com/all-other-pets/ferrets/other-noninfectious-diseases-of-ferrets",
+  "title": "Vet manual: signs that something is stuck in a ferret's stomach",
+  "lines": [
+   "It is usually soft rubber or plastic, but a hairball can do it too.",
+   "Watch for not eating, grinding teeth, drooling, belly pain, diarrhea and black, tarry poop.",
+   "Vomiting is less common than you might expect.",
+   "Vets find it with an X-ray. It usually has to come out by surgery or with a scope.",
+   "This is general advice from a vet manual, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Merck Veterinary Manual",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-corrosives-2026",
+  "topics": [
+   "pets/cats/chewed-bleach-soaked-item",
+   "pets/ferrets/cleaning-product"
+  ],
+  "source": "ASPCA, Corrosive Household Products, 2026",
+  "source_url": "https://www.aspca.org/news/what-pet-parents-need-know-about-corrosive-household-products",
+  "title": "Poison line: bleach, drain cleaner and other products that burn",
+  "lines": [
+   "Watered-down bleach may cause only a mild upset stomach.",
+   "Strong bleach can badly burn the mouth, throat and stomach.",
+   "Watch for heavy drooling, vomiting, mouth sores and not eating. Some burns don't hurt at first, so call a vet even if your pet seems fine.",
+   "Don't make your pet throw up unless a vet tells you to.",
+   "It is written about dogs and cats, not ferrets. This is what the poison line tells vets and owners, not a count of cases."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-household-products",
+  "topics": [
+   "pets/cats/laundry-detergent-or-pod",
+   "pets/dogs/laundry-air-freshener"
+  ],
+  "source": "ASPCA Animal Poison Control Center, Poisonous Household Products",
+  "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/poisonous-household-products",
+  "title": "Poison line: laundry pods, detergent and dryer sheets",
+  "lines": [
+   "Laundry pods and liquid detergent can upset the stomach and sting the mouth and throat. A few cases turn life-threatening.",
+   "Dryer sheets, mostly unused ones, can cause bad burns and sores in the mouth and stomach. A swallowed sheet can also block the gut.",
+   "It does not cover car air fresheners. This is what the poison line tells vets and owners, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA Animal Poison Control Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-allergy-meds",
+  "topics": [
+   "pets/cats/cold-medicine-decongestant"
+  ],
+  "source": "ASPCA Animal Poison Control Center, for vets, Allergy Medications that are Toxic for Pets",
+  "source_url": "https://www.aspcapro.org/resource/allergy-medications-are-toxic-pets",
+  "title": "Poison line vets: pets and cold or allergy pills with a decongestant",
+  "lines": [
+   "Pseudoephedrine can make a pet restless, with a fast heartbeat and high blood pressure.",
+   "A large dose can also cause shaking and seizures.",
+   "Nose sprays and redness eye drops can be serious even in tiny amounts.",
+   "It talks about pets in general, not cats alone. This is what the poison line tells vets and owners, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA Animal Poison Control Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-vitamin-d",
+  "topics": [
+   "pets/cats/psoriasis-or-vitamin-d-cream",
+   "pets/dogs/ate-recalled-food-vitamin-d"
+  ],
+  "source": "ASPCA Animal Poison Control Center, for vets, Vitamin D Toxicosis in Pets",
+  "source_url": "https://www.aspcapro.org/resource/vitamin-d-toxicosis-pets",
+  "title": "Poison line vets: too much vitamin D, from creams, pills or bait",
+  "lines": [
+   "Psoriasis cream with calcipotriene is very strong. A tiny amount can make a pet badly sick.",
+   "Signs can be delayed. They include vomiting, diarrhea, not eating, and drinking and peeing a lot.",
+   "Too much can damage the kidneys. Vets check blood for at least 4 days.",
+   "Supplements are the most common source. It does not name any recalled food. This is what the poison line tells vets and owners, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA Animal Poison Control Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-vapes-2026",
+  "topics": [
+   "pets/dogs/vape-pod"
+  ],
+  "source": "ASPCA, Can Vaping Products Harm My Pet?, April 2026",
+  "source_url": "https://www.aspca.org/news/can-vaping-products-harm-my-pet-aspca-poison-control-experts-explain",
+  "title": "Poison line: dogs, vapes and vape liquid",
+  "lines": [
+   "Nicotine signs can start within minutes: vomiting, drooling, shaking, wobbly walking and a fast heartbeat.",
+   "The battery can burn, and glass or plastic can cut or block the gut.",
+   "Some vapes hold THC, which can make a dog sleepy, wobbly and leak urine.",
+   "Some may hold xylitol, which can harm a dog's liver.",
+   "This is what the poison line tells vets and owners, not a count of cases."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-top-toxins-2025",
+  "topics": [
+   "pets/cats/chocolate"
+  ],
+  "source": "ASPCA, Top 10 Toxins of 2025",
+  "source_url": "https://www.aspca.org/news/top-10-toxins-2025",
+  "title": "Poison line: cats may taste chocolate but rarely eat much",
+  "lines": [
+   "Chocolate was 13.6% of everything pets got into in 2025, out of more than 376,000 items.",
+   "Dogs were the usual culprits. Cats may try a bite but are less likely to eat a lot.",
+   "It gives no separate number for cats and does not say how many got sick."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA",
+  "read": "paper"
+ },
+ {
+  "id": "report-merck-chocolate",
+  "topics": [
+   "pets/birds/chocolate",
+   "pets/guinea-pigs/chocolate",
+   "pets/hamsters/chocolate",
+   "pets/rabbits/milk-chocolate"
+  ],
+  "source": "Merck Veterinary Manual, Food Hazards",
+  "source_url": "https://www.merckvetmanual.com/special-pet-topics/poisoning/food-hazards",
+  "title": "Vet manual: chocolate can harm many kinds of animals",
+  "lines": [
+   "Many species are at risk. Dogs are poisoned most, because they eat anything they find.",
+   "Signs usually start 6 to 12 hours later: thirst, vomiting, diarrhea and restlessness.",
+   "A bad case can go on to shaking, seizures and heart trouble, and can last up to 3 days.",
+   "It gives no separate facts for birds, rabbits or small pets. This is general advice from a vet manual, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Merck Veterinary Manual",
+  "read": "paper"
+ },
+ {
+  "id": "report-lafeber-unsafe-foods",
+  "topics": [
+   "pets/birds/onion-garlic",
+   "pets/birds/chocolate",
+   "pets/birds/xylitol"
+  ],
+  "source": "LafeberVet, Unsafe Foods for birds",
+  "source_url": "https://lafeber.com/vet/wp-content/uploads/Unsafe-Foods.pdf",
+  "title": "Bird vets: what is really known about chocolate, garlic and xylitol",
+  "lines": [
+   "Chocolate: it points to one African grey thought to be poisoned and one wild parrot that died.",
+   "Onion and garlic: geese died after eating a lot of green onion. A small parrot died after eating a lot of garlic.",
+   "Garlic powder and onion soup mix are stronger than the raw vegetable.",
+   "Xylitol: the harm is known in dogs. It gives no proof for birds.",
+   "It says many warnings about birds and food come from stories nobody checked, or from other animals. Lafeber also sells bird food."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "LafeberVet",
+  "read": "paper"
+ },
+ {
+  "id": "report-trifexis-label",
+  "topics": [
+   "pets/dogs/trifexis-vomiting",
+   "pets/dogs/vomited-flea-pill-redose"
+  ],
+  "source": "Trifexis drug label, on the National Library of Medicine's DailyMed",
+  "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a1c7c50-04a4-4c5a-a95a-18a4d39d1808",
+  "title": "Drug label: how many dogs threw up on Trifexis",
+  "lines": [
+   "In a 6-month study of 352 dogs, about 6% of dogs on Trifexis threw up in a typical month. It was about 3% on the other drug.",
+   "The label says to watch your dog for an hour. If it throws up in that time, give another full dose.",
+   "Puppies under 14 weeks may throw up more.",
+   "The maker ran this study. The redo advice is for Trifexis only, so check the label for any other pill."
+  ],
+  "period": "Label data to 2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "DailyMed (National Library of Medicine)",
+  "read": "paper"
+ },
+ {
+  "id": "report-cr-hybrid-battery-2013",
+  "topics": [
+   "cars/hybrid/battery-lifespan-miles",
+   "cars/electrical/ev-hybrid-battery-replacement"
+  ],
+  "source": "Consumer Reports, 2013 annual auto survey, February 2014",
+  "source_url": "https://www.consumerreports.org/cro/news/2014/02/honda-civic-hybrid-battery-reliability-gets-worse/index.htm",
+  "title": "Owner survey: how many hybrid batteries were replaced in one year",
+  "lines": [
+   "Prius: 5% of 2002 cars and 4% of 2003 cars got a new battery that year. For 2008 to 2010 cars it was 0.5% or less.",
+   "Honda Civic Hybrid: 30% of 2009 cars and 32% of 2010 cars.",
+   "Older Civic Hybrids, from 2003 to 2007, ran 12% to 21%.",
+   "It is an old survey of its members. It does not give miles or what people paid."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Consumer Reports",
+  "read": "paper"
+ },
+ {
+  "id": "nhtsa-low-fluid-blame",
+  "topics": [
+   "cars/transmission/dealer-blames-low-fluid"
+  ],
+  "title": "NHTSA complaints: \"your transmission fluid was low\"",
+  "lines": [
+   "46 complaints to NHTSA since 2005 say a dealer, shop or warranty company told the owner the transmission fluid was low.",
+   "Per year: about 4 a year over 2021 to 2025; about 2 a year over 2016 to 2025. The busiest year was 2026 (through December 17), with 8.",
+   "Where the mileage was given (28 complaints), it was typically 52,000; the middle half were between 25,000 and 70,000.",
+   "17 were about Fords.",
+   "In several we read, topping up the fluid did not fix it for good.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "note": "Matched by words in the complaint, because NHTSA has no field for this problem. We read a random sample of 20 matches; 18 fit.",
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-tacoma-misfire",
+  "topics": [
+   "cars/engine/toyota-tacoma-cylinder-scoring"
+  ],
+  "title": "NHTSA complaints: Tacoma misfires and damaged cylinders, 2016 to 2023 trucks",
+  "lines": [
+   "Of 1,296 complaints about these trucks, 19 mention a misfire or a scored cylinder.",
+   "4 owners were told they needed a new engine. 2 more had a scored cylinder. In one, Toyota would not pay because the truck was 1,000 miles out of warranty, so the owner used a service contract.",
+   "Quotes for a new engine or short block ran about $12,000 to $14,000. One owner had a shop fix the valves for about $8,000 instead.",
+   "Two owners traced it to a flap that broke off inside the intake. One got a $12,000 engine quote before he found it.",
+   "None of the 19 says Toyota paid for a new engine.",
+   "Owners file these complaints themselves. NHTSA doesn't confirm each one, and the count depends on how many of these cars are on the road, so it isn't a failure rate."
+  ],
+  "note": "Matched by model year and words in the complaint. We read every match.",
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "period": "2016 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "export"
  }
 ]

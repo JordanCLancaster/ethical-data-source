@@ -51,23 +51,24 @@ test("an explicit ice-maker query still returns the matching model family",async
 });
 
 test("checked-only evidence appears in question results and the public directory without surfacing unapproved entries", async()=>{
-  const topic="appliances/sump-pump/gfci-tripped";
-  const question="My sump pump stopped when the GFCI tripped";
-  const row={topic,title:"GFCI tripped and sump pump stopped"};
-  const entry={topic,source:"Example checked source",title:"Sample evidence about pump outlets",verdict:"partly"};
-  const pending={...entry,topic:"appliances/sump-pump/frozen-discharge",title:"Unapproved evidence",verdict:"rejected"};
+  // Both topics must have no entry in public-records.json yet, so only the checked table can supply evidence.
+  const topic="diy/roofing/roof-over-existing-layer";
+  const question="My shingles were installed over an old layer";
+  const row={topic,title:"Shingles installed over an old layer"};
+  const entry={topic,source:"Example checked source",title:"Sample evidence about roof layers",verdict:"partly"};
+  const pending={...entry,topic:"diy/waterproofing/flex-seal-roof-leak",title:"Unapproved evidence",verdict:"rejected"};
   const {find,get}=fixture([row],undefined,[entry,entry,pending,{...entry,topic:"missing/topic"}]);
   const result=await (await find(question)).text();
   assert.match(result,/Example checked source/);
-  assert.match(result,/Sample evidence about pump outlets/);
-  assert.match(result,/\/t\/appliances\/sump-pump\/gfci-tripped#public-records/);
+  assert.match(result,/Sample evidence about roof layers/);
+  assert.match(result,/\/t\/diy\/roofing\/roof-over-existing-layer#public-records/);
   assert.doesNotMatch(result,/Unapproved evidence/);
   const directory=await (await get("/public-records")).text();
-  assert.equal([...directory.matchAll(/\/t\/appliances\/sump-pump\/gfci-tripped#public-records/g)].length,1);
-  assert.doesNotMatch(directory,/\/t\/appliances\/sump-pump\/frozen-discharge#public-records|missing\/topic/);
+  assert.equal([...directory.matchAll(/\/t\/diy\/roofing\/roof-over-existing-layer#public-records/g)].length,1);
+  assert.doesNotMatch(directory,/\/t\/diy\/waterproofing\/flex-seal-roof-leak#public-records|missing\/topic/);
   const down=fixture([row],undefined,new Error("unavailable"));
   const fallback=await (await down.find(question)).text();
-  assert.match(fallback,/GFCI tripped and sump pump stopped/);
+  assert.match(fallback,/Shingles installed over an old layer/);
   assert.doesNotMatch(fallback,/Example checked source/);
   assert.equal((await down.get("/public-records")).status,200);
 });
