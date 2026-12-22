@@ -69,3 +69,23 @@ test("each agency's records carry that agency's name, and downloaded files aren'
   assert.match(cold, /opens the report or its publisher's page/);
   assert.doesNotMatch(cold, /isn't marked as retracted|opens the exact search we ran/);
 });
+test("a study earns the green mark only after its whole paper was checked, and its card names the model and the date", async () => {
+  const checked = records.filter((r) => r.check);
+  assert.ok(checked.length);
+  for (const r of checked) {
+    assert.equal(r.read, "paper", `${r.id}: a study read only as an abstract can't be green`);
+    assert.match(r.check.by, /^Claude Opus \d/, r.id);
+    assert.match(r.check.on, /^20\d\d-\d\d-\d\d$/, r.id);
+    assert.ok(["ok", "open"].includes(r.check.result), r.id);
+  }
+  const { outputFiles: [f] } = await build({ entryPoints: ["src/index.ts"], external: ["node:crypto"], bundle: true, format: "esm", loader: { ".md": "text" }, write: false });
+  const { default: worker } = await import("data:text/javascript;base64," + Buffer.from(f.contents).toString("base64"));
+  const env = { CORE: { batch: async () => [], prepare() { return { bind() { return this; }, first: async () => null, all: async () => ({ results: [] }), run: async () => ({ success: true }) }; } }, VAULT: { get: async (k) => k.startsWith("mig:") ? "done" : null, put: async () => {} }, MIN_REPORTS_TO_PUBLISH: "10" };
+  const get = async (p) => (await worker.fetch(new Request("https://ethicaldatasource.com" + p), env)).text();
+  const page = await get("/t/pets/dogs/ibuprofen");
+  assert.match(page, /<details class="verif vok"><summary aria-label="Checked by Claude Opus 5\.6, 12\/22\/2026\./);
+  assert.match(page, /An AI did this check and can miss things/);
+  const open = records.find((r) => r.check?.result === "open");
+  const held = await get("/t/" + open.topics[0]);
+  assert.match(held, /Our full check of it isn't finished/);
+});

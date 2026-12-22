@@ -390,3 +390,24 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
     });
   });
 })();
+
+// Check marks: the card opens when a mouse points at the mark, and closes when it leaves. A tap, click or Enter keeps it open.
+(function () {
+  var marks = [].slice.call(document.querySelectorAll("details.verif")); if (!marks.length) return;
+  function shut(except) { marks.forEach(function (d) { if (d !== except) { d.open = false; d.pinned = false; } }); }
+  marks.forEach(function (d) {
+    var timer = 0, tile = d.querySelector(".vtile");
+    d.addEventListener("pointerenter", function (e) { if (e.pointerType !== "mouse") return; clearTimeout(timer); if (!d.open) { shut(d); d.open = true; } });
+    d.addEventListener("pointerleave", function (e) { if (e.pointerType !== "mouse" || d.pinned) return; timer = setTimeout(function () { d.open = false; }, 180); });
+    d.querySelector("summary").addEventListener("click", function (e) {
+      if (d.open && !d.pinned && e.detail && matchMedia("(hover:hover)").matches) { e.preventDefault(); d.pinned = true; return; }
+      if (!d.open) { shut(d); d.pinned = true; } else d.pinned = false;
+    });
+    d.addEventListener("toggle", function () {
+      if (!d.open || !tile) return;
+      tile.style.left = "0"; var over = tile.getBoundingClientRect().right - document.documentElement.clientWidth + 10; if (over > 0) tile.style.left = -over + "px";
+    });
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest || !e.target.closest("details.verif")) shut(); });
+  document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var o = marks.filter(function (d) { return d.open; })[0]; if (o) { shut(); o.querySelector("summary").focus(); } });
+})();
