@@ -18969,17 +18969,25 @@
   "source_url": "https://doi.org/10.1186/1471-2458-9-65",
   "title": "South Carolina study: pets that tangled with animals that might have rabies, 1994 to 2004",
   "lines": [
-   "In 83% of cases where a pet was the victim, the other animal was wild.",
-   "27.5% of those wild animals had rabies.",
-   "Skunks were the most likely to have it, at 63%.",
-   "Only about 40% of the dogs had up-to-date rabies shots.",
-   "These cases were reported to the health department. Most run-ins with squirrels or rabbits never are."
+   "In about 85% of the cases where a pet was the victim, a wild animal was the other party, most often a raccoon.",
+   "Of the wild animals tested, 34% had rabies: 30% of raccoons, 31% of foxes and 63% of skunks.",
+   "Of everything tested, 304 animals were positive, and about 9 in 10 of those were wildlife.",
+   "Rabies shots were current in 46.5% of the owned dogs and 32.3% of the owned cats in these reports. Counting strays as unvaccinated, that is 40% of dogs and 14% of cats, well under the 70% that public health bodies aim for.",
+   "Pets were far more likely than people to have met a rabid animal, partly because owners tend to report the incident when rabies is already suspected.",
+   "Every rabid animal carried the raccoon strain of the virus.",
+   "These cases were reported to the health department over 11 years in 7 counties. Most run-ins with squirrels or rabbits never are, and reporting is required for bites to people but voluntary for bites to animals."
   ],
   "period": "2009",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-27018419",
@@ -19904,18 +19912,25 @@
   "source_url": "https://doi.org/10.1111/dom.14551",
   "title": "Four trials: stomach side effects on weekly semaglutide 2.4 mg",
   "lines": [
-   "44% had nausea, against 16% on placebo.",
-   "25% vomited, against 6% on placebo.",
-   "30% had diarrhea and 24% had constipation.",
-   "Most of it came during or just after a dose increase, and then passed.",
-   "4.3% quit for good because of stomach problems.",
-   "These were trial patients whose dose went up on a set schedule with regular checkups."
+   "Across the three trials, 73% of people on semaglutide reported a stomach or bowel problem, against 47% on the placebo.",
+   "Nausea, diarrhea, vomiting and constipation were the common ones. 99.5% of the events were not serious, and 98% were mild or moderate.",
+   "4.1% had a severe one, against 0.9% on the placebo.",
+   "Most of it came during or just after a dose increase, and new problems mostly stopped appearing after week 20.",
+   "Each bout was short: the middle value was 8 days for nausea, 3 for diarrhea and 2 for vomiting. Constipation lasted much longer, about 47 days.",
+   "12.5% cut their dose or paused it, and 4.3% quit for good because of it.",
+   "People who had no stomach problems lost almost as much weight as those who did, so the weight loss is not coming from feeling sick.",
+   "These were trial patients whose dose went up on a set schedule with regular checkups. The maker ran the trials and employs some of the authors."
   ],
   "period": "2022",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-41111833",
@@ -19952,15 +19967,24 @@
   "source_url": "https://doi.org/10.1001/jamanetworkopen.2025.0081",
   "title": "Study: lung infection after surgery in 366,476 people, with and without a GLP-1",
   "lines": [
-   "5,931 of them had a GLP-1 prescription before surgery.",
-   "They got pneumonia from inhaled stomach contents about as often as everyone else.",
-   "It used insurance records and can't show who paused the drug first. It covers 14 common surgeries. Follow the instructions from your own surgery team."
+   "5,931 of them had a GLP-1 prescription in the 30 days before surgery.",
+   "They got pneumonia from inhaled stomach contents about as often as everyone else: 0.7% against 0.6%, and no difference after accounting for how sick each group was.",
+   "Serious breathing failure was no different either, once their other illnesses were accounted for.",
+   "Five different ways of redoing the analysis gave the same answer.",
+   "The surgeries happened before the 2023 advice to pause these drugs, so most of these people most likely took their dose.",
+   "It used insurance records and can't show who paused the drug first, and it doesn't know how long anyone fasted. It covers 14 common surgeries. Follow the instructions from your own surgery team."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-41125326",
