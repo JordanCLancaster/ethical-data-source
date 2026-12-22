@@ -20050,15 +20050,22 @@
   "lines": [
    "Half of the people who were overweight or had class 1 obesity leveled off by about 24 to 26 weeks.",
    "For class 2 and 3 obesity, it took about 36 weeks.",
-   "Most had leveled off by week 72.",
-   "People on higher doses, younger people and women leveled off later.",
-   "It counts only people who stayed on the drug and lost at least 5% of their weight."
+   "About 88% to 90% had leveled off by week 72, whatever their starting weight.",
+   "Most of the loss came in the first 24 weeks, about 13% to 15% in every group. The heavier groups kept losing more after that.",
+   "People on higher doses, younger people and women leveled off later, and the later they leveled off, the more they had lost.",
+   "Leveling off means losing less than 5% more over 12 weeks. It doesn't mean the weight came back.",
+   "It counts only people who stayed on the drug, took at least 75% of their doses and lost at least 5% of their weight, which was about three quarters of those treated."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-39776038",
@@ -20151,16 +20158,23 @@
   "title": "Study: weight change in 183,118 people starting an antidepressant",
   "lines": [
    "After 6 months, people on escitalopram had gained about 0.9 lb more than people on sertraline.",
-   "Paroxetine was about 0.8 lb more, and duloxetine about 0.7 lb more.",
-   "Fluoxetine was about the same as sertraline.",
-   "Bupropion was about 0.5 lb less.",
-   "It compares drugs with each other, so it doesn't say how much sertraline itself changes weight. Many people stopped within 6 months."
+   "Paroxetine was about 0.8 lb more, duloxetine about 0.7 lb more and venlafaxine about 0.4 lb more.",
+   "Fluoxetine and citalopram were about the same as sertraline.",
+   "Bupropion was about 0.5 lb less at 6 months, and 2 lb less at 2 years.",
+   "The chance of gaining 5% or more of your starting weight was 15% lower on bupropion and 15% higher on escitalopram than on sertraline.",
+   "By 24 months duloxetine and venlafaxine had flipped the other way, to less weight gain than sertraline.",
+   "It compares drugs with each other, so it doesn't say how much sertraline itself changes weight. Only 28% to 41% were still taking the drug at 6 months, and only 15% to 30% had a weight recorded right at that point."
   ],
   "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-41465198",
@@ -20169,19 +20183,26 @@
   ],
   "source": "Int J Mol Sci, 2025, PubMed 41465198",
   "source_url": "https://doi.org/10.3390/ijms262411767",
-  "title": "Review: bupropion in about 3,700 adults with depression and anxiety, 6 studies",
+  "title": "Review: bupropion and anxiety in depression, 6 studies and about 3,700 adults",
   "lines": [
-   "No study found a clear sign that bupropion made anxiety worse.",
-   "Anxiety mostly improved.",
-   "People with high anxiety did slightly better on an SSRI.",
-   "Trouble sleeping was more common on bupropion.",
-   "The authors rate the evidence as low certainty. Anxiety wasn't the main thing most of the studies measured."
+   "No study found a clear sign that bupropion made anxiety worse. Anxiety scores improved in all of them.",
+   "In the largest comparison, 10 trials and 2,122 patients, people with anxious depression did a little better on an SSRI: 65% responded against 59% on bupropion, and their anxiety scores fell slightly further.",
+   "In patients without anxiety the two were the same.",
+   "In an 8-week open trial of 797 people on bupropion, anxiety scores fell from 16.3 to 7.4. Anxious patients improved more slowly but just as often by week 8.",
+   "Trouble sleeping was more common on bupropion, and sexual problems more common on SSRIs. People quit for side effects at about the same rate.",
+   "The authors rate the evidence on anxiety as low certainty. Anxiety wasn't the main thing most of the studies measured, and some of the anxiety results were worked out after the fact."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-33627334",
@@ -20193,16 +20214,26 @@
   "source_url": "https://doi.org/10.1136/bmj.n135",
   "title": "Trial: 200 people with statin muscle pain got statin and placebo by turns",
   "lines": [
-   "Muscle symptoms were the same on the statin as on the placebo.",
-   "18 people quit during a statin period because of muscle pain. 13 quit during a placebo period.",
-   "Two thirds of those who finished went back on a statin.",
-   "It tested atorvastatin 20 mg only. Severe muscle pain with dark urine is rare and needs care right away."
+   "200 people who had already stopped a statin, or were about to, because of muscle symptoms.",
+   "Each took six two-month courses in random order: three of atorvastatin 20 mg and three of a matching dummy pill, with nobody knowing which was which.",
+   "Muscle symptoms scored the same on the statin as on the dummy: 1.68 against 1.85 out of 10, a difference of −0.11 that could easily be chance.",
+   "Mood, sleep, walking, work and enjoyment of life were no different either.",
+   "18 of the 200 quit during a statin period because of intolerable symptoms. 13 quit during a dummy period.",
+   "Of the 113 who finished and got their own results, 88% said the trial had helped them decide and 66% planned to go back on a statin.",
+   "Even among the 17 whose symptoms really were worse on the statin, 9 still planned to restart.",
+   "It tested atorvastatin 20 mg only, so it may not apply to higher doses or other statins. Severe muscle pain with dark urine is rare and needs care right away."
   ],
   "period": "2021",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-34167639",
@@ -20213,15 +20244,24 @@
   "source_url": "https://doi.org/10.1016/j.jacc.2021.04.075",
   "title": "Study: statins and memory in adults 65 and older",
   "lines": [
+   "18,846 adults aged 65 and over, a third of them on a statin, followed for about 5 years.",
    "People on statins did as well on memory and thinking tests over time as people who weren't.",
-   "They got dementia no more often.",
+   "566 developed dementia, and statin users were not clearly more likely to: the risk was 1.16 times as high, which could be chance.",
+   "For probable Alzheimer's alone the figure was 1.33 times as high, right at the edge of being a real difference, so this doesn't settle that question.",
+   "Fat-soluble statins, which get into the brain more easily, were no different from water-soluble ones.",
+   "Nobody was assigned to take a statin, so people on them differed from people not on them in ways no adjustment fully fixes.",
    "It looks at groups over years. It doesn't rule out a short-term effect in one person."
   ],
   "period": "2021",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-38554713",
@@ -20232,15 +20272,26 @@
   "source_url": "https://doi.org/10.1016/S2213-8587(24)00040-8",
   "title": "19 trials, 123,940 people: new diabetes on a statin or a placebo",
   "lines": [
-   "Low or medium dose: 1.3% a year got diabetes on the statin, against 1.2% on placebo.",
-   "High dose: 4.8% a year, against 3.5% on placebo.",
-   "The low-dose and high-dose trials followed different people, so compare each rate only with its own placebo group."
+   "Low or medium dose: 1.3% a year got diabetes on the statin, against 1.2% on placebo, a 10% relative increase.",
+   "High dose: 4.8% a year, against 3.5% on placebo, a 36% relative increase.",
+   "The low-dose and high-dose trials followed different people and tested blood sugar differently, so compare each rate only with its own placebo group.",
+   "The change in blood sugar itself is tiny: average glucose up 0.04 mmol/L and HbA1c up 0.06 to 0.08 percentage points.",
+   "About 62% of the extra cases were in people whose blood sugar was already in the top quarter, close to the diagnostic line.",
+   "In people who already had diabetes, control slipped more often on a statin too: 10% more on low or medium dose, 24% more on high dose.",
+   "Weight went up by about 0.3 kg on a statin, too little to explain the diabetes.",
+   "The authors conclude the heart benefits of statins greatly outweigh this."
   ],
   "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-21035591",
