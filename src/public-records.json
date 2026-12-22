@@ -18498,16 +18498,23 @@
   "source_url": "https://doi.org/10.5455/jice.20170421103553",
   "title": "Lab study: rats given snake plant leaf extract",
   "lines": [
-   "None of the rats died in the first day after swallowing a very large dose.",
-   "They didn't act differently either.",
-   "Injected into the belly, much smaller doses did kill.",
-   "These were rats given an extract. It doesn't say how often a dog throws up after chewing the leaves."
+   "Rats were given the extract by mouth at rising doses up to 45,000 mg for each kilogram they weighed, and none died in the first day.",
+   "They didn't behave any differently either. The paper reports the oral lethal dose as over 18,000 mg/kg, a figure that doesn't match the doses it says it tested.",
+   "Injected into the belly it was a different story: 1,000 mg/kg killed every rat, and the lethal dose by that route worked out to 775 mg/kg.",
+   "At 200 and 400 mg/kg by mouth the extract gave 18% and 15% protection against ulcers caused by an anti-inflammatory drug, less than half what the standard drug managed.",
+   "These were rats given an ethanol extract of the leaves, not an animal chewing a leaf. It doesn't say how often a dog throws up after chewing the leaves."
   ],
   "period": "2017",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-23500775",
@@ -18578,16 +18585,24 @@
   "source_url": "https://doi.org/10.1016/j.ijscr.2017.05.028",
   "title": "Case report: a baby with a pistachio shell stuck for months",
   "lines": [
-   "He had a harsh cough and noisy breathing for three months.",
-   "X-rays and scans missed the shell.",
-   "He finally coughed it up.",
+   "He had a harsh cough and noisy breathing for three months, treated as an infection with steroids and antibiotics.",
+   "Nobody had seen him swallow anything.",
+   "The chest X-ray and the CT scan were both normal. A scope showed the windpipe squeezed about 30% from behind.",
+   "A scope down the gullet found a bleeding mass, and the biopsies came back inconclusive, because tissue had grown over the shell.",
+   "Surgery was being planned when a physiotherapy session made him cough it out.",
+   "He was well and gaining weight 2 years later.",
    "This was a 6-month-old baby, not a dog. The authors say most swallowed objects pass with no harm."
   ],
   "period": "2017",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-26821544",
@@ -18598,16 +18613,25 @@
   "source_url": "https://doi.org/10.1007/s12098-015-2028-4",
   "title": "Study: 33 young children who breathed in oil while swallowing it",
   "lines": [
-   "They got a kind of pneumonia. Most had a cough and trouble breathing.",
-   "6 of the 33 needed a breathing machine.",
-   "None died, and most had clear lung scans within 3 months.",
-   "These were children already sick enough for the hospital, not dogs."
+   "All but one had swallowed an oily liquid: balsam oil, white oil, lubricant, kerosene, diesel, sewing machine oil or fish-liver oil.",
+   "They were 4 months to 4 years old, and most came from rural areas where the oil was within a child's reach.",
+   "25 of the 33 coughed, 21 breathed fast and 18 had a mild fever. Two had no symptoms at all.",
+   "15 needed oxygen because their blood oxygen was under 90%, and 6 needed a breathing machine.",
+   "None died. Their symptoms cleared between 2 weeks and 2 months, and their chest images were clear within 3 months.",
+   "Doctors washed out their lungs through a scope, once or more in every case.",
+   "These were children already sick enough for the hospital, not dogs. Other studies of this have reported deaths, and this one had none."
   ],
   "period": "2016",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-31205738",
@@ -18617,17 +18641,26 @@
   ],
   "source": "JFMS Open Rep, 2019, PubMed 31205738",
   "source_url": "https://doi.org/10.1177/2055116919850255",
-  "title": "Case report: three cats that were given mineral oil by mouth for years",
+  "title": "Case report: three cats given mineral oil by mouth long-term",
   "lines": [
-   "Oil got into their lungs and caused lasting damage.",
-   "Two of the three had trouble breathing. The third showed no signs.",
-   "These cats were forced to swallow mineral oil for constipation. It isn't about a pet that licked some once."
+   "All three were being force-fed mineral oil for constipation, one of them for 3 years.",
+   "Mineral oil has no taste and doesn't make a cat cough, so it slips into the lungs easily.",
+   "Two of the three had trouble breathing. The third had never shown a sign, and the oil was found by chance on a chest X-ray taken for something else.",
+   "In all three, the affected parts of the lung ended up permanently mineralized, which has not been described before in cats.",
+   "The lung changes barely improved after the oil was stopped, though the first cat was still alive and breathing normally 7 years later.",
+   "The authors say mineral oil is unsafe in cats and should be avoided for constipation.",
+   "These cats were forced to swallow mineral oil over months or years. It isn't about a pet that licked some once."
   ],
   "period": "2019",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-30315665",
