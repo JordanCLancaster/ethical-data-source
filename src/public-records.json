@@ -7584,7 +7584,8 @@
  {
   "id": "study-pubmed-35441470",
   "topics": [
-   "prescriptions/glp1/coverage-lost-mid-treatment"
+   "prescriptions/glp1/coverage-lost-mid-treatment",
+   "prescriptions/glp1/stopped-weight-regain"
   ],
   "source": "Diabetes Obes Metab, 2022, PubMed 35441470",
   "source_url": "https://doi.org/10.1111/dom.14725",
@@ -7604,7 +7605,8 @@
  {
   "id": "study-pubmed-38078870",
   "topics": [
-   "prescriptions/glp1/coverage-lost-mid-treatment"
+   "prescriptions/glp1/coverage-lost-mid-treatment",
+   "prescriptions/glp1/stopped-weight-regain"
   ],
   "source": "JAMA, 2024, PubMed 38078870",
   "source_url": "https://doi.org/10.1001/jama.2023.24945",
@@ -7644,7 +7646,9 @@
  {
   "id": "study-pubmed-30292574",
   "topics": [
-   "prescriptions/ssri/switched-drug-to-come-off"
+   "prescriptions/ssri/switched-drug-to-come-off",
+   "prescriptions/ssri/withdrawal-lasting-months",
+   "prescriptions/snri/venlafaxine-after-final-taper-dose"
   ],
   "source": "Addict Behav, 2019, PubMed 30292574",
   "source_url": "https://doi.org/10.1016/j.addbeh.2018.08.027",
@@ -13195,7 +13199,8 @@
   "topics": [
    "prescriptions/otc/cold-or-allergy-med-with-adhd-stimulant",
    "prescriptions/otc/benadryl-plus-sudafed",
-   "prescriptions/otc/sudafed-plus-nyquil"
+   "prescriptions/otc/sudafed-plus-nyquil",
+   "prescriptions/otc/decongestant-with-high-blood-pressure"
   ],
   "source": "Arch Intern Med, 2005, PubMed 16087815",
   "source_url": "https://doi.org/10.1001/archinte.165.15.1686",
@@ -19182,5 +19187,3427 @@
   "methods": "M4",
   "note": "Counted by company name. \"The middle amount\" is the median among complaints with any money recorded.",
   "kind": "export"
+ },
+ {
+  "id": "study-pubmed-38958939",
+  "topics": [
+   "prescriptions/glp1/vision-change"
+  ],
+  "source": "JAMA Ophthalmol, 2024, PubMed 38958939",
+  "source_url": "https://doi.org/10.1001/jamaophthalmol.2024.2296",
+  "title": "Study: semaglutide and sudden vision loss (NAION) at one eye center",
+  "lines": [
+   "Diabetes patients: 17 of 194 on semaglutide had it, against 6 of 516 on other diabetes drugs.",
+   "Weight patients: 20 of 361 on semaglutide had it, against 3 of 618 on other weight-loss drugs.",
+   "The researchers say this shows a link. It doesn't prove the drug caused it.",
+   "Everyone was already seeing a specialist for eye or nerve problems, so these rates are far higher than in the general public. Sudden vision loss is an emergency."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34514682",
+  "topics": [
+   "prescriptions/glp1/side-effects-at-dose-increase",
+   "prescriptions/glp1/severe-vomiting-dehydration"
+  ],
+  "source": "Diabetes Obes Metab, 2022, PubMed 34514682",
+  "source_url": "https://doi.org/10.1111/dom.14551",
+  "title": "Four trials: stomach side effects on weekly semaglutide 2.4 mg",
+  "lines": [
+   "44% had nausea, against 16% on placebo.",
+   "25% vomited, against 6% on placebo.",
+   "30% had diarrhea and 24% had constipation.",
+   "Most of it came during or just after a dose increase, and then passed.",
+   "4.3% quit for good because of stomach problems.",
+   "These were trial patients whose dose went up on a set schedule with regular checkups."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41111833",
+  "topics": [
+   "prescriptions/glp1/tirzepatide-hair-loss-regrowth",
+   "prescriptions/glp1/semaglutide-hair-loss"
+  ],
+  "source": "Cureus, 2025, PubMed 41111833",
+  "source_url": "https://doi.org/10.7759/cureus.92454",
+  "title": "Review: hair loss and GLP-1 drugs, 5 studies with 2,905 adults",
+  "lines": [
+   "The studies didn't agree.",
+   "Some reported hair loss as a side effect.",
+   "Others reported hair growing back.",
+   "Most of the patients took tirzepatide. The summary doesn't say how many lost hair or how long it lasted."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40036031",
+  "topics": [
+   "prescriptions/glp1/paused-before-surgery"
+  ],
+  "source": "JAMA Netw Open, 2025, PubMed 40036031",
+  "source_url": "https://doi.org/10.1001/jamanetworkopen.2025.0081",
+  "title": "Study: lung infection after surgery in 366,476 people, with and without a GLP-1",
+  "lines": [
+   "5,931 of them had a GLP-1 prescription before surgery.",
+   "They got pneumonia from inhaled stomach contents about as often as everyone else.",
+   "It used insurance records and can't show who paused the drug first. It covers 14 common surgeries. Follow the instructions from your own surgery team."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41125326",
+  "topics": [
+   "prescriptions/glp1/counterfeit-pen"
+  ],
+  "source": "Eur J Hosp Pharm, 2026, PubMed 41125326",
+  "source_url": "https://doi.org/10.1136/ejhpharm-2025-004656",
+  "title": "Case report: a fake Ozempic vial that held insulin",
+  "lines": [
+   "A 31-year-old woman bought it from a website and injected it.",
+   "She arrived at the emergency room in a coma from low blood sugar.",
+   "Lab tests found insulin in the vial and no semaglutide.",
+   "This is one case. It shows what a fake can hold, not how often it happens."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39800653",
+  "topics": [
+   "prescriptions/glp1/stopped-working-plateau"
+  ],
+  "source": "Clin Obes, 2025, PubMed 39800653",
+  "source_url": "https://doi.org/10.1111/cob.12734",
+  "title": "Two trials: when weight loss levels off on tirzepatide",
+  "lines": [
+   "Half of the people who were overweight or had class 1 obesity leveled off by about 24 to 26 weeks.",
+   "For class 2 and 3 obesity, it took about 36 weeks.",
+   "Most had leveled off by week 72.",
+   "People on higher doses, younger people and women leveled off later.",
+   "It counts only people who stayed on the drug and lost at least 5% of their weight."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39776038",
+  "topics": [
+   "prescriptions/glp1/brand-to-compounded"
+  ],
+  "source": "Diabetes Obes Metab, 2025, PubMed 39776038",
+  "source_url": "https://doi.org/10.1111/dom.16162",
+  "title": "Study: 94 people on compounded semaglutide with B12",
+  "lines": [
+   "They lost 4.6% of their weight on average after 3 months.",
+   "Most of the loss was fat. Some of it was muscle.",
+   "There was no brand-name group to compare with, so it can't say whether the two work the same."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30605268",
+  "topics": [
+   "prescriptions/ssri/stopping-brain-zaps-duration"
+  ],
+  "source": "Prim Care Companion CNS Disord, 2018, PubMed 30605268",
+  "source_url": "https://doi.org/10.4088/PCC.18m02311",
+  "title": "Study: 595 online posts about brain zaps",
+  "lines": [
+   "Most people's zaps went away.",
+   "For a small number, they lasted months or years.",
+   "Stopping suddenly was the most common cause. Tapering slowly helped only partly.",
+   "Venlafaxine and paroxetine came up more than expected, and fluoxetine less.",
+   "People who post online may have worse symptoms than people who don't."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35144325",
+  "topics": [
+   "prescriptions/ssri/stopping-brain-zaps-duration",
+   "prescriptions/snri/venlafaxine-missed-dose"
+  ],
+  "source": "Prim Care Companion CNS Disord, 2022, PubMed 35144325",
+  "source_url": "https://doi.org/10.4088/PCC.21m02972",
+  "title": "Survey: 3,141 answers about brain zaps",
+  "lines": [
+   "Moving the eyes side to side was the clearest trigger.",
+   "Zaps started sooner with drugs that leave the body faster.",
+   "People chose to answer the survey, so it can't say how common brain zaps are. The summary doesn't split the answers by drug."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34791958",
+  "topics": [
+   "prescriptions/ssri/sexual-side-effects-after-stopping"
+  ],
+  "source": "Expert Opin Drug Saf, 2022, PubMed 34791958",
+  "source_url": "https://doi.org/10.1080/14740338.2022.2007883",
+  "title": "Netherlands drug safety center: 86 reports of sexual problems that stayed after an SSRI",
+  "lines": [
+   "53 reported low or no sex drive.",
+   "23 reported erection problems and 5 couldn't reach orgasm.",
+   "The longest case had lasted 23 years.",
+   "The researchers found no treatment that works.",
+   "These are reports people chose to send in. They don't show how often it happens."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38950403",
+  "topics": [
+   "prescriptions/ssri/sertraline-weight-change"
+  ],
+  "source": "Ann Intern Med, 2024, PubMed 38950403",
+  "source_url": "https://doi.org/10.7326/M23-2742",
+  "title": "Study: weight change in 183,118 people starting an antidepressant",
+  "lines": [
+   "After 6 months, people on escitalopram had gained about 0.9 lb more than people on sertraline.",
+   "Paroxetine was about 0.8 lb more, and duloxetine about 0.7 lb more.",
+   "Fluoxetine was about the same as sertraline.",
+   "Bupropion was about 0.5 lb less.",
+   "It compares drugs with each other, so it doesn't say how much sertraline itself changes weight. Many people stopped within 6 months."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41465198",
+  "topics": [
+   "prescriptions/ndri/bupropion-anxiety"
+  ],
+  "source": "Int J Mol Sci, 2025, PubMed 41465198",
+  "source_url": "https://doi.org/10.3390/ijms262411767",
+  "title": "Review: bupropion in about 3,700 adults with depression and anxiety, 6 studies",
+  "lines": [
+   "No study found a clear sign that bupropion made anxiety worse.",
+   "Anxiety mostly improved.",
+   "People with high anxiety did slightly better on an SSRI.",
+   "Trouble sleeping was more common on bupropion.",
+   "The authors rate the evidence as low certainty. Anxiety wasn't the main thing most of the studies measured."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33627334",
+  "topics": [
+   "prescriptions/statins/muscle-pain-after-stopping",
+   "prescriptions/statins/symptoms-persist-or-return"
+  ],
+  "source": "BMJ, 2021, PubMed 33627334",
+  "source_url": "https://doi.org/10.1136/bmj.n135",
+  "title": "Trial: 200 people with statin muscle pain got statin and placebo by turns",
+  "lines": [
+   "Muscle symptoms were the same on the statin as on the placebo.",
+   "18 people quit during a statin period because of muscle pain. 13 quit during a placebo period.",
+   "Two thirds of those who finished went back on a statin.",
+   "It tested atorvastatin 20 mg only. Severe muscle pain with dark urine is rare and needs care right away."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34167639",
+  "topics": [
+   "prescriptions/statins/brain-fog-memory"
+  ],
+  "source": "J Am Coll Cardiol, 2021, PubMed 34167639",
+  "source_url": "https://doi.org/10.1016/j.jacc.2021.04.075",
+  "title": "Study: statins and memory in adults 65 and older",
+  "lines": [
+   "People on statins did as well on memory and thinking tests over time as people who weren't.",
+   "They got dementia no more often.",
+   "It looks at groups over years. It doesn't rule out a short-term effect in one person."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38554713",
+  "topics": [
+   "prescriptions/statins/blood-sugar-rise"
+  ],
+  "source": "Lancet Diabetes Endocrinol, 2024, PubMed 38554713",
+  "source_url": "https://doi.org/10.1016/S2213-8587(24)00040-8",
+  "title": "19 trials, 123,940 people: new diabetes on a statin or a placebo",
+  "lines": [
+   "Low or medium dose: 1.3% a year got diabetes on the statin, against 1.2% on placebo.",
+   "High dose: 4.8% a year, against 3.5% on placebo.",
+   "The low-dose and high-dose trials followed different people, so compare each rate only with its own placebo group."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-21035591",
+  "topics": [
+   "prescriptions/blood-pressure/ace-cough-after-stopping"
+  ],
+  "source": "Am J Med, 2010, PubMed 21035591",
+  "source_url": "https://doi.org/10.1016/j.amjmed.2010.06.014",
+  "title": "125 studies, 198,130 people: cough from ACE inhibitors",
+  "lines": [
+   "About 11.5% of people on enalapril got a cough. The drug label said 1.3%.",
+   "About 2.6% stopped enalapril because of the cough. The label said 0.1%.",
+   "Most other ACE inhibitors looked similar.",
+   "It counts how many got the cough, not how long it took to clear."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34559625",
+  "topics": [
+   "prescriptions/blood-pressure/ace-cough-after-stopping",
+   "prescriptions/blood-pressure/cough-after-switch-to-arb"
+  ],
+  "source": "J Pharm Pharm Sci, 2021, PubMed 34559625",
+  "source_url": "https://doi.org/10.18433/jpps31632",
+  "title": "11 trials in China, 1,815 people: cough on an ACE inhibitor or another drug",
+  "lines": [
+   "101 of 930 people on an ACE inhibitor got a cough (11%).",
+   "20 of 885 on other blood pressure drugs did (2%).",
+   "The other drugs weren't all ARBs. It doesn't follow people who switched."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31107359",
+  "topics": [
+   "prescriptions/blood-pressure/amlodipine-ankle-swelling"
+  ],
+  "source": "J Hypertens, 2019, PubMed 31107359",
+  "source_url": "https://doi.org/10.1097/HJH.0000000000002145",
+  "title": "22 trials, 7,226 people: swelling on amlodipine or a placebo",
+  "lines": [
+   "17% had swelling on amlodipine, against 6% on placebo.",
+   "It was more common on 10 mg than on 2.5 or 5 mg.",
+   "More than a third of the swelling on amlodipine probably wasn't from the drug.",
+   "It doesn't say how fast the swelling went down after stopping."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-21558959",
+  "topics": [
+   "prescriptions/blood-pressure/amlodipine-ankle-swelling"
+  ],
+  "source": "J Hypertens, 2011, PubMed 21558959",
+  "source_url": "https://doi.org/10.1097/HJH.0b013e3283472643",
+  "title": "106 studies, 99,469 people: swelling on calcium channel blockers",
+  "lines": [
+   "11% had swelling, against 3% on placebo or another drug.",
+   "After 6 months it reached 24%.",
+   "2% stopped the drug because of it. After 6 months that reached 5%.",
+   "It covers the whole drug family, not only amlodipine."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-12117400",
+  "topics": [
+   "prescriptions/blood-pressure/metoprolol-fatigue"
+  ],
+  "source": "JAMA, 2002, PubMed 12117400",
+  "source_url": "https://doi.org/10.1001/jama.288.3.351",
+  "title": "15 trials, over 35,000 people: tiredness on beta-blockers",
+  "lines": [
+   "For every 57 people treated for a year, 1 more reported tiredness than on placebo.",
+   "Older beta-blockers caused more tiredness than newer ones.",
+   "Depression was no more common.",
+   "It covers the whole drug family, not only metoprolol. It doesn't say whether the tiredness wears off."
+  ],
+  "period": "2002",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10636257",
+  "topics": [
+   "prescriptions/blood-pressure/metoprolol-form-switch"
+  ],
+  "source": "J Am Coll Cardiol, 2000, PubMed 10636257",
+  "source_url": "https://doi.org/10.1016/s0735-1097(99)00504-5",
+  "title": "Study: metoprolol tartrate and succinate compared in 27 people with heart failure",
+  "lines": [
+   "Both forms helped the heart about equally over the long term.",
+   "A full dose of either one had the same short-term effect.",
+   "It was a small study of people with heart failure. It didn't switch anyone from one form to the other for blood pressure."
+  ],
+  "period": "2000",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-1579326",
+  "topics": [
+   "prescriptions/birth-control/missed-pills-unprotected-sex"
+  ],
+  "source": "Obstet Gynecol, 1992, PubMed 1579326",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/1579326/",
+  "title": "Study: 15 women skipped 4 birth control pills in a row on purpose",
+  "lines": [
+   "None of them released an egg.",
+   "Their hormones stayed low.",
+   "It was a very small study from 1992. It measured hormones and didn't count pregnancies."
+  ],
+  "period": "1992",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36130667",
+  "topics": [
+   "prescriptions/birth-control/minipill-late-3-hours",
+   "prescriptions/birth-control/pill-taken-late"
+  ],
+  "source": "Contraception, 2023, PubMed 36130667",
+  "source_url": "https://doi.org/10.1016/j.contraception.2022.09.002",
+  "title": "Trial: norgestrel mini-pill taken 6 hours late or skipped once, 46 women",
+  "lines": [
+   "30% released an egg in each test month.",
+   "Only 2 women had cervical mucus in the fertile range: one after a late pill and one after a skipped pill.",
+   "The researchers say one late or missed pill has little effect on protection.",
+   "It tested norgestrel 0.075 mg, sold as Opill, and no other mini-pill. It didn't count pregnancies."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24780631",
+  "topics": [
+   "prescriptions/birth-control/depo-weight-gain"
+  ],
+  "source": "Contraception, 2014, PubMed 24780631",
+  "source_url": "https://doi.org/10.1016/j.contraception.2014.03.011",
+  "title": "Study: weight after 1 year on the Depo shot or a copper IUD",
+  "lines": [
+   "Women on the shot gained about 4 lb on average, mostly fat.",
+   "Weight stayed the same with the copper IUD.",
+   "Only 26 matched pairs finished the year."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-19811711",
+  "topics": [
+   "prescriptions/birth-control/depo-prolonged-bleeding"
+  ],
+  "source": "J Coll Physicians Surg Pak, 2009, PubMed 19811711",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/19811711/",
+  "title": "Study: bleeding on the under-the-skin Depo shot, 25 women for a year",
+  "lines": [
+   "By the end of the year, 56% were bleeding less than usual.",
+   "None got pregnant.",
+   "It is a very small study from Pakistan."
+  ],
+  "period": "2009",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39813053",
+  "topics": [
+   "prescriptions/isotretinoin/relapse-after-course"
+  ],
+  "source": "JAMA Dermatol, 2025, PubMed 39813053",
+  "source_url": "https://doi.org/10.1001/jamadermatol.2024.5416",
+  "title": "Study: acne after isotretinoin in 19,907 people",
+  "lines": [
+   "22.5% had acne come back.",
+   "8.2% took isotretinoin again.",
+   "It came back more often in women.",
+   "A higher total dose made it less likely to come back.",
+   "It used insurance records from 2017 to 2020, so mild acne that nobody treated isn't counted."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-42223172",
+  "topics": [
+   "prescriptions/isotretinoin/relapse-after-course"
+  ],
+  "source": "J Eur Acad Dermatol Venereol, 2026, PubMed 42223172",
+  "source_url": "https://doi.org/10.1111/jdv.70524",
+  "title": "Trial: two total doses of isotretinoin compared",
+  "lines": [
+   "A year after stopping, acne was back in 27% on 120 mg per kg and in 32% on 150 mg per kg.",
+   "That difference is small enough to be chance.",
+   "It was done at one clinic, in people with moderate to severe acne."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-11319385",
+  "topics": [
+   "prescriptions/isotretinoin/initial-breakout"
+  ],
+  "source": "Ann Dermatol Venereol, 2001, PubMed 11319385",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/11319385/",
+  "title": "Clinic report from France: 32 people whose acne got much worse on isotretinoin",
+  "lines": [
+   "26 were men and 6 were women.",
+   "Most needed steroid pills and a lower isotretinoin dose.",
+   "Being young, male and having many clogged pores made it more likely.",
+   "These were the severe cases. It doesn't say how common a mild early breakout is."
+  ],
+  "period": "2001",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35092165",
+  "topics": [
+   "prescriptions/isotretinoin/joint-back-pain"
+  ],
+  "source": "J Cosmet Dermatol, 2022, PubMed 35092165",
+  "source_url": "https://doi.org/10.1111/jocd.14807",
+  "title": "Study: back pain on isotretinoin or antibiotics, 201 people with acne",
+  "lines": [
+   "21 people on isotretinoin got inflammatory back pain. Nobody on antibiotics did.",
+   "11 had swelling in the joints at the base of the spine.",
+   "It cleared completely in most of them after they stopped.",
+   "It counts one type of back pain, not every ache. The people were all treated for moderate to severe acne."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30350907",
+  "topics": [
+   "prescriptions/isotretinoin/hair-thinning"
+  ],
+  "source": "J Cosmet Dermatol, 2019, PubMed 30350907",
+  "source_url": "https://doi.org/10.1111/jocd.12800",
+  "title": "Study: hair counts before and during isotretinoin",
+  "lines": [
+   "Hair count and thickness didn't change enough to rule out chance.",
+   "It was short and didn't test very high doses."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41328837",
+  "topics": [
+   "prescriptions/isotretinoin/dryness-duration"
+  ],
+  "source": "Med J Malaysia, 2025, PubMed 41328837",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/41328837/",
+  "title": "Study: dry eyes after about 17 weeks on isotretinoin",
+  "lines": [
+   "Eye discomfort scored 43 on isotretinoin, against 18 in people with acne who hadn't taken it.",
+   "They had lost more of the oil glands in their eyelids, and their tears dried faster.",
+   "It checked people once, during treatment. It doesn't show whether the eyes recovered afterward."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-18622366",
+  "topics": [
+   "prescriptions/adhd/stimulant-stopped-working"
+  ],
+  "source": "CNS Spectr, 2008, PubMed 18622366",
+  "source_url": "https://doi.org/10.1017/s1092852900016898",
+  "title": "Study: 272 children on Vyvanse for up to a year",
+  "lines": [
+   "Symptoms improved in the first 4 weeks and stayed better.",
+   "147 of the 272 finished the study.",
+   "Of those who finished, more than 95% were rated improved.",
+   "Almost half left early, and people often leave when a drug isn't working. There was no placebo group."
+  ],
+  "period": "2008",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22780921",
+  "topics": [
+   "prescriptions/adhd/stimulant-stopped-working"
+  ],
+  "source": "J Clin Psychiatry, 2012, PubMed 22780921",
+  "source_url": "https://doi.org/10.4088/JCP.11m07430",
+  "title": "Trial: adults kept on Vyvanse or switched to a placebo",
+  "lines": [
+   "75% of those switched to placebo got their symptoms back.",
+   "9% of those who stayed on Vyvanse did.",
+   "Most of it came back within 2 weeks.",
+   "Everyone had already done well on the drug. The test phase was short."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-12352276",
+  "topics": [
+   "prescriptions/otc/benadryl-nightly-tolerance"
+  ],
+  "source": "J Clin Psychopharmacol, 2002, PubMed 12352276",
+  "source_url": "https://doi.org/10.1097/00004714-200210000-00012",
+  "title": "Trial: 15 men took Benadryl (50 mg) twice a day for 4 days",
+  "lines": [
+   "On day 1 it made them clearly sleepier than a placebo.",
+   "By day 4 there was no difference.",
+   "It measured daytime sleepiness in healthy men, not sleep at night. It doesn't cover what happens after stopping."
+  ],
+  "period": "2002",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20203244",
+  "topics": [
+   "prescriptions/otc/afrin-rebound-how-long",
+   "prescriptions/otc/steroid-spray-to-quit-decongestant"
+  ],
+  "source": "Am J Respir Crit Care Med, 2010, PubMed 20203244",
+  "source_url": "https://doi.org/10.1164/rccm.200911-1701OC",
+  "title": "Trial: 19 healthy people used Afrin 3 times a day for 14 days, then added Flonase",
+  "lines": [
+   "After 14 days on Afrin (oxymetazoline), their noses were more blocked than on day 1.",
+   "Three days of Flonase (fluticasone) opened them up again.",
+   "They had healthy noses and only 2 weeks of Afrin. People who have used it for months or years may take longer."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29373043",
+  "topics": [
+   "prescriptions/otc/expired-epipen-used"
+  ],
+  "source": "Prehosp Emerg Care, 2018, PubMed 29373043",
+  "source_url": "https://doi.org/10.1080/10903127.2017.1402109",
+  "title": "Lab study: epinephrine more than 2.5 years past its date",
+  "lines": [
+   "It was still full strength.",
+   "It was still sterile.",
+   "It tested 6 syringes kept in a hospital pharmacy, not pens carried in a bag or a car. If an expired pen is all you have, use it and call 911."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16721796",
+  "topics": [
+   "prescriptions/otc/expired-pain-reliever",
+   "prescriptions/otc/expired-antihistamine",
+   "prescriptions/otc/expired-liquid-cold-medicine"
+  ],
+  "source": "J Pharm Sci, 2006, PubMed 16721796",
+  "source_url": "https://doi.org/10.1002/jps.20636",
+  "title": "Government testing: 122 drugs past their expiration dates",
+  "lines": [
+   "88% of the 3,005 batches were still good at least a year past the date.",
+   "For those, the average extra time was 66 months.",
+   "It varied a lot from batch to batch.",
+   "These were military stockpiles that had been stored properly, not opened bottles in a bathroom. The summary doesn't list each drug."
+  ],
+  "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23711878",
+  "topics": [
+   "prescriptions/otc/meds-stored-in-heat"
+  ],
+  "source": "Ann Emerg Med, 2013, PubMed 23711878",
+  "source_url": "https://doi.org/10.1016/j.annemergmed.2013.04.018",
+  "title": "Study: 5 emergency drugs kept in a doctor's vehicle for up to a year",
+  "lines": [
+   "Adrenaline and one other drug stayed good for the whole year.",
+   "Lorazepam went bad within 4 weeks.",
+   "Two muscle relaxers went bad within months.",
+   "These are injected emergency drugs, most of them meant for a fridge. Store-bought pills weren't tested."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-8037411",
+  "topics": [
+   "prescriptions/otc/ibuprofen-with-high-blood-pressure"
+  ],
+  "source": "Ann Intern Med, 1994, PubMed 8037411",
+  "source_url": "https://doi.org/10.7326/0003-4819-121-4-199408150-00011",
+  "title": "Review of trials: anti-inflammatory painkillers and blood pressure",
+  "lines": [
+   "They raised average blood pressure by 5 points.",
+   "They got in the way of blood pressure medicine, most of all beta-blockers.",
+   "Aspirin and sulindac raised it the least.",
+   "It is from 1994. It covers the whole painkiller family and doesn't give a number for ibuprofen here."
+  ],
+  "period": "1994",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-21501216",
+  "topics": [
+   "prescriptions/otc/grapefruit-with-statin"
+  ],
+  "source": "Br J Clin Pharmacol, 2011, PubMed 21501216",
+  "source_url": "https://doi.org/10.1111/j.1365-2125.2011.03996.x",
+  "title": "Study: 130 people on atorvastatin drank grapefruit juice every day for 90 days",
+  "lines": [
+   "In the 60 who kept their usual dose, the drug level in the blood went up by 19% to 26%.",
+   "Liver and muscle tests stayed normal.",
+   "Cholesterol barely changed.",
+   "It tested atorvastatin with about 10 oz of juice a day. Other statins, such as simvastatin, react more strongly."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-12598144",
+  "topics": [
+   "prescriptions/otc/ibuprofen-plus-aspirin"
+  ],
+  "source": "Lancet, 2003, PubMed 12598144",
+  "source_url": "https://doi.org/10.1016/s0140-6736(03)12509-3",
+  "title": "Study: 7,107 heart patients on daily low-dose aspirin",
+  "lines": [
+   "Those who also took ibuprofen had about twice the risk of dying during the study.",
+   "All of them had already been in the hospital for heart disease. People who need ibuprofen may be sicker to begin with, so this doesn't prove the ibuprofen did it."
+  ],
+  "period": "2003",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10566713",
+  "topics": [
+   "prescriptions/otc/ibuprofen-then-drinks",
+   "prescriptions/otc/daily-ibuprofen-regular-drinker",
+   "prescriptions/otc/ibuprofen-for-hangover"
+  ],
+  "source": "Am J Gastroenterol, 1999, PubMed 10566713",
+  "source_url": "https://doi.org/10.1111/j.1572-0241.1999.01517.x",
+  "title": "Study: serious stomach bleeding, painkillers and alcohol",
+  "lines": [
+   "21 or more drinks a week came with 2.8 times the risk of a serious bleed.",
+   "Drinkers who took ibuprofen regularly had 2.7 times the risk.",
+   "Taking ibuprofen once in a while wasn't linked to bleeding.",
+   "The authors had less data on ibuprofen than on aspirin. These are comparisons, not the chance that one person will bleed."
+  ],
+  "period": "1999",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28028813",
+  "topics": [
+   "prescriptions/adhd/tablets-crumble"
+  ],
+  "source": "J Pharm Pharmacol, 2017, PubMed 28028813",
+  "source_url": "https://doi.org/10.1111/jphp.12671",
+  "title": "Study: 88 people tried to split 4 kinds of tablet",
+  "lines": [
+   "A tablet splitter gave more even halves than splitting by hand.",
+   "More than 25% of small scored tablets couldn't be split by hand.",
+   "41% of large tablets with no score line broke into more than 2 pieces in the splitter.",
+   "They used dummy tablets, not a stimulant."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-42367407",
+  "topics": [
+   "supplements/ashwagandha/liver-enzymes"
+  ],
+  "source": "Cureus, 2026, PubMed 42367407",
+  "source_url": "https://doi.org/10.7759/cureus.109764",
+  "title": "Review: 25 people with liver injury after ashwagandha",
+  "lines": [
+   "It usually started after weeks of use, with yellow skin and itching.",
+   "Most recovered over weeks to months after stopping.",
+   "One needed a liver transplant.",
+   "Three who already had cirrhosis died.",
+   "These are published case reports, so they lean toward the serious ones. They don't show how often it happens."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31991029",
+  "topics": [
+   "supplements/ashwagandha/liver-enzymes"
+  ],
+  "source": "Liver Int, 2020, PubMed 31991029",
+  "source_url": "https://doi.org/10.1111/liv.14393",
+  "title": "Case reports: 5 people with liver injury after ashwagandha, Iceland and US",
+  "lines": [
+   "All five turned yellow, 2 to 12 weeks after starting.",
+   "Itching and yellow skin lasted 5 to 20 weeks.",
+   "Four had normal tests again within 1 to 5 months. The fifth couldn't be followed.",
+   "Four of the five were taking other supplements too."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-43127897",
+  "topics": [
+   "supplements/herbal/ashwagandha-thyroid"
+  ],
+  "source": "J Diet Suppl, 2026, PubMed 43127897",
+  "source_url": "https://doi.org/10.1080/19390211.2026.2768187",
+  "title": "Review of 13 trials: ashwagandha, thyroid and stress hormones",
+  "lines": [
+   "TSH fell slightly as the dose went up.",
+   "The stress hormone cortisol fell more clearly.",
+   "The authors call the thyroid result uncertain because so few trials measured it."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33338583",
+  "topics": [
+   "supplements/herbal/ashwagandha-thyroid",
+   "supplements/ashwagandha/stomach-upset",
+   "supplements/herbal/ashwagandha-stomach-drowsy"
+  ],
+  "source": "Complement Ther Med, 2021, PubMed 33338583",
+  "source_url": "https://doi.org/10.1016/j.ctim.2020.102642",
+  "title": "Trial: 80 healthy people took ashwagandha root or a placebo for 8 weeks",
+  "lines": [
+   "Nobody reported a side effect.",
+   "Thyroid levels didn't change enough to rule out chance.",
+   "Rare problems wouldn't show up in a trial this small."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34559859",
+  "topics": [
+   "supplements/ashwagandha/how-long-to-work",
+   "supplements/ashwagandha/drowsiness-vivid-dreams"
+  ],
+  "source": "PLoS One, 2021, PubMed 34559859",
+  "source_url": "https://doi.org/10.1371/journal.pone.0257843",
+  "title": "Review: ashwagandha and sleep, 5 trials with 400 people",
+  "lines": [
+   "It helped sleep a little.",
+   "It helped more in people with insomnia, at 600 mg a day or more, and after 8 weeks or more.",
+   "People felt more alert when they got up, not less.",
+   "The authors say there isn't enough data on long-term safety."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36252717",
+  "topics": [
+   "supplements/turmeric/liver-symptoms",
+   "supplements/turmeric/with-black-pepper"
+  ],
+  "source": "Am J Med, 2023, PubMed 36252717",
+  "source_url": "https://doi.org/10.1016/j.amjmed.2022.09.026",
+  "title": "US liver injury network: 10 cases after turmeric",
+  "lines": [
+   "5 of the 10 went to the hospital. One died of liver failure.",
+   "6 of the 10 cases came after 2017 began.",
+   "3 of the 7 products tested also had black pepper extract.",
+   "7 of the 10 carried a gene that is uncommon in the general public.",
+   "These are the serious cases doctors sent in. They don't show how often it happens."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9619120",
+  "topics": [
+   "supplements/turmeric/with-black-pepper"
+  ],
+  "source": "Planta Med, 1998, PubMed 9619120",
+  "source_url": "https://doi.org/10.1055/s-2006-957450",
+  "title": "Study: black pepper extract and curcumin in healthy volunteers",
+  "lines": [
+   "After 2 g of curcumin alone, there was almost none in their blood.",
+   "With 20 mg of black pepper extract added, the amount absorbed went up 20 times.",
+   "It was a small study of one dose. It shows more is absorbed, not that it works better or is safer."
+  ],
+  "period": "1998",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27189593",
+  "topics": [
+   "supplements/fat-burners/green-tea-extract-liver"
+  ],
+  "source": "Drug Saf, 2016, PubMed 27189593",
+  "source_url": "https://doi.org/10.1007/s40264-016-0428-7",
+  "title": "US liver injury network: 6 women with liver injury after SLIMQUICK",
+  "lines": [
+   "Three went to the hospital. One needed a liver transplant.",
+   "All six survived.",
+   "Green tea extract was on the label of 5 of the 6 products.",
+   "The products had several ingredients. These cases are from 2007 to 2011."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20442348",
+  "topics": [
+   "supplements/fat-burners/yohimbine-anxiety-bp",
+   "supplements/fat-burners/heart-racing"
+  ],
+  "source": "Ann Pharmacother, 2010, PubMed 20442348",
+  "source_url": "https://doi.org/10.1345/aph.1P060",
+  "title": "California poison center: 238 calls about yohimbine, 2000 to 2006",
+  "lines": [
+   "43% had a fast heartbeat.",
+   "33% were anxious or agitated.",
+   "25% had high blood pressure.",
+   "46% had an upset stomach.",
+   "They were more likely than the average caller to have a serious outcome.",
+   "People call when something goes wrong, so this isn't how often it happens to everyone who takes it."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29047215",
+  "topics": [
+   "supplements/fat-burners/bitter-orange-chest-pain"
+  ],
+  "source": "Phytother Res, 2018, PubMed 29047215",
+  "source_url": "https://doi.org/10.1002/ptr.5953",
+  "title": "Trial: 16 people took bitter orange extract, caffeine or both",
+  "lines": [
+   "Bitter orange alone didn't raise blood pressure or heart rate.",
+   "Top blood pressure rose only after more than 300 mg of caffeine, with or without bitter orange.",
+   "It was one dose while sitting still for 3 hours. Fat burners often mix it with more stimulants."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30501608",
+  "topics": [
+   "supplements/nootropics/phenibut-withdrawal"
+  ],
+  "source": "Bosn J Basic Med Sci, 2019, PubMed 30501608",
+  "source_url": "https://doi.org/10.17305/bjbms.2018.4008",
+  "title": "Review: 22 published cases of phenibut withdrawal",
+  "lines": [
+   "Many had severe agitation and needed strong medicine in the hospital.",
+   "Some cases looked like a dangerous reaction to a psychiatric drug.",
+   "Many were young and used other drugs too.",
+   "Published cases are the worst ones. Stopping suddenly after regular use can be dangerous, so talk to a doctor first."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30070980",
+  "topics": [
+   "supplements/nootropics/tianeptine-reaction",
+   "supplements/nootropics/tianeptine-withdrawal"
+  ],
+  "source": "MMWR Morb Mortal Wkly Rep, 2018, PubMed 30070980",
+  "source_url": "https://doi.org/10.15585/mmwr.mm6730a2",
+  "title": "CDC: poison center calls about tianeptine, 2000 to 2017",
+  "lines": [
+   "Calls went up from 2014 to 2017.",
+   "Most callers were 21 to 40, and most had a moderate outcome.",
+   "Some effects looked like opioids.",
+   "Many calls were about withdrawal.",
+   "It counts calls, not everyone who took it. In 83 calls, other substances were involved too."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41886310",
+  "topics": [
+   "supplements/kratom/mixed-with-other-substances",
+   "supplements/kratom/extract-vs-leaf-dependence"
+  ],
+  "source": "MMWR Morb Mortal Wkly Rep, 2026, PubMed 41886310",
+  "source_url": "https://doi.org/10.15585/mmwr.mm7511a1",
+  "title": "CDC: 14,449 poison center reports about kratom, 2015 to 2025",
+  "lines": [
+   "There were 3,434 reports in 2025, up from 258 in 2015.",
+   "Kratom with another substance led to a serious outcome in 57% to 66% of reports each year. Alone, it was 41% to 49%.",
+   "233 deaths were reported. In 184 of them, another substance was involved too.",
+   "It counts reports to poison centers, not everyone who took kratom. It doesn't compare extract with leaf."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35220331",
+  "topics": [
+   "supplements/kratom/withdrawal-duration",
+   "supplements/kratom/restless-legs-insomnia-quitting"
+  ],
+  "source": "J Addict Med, 2022, PubMed 35220331",
+  "source_url": "https://doi.org/10.1097/ADM.0000000000000986",
+  "title": "Survey: 129 US adults who used kratom",
+  "lines": [
+   "30% met the test for a kratom use problem in the past year.",
+   "Withdrawal was moderate: upset stomach, restlessness, anxiety, low energy and craving.",
+   "9% had cut back on work, social life or hobbies because of it.",
+   "It was a small online survey. It doesn't say how many days withdrawal lasted."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35114689",
+  "topics": [
+   "supplements/kratom/contaminated-product"
+  ],
+  "source": "J Food Prot, 2022, PubMed 35114689",
+  "source_url": "https://doi.org/10.4315/JFP-21-319",
+  "title": "FDA and CDC: the 2017 to 2018 Salmonella outbreak from kratom",
+  "lines": [
+   "199 people in 41 states got sick.",
+   "54 went to the hospital. Nobody died.",
+   "42 of the 76 kratom samples the FDA tested had Salmonella (55%).",
+   "It is one outbreak. The samples came from places linked to it, so other kratom may differ."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30204686",
+  "topics": [
+   "supplements/kratom/pregnancy-newborn"
+  ],
+  "source": "Obstet Gynecol, 2018, PubMed 30204686",
+  "source_url": "https://doi.org/10.1097/AOG.0000000000002871",
+  "title": "Case reports: 2 pregnant women dependent on kratom",
+  "lines": [
+   "Both had withdrawal like opioid withdrawal.",
+   "Both got better on opioid replacement medicine.",
+   "It is two cases, and the summary doesn't say how the babies did."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38686923",
+  "topics": [
+   "supplements/legal-highs/delta-8-bad-reaction",
+   "supplements/legal-highs/delta-8-child-ate"
+  ],
+  "source": "Clin Toxicol (Phila), 2024, PubMed 38686923",
+  "source_url": "https://doi.org/10.1080/15563650.2024.2340115",
+  "title": "US poison centers: 5,022 cases with delta-8 and similar THC, 2021 to 2022",
+  "lines": [
+   "98% were delta-8.",
+   "30% were children under 6. Age 2 was the most common.",
+   "38% had a serious medical outcome.",
+   "10% went to a regular hospital bed and 5% to intensive care.",
+   "People call when something goes wrong, so this isn't how often it happens to everyone."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41029884",
+  "topics": [
+   "supplements/legal-highs/delta-8-child-ate"
+  ],
+  "source": "Inj Epidemiol, 2025, PubMed 41029884",
+  "source_url": "https://doi.org/10.1186/s40621-025-00617-6",
+  "title": "US poison centers: 232 children under 6 who ate delta-8",
+  "lines": [
+   "Half were about 3 or younger.",
+   "76% became very sleepy or hard to wake.",
+   "The more they ate for their weight, the worse and longer it was.",
+   "If a child ate one, call Poison Help at 1-800-222-1222. Call 911 if they are hard to wake or breathing slowly."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37217977",
+  "topics": [
+   "supplements/legal-highs/delta-8-bad-reaction"
+  ],
+  "source": "J Cannabis Res, 2023, PubMed 37217977",
+  "source_url": "https://doi.org/10.1186/s42238-023-00191-y",
+  "title": "Study: 2,184 bad reactions to delta-8 described on Reddit",
+  "lines": [
+   "16% were anxiety.",
+   "16% were coughing.",
+   "9% were paranoia.",
+   "Overall they looked like reactions to regular cannabis.",
+   "The shares come from a sample of posts. People who had a bad time are more likely to post."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31137991",
+  "topics": [
+   "supplements/energy-drinks/heart-racing",
+   "supplements/energy-drinks/multiple-cans-one-day"
+  ],
+  "source": "J Am Heart Assoc, 2019, PubMed 31137991",
+  "source_url": "https://doi.org/10.1161/JAHA.118.011318",
+  "title": "Trial: 34 healthy young adults drank 32 oz of energy drink in an hour",
+  "lines": [
+   "Their blood pressure went up more than on a placebo drink.",
+   "A heart timing measure (QT) got 6 to 8 milliseconds longer than on placebo.",
+   "They were healthy and were watched for 4 hours. Chest pain, fainting or an uneven heartbeat needs emergency care."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24019267",
+  "topics": [
+   "supplements/energy-drinks/panic-anxiety"
+  ],
+  "source": "Depress Anxiety, 2014, PubMed 24019267",
+  "source_url": "https://doi.org/10.1002/da.22175",
+  "title": "Study: energy drinks and anxiety in young Australian adults",
+  "lines": [
+   "Men who drank more had more anxiety.",
+   "That link didn't show up in women.",
+   "There was no link with depression or stress.",
+   "It is a survey, so it can't say which came first."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38362247",
+  "topics": [
+   "supplements/energy-drinks/panic-anxiety",
+   "supplements/caffeine-pills/jitters-anxiety"
+  ],
+  "source": "Front Psychol, 2024, PubMed 38362247",
+  "source_url": "https://doi.org/10.3389/fpsyg.2024.1270246",
+  "title": "Review: caffeine and anxiety in healthy people",
+  "lines": [
+   "Caffeine raised anxiety.",
+   "The effect was much larger above 400 mg.",
+   "It pools studies that differ a lot from each other. It covers all caffeine, not only pills or energy drinks."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26781580",
+  "topics": [
+   "supplements/energy-drinks/with-alcohol"
+  ],
+  "source": "Hum Psychopharmacol, 2016, PubMed 26781580",
+  "source_url": "https://doi.org/10.1002/hup.2513",
+  "title": "Review of 14 studies: alcohol with and without energy drinks",
+  "lines": [
+   "People who mix the two drink more than people who don't mix.",
+   "The same person drank about as much on nights with the mix as on nights without it.",
+   "It counts how much people drank, not injuries or how drunk they felt."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36764046",
+  "topics": [
+   "supplements/pre-workout/dry-scooping"
+  ],
+  "source": "Eat Behav, 2023, PubMed 36764046",
+  "source_url": "https://doi.org/10.1016/j.eatbeh.2023.101705",
+  "title": "Survey: 2,731 Canadian teens and young adults",
+  "lines": [
+   "17% had dry scooped in the past year.",
+   "It was 22% of men and 14% of women.",
+   "It counts who did it, not what happened to them."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38881969",
+  "topics": [
+   "supplements/pre-workout/dry-scooping"
+  ],
+  "source": "SAGE Open Med Case Rep, 2024, PubMed 38881969",
+  "source_url": "https://doi.org/10.1177/2050313X241261157",
+  "title": "Case report: a healthy 25-year-old had a heart attack after dry scooping",
+  "lines": [
+   "He had used the product with water for 8 months.",
+   "Three days after he began dry scooping, a clot blocked a main heart artery.",
+   "Doctors opened it with a stent.",
+   "It is one case and can't prove the powder caused it. Chest pain needs a 911 call."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31014016",
+  "topics": [
+   "supplements/pre-workout/heart-racing",
+   "supplements/pre-workout/stomach-diarrhea",
+   "supplements/pre-workout/tingling-itch"
+  ],
+  "source": "Nutrients, 2019, PubMed 31014016",
+  "source_url": "https://doi.org/10.3390/nu11040855",
+  "title": "Survey: 872 regular pre-workout users",
+  "lines": [
+   "54% had side effects, including skin reactions, heart effects and nausea.",
+   "Women had them more often than men.",
+   "14% took two or more servings at once.",
+   "18% took it more than once a day.",
+   "It was a social media survey. The summary doesn't split the 54% by symptom."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22139410",
+  "topics": [
+   "supplements/pre-workout/tingling-itch"
+  ],
+  "source": "Amino Acids, 2012, PubMed 22139410",
+  "source_url": "https://doi.org/10.1007/s00726-011-1169-7",
+  "title": "Trial: 11 adults took beta-alanine, the ingredient that tingles",
+  "lines": [
+   "After 1.6 g dissolved in water, tingling peaked at about 15 minutes.",
+   "The same dose in slow-release tablets felt no different from a placebo.",
+   "It was a very small trial."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33755516",
+  "topics": [
+   "supplements/pre-workout/unlabeled-stimulant"
+  ],
+  "source": "Clin Toxicol (Phila), 2021, PubMed 33755516",
+  "source_url": "https://doi.org/10.1080/15563650.2021.1894333",
+  "title": "Lab tests: 17 brands of sports and weight-loss supplements",
+  "lines": [
+   "They held 9 stimulants that aren't allowed in supplements.",
+   "8 of the 17 brands had more than one of them.",
+   "Two brands had four in the same product.",
+   "The researchers picked brands that listed one of these stimulants on the label, so most supplements aren't like this."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39552387",
+  "topics": [
+   "supplements/vitamin-d/mood-did-it-help",
+   "supplements/vitamin-d/anxiety-after-starting"
+  ],
+  "source": "Psychol Med, 2024, PubMed 39552387",
+  "source_url": "https://doi.org/10.1017/S0033291724001697",
+  "title": "Review: vitamin D and mood, 31 trials with 24,189 people",
+  "lines": [
+   "It lowered depression symptoms a little.",
+   "It helped more in people who already had symptoms.",
+   "Trials longer than 24 weeks found little or no effect.",
+   "It didn't change anxiety either way.",
+   "The authors say more good trials are needed."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35268051",
+  "topics": [
+   "supplements/vitamin-d/insomnia"
+  ],
+  "source": "Nutrients, 2022, PubMed 35268051",
+  "source_url": "https://doi.org/10.3390/nu14051076",
+  "title": "Review: vitamin D and sleep, 19 studies",
+  "lines": [
+   "In the 3 best trials, people slept better on vitamin D than on a placebo.",
+   "Results for sleep disorders were mixed.",
+   "It looked at whether vitamin D helps sleep. It didn't look for people it kept awake."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36960692",
+  "topics": [
+   "supplements/creatine/water-weight-first-weeks",
+   "supplements/creatine/women-weight"
+  ],
+  "source": "J Int Soc Sports Nutr, 2023, PubMed 36960692",
+  "source_url": "https://doi.org/10.1080/15502783.2023.2193556",
+  "title": "Trial: 13 college dancers took creatine or a placebo for 6 weeks",
+  "lines": [
+   "Body water went up by about 1 lb on creatine.",
+   "Lean mass on the scan went up by about 4 lb.",
+   "All of them were women, and only 7 took creatine. The scan counts water as lean mass."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40265319",
+  "topics": [
+   "supplements/creatine/hair-loss"
+  ],
+  "source": "J Int Soc Sports Nutr, 2025, PubMed 40265319",
+  "source_url": "https://doi.org/10.1080/15502783.2025.2495229",
+  "title": "Trial: creatine and hair loss, 12 weeks",
+  "lines": [
+   "Hair growth was the same on creatine as on a placebo.",
+   "DHT, the hormone linked to hair loss, didn't change.",
+   "Only 38 people finished. Hair loss over years wasn't tested."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41199218",
+  "topics": [
+   "supplements/creatine/kidney-blood-test"
+  ],
+  "source": "BMC Nephrol, 2025, PubMed 41199218",
+  "source_url": "https://doi.org/10.1186/s12882-025-04558-6",
+  "title": "Review of 21 studies: creatine and kidney tests",
+  "lines": [
+   "Creatinine in the blood went up slightly.",
+   "Kidney function (GFR) didn't change enough to rule out chance.",
+   "The authors think the rise comes from using creatine, not from kidney harm.",
+   "It pools small studies. If you have kidney disease, ask your doctor first."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40198156",
+  "topics": [
+   "supplements/creatine/stomach-cramps",
+   "supplements/creatine/bloating-loading-phase"
+  ],
+  "source": "J Int Soc Sports Nutr, 2025, PubMed 40198156",
+  "source_url": "https://doi.org/10.1080/15502783.2025.2488937",
+  "title": "Review of 685 creatine trials with 12,839 people on creatine",
+  "lines": [
+   "4.6% reported side effects on creatine, against 4.2% on placebo.",
+   "5.5% had stomach or gut trouble, against 4.1%.",
+   "0.5% had muscle cramps or pain, against 0.1%.",
+   "All of these differences are small enough to be chance.",
+   "Trials often use healthy, active people. The review doesn't give a separate number for bloating."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-18373286",
+  "topics": [
+   "supplements/creatine/stomach-cramps",
+   "supplements/creatine/bloating-loading-phase"
+  ],
+  "source": "Res Sports Med, 2008, PubMed 18373286",
+  "source_url": "https://doi.org/10.1080/15438620701693280",
+  "title": "Trial: 59 top soccer players took creatine two ways for 28 days",
+  "lines": [
+   "10 g at once: 56% had diarrhea.",
+   "Two 5 g doses: 29% did.",
+   "Placebo: 35% did.",
+   "The groups were small."
+  ],
+  "period": "2008",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32956536",
+  "topics": [
+   "supplements/magnesium/cramps-restless-legs"
+  ],
+  "source": "Cochrane Database Syst Rev, 2020, PubMed 32956536",
+  "source_url": "https://doi.org/10.1002/14651858.CD009402.pub3",
+  "title": "Cochrane review: magnesium for muscle cramps, 11 trials with 735 people",
+  "lines": [
+   "In older adults with night cramps, it did about as well as a placebo.",
+   "For cramps in pregnancy, the results didn't agree.",
+   "11% to 37% had side effects on magnesium, mostly diarrhea. Without it, 10% to 14% did.",
+   "No trial tested cramps from exercise."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38738598",
+  "topics": [
+   "supplements/magnesium/cramps-restless-legs"
+  ],
+  "source": "J Clin Sleep Med, 2024, PubMed 38738598",
+  "source_url": "https://doi.org/10.5664/jcsm.11206",
+  "title": "Small study: magnesium citrate for restless legs, 12 adults for 8 weeks",
+  "lines": [
+   "Their symptoms got better.",
+   "Their magnesium blood level didn't change.",
+   "Everyone knew they were taking magnesium and there was no placebo group."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32969946",
+  "topics": [
+   "supplements/magnesium/constipation-relief"
+  ],
+  "source": "Am J Gastroenterol, 2021, PubMed 32969946",
+  "source_url": "https://doi.org/10.14309/ajg.0000000000000942",
+  "title": "Trial: 90 adults with long-term constipation took magnesium oxide, senna or a placebo",
+  "lines": [
+   "68% improved on magnesium oxide.",
+   "69% improved on senna.",
+   "12% improved on the placebo.",
+   "Nobody had a severe side effect.",
+   "It tested magnesium oxide only. Almost all of the patients were women."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2407766",
+  "topics": [
+   "supplements/magnesium/form-and-diarrhea"
+  ],
+  "source": "J Am Coll Nutr, 1990, PubMed 2407766",
+  "source_url": "https://doi.org/10.1080/07315724.1990.10720349",
+  "title": "Study: how much magnesium the body takes in from citrate and oxide",
+  "lines": [
+   "Much more was absorbed from citrate than from oxide.",
+   "Oxide hardly dissolves in water.",
+   "It measured magnesium in urine, not diarrhea. Glycinate wasn't tested."
+  ],
+  "period": "1990",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40918053",
+  "topics": [
+   "supplements/magnesium/glycinate-for-sleep"
+  ],
+  "source": "Nat Sci Sleep, 2025, PubMed 40918053",
+  "source_url": "https://doi.org/10.2147/NSS.S524348",
+  "title": "Trial: magnesium glycinate for poor sleep, 155 adults for 4 weeks",
+  "lines": [
+   "Insomnia scores fell by 3.9 points on magnesium and by 2.3 on a placebo.",
+   "The researchers call the benefit modest.",
+   "People rated their own sleep. The trial lasted only 4 weeks."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31379418",
+  "topics": [
+   "supplements/magnesium/kidney-disease"
+  ],
+  "source": "J Clin Biochem Nutr, 2019, PubMed 31379418",
+  "source_url": "https://doi.org/10.3164/jcbn.18-117",
+  "title": "Study: magnesium blood levels in 193 people taking magnesium oxide every day",
+  "lines": [
+   "10 of them had too much magnesium in the blood (5%).",
+   "Severe kidney disease and higher doses made it more likely. Age didn't.",
+   "Only 193 of 2,176 patients had the blood test, so they were probably the ones doctors worried about."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27855744",
+  "topics": [
+   "supplements/melatonin/actual-dose-vs-label"
+  ],
+  "source": "J Clin Sleep Med, 2017, PubMed 27855744",
+  "source_url": "https://doi.org/10.5664/jcsm.6462",
+  "title": "Lab tests: 31 melatonin supplements",
+  "lines": [
+   "More than 71% were off by more than 10% from the label.",
+   "They ranged from 83% less than the label to 478% more.",
+   "26% also had serotonin in them.",
+   "It was published in 2017. The products on sale now may differ."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31722088",
+  "topics": [
+   "supplements/melatonin/next-day-grogginess",
+   "supplements/melatonin/headache",
+   "supplements/melatonin/nightmares-vivid-dreams"
+  ],
+  "source": "CNS Drugs, 2019, PubMed 31722088",
+  "source_url": "https://doi.org/10.1007/s40263-019-00680-w",
+  "title": "Review: side effects in 37 melatonin trials",
+  "lines": [
+   "1.7% reported daytime sleepiness.",
+   "0.7% reported headache and 0.7% reported dizziness.",
+   "Nightmares were reported, but rarely.",
+   "Most went away within days or after stopping.",
+   "Most trials lasted 4 weeks or less."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-21845053",
+  "topics": [
+   "supplements/melatonin/stopping-after-long-term-use"
+  ],
+  "source": "Ther Clin Risk Manag, 2011, PubMed 21845053",
+  "source_url": "https://doi.org/10.2147/TCRM.S23036",
+  "title": "Study: 244 people took slow-release melatonin for 6 to 12 months, then stopped",
+  "lines": [
+   "Stopping didn't bring insomnia back worse than before.",
+   "They had no withdrawal symptoms.",
+   "Some of the benefit stayed.",
+   "There was no placebo group. It tested one slow-release version."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41310257",
+  "topics": [
+   "supplements/berberine/weight-loss-results"
+  ],
+  "source": "Int J Obes (Lond), 2026, PubMed 41310257",
+  "source_url": "https://doi.org/10.1038/s41366-025-01943-x",
+  "title": "Review: berberine and weight, 23 trials",
+  "lines": [
+   "People on berberine lost about 2 lb more than people who weren't.",
+   "Their waists were about half an inch smaller.",
+   "The authors say some of the trials weren't blinded or randomized well."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-18442638",
+  "topics": [
+   "supplements/berberine/stomach-first-weeks"
+  ],
+  "source": "Metabolism, 2008, PubMed 18442638",
+  "source_url": "https://doi.org/10.1016/j.metabol.2008.01.013",
+  "title": "Study: berberine for type 2 diabetes, 3 months",
+  "lines": [
+   "20 patients (34.5%) had stomach side effects, and they passed.",
+   "Blood sugar fell, starting in the first week.",
+   "In newly diagnosed people it fell about as much as on metformin.",
+   "It was a small pilot study from 2008."
+  ],
+  "period": "2008",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37447150",
+  "topics": [
+   "supplements/b6/tingling-numbness"
+  ],
+  "source": "Nutrients, 2023, PubMed 37447150",
+  "source_url": "https://doi.org/10.3390/nu15132823",
+  "title": "Review: vitamin B6 and nerve problems",
+  "lines": [
+   "High B6, usually from supplements, can cause numbness and tingling.",
+   "People said they felt better after stopping it.",
+   "The summary doesn't give a safe dose or say how long recovery takes."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33809274",
+  "topics": [
+   "supplements/b12/energy-how-long"
+  ],
+  "source": "Nutrients, 2021, PubMed 33809274",
+  "source_url": "https://doi.org/10.3390/nu13030923",
+  "title": "Review: B12 for thinking, mood and tiredness, 16 trials with 6,276 people",
+  "lines": [
+   "It didn't help thinking or depression.",
+   "Only one trial measured tiredness.",
+   "These people weren't clearly low in B12. People who are low can feel better once it is treated."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37432180",
+  "topics": [
+   "supplements/collagen/hair-skin-nails-how-long"
+  ],
+  "source": "Nutrients, 2023, PubMed 37432180",
+  "source_url": "https://doi.org/10.3390/nu15092080",
+  "title": "Review: collagen for skin, 26 trials with 1,721 people",
+  "lines": [
+   "Skin held more water and was stretchier than on a placebo.",
+   "How long people took it made a difference for moisture.",
+   "The authors found bias in the trials. Hair and nails weren't part of it."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35639457",
+  "topics": [
+   "supplements/collagen/digestive-upset"
+  ],
+  "source": "JMIR Form Res, 2022, PubMed 35639457",
+  "source_url": "https://doi.org/10.2196/36339",
+  "title": "Small study: 20 g of collagen a day in healthy women",
+  "lines": [
+   "13 of the 14 who finished had fewer stomach symptoms, including bloating.",
+   "Only 14 of the 40 finished, and there was no placebo group. People it upset may have quit."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37541528",
+  "topics": [
+   "supplements/probiotics/ibs-how-long",
+   "supplements/probiotics/gas-bloating-first-weeks"
+  ],
+  "source": "Gastroenterology, 2023, PubMed 37541528",
+  "source_url": "https://doi.org/10.1053/j.gastro.2023.07.018",
+  "title": "Review: probiotics for IBS, 82 trials with 10,332 people",
+  "lines": [
+   "Some strains helped some symptoms.",
+   "The evidence was mostly low or very low quality.",
+   "Side effects were no more common than on a placebo.",
+   "The summary doesn't say how many weeks it took."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36269141",
+  "topics": [
+   "supplements/probiotics/gas-bloating-first-weeks"
+  ],
+  "source": "Gut Microbes, 2022, PubMed 36269141",
+  "source_url": "https://doi.org/10.1080/19490976.2022.2122668",
+  "title": "Trial: one probiotic strain in 76 healthy adults for 6 weeks",
+  "lines": [
+   "47% had less bloating, burping and gas, against 22% on a placebo.",
+   "It tested one strain, Bacillus subtilis BS50. Other probiotics may act differently."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22566526",
+  "topics": [
+   "supplements/zinc/nausea-empty-stomach"
+  ],
+  "source": "CMAJ, 2012, PubMed 22566526",
+  "source_url": "https://doi.org/10.1503/cmaj.111990",
+  "title": "Review: zinc for colds, 17 trials with 2,121 people",
+  "lines": [
+   "People on zinc were 64% more likely to feel sick than people on a placebo.",
+   "They were 65% more likely to report a bad taste.",
+   "Adults' colds were about 2.6 days shorter. Children's weren't.",
+   "It doesn't compare zinc with food and without."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-3335323",
+  "topics": [
+   "supplements/zinc/long-term-copper-low"
+  ],
+  "source": "Gastroenterology, 1988, PubMed 3335323",
+  "source_url": "https://doi.org/10.1016/0016-5085(88)90445-3",
+  "title": "Case report: low copper after 10 months of too much zinc",
+  "lines": [
+   "The patient had anemia and low white blood cells.",
+   "Iron didn't help.",
+   "Two months of copper pills didn't fix it either. Copper through a vein did.",
+   "It is one case, from 1988."
+  ],
+  "period": "1988",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38291989",
+  "topics": [
+   "supplements/protein-powder/acne"
+  ],
+  "source": "J Dermatol, 2024, PubMed 38291989",
+  "source_url": "https://doi.org/10.1111/1346-8138.17109",
+  "title": "Trial: whey protein in 49 men with acne for 6 months",
+  "lines": [
+   "Acne changed about the same with whey as without it.",
+   "It was small. All of them were young men who already had acne."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38633058",
+  "topics": [
+   "supplements/protein-powder/acne"
+  ],
+  "source": "Dermatol Res Pract, 2024, PubMed 38633058",
+  "source_url": "https://doi.org/10.1155/2024/2158229",
+  "title": "Study in Jordan: whey protein use in 100 people with acne and 101 without",
+  "lines": [
+   "47% of those with acne took whey.",
+   "28% of those without acne did.",
+   "It shows a link, not a cause. A small trial found no difference."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20630022",
+  "topics": [
+   "supplements/herbal/kava-liver"
+  ],
+  "source": "Liver Int, 2010, PubMed 20630022",
+  "source_url": "https://doi.org/10.1111/j.1478-3231.2010.02308.x",
+  "title": "Review: how kava harms the liver",
+  "lines": [
+   "Kava can injure the liver, both as an extract and as the traditional drink.",
+   "The author ties it mostly to high doses, long use and poor-quality kava.",
+   "It is one author's review and the summary gives no count of cases."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-42517224",
+  "topics": [
+   "supplements/fish-oil/irregular-heartbeat"
+  ],
+  "source": "Circ Arrhythm Electrophysiol, 2026, PubMed 42517224",
+  "source_url": "https://doi.org/10.1161/CIRCEP.125.014785",
+  "title": "Review: omega-3 and irregular heartbeat, 35 trials with 114,592 people",
+  "lines": [
+   "The risk went up only in people at high risk of heart disease who took more than 1,500 mg a day.",
+   "For them, about 8 more people in 1,000 got it (atrial fibrillation).",
+   "Lower doses didn't show a clear rise.",
+   "The 1,500 mg counts EPA plus DHA, not the weight of the capsule."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28427779",
+  "topics": [
+   "prescriptions/otc/nsaid-with-fish-oil-or-turmeric"
+  ],
+  "source": "Clin Nutr, 2018, PubMed 28427779",
+  "source_url": "https://doi.org/10.1016/j.clnu.2017.03.027",
+  "title": "Review: fish oil and bleeding, 8 studies with over 600 people",
+  "lines": [
+   "Bleeding was no more common on fish oil.",
+   "Some of the people were also on blood thinners.",
+   "These were patients given special nutrition drinks, not capsules with a painkiller. Turmeric wasn't studied."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30700194",
+  "topics": [
+   "supplements/detox-tea/long-term-laxative-use",
+   "supplements/detox-tea/diarrhea-cramps"
+  ],
+  "source": "Scand J Gastroenterol, 2019, PubMed 30700194",
+  "source_url": "https://doi.org/10.1080/00365521.2018.1563806",
+  "title": "Review: stimulant laxatives, 5 trials with 1,008 people",
+  "lines": [
+   "Up to 72% had side effects, mostly diarrhea and stomach pain.",
+   "The authors found no good evidence for using them longer than 4 weeks.",
+   "It tested laxative pills and drops. Senna, the usual laxative in detox teas, is in the same family but wasn't in these trials."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26465986",
+  "topics": [
+   "supplements/fat-burners/heart-racing",
+   "supplements/pre-workout/stacked-with-coffee"
+  ],
+  "source": "N Engl J Med, 2015, PubMed 26465986",
+  "source_url": "https://doi.org/10.1056/NEJMsa1504267",
+  "title": "US emergency rooms: about 23,000 visits a year from supplements",
+  "lines": [
+   "About 2,150 people a year were admitted.",
+   "Weight-loss and energy products caused 72% of the visits for chest pain or a racing heart.",
+   "More than half of those heart visits were by people aged 20 to 34.",
+   "It is an estimate from 3,667 real cases in 2004 to 2013."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2556977",
+  "topics": [
+   "prescriptions/blood-pressure/ace-cough-after-stopping"
+  ],
+  "source": "Arch Intern Med, 1989, PubMed 2556977",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/2556977/",
+  "title": "Study: 209 people on enalapril at one clinic",
+  "lines": [
+   "22 stopped because of a dry cough that wouldn't quit (11%).",
+   "The cough was gone within 2 weeks in 21 of those 22.",
+   "Women stopped because of it more often than men: 15% against 6%.",
+   "It is from 1989 and comes from one clinic's records. If a cough lasts longer than a few weeks after stopping, ask a doctor."
+  ],
+  "period": "1989",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-8583482",
+  "topics": [
+   "prescriptions/blood-pressure/cough-after-switch-to-arb"
+  ],
+  "source": "J Hum Hypertens, 1995, PubMed 8583482",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/8583482/",
+  "title": "Trial: 135 people who coughed on lisinopril tried another drug",
+  "lines": [
+   "29% coughed on losartan.",
+   "72% coughed on lisinopril again.",
+   "34% coughed on a water pill.",
+   "It lasted 8 weeks at most. The water pill group shows that some of the coughing had nothing to do with the drugs."
+  ],
+  "period": "1995",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9089428",
+  "topics": [
+   "prescriptions/blood-pressure/cough-after-switch-to-arb"
+  ],
+  "source": "J Clin Pharmacol, 1997, PubMed 9089428",
+  "source_url": "https://doi.org/10.1002/j.1552-4604.1997.tb04788.x",
+  "title": "Trial: 84 older adults who coughed on lisinopril tried another drug",
+  "lines": [
+   "18% coughed on losartan.",
+   "97% coughed on lisinopril again.",
+   "21% coughed on a different kind of pill, metolazone.",
+   "It lasted 10 weeks at most and nobody in it smoked."
+  ],
+  "period": "1997",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32582495",
+  "topics": [
+   "prescriptions/blood-pressure/metoprolol-fatigue"
+  ],
+  "source": "Cureus, 2020, PubMed 32582495",
+  "source_url": "https://doi.org/10.7759/cureus.8236",
+  "title": "Case report: an 84-year-old man with confusion, tiredness and nightmares on metoprolol",
+  "lines": [
+   "It had gone on for 4 weeks.",
+   "He also had trouble walking and sleeping.",
+   "Doctors ruled out heart and brain causes.",
+   "It is one case, and the summary doesn't say how he did afterward. Don't stop metoprolol suddenly. Ask your doctor."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26054031",
+  "topics": [
+   "prescriptions/statins/brain-fog-memory"
+  ],
+  "source": "JAMA Intern Med, 2015, PubMed 26054031",
+  "source_url": "https://doi.org/10.1001/jamainternmed.2015.2092",
+  "title": "Study: memory loss soon after starting a cholesterol drug, UK records",
+  "lines": [
+   "People starting a statin were diagnosed with memory loss in the first 30 days more often than people on no drug.",
+   "The same was true for people starting other cholesterol drugs.",
+   "Statins and the other drugs looked the same when compared directly.",
+   "The researchers say new patients may just be watched more closely. It counts diagnoses, not mild brain fog."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-12885101",
+  "topics": [
+   "prescriptions/statins/brain-fog-memory",
+   "prescriptions/statins/symptoms-persist-or-return"
+  ],
+  "source": "Pharmacotherapy, 2003, PubMed 12885101",
+  "source_url": "https://doi.org/10.1592/phco.23.7.871.32720",
+  "title": "Review: 60 FDA reports of memory loss on a statin",
+  "lines": [
+   "About half noticed it within 2 months of starting.",
+   "14 of the 25 people whose outcome after stopping was reported got better.",
+   "It came back in 4 people who took the statin again.",
+   "These are reports, not proof. None of the 60 included memory test results."
+  ],
+  "period": "2003",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9834039",
+  "topics": [
+   "prescriptions/otc/grapefruit-with-statin"
+  ],
+  "source": "Clin Pharmacol Ther, 1998, PubMed 9834039",
+  "source_url": "https://doi.org/10.1016/S0009-9236(98)90130-8",
+  "title": "Trial: 10 healthy people took simvastatin with grapefruit juice",
+  "lines": [
+   "The amount of simvastatin in their blood was 16 times higher on average.",
+   "The researchers say to avoid large amounts of grapefruit juice with simvastatin.",
+   "They drank a lot of strong juice. Other statins react much less, so ask a pharmacist about yours."
+  ],
+  "period": "1998",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16415703",
+  "topics": [
+   "prescriptions/ssri/sertraline-stopping-tinnitus"
+  ],
+  "source": "J Clin Psychopharmacol, 2006, PubMed 16415703",
+  "source_url": "https://doi.org/10.1097/01.jcp.0000195111.86650.19",
+  "title": "Trial: sertraline or a placebo for severe tinnitus, 76 people for 16 weeks",
+  "lines": [
+   "The ringing got less severe and less loud on sertraline than on the placebo.",
+   "People whose mood got better saw the ringing improve more.",
+   "These people had tinnitus before they took sertraline. It doesn't cover ringing that began on the drug."
+  ],
+  "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27703829",
+  "topics": [
+   "prescriptions/ssri/sertraline-stopping-tinnitus"
+  ],
+  "source": "Case Rep Psychiatry, 2016, PubMed 27703829",
+  "source_url": "https://doi.org/10.1155/2016/1790692",
+  "title": "Case report: ringing in both ears after several weeks on sertraline",
+  "lines": [
+   "A 50-year-old woman was taking 50 mg a day.",
+   "The ringing went away completely soon after she stopped.",
+   "It is one case. She had also stopped daily aspirin just before she started sertraline. Ask your doctor before you stop."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-11105740",
+  "topics": [
+   "prescriptions/ssri/sertraline-weight-change"
+  ],
+  "source": "J Clin Psychiatry, 2000, PubMed 11105740",
+  "source_url": "https://doi.org/10.4088/jcp.v61n1109",
+  "title": "Trial: 284 people on sertraline, fluoxetine or paroxetine for about 7 months",
+  "lines": [
+   "Weight went up slightly on sertraline, but the change was small enough to be chance.",
+   "People on paroxetine gained clearly more.",
+   "Only 48 of the 96 people on sertraline finished."
+  ],
+  "period": "2000",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38851198",
+  "topics": [
+   "prescriptions/ssri/withdrawal-lasting-months",
+   "prescriptions/ndri/bupropion-stopping",
+   "prescriptions/snri/venlafaxine-after-final-taper-dose"
+  ],
+  "source": "Lancet Psychiatry, 2024, PubMed 38851198",
+  "source_url": "https://doi.org/10.1016/S2215-0366(24)00133-0",
+  "title": "Review: symptoms after stopping an antidepressant, 79 studies with 21,002 people",
+  "lines": [
+   "31% had at least one symptom after stopping.",
+   "17% did after stopping a placebo.",
+   "About 3% had severe symptoms, against about 1% on a placebo.",
+   "The researchers put the share caused by stopping the drug at about 15%.",
+   "Venlafaxine was one of the drugs with the most symptoms.",
+   "It counts how many people had symptoms, not how long they lasted. A correction was published later in 2024."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-15014696",
+  "topics": [
+   "prescriptions/ndri/bupropion-stopping"
+  ],
+  "source": "Prim Care Companion J Clin Psychiatry, 1999, PubMed 15014696",
+  "source_url": "https://doi.org/10.4088/pcc.v01n0205",
+  "title": "Case report: symptoms after stopping bupropion suddenly",
+  "lines": [
+   "A 32-year-old man had been taking it to quit smoking.",
+   "He became irritable and anxious, couldn't sleep, and had headaches and body aches.",
+   "It is one case from 1999. The authors suggest a slow taper."
+  ],
+  "period": "1999",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16259546",
+  "topics": [
+   "prescriptions/snri/venlafaxine-after-final-taper-dose"
+  ],
+  "source": "J Clin Psychiatry, 2005, PubMed 16259546",
+  "source_url": "https://doi.org/10.4088/jcp.v66n1015",
+  "title": "Trial: 163 people on sertraline or venlafaxine, then stopped",
+  "lines": [
+   "By the planned test, stopping symptoms were about the same on both.",
+   "A second look found fewer moderate to severe symptoms with sertraline.",
+   "The second look wasn't planned in advance, so it is weaker evidence."
+  ],
+  "period": "2005",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40353578",
+  "topics": [
+   "prescriptions/glp1/switch-semaglutide-to-tirzepatide"
+  ],
+  "source": "N Engl J Med, 2025, PubMed 40353578",
+  "source_url": "https://doi.org/10.1056/NEJMoa2416394",
+  "title": "Trial: tirzepatide or semaglutide for 72 weeks, 751 people",
+  "lines": [
+   "People on tirzepatide lost 20% of their weight.",
+   "People on semaglutide lost 14%.",
+   "Stomach side effects were the most common on both, mostly while the dose was going up.",
+   "Nobody switched. Each person took one drug the whole time. The maker of tirzepatide paid for the trial."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41088952",
+  "topics": [
+   "prescriptions/glp1/switch-semaglutide-to-tirzepatide"
+  ],
+  "source": "Endocrinol Metab (Seoul), 2025, PubMed 41088952",
+  "source_url": "https://doi.org/10.3803/EnM.2025.2420",
+  "title": "Study: 15 people with type 2 diabetes switched from semaglutide to tirzepatide",
+  "lines": [
+   "All of them switched because they weren't losing enough weight.",
+   "After 3 months, A1C fell by 0.7 points in the 5 people on 10 mg.",
+   "In the 10 people on 7.5 mg, nothing changed clearly.",
+   "With only 15 people, the weight results could be chance."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41399474",
+  "topics": [
+   "prescriptions/glp1/stopped-blood-sugar-rebound",
+   "prescriptions/glp1/stopped-weight-regain"
+  ],
+  "source": "EClinicalMedicine, 2025, PubMed 41399474",
+  "source_url": "https://doi.org/10.1016/j.eclinm.2025.103680",
+  "title": "Review: what happened after stopping a GLP-1, 18 trials with 3,771 people",
+  "lines": [
+   "With type 2 diabetes, A1C went back up by 0.65 points and weight by about 4.5 lb.",
+   "With obesity, weight went back up by about 12 lb and A1C by 0.25 points.",
+   "Blood pressure rose again too in people with obesity.",
+   "The trials differed a lot from each other. If you have diabetes, stopping needs a plan with your doctor."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39888616",
+  "topics": [
+   "prescriptions/glp1/restart-after-weeks-off"
+  ],
+  "source": "JAMA Netw Open, 2025, PubMed 39888616",
+  "source_url": "https://doi.org/10.1001/jamanetworkopen.2024.57349",
+  "title": "Study: stopping and restarting a GLP-1, 125,474 US adults",
+  "lines": [
+   "65% of people without diabetes stopped within a year. With type 2 diabetes, 47% did.",
+   "Within a year of stopping, 36% without diabetes and 47% with it had started again.",
+   "The more weight people regained, the more likely they were to restart.",
+   "It doesn't say whether side effects were worse the second time."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-42621629",
+  "topics": [
+   "prescriptions/glp1/semaglutide-hair-loss",
+   "prescriptions/glp1/tirzepatide-hair-loss-regrowth"
+  ],
+  "source": "Skin Appendage Disord, 2026, PubMed 42621629",
+  "source_url": "https://doi.org/10.1159/000553070",
+  "title": "Review: hair loss on GLP-1 drugs, 17 studies",
+  "lines": [
+   "Hair loss was about 40% more likely on a GLP-1.",
+   "Shedding, the kind that often follows fast weight loss, was the main type.",
+   "Pattern hair loss was more likely too.",
+   "The authors think weight loss and missing nutrients cause most of it. The summary doesn't say how long regrowth took."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36339230",
+  "topics": [
+   "prescriptions/glp1/sulfur-burps",
+   "prescriptions/glp1/side-effects-at-dose-increase"
+  ],
+  "source": "Front Public Health, 2022, PubMed 36339230",
+  "source_url": "https://doi.org/10.3389/fpubh.2022.996179",
+  "title": "Study: 5,442 FDA reports of stomach problems on semaglutide",
+  "lines": [
+   "Burping stood out more than any other stomach problem, compared with reports on other drugs.",
+   "Problems were reported more in the early weeks and less as time went on.",
+   "It counts reports, so it can't say how many people get burps. It doesn't say how long they lasted."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37392810",
+  "topics": [
+   "prescriptions/glp1/compounded-dose-measuring-error"
+  ],
+  "source": "J Am Pharm Assoc (2003), 2023, PubMed 37392810",
+  "source_url": "https://doi.org/10.1016/j.japh.2023.06.017",
+  "title": "Poison center cases: 3 people who took too much compounded semaglutide",
+  "lines": [
+   "Two of them injected 10 times the right dose.",
+   "All three had nausea, vomiting and belly pain, and for most it lasted days.",
+   "One needed IV fluids and nausea medicine.",
+   "One had mixed up milliliters, units and milligrams.",
+   "It is three cases. If you took too much, call Poison Help at 1-800-222-1222."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26380503",
+  "topics": [
+   "prescriptions/finasteride/stopping-hair-outcome"
+  ],
+  "source": "Skinmed, 2015, PubMed 26380503",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/26380503/",
+  "title": "Survey: 100 men on finasteride plus minoxidil for at least 2 years",
+  "lines": [
+   "11% stopped because it wasn't working.",
+   "1 of the 100 stopped because of a sexual side effect.",
+   "Low sex drive was reported by 4% and erection problems by 3%.",
+   "It covers why men stopped, not what their hair did afterward. The men volunteered to answer."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38112005",
+  "topics": [
+   "prescriptions/finasteride/brain-fog"
+  ],
+  "source": "Expert Opin Drug Saf, 2024, PubMed 38112005",
+  "source_url": "https://doi.org/10.1080/14740338.2023.2294926",
+  "title": "Study: 54,766 reports about finasteride from around the world",
+  "lines": [
+   "1,624 of them were about thinking or memory problems (3%).",
+   "That is more than expected compared with other drugs.",
+   "In 58% of those, the person hadn't recovered when the report was made.",
+   "Younger men and men taking it for hair loss reported it more.",
+   "These are reports, so news stories can push the number up. They don't show how often it happens."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32977793",
+  "topics": [
+   "prescriptions/isotretinoin/joint-back-pain"
+  ],
+  "source": "BMC Musculoskelet Disord, 2020, PubMed 32977793",
+  "source_url": "https://doi.org/10.1186/s12891-020-03656-w",
+  "title": "Study: 94 people with muscle or joint symptoms on isotretinoin",
+  "lines": [
+   "70% had low back pain.",
+   "53% had sore muscles and 48% had sore joints.",
+   "A higher total dose came with more back pain.",
+   "Only people who already had symptoms were examined, so these aren't the odds for everyone."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-7918010",
+  "topics": [
+   "prescriptions/isotretinoin/dryness-duration",
+   "prescriptions/isotretinoin/joint-back-pain"
+  ],
+  "source": "Br J Dermatol, 1994, PubMed 7918010",
+  "source_url": "https://doi.org/10.1111/j.1365-2133.1994.tb08524.x",
+  "title": "Study: 720 people followed for about 5 years after isotretinoin",
+  "lines": [
+   "7% still had symptoms, all of them mild.",
+   "About 5% had dry skin, eyes or lips.",
+   "2% had joint or muscle symptoms.",
+   "It is from 1994. People reported their own symptoms, and some may have had another cause."
+  ],
+  "period": "1994",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-1305994",
+  "topics": [
+   "prescriptions/isotretinoin/dryness-duration",
+   "prescriptions/isotretinoin/relapse-after-course"
+  ],
+  "source": "Riv Eur Sci Med Farmacol, 1992, PubMed 1305994",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/1305994/",
+  "title": "Study: 116 people with severe acne, 6 months of isotretinoin",
+  "lines": [
+   "84% had dry, cracked lips and 54% had dry skin during treatment.",
+   "92% were clear or much better at the end.",
+   "Three and a half years later, 81% still were.",
+   "It is from 1992. It doesn't say how fast the dryness went away."
+  ],
+  "period": "1992",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10036599",
+  "topics": [
+   "prescriptions/birth-control/minipill-irregular-bleeding"
+  ],
+  "source": "Eur J Contracept Reprod Health Care, 1998, PubMed 10036599",
+  "source_url": "https://doi.org/10.3109/13625189809167250",
+  "title": "Trial: 1,320 women on one of two mini-pills for a year",
+  "lines": [
+   "With desogestrel, bleeding was often long or frequent at first, then eased over time.",
+   "With levonorgestrel, it didn't ease in the same way.",
+   "Neither is norethindrone, the usual mini-pill in the US."
+  ],
+  "period": "1998",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2125544",
+  "topics": [
+   "prescriptions/birth-control/minipill-irregular-bleeding"
+  ],
+  "source": "Contraception, 1990, PubMed 2125544",
+  "source_url": "https://doi.org/10.1016/0010-7824(90)90077-9",
+  "title": "Clinic records: 358 women on a mini-pill",
+  "lines": [
+   "Irregular periods were the main reason for quitting: 48% of those who quit.",
+   "Almost 40% kept a mostly regular cycle.",
+   "Three got pregnant over 18,125 months of use in all.",
+   "It is from 1990 and one clinic. The summary doesn't name the pill."
+  ],
+  "period": "1990",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2947777",
+  "topics": [
+   "prescriptions/birth-control/depo-prolonged-bleeding"
+  ],
+  "source": "Contraception, 1986, PubMed 2947777",
+  "source_url": "https://doi.org/10.1016/0010-7824(86)90004-1",
+  "title": "Trial: 1,216 women on the Depo shot for a year, 7 countries",
+  "lines": [
+   "On the standard 150 mg dose, 59% were still using it after a year.",
+   "12.5% quit because their periods stopped.",
+   "None on the standard dose got pregnant.",
+   "It is from 1986. The summary doesn't say how many quit because of long bleeding."
+  ],
+  "period": "1986",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33080250",
+  "topics": [
+   "prescriptions/adhd/appetite-weight-loss"
+  ],
+  "source": "Neurosci Biobehav Rev, 2021, PubMed 33080250",
+  "source_url": "https://doi.org/10.1016/j.neubiorev.2020.09.031",
+  "title": "Review: weight and height on methylphenidate, 18 studies with 4,868 children",
+  "lines": [
+   "Weight fell a little compared with other children the same age, mostly in the first year.",
+   "Height gain slowed a little in the first 2 to 2.5 years.",
+   "The dose and the form didn't change this.",
+   "It covers Ritalin-type drugs in children, not Adderall or Vyvanse."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20215923",
+  "topics": [
+   "prescriptions/adhd/appetite-weight-loss"
+  ],
+  "source": "J Am Acad Child Adolesc Psychiatry, 2010, PubMed 20215923",
+  "source_url": "https://doi.org/10.1097/00004583-201001000-00006",
+  "title": "Study: growth in 281 children on Vyvanse for up to 15 months",
+  "lines": [
+   "Children kept getting taller, but more slowly than expected.",
+   "On average they didn't gain weight during the study.",
+   "The heaviest and tallest children, and those new to stimulants, were affected most.",
+   "It can't say whether they catch up by adulthood."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27536342",
+  "topics": [
+   "prescriptions/adhd/generic-manufacturer-switch"
+  ],
+  "source": "Ther Adv Psychopharmacol, 2016, PubMed 27536342",
+  "source_url": "https://doi.org/10.1177/2045125316643674",
+  "title": "Trial: adults switched between brand-name Concerta and a generic",
+  "lines": [
+   "They were more satisfied with Concerta, both for how well it worked and for side effects.",
+   "They didn't know which one they were taking.",
+   "Everyone chose to stay on Concerta at the end.",
+   "It tested one Canadian generic of Concerta, not Adderall."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30046925",
+  "topics": [
+   "prescriptions/otc/sleep-aid-older-adult-confusion"
+  ],
+  "source": "Osteoporos Int, 2018, PubMed 30046925",
+  "source_url": "https://doi.org/10.1007/s00198-018-4564-z",
+  "title": "Review: older allergy pills and falls in older people, 5 studies",
+  "lines": [
+   "Falls with an injury, or broken bones, were about twice as likely with older antihistamines.",
+   "Older antihistamines include Benadryl and the usual store sleep aids. It is a small number of studies."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-11570937",
+  "topics": [
+   "prescriptions/otc/sleep-aid-older-adult-confusion",
+   "prescriptions/otc/antihistamine-urinary-retention"
+  ],
+  "source": "Arch Intern Med, 2001, PubMed 11570937",
+  "source_url": "https://doi.org/10.1001/archinte.161.17.2091",
+  "title": "Study: 426 hospital patients aged 70 or older",
+  "lines": [
+   "114 of them got Benadryl (diphenhydramine).",
+   "They were 70% more likely to show signs of sudden confusion.",
+   "They were 2.5 times as likely to need a urinary catheter.",
+   "Higher doses made most problems more likely.",
+   "They were already sick in the hospital. A healthy person at home may differ."
+  ],
+  "period": "2001",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17593074",
+  "topics": [
+   "prescriptions/otc/tylenol-for-hangover"
+  ],
+  "source": "Aliment Pharmacol Ther, 2007, PubMed 17593074",
+  "source_url": "https://doi.org/10.1111/j.1365-2036.2007.03368.x",
+  "title": "Trial: Tylenol every day for 10 days in people who have 1 to 3 drinks a day",
+  "lines": [
+   "They took 4 g a day, the most allowed.",
+   "One liver test went up slightly by day 11.",
+   "Nobody had signs of liver injury.",
+   "These were light daily drinkers in a trial. It doesn't cover heavy drinking, taking more than the label says, or not eating."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28568743",
+  "topics": [
+   "prescriptions/otc/ibuprofen-for-hangover",
+   "prescriptions/otc/tylenol-for-hangover"
+  ],
+  "source": "Hum Psychopharmacol, 2017, PubMed 28568743",
+  "source_url": "https://doi.org/10.1002/hup.2600",
+  "title": "Review: hangover remedies tested from 2009 to 2016, 6 studies",
+  "lines": [
+   "Some drinks and extracts eased tiredness, nausea or stomach ache.",
+   "Nothing helped every symptom.",
+   "It lists plant extracts and drinks. The summary doesn't mention any painkiller."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10854958",
+  "topics": [
+   "prescriptions/otc/naproxen-and-alcohol",
+   "prescriptions/otc/daily-ibuprofen-regular-drinker"
+  ],
+  "source": "Ann Epidemiol, 2000, PubMed 10854958",
+  "source_url": "https://doi.org/10.1016/s1047-2797(00)00040-5",
+  "title": "Study: stomach bleeding and other severe gut problems, painkillers and heavy drinking",
+  "lines": [
+   "Ibuprofen or naproxen without heavy drinking: 1.9 times the risk.",
+   "Heavy drinking without them: 2.4 times.",
+   "Both together: 6.5 times.",
+   "Heavy drinking here means people who had been treated for an alcohol problem. It doesn't cover a few drinks one evening."
+  ],
+  "period": "2000",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-3044869",
+  "topics": [
+   "prescriptions/otc/ibuprofen-with-high-blood-pressure"
+  ],
+  "source": "J Int Med Res, 1988, PubMed 3044869",
+  "source_url": "https://doi.org/10.1177/030006058801600302",
+  "title": "Trial: ibuprofen in people on blood pressure medicine",
+  "lines": [
+   "1,600 mg a day didn't raise their blood pressure clearly.",
+   "Three people gained a lot of weight, which can mean the body is holding water.",
+   "It is from 1988. Everyone was on propranolol or a water pill. Other studies found that this family of painkillers does raise blood pressure."
+  ],
+  "period": "1988",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20027942",
+  "topics": [
+   "prescriptions/otc/pepto-black-tongue-or-stool"
+  ],
+  "source": "J Drugs Dermatol, 2009, PubMed 20027942",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/20027942/",
+  "title": "Case report: a black tongue from Pepto-Bismol",
+  "lines": [
+   "It went back to pink by itself later the same day.",
+   "He took it again and it turned black again.",
+   "Black tongue from other medicines usually cleared after stopping too.",
+   "It is one man. Black, sticky, foul-smelling stool without Pepto can be bleeding and needs a doctor."
+  ],
+  "period": "2009",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-11505742",
+  "topics": [
+   "prescriptions/otc/expired-eye-drops"
+  ],
+  "source": "Cent Eur J Public Health, 2001, PubMed 11505742",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/11505742/",
+  "title": "Lab study: germs in 92 bottles of eye drops at an eye clinic",
+  "lines": [
+   "35% of the opened bottles had germs after 2 weeks of use.",
+   "10% of the sealed bottles did.",
+   "It tested bottles, not people, so it doesn't say how many got an infection."
+  ],
+  "period": "2001",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34326630",
+  "topics": [
+   "prescriptions/otc/expired-eye-drops"
+  ],
+  "source": "Clin Ophthalmol, 2021, PubMed 34326630",
+  "source_url": "https://doi.org/10.2147/OPTH.S320987",
+  "title": "Lab study: 140 eye drop bottles at an eye clinic",
+  "lines": [
+   "30% had germs on or in them.",
+   "The tip had more germs than the drops inside.",
+   "Most were common skin germs.",
+   "It tested bottles that many patients shared, not one person's bottle."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28552094",
+  "topics": [
+   "prescriptions/otc/nsaid-with-fish-oil-or-turmeric"
+  ],
+  "source": "Dan Med J, 2017, PubMed 28552094",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/28552094/",
+  "title": "Review: fish oil and bleeding, 52 studies",
+  "lines": [
+   "Fish oil made clotting cells a little less sticky.",
+   "People having surgery didn't bleed more on it.",
+   "It doesn't cover fish oil together with a painkiller. Turmeric wasn't studied."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33257199",
+  "topics": [
+   "supplements/kratom/liver"
+  ],
+  "source": "Drug Alcohol Depend, 2021, PubMed 33257199",
+  "source_url": "https://doi.org/10.1016/j.drugalcdep.2020.108426",
+  "title": "US liver injury network: 11 cases after kratom",
+  "lines": [
+   "All of them turned yellow. For half, it started within about 14 days.",
+   "Most went to the hospital.",
+   "All of them recovered.",
+   "These are the serious cases doctors sent in. They don't show how often it happens."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33589723",
+  "topics": [
+   "supplements/kratom/pregnancy-newborn"
+  ],
+  "source": "J Perinatol, 2021, PubMed 33589723",
+  "source_url": "https://doi.org/10.1038/s41372-021-00952-8",
+  "title": "Review: 6 case reports of kratom in pregnancy",
+  "lines": [
+   "The mother and the baby both had withdrawal in every case.",
+   "All of them were treated with medicine.",
+   "Published cases lean toward the serious ones."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-43043664",
+  "topics": [
+   "supplements/kratom/pregnancy-newborn"
+  ],
+  "source": "Clin Toxicol (Phila), 2026, PubMed 43043664",
+  "source_url": "https://doi.org/10.1080/15563650.2026.2760340",
+  "title": "US poison centers: 14 newborns with withdrawal after kratom in pregnancy",
+  "lines": [
+   "Symptoms lasted 8 days for the middle case.",
+   "They were agitated, shaky and stiff, breathed fast and ate poorly.",
+   "9 of the 14 needed opioid medicine such as morphine.",
+   "These are babies doctors called about. The data come from before strong 7-OH products were common."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-42715782",
+  "topics": [
+   "supplements/kratom/7-oh-products"
+  ],
+  "source": "Am J Emerg Med, 2026, PubMed 42715782",
+  "source_url": "https://doi.org/10.1016/j.ajem.2026.08.044",
+  "title": "US poison centers: 169 children who swallowed kratom or 7-OH",
+  "lines": [
+   "Half were 2 or younger, and 97% were accidents.",
+   "With 7-OH or a similar strong product, serious breathing or brain effects were about 2.5 times as likely as with kratom.",
+   "It covers children, not adults who use it. If a child swallowed some, call 911 or Poison Help at 1-800-222-1222."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28521200",
+  "topics": [
+   "supplements/kratom/nausea-vomiting",
+   "supplements/kratom/constipation"
+  ],
+  "source": "Drug Alcohol Depend, 2017, PubMed 28521200",
+  "source_url": "https://doi.org/10.1016/j.drugalcdep.2017.03.007",
+  "title": "Survey: 8,049 US kratom users, 2016",
+  "lines": [
+   "The main bad effects were in the gut, including nausea and constipation.",
+   "They showed up mostly at 5 g or more a dose, or 22 or more doses a week.",
+   "Many were reached through a group that supports kratom. The summary doesn't give the share with each problem."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36798621",
+  "topics": [
+   "supplements/kratom/sexual-side-effects"
+  ],
+  "source": "Res Rep Urol, 2023, PubMed 36798621",
+  "source_url": "https://doi.org/10.2147/RRU.S390094",
+  "title": "Survey: 165 men who use kratom",
+  "lines": [
+   "38% said it helped their sex life and 21% said it hurt it.",
+   "Two thirds said it took them longer to finish.",
+   "Erection scores were slightly lower while they used it.",
+   "The men rated themselves. It doesn't say what happened after they stopped."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33211984",
+  "topics": [
+   "supplements/energy-drinks/nausea-shaking-sweating",
+   "supplements/energy-drinks/cant-sleep"
+  ],
+  "source": "Sports Health, 2021, PubMed 33211984",
+  "source_url": "https://doi.org/10.1177/1941738120949181",
+  "title": "Review: side effects of energy drinks, 32 studies with 96,549 people",
+  "lines": [
+   "30% of adults reported jitters or shaky hands.",
+   "25% reported trouble sleeping and 22% an upset stomach.",
+   "In children and teens, 35% reported trouble sleeping.",
+   "People reported their own symptoms, and the studies differ a lot in how much people drank."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29792898",
+  "topics": [
+   "supplements/energy-drinks/nausea-shaking-sweating",
+   "supplements/energy-drinks/multiple-cans-one-day"
+  ],
+  "source": "Regul Toxicol Pharmacol, 2018, PubMed 29792898",
+  "source_url": "https://doi.org/10.1016/j.yrtph.2018.05.008",
+  "title": "Texas poison centers: 855 calls about energy products, 2010 to 2014",
+  "lines": [
+   "Most had little or no effect.",
+   "64 had a moderate effect and 4 had a major one. Nobody died.",
+   "Two people had seizures.",
+   "Shots, powders and concentrates caused more harm than cans.",
+   "It counts calls, not everyone who drank one."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36870101",
+  "topics": [
+   "supplements/energy-drinks/cant-sleep",
+   "supplements/pre-workout/cant-sleep"
+  ],
+  "source": "Sleep Med Rev, 2023, PubMed 36870101",
+  "source_url": "https://doi.org/10.1016/j.smrv.2023.101764",
+  "title": "Review: caffeine and sleep, 24 studies",
+  "lines": [
+   "People slept 45 minutes less after caffeine.",
+   "It took them 9 minutes longer to fall asleep.",
+   "They were awake 12 minutes more during the night.",
+   "These are averages. Dose, timing and the person all change the effect."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41477315",
+  "topics": [
+   "supplements/pre-workout/cant-sleep"
+  ],
+  "source": "Front Nutr, 2025, PubMed 41477315",
+  "source_url": "https://doi.org/10.3389/fnut.2025.1659220",
+  "title": "Trial: 13 college rowers took caffeine before a 7 pm workout",
+  "lines": [
+   "At medium and high doses they rowed faster but slept worse and were sleepier the next day.",
+   "At a low dose, their sleep was barely affected.",
+   "It was a small study of trained men. The low dose was about 230 mg for a 170 lb person, more than some pre-workouts have."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-11897259",
+  "topics": [
+   "supplements/energy-drinks/crash"
+  ],
+  "source": "Physiol Behav, 2002, PubMed 11897259",
+  "source_url": "https://doi.org/10.1016/s0031-9384(01)00669-2",
+  "title": "Trial: 12 tired young adults had an energy drink before a driving test",
+  "lines": [
+   "They were less sleepy and drifted less for the first 90 minutes.",
+   "After that, the drink no longer made a clear difference.",
+   "They had slept only 5 hours. The can was small, with 80 mg of caffeine. It measured the benefit fading, not a crash."
+  ],
+  "period": "2002",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27604776",
+  "topics": [
+   "supplements/vitamin-d/high-calcium-toxicity"
+  ],
+  "source": "Am J Clin Nutr, 2016, PubMed 27604776",
+  "source_url": "https://doi.org/10.3945/ajcn.116.134981",
+  "title": "Review: side effects of long-term vitamin D, 48 studies with 19,833 people",
+  "lines": [
+   "High calcium in the blood was 54% more likely than on a placebo.",
+   "High calcium in the urine was 64% more likely.",
+   "Kidney stones weren't more common.",
+   "High calcium was more likely at low and high doses alike. It doesn't cover people who took huge doses by mistake."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27676659",
+  "topics": [
+   "supplements/vitamin-d/how-long-to-feel-different"
+  ],
+  "source": "Pain Physician, 2016, PubMed 27676659",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/27676659/",
+  "title": "Review: vitamin D and pain, 19 trials with 3,436 people",
+  "lines": [
+   "Pain went down slightly more on vitamin D than on a placebo.",
+   "It helped more in people who already had pain.",
+   "Pain scores at the end of the trials were about the same.",
+   "The summary doesn't say how many weeks it took."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25156880",
+  "topics": [
+   "supplements/vitamin-d/how-long-to-feel-different"
+  ],
+  "source": "J Sci Med Sport, 2015, PubMed 25156880",
+  "source_url": "https://doi.org/10.1016/j.jsams.2014.07.022",
+  "title": "Review: vitamin D and muscle strength, 7 trials with 310 adults",
+  "lines": [
+   "Arm and leg strength improved a little.",
+   "The trials lasted from 4 weeks to 6 months.",
+   "The people were healthy adults, mostly in their 20s and early 30s, and most were women."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32219282",
+  "topics": [
+   "supplements/vitamin-d/with-k2"
+  ],
+  "source": "Food Funct, 2020, PubMed 32219282",
+  "source_url": "https://doi.org/10.1039/c9fo03063h",
+  "title": "Review: vitamin D with vitamin K and bone strength, 8 trials with 971 people",
+  "lines": [
+   "Bones were slightly denser with the two together.",
+   "It looked better when the vitamin K was K2.",
+   "Some comparisons were with people who took nothing, which can't show what K2 adds to vitamin D alone."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32060566",
+  "topics": [
+   "supplements/vitamin-d/with-k2"
+  ],
+  "source": "Calcif Tissue Int, 2020, PubMed 32060566",
+  "source_url": "https://doi.org/10.1007/s00223-020-00669-4",
+  "title": "Trial: 311 adults aged 50 to 75 took K2 with or without vitamin D and calcium for a year",
+  "lines": [
+   "K2 at 90 mcg a day slowed bone loss in women.",
+   "It didn't in men.",
+   "Adding vitamin D and calcium made no extra difference.",
+   "The vitamin D dose was small, 400 IU. It measured bone, not how people felt."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10408330",
+  "topics": [
+   "supplements/creatine/after-stopping",
+   "supplements/creatine/water-weight-first-weeks"
+  ],
+  "source": "Eur J Appl Physiol Occup Physiol, 1999, PubMed 10408330",
+  "source_url": "https://doi.org/10.1007/s004210050575",
+  "title": "Trial: 18 men trained for 6 weeks, then rested for 3",
+  "lines": [
+   "The creatine group gained about 4.4 lb. The placebo group stayed the same.",
+   "Strength went up about 6% in both groups.",
+   "They kept taking creatine during the 3 weeks of rest, so it doesn't show what happens after stopping it. Only 8 men took creatine."
+  ],
+  "period": "1999",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-19904293",
+  "topics": [
+   "supplements/zinc/with-iron"
+  ],
+  "source": "Eur J Clin Nutr, 2010, PubMed 19904293",
+  "source_url": "https://doi.org/10.1038/ejcn.2009.127",
+  "title": "Trial: iron and zinc given to children together or apart",
+  "lines": [
+   "Iron levels improved as much with zinc as without it.",
+   "Taking them together or apart worked equally well.",
+   "Vomiting was rare, under 1%, but more common when they were combined.",
+   "It was done in children in rural Bangladesh, not in adults."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25582309",
+  "topics": [
+   "supplements/zinc/with-iron"
+  ],
+  "source": "Biol Trace Elem Res, 2015, PubMed 25582309",
+  "source_url": "https://doi.org/10.1007/s12011-014-0226-y",
+  "title": "Trial: 81 women took iron, iron with zinc, or a placebo for 3 months",
+  "lines": [
+   "Women on iron with zinc improved their iron levels compared with the placebo.",
+   "Their zinc levels went up too.",
+   "The dose was 30 mg of each a day, taken together."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17981449",
+  "topics": [
+   "supplements/fish-oil/fishy-burps",
+   "supplements/fish-oil/smelly-sweat-breath"
+  ],
+  "source": "Prostaglandins Leukot Essent Fatty Acids, 2007, PubMed 17981449",
+  "source_url": "https://doi.org/10.1016/j.plefa.2007.09.004",
+  "title": "Trial: omega-3 or a placebo in 59 pregnant or new mothers",
+  "lines": [
+   "13 had side effects: 6 on omega-3 and 7 on the placebo.",
+   "Bad breath or taste and heartburn were the most common.",
+   "Nobody quit because of it.",
+   "It was small, and the summary doesn't say what was in the placebo."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37305488",
+  "topics": [
+   "supplements/b12/acne-breakout"
+  ],
+  "source": "Heliyon, 2023, PubMed 37305488",
+  "source_url": "https://doi.org/10.1016/j.heliyon.2023.e16120",
+  "title": "Case report: a sudden acne-like rash after B12 shots",
+  "lines": [
+   "It started 6 weeks into weekly shots, on the face, chest and back.",
+   "It cleared within 3 months after he stopped the shots and took an antibiotic.",
+   "It is one man, who got strong shots for a B12 disease. Pills weren't studied."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-42198398",
+  "topics": [
+   "supplements/ashwagandha/stomach-upset",
+   "supplements/ashwagandha/drowsiness-vivid-dreams",
+   "supplements/herbal/ashwagandha-stomach-drowsy"
+  ],
+  "source": "Pharmaceuticals (Basel), 2026, PubMed 42198398",
+  "source_url": "https://doi.org/10.3390/ph19050725",
+  "title": "Review: ashwagandha root extract in healthy adults, 23 trials",
+  "lines": [
+   "Stomach upset, headache and drowsiness were uncommon and mild.",
+   "They happened on the placebo too.",
+   "No serious problems were linked to it.",
+   "No trial ran longer than 6 months. Rare liver injuries have been reported outside of trials."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40476122",
+  "topics": [
+   "supplements/ashwagandha/after-stopping"
+  ],
+  "source": "Cureus, 2025, PubMed 40476122",
+  "source_url": "https://doi.org/10.7759/cureus.83577",
+  "title": "Case report: a 20-year-old stopped ashwagandha suddenly",
+  "lines": [
+   "He had been taking 600 mg a day.",
+   "Soon after stopping he had a racing heart, couldn't sleep and felt anxious.",
+   "His heart, blood, liver and thyroid tests were normal.",
+   "It is one case. The authors say his old anxiety coming back could also explain it."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-21226679",
+  "topics": [
+   "supplements/sleep-blends/multi-ingredient-sleep-aid"
+  ],
+  "source": "J Am Geriatr Soc, 2011, PubMed 21226679",
+  "source_url": "https://doi.org/10.1111/j.1532-5415.2010.03232.x",
+  "title": "Trial: melatonin, magnesium and zinc for insomnia, 43 people in a care home in Italy",
+  "lines": [
+   "After 60 days people slept longer and better than on a placebo.",
+   "They were more alert in the morning, not groggier.",
+   "It can't say which ingredient did it. The people were older adults in one care home."
+  ],
+  "period": "2011",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31850132",
+  "topics": [
+   "supplements/sleep-blends/multi-ingredient-sleep-aid"
+  ],
+  "source": "Open Access Maced J Med Sci, 2019, PubMed 31850132",
+  "source_url": "https://doi.org/10.3889/oamjms.2019.771",
+  "title": "Trial: melatonin, magnesium and B vitamins for insomnia, 60 people",
+  "lines": [
+   "After 3 months their insomnia score fell from 15 to 10.5.",
+   "It didn't fall in the group that took nothing extra.",
+   "The summary doesn't mention a placebo, so people probably knew what they were taking."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-1506258",
+  "topics": [
+   "pets/cats/carprofen-dog-pain-pill"
+  ],
+  "source": "J Am Vet Med Assoc, 1992, PubMed 1506258",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/1506258/",
+  "title": "Poison center study: 240 dogs and cats that swallowed a pain medicine, 1989 to 1990",
+  "lines": [
+   "Vomiting and diarrhea were the most common signs.",
+   "Some became very drowsy or had circulation problems.",
+   "Ibuprofen, acetaminophen, aspirin and indomethacin came up most.",
+   "It was done before carprofen was sold for dogs, so it doesn't cover it. If your cat ate some, call a vet or ASPCA Poison Control at 888-426-4435 now."
+  ],
+  "period": "1992",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
  }
 ]
