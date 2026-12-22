@@ -18310,7 +18310,8 @@
   "id": "study-pubmed-27018419",
   "topics": [
    "prescriptions/otc/melatonin-chamomile-benadryl",
-   "prescriptions/otc/benadryl-next-day-grogginess"
+   "prescriptions/otc/benadryl-next-day-grogginess",
+   "prescriptions/otc/doxylamine-vs-diphenhydramine-morning"
   ],
   "source": "Hum Psychopharmacol, 2016, PubMed 27018419",
   "source_url": "https://doi.org/10.1002/hup.2530",
@@ -18330,7 +18331,8 @@
   "id": "study-pubmed-21105284",
   "topics": [
    "prescriptions/otc/melatonin-chamomile-benadryl",
-   "prescriptions/otc/benadryl-next-day-grogginess"
+   "prescriptions/otc/benadryl-next-day-grogginess",
+   "prescriptions/otc/doxylamine-vs-diphenhydramine-morning"
   ],
   "source": "J Clin Psychopharmacol, 2010, PubMed 21105284",
   "source_url": "https://doi.org/10.1097/jcp.0b013e3181fa8526",
@@ -20845,25 +20847,6 @@
    "It measured magnesium in urine, not diarrhea. Glycinate wasn't tested."
   ],
   "period": "1990",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
-  "kind": "study",
-  "read": "abstract"
- },
- {
-  "id": "study-pubmed-40918053",
-  "topics": [
-   "supplements/magnesium/glycinate-for-sleep"
-  ],
-  "source": "Nat Sci Sleep, 2025, PubMed 40918053",
-  "source_url": "https://doi.org/10.2147/NSS.S524348",
-  "title": "Trial: magnesium glycinate for poor sleep, 155 adults for 4 weeks",
-  "lines": [
-   "Insomnia scores fell by 3.9 points on magnesium and by 2.3 on a placebo.",
-   "The researchers call the benefit modest.",
-   "People rated their own sleep. The trial lasted only 4 weeks."
-  ],
-  "period": "2025",
   "counted": "2026-12-21",
   "methods": "M4 M8 M9",
   "kind": "study",
@@ -33698,5 +33681,2038 @@
   "methods": "M4",
   "kind": "export",
   "note": "Matched by words in the complaint. We read all 29 matches. Some others said a replacement failed but gave no miles. All seven complaints were filed in 2026."
+ },
+ {
+  "id": "report-nexeo-hot-tire-2013",
+  "topics": [
+   "diy/floors/garage-epoxy-hot-tire-pickup"
+  ],
+  "source": "Nexeo Solutions, US patent 8,772,388, filed 2013",
+  "source_url": "https://patents.google.com/patent/US8772388B1/en",
+  "title": "Coating company test: a car with hot tires parked on a coated floor",
+  "lines": [
+   "They drove a Ford Taurus for 30 minutes to heat the tires, then parked it on the coated concrete.",
+   "They turned the wheels back and forth 5 times and let the car sit for 5 minutes.",
+   "The coating did not lift, soften or change color. They did it on three patches of floor.",
+   "One patch was ground down, one was shot-blasted and one was only scrubbed clean. All three held.",
+   "The company tested its own coating, once, in an Arizona warehouse. A car at home sits for hours, not 5 minutes."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Nexeo Solutions",
+  "read": "paper"
+ },
+ {
+  "id": "report-lubrizol-hot-tire",
+  "topics": [
+   "diy/floors/garage-epoxy-hot-tire-pickup"
+  ],
+  "source": "Lubrizol, European patent EP3180377, filed 2015",
+  "source_url": "https://patents.google.com/patent/EP3180377B1/en",
+  "title": "Coating maker lab test: acrylic concrete coatings failed under a hot tire",
+  "lines": [
+   "They pressed hot, wet pieces of tire onto coated concrete for 24 hours.",
+   "A regular acrylic concrete coating failed, with a hardener mixed in and without it.",
+   "Six versions of the company's own new coating passed.",
+   "The coatings had dried for only 3 days.",
+   "It is a lab press, not a parked car, and the company was testing its own product. No epoxy was in the test."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Lubrizol",
+  "read": "paper"
+ },
+ {
+  "id": "report-behr-hot-tire",
+  "topics": [
+   "diy/floors/garage-epoxy-hot-tire-pickup"
+  ],
+  "source": "Behr Process Corporation, US patent 11,708,465, filed 2021",
+  "source_url": "https://patents.google.com/patent/US11708465B1/en",
+  "title": "Paint maker lab test: three rival resins scored fair to good under a hot tire",
+  "lines": [
+   "Coated tile and a piece of tire tread were squeezed together in a 140 degree oven for an hour.",
+   "Three resins sold by other companies scored good, fair and good as clear coats.",
+   "With color added, the same three scored good, good and fair.",
+   "Behr's best recipe scored excellent both times. Its plainest one scored poor both times.",
+   "Behr was testing its own recipes, and it does not name the other three. These are water-based acrylics, not two-part epoxy."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Behr",
+  "read": "paper"
+ },
+ {
+  "id": "report-homeguide-garage-paint-life",
+  "topics": [
+   "diy/floors/garage-epoxy-peeling",
+   "diy/floors/garage-epoxy-hot-tire-pickup"
+  ],
+  "source": "HomeGuide, garage floor paint cost guide, November 2024",
+  "source_url": "https://homeguide.com/costs/cost-to-paint-garage-floor",
+  "title": "Cost guide: about how long garage floor paint and epoxy last",
+  "lines": [
+   "Plain garage floor paint: 1 to 5 years, and it often starts to peel after about 6 months.",
+   "One-part epoxy paint: 1 to 2 years.",
+   "Water-based epoxy: 3 to 5 years.",
+   "Solid epoxy: 10 to 20 years.",
+   "It names hot tires and oil leaks among the biggest causes of wear.",
+   "These are the guide's own ranges. It does not show a count of floors behind them."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "HomeGuide",
+  "read": "paper"
+ },
+ {
+  "id": "report-angi-epoxy-moisture",
+  "topics": [
+   "diy/floors/garage-epoxy-lifting-cold-moisture",
+   "diy/floors/garage-epoxy-peeling"
+  ],
+  "source": "Angi, How To Epoxy A Garage Floor",
+  "source_url": "https://www.angi.com/articles/how-to-epoxy-garage-floor.htm",
+  "title": "Home site advice: test for damp and skip the winter before you coat a garage floor",
+  "lines": [
+   "Tape a big square of plastic to the floor and leave it for about 24 hours. Water under it means damp is coming up.",
+   "If you find water, call a concrete repair pro before you go on. Damp makes it hard for epoxy to stick.",
+   "In a cold climate, try not to coat the floor in winter.",
+   "It says epoxy floors last 2 to 10 years.",
+   "This is general advice. It does not count how many floors lifted."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Angi",
+  "read": "paper"
+ },
+ {
+  "id": "report-allgarage-yellowing",
+  "topics": [
+   "diy/floors/epoxy-uv-yellowing"
+  ],
+  "source": "All Garage Floors, Why Epoxy Coatings Turn Yellow",
+  "source_url": "https://allgaragefloors.com/why-epoxy-coatings-turn-yellow/",
+  "title": "Garage floor site: epoxy can yellow in a few months or take years",
+  "lines": [
+   "Sun is the main cause, and that includes strong light through an open garage door.",
+   "Cheap kits and clear epoxy top coats show it the most.",
+   "Tan and beige hide it better than gray.",
+   "You cannot undo it. The fix is to sand the floor and add a top coat that sunlight does not change.",
+   "This is one site's experience. It gives no test or count."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "All Garage Floors",
+  "read": "paper"
+ },
+ {
+  "id": "report-violand-lvp-sun",
+  "topics": [
+   "diy/floors/lvp-sun-heat"
+  ],
+  "source": "Violand Flooring Inspections, Vinyl Meets Its Kryptonite",
+  "source_url": "https://www.mark4floors.com/articles/vinyl-meets-its-kryptonite",
+  "title": "Floor inspector: vinyl plank ends popped up where the sun hit",
+  "lines": [
+   "In one Ohio job the sunny part of the floor was 84 degrees. Inches away, in the shade, it was 66.",
+   "The ends of the planks pushed up only in the sunny spots.",
+   "It was not a hot day. It was still cool out.",
+   "He had seen two jobs like it in about two weeks.",
+   "He suggests drapes or window film that blocks heat.",
+   "It is one inspector writing about floors people had already complained about."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Mark Violand",
+  "read": "paper"
+ },
+ {
+  "id": "report-smartcore-lvp-guide",
+  "topics": [
+   "diy/floors/lvp-sun-heat"
+  ],
+  "source": "SMARTCORE by COREtec Floors, vinyl plank installation instructions",
+  "source_url": "https://pdf.lowes.com/productdocuments/b252c5e4-aac6-4ef4-a279-3a7fc090efa7/68328617.pdf",
+  "title": "Flooring maker: too much sun can fade vinyl plank and make it swell",
+  "lines": [
+   "Close drapes or blinds when the sun is strongest.",
+   "Heat from direct sun can make the planks expand and fade.",
+   "Put the floor in when the room is between 55 and 85 degrees.",
+   "Under-floor heat should never go over 85 degrees.",
+   "These are the maker's rules. They do not say how often floors buckle."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "COREtec Floors",
+  "read": "paper"
+ },
+ {
+  "id": "report-statefarm-washer-hoses-2020",
+  "topics": [
+   "appliances/washer/how-old-were-hoses"
+  ],
+  "source": "State Farm newsroom, A $30M Load of Laundry, June 2021",
+  "source_url": "https://newsroom.statefarm.com/a-30m-load-of-laundry/",
+  "title": "Insurer: burst washer hoses cost about $10,200 a claim in 2020",
+  "lines": [
+   "State Farm paid nearly $30 million in 2020 for damage from washing machine hoses.",
+   "The average claim was $10,200.",
+   "A burst hose can let out about 650 gallons an hour.",
+   "It says to change the hoses every 3 to 5 years.",
+   "It is one insurer, and it does not say how old the hoses were when they burst."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "State Farm",
+  "read": "paper"
+ },
+ {
+  "id": "report-nationwide-hose-age",
+  "topics": [
+   "appliances/washer/how-old-were-hoses"
+  ],
+  "source": "Nationwide, smart home program page for agents",
+  "source_url": "https://www.nationwide.com/agents/smart-home/",
+  "title": "Insurer: washer hoses fail at about 8.7 years",
+  "lines": [
+   "Nationwide says washing machine water hoses fail after 8.7 years.",
+   "Water heaters last about 12 years on average.",
+   "It lists washers, water heaters and fridges with water lines among the likely places for a leak.",
+   "It says this comes from its own claims, but it does not show the count or how it worked out the age."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Nationwide",
+  "read": "paper"
+ },
+ {
+  "id": "report-travelers-appliance-leak",
+  "topics": [
+   "appliances/leaks/was-the-appliance-itself-covered"
+  ],
+  "source": "Travelers, Answers to 5 Common Insurance Questions About Home Water Damage",
+  "source_url": "https://www.travelers.com/resources/home/maintenance/answers-to-5-common-insurance-questions-about-home-water-damage",
+  "title": "Insurer: it may pay for the water damage, but not for the dishwasher",
+  "lines": [
+   "If a dishwasher breaks and suddenly leaks on the floor, a home policy usually pays for the damage.",
+   "You pay to fix or replace the machine.",
+   "A leak you knew about and left alone may not be covered.",
+   "It puts the average indoor water claim at almost $11,000, using industry figures over 5 years.",
+   "This is general advice from one insurer. Your own policy decides."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Travelers",
+  "read": "paper"
+ },
+ {
+  "id": "report-bozman-leak-repairs",
+  "topics": [
+   "appliances/refrigerator/ice-maker-water-line-leak",
+   "appliances/refrigerator/freezer-failure-flooded-kitchen",
+   "appliances/dishwasher/leak-damaged-floor"
+  ],
+  "source": "Bozman Fix, appliance water damage statistics, 2026",
+  "source_url": "https://bozmanfix.com/appliance-water-damage-statistics/",
+  "title": "Repair company: what 2,612 appliance leak repairs cost",
+  "lines": [
+   "The middle bill was $352, with parts, labor and the visit.",
+   "Refrigerators: 699 leak jobs, middle bill $360. About 1 in 7 of all their fridge repairs was a leak.",
+   "Dishwashers: 230 leak jobs, middle bill $324. About 1 in 8 of their dishwasher repairs.",
+   "Freezers: only 27 jobs, middle bill $365.",
+   "A bad hose or supply line came to $320, and a bad water valve $369.",
+   "It is one company in six states, and it does not say which years. The bills are for the machine, not for the wet floor."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Bozman Fix",
+  "read": "paper"
+ },
+ {
+  "id": "report-ibhs-ice-maker-hose",
+  "topics": [
+   "appliances/refrigerator/ice-maker-water-line-leak"
+  ],
+  "source": "Connecticut Insurance Department pamphlet, quoting an insurance industry (IBHS) study",
+  "source_url": "https://portal.ct.gov/cid/-/media/cid/waterdamagepamphletctdoipdf.pdf",
+  "title": "Insurance study: most ice maker leaks came from the supply hose",
+  "lines": [
+   "73% of ice maker losses happened because the water supply hose failed.",
+   "10% were in brand new fridges that had been put in wrong.",
+   "When you pull the fridge out to clean, do not pinch the hose under it.",
+   "The pamphlet does not say how many claims were in the study."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Connecticut Insurance Department",
+  "read": "paper"
+ },
+ {
+  "id": "report-cr-dishwasher-fridge-leak-rate",
+  "topics": [
+   "appliances/dishwasher/leak-damaged-floor",
+   "appliances/refrigerator/ice-maker-water-line-leak",
+   "appliances/refrigerator/freezer-failure-flooded-kitchen"
+  ],
+  "source": "Consumer Reports, Most Common Appliance Problems and Repairs",
+  "source_url": "https://www.consumerreports.org/appliances/most-common-appliance-problems-and-repairs-a5550122416/",
+  "title": "Owner survey: about 6 in 100 dishwashers and fridges leaked water",
+  "lines": [
+   "Dishwashers: 6% had leaked water.",
+   "Refrigerators: 6% had leaked water, and 3% had a blocked drain.",
+   "Washers: 3% had leaked water.",
+   "It covers more than 381,000 kitchen and laundry machines bought from 2008 to 2018.",
+   "It asks if the machine leaked, not if the floor was damaged."
+  ],
+  "period": "2008 to 2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Consumer Reports",
+  "read": "paper"
+ },
+ {
+  "id": "report-cr-samsung-ice",
+  "topics": [
+   "appliances/refrigerator/samsung-ice-maker-freezing-leaking"
+  ],
+  "source": "Consumer Reports, Samsung refrigerators under investigation, 2022",
+  "source_url": "https://www.consumerreports.org/money/consumer-complaints/samsung-refrigerators-cited-in-consumer-complaints-to-cpsc-a1133459149/",
+  "title": "Owner survey: ice trouble in Samsung French-door fridges against other brands",
+  "lines": [
+   "No water or ice from the door: 34% of Samsung French-door fridges, against 15% for the typical brand.",
+   "Ice building up in the fridge: 17%, against 6%.",
+   "Ice building up in the freezer: 14%, against 8%.",
+   "Ice maker not making ice: about the same as other brands, which is 15%.",
+   "Samsung told Consumer Reports its fridges did not have a quality problem.",
+   "The people asked were Consumer Reports members, not a sample of everyone."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Consumer Reports",
+  "read": "paper"
+ },
+ {
+  "id": "report-jonesday-class-action",
+  "topics": [
+   "appliances/general/class-action-payout-received"
+  ],
+  "source": "Jones Day, An Empirical Analysis of Federal Consumer Fraud Class Action Settlements, 2020",
+  "source_url": "https://www.jonesday.com/-/media/files/publications/2020/04/empirical-analysis-consumer-fraud-class-action/files/empirical-analysis-of-federal-consumer-fraud/fileattachment/empirical-analysis-of-federal-consumer-fraud.pdf",
+  "title": "Law firm study: about 3 in 100 people put in a claim in the typical settlement",
+  "lines": [
+   "It looked at 110 settlements in federal court from 2010 to 2018.",
+   "In the 40 that gave numbers, the middle claim rate was 3.4%. The average was 7%.",
+   "Where people had to file a claim, they got about 23% of the money on average.",
+   "Lawyers and other costs or groups took much of the rest.",
+   "A law firm wrote it, and it argues against how these cases are run now. Many court files left numbers out."
+  ],
+  "period": "2010 to 2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Jones Day",
+  "read": "paper"
+ },
+ {
+  "id": "report-parks-smart-home-2021",
+  "topics": [
+   "appliances/smart-home/smart-lock-failure"
+  ],
+  "source": "Parks Associates, news release, January 2021",
+  "source_url": "https://www.prnewswire.com/news-releases/parks-associates-34-of-smart-home-device-owners-report-having-technical-problems-within-the-last-12-months-301210571.html",
+  "title": "Survey: 1 in 3 smart home owners had a tech problem in the past year",
+  "lines": [
+   "34% said a device gave them trouble in the last 12 months. That was more than double the share in 2018.",
+   "The top problem was losing the wireless connection. Next was a device that did not respond.",
+   "The company surveys 10,000 homes with internet every 3 months.",
+   "It covers all smart home devices together. It does not split out door locks."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Parks Associates",
+  "read": "paper"
+ },
+ {
+  "id": "report-kdvr-furnace-cracks",
+  "topics": [
+   "appliances/furnace/cracked-heat-exchanger-diagnosis"
+  ],
+  "source": "FOX31 Denver, Possible deadly cracks missed in furnace inspections",
+  "source_url": "https://kdvr.com/news/problem-solvers/possible-deadly-cracks-missed-in-furnace-inspections/",
+  "title": "TV test: two sets of technicians disagreed on all three furnaces",
+  "lines": [
+   "A heat exchanger specialist found 9 cracks in three Denver-area furnaces: 4, 3 and 2.",
+   "Technicians from the power company checked the same three and found none. All three passed.",
+   "The power company tested the air for carbon monoxide and found none.",
+   "Its supervisor said you could see the cracks on video, but the furnaces were not dangerous that day. He said they could start to leak at any time.",
+   "It is three homes picked by a TV station. If two people tell you different things, ask to see the crack."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "FOX31 Denver",
+  "read": "paper"
+ },
+ {
+  "id": "report-ksl-furnace-second-opinion",
+  "topics": [
+   "appliances/furnace/cracked-heat-exchanger-diagnosis"
+  ],
+  "source": "KSL, Don't be fooled into new furnace by industry scare tactic",
+  "source_url": "https://www.ksl.com/article/32335657",
+  "title": "Repairman in Utah: four second opinions in two weeks",
+  "lines": [
+   "He was called to four homes in two weeks where someone had said the heat exchanger was cracked.",
+   "In one, a 78-year-old was shown a \"crack\" on a camera. He found only scratches, and the furnace needed a new filter.",
+   "None of the four was cracked, and none leaked carbon monoxide. He says he has seen only two real cracks in 20 years.",
+   "The company had quoted her $1,700 for a part or about $2,000 for a new furnace.",
+   "It is one repairman's word. The story has no reply from the other company."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "KSL",
+  "read": "paper"
+ },
+ {
+  "id": "report-homeguide-heat-exchanger",
+  "topics": [
+   "appliances/furnace/heat-exchanger-warranty-labor"
+  ],
+  "source": "HomeGuide, heat exchanger replacement cost guide, June 2025",
+  "source_url": "https://homeguide.com/costs/heat-exchanger-cost",
+  "title": "Cost guide: labor for a new heat exchanger runs $650 to $2,150",
+  "lines": [
+   "The part alone is $350 to $850. A warranty often covers it.",
+   "Labor is $650 to $2,150, and most warranties do not cover that.",
+   "The job takes 5 to 10 hours, because the furnace has to come apart.",
+   "With no warranty, the whole job runs $1,000 to $3,000.",
+   "These are the guide's price ranges. It does not show the bills behind them."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "HomeGuide",
+  "read": "paper"
+ },
+ {
+  "id": "report-angi-heat-exchanger",
+  "topics": [
+   "appliances/furnace/heat-exchanger-warranty-labor"
+  ],
+  "source": "Angi, heat exchanger replacement cost guide",
+  "source_url": "https://www.angi.com/articles/heat-exchanger-replacement-cost.htm",
+  "title": "Cost guide: a heat exchanger swap averages $1,750",
+  "lines": [
+   "Most people pay $1,250 to $3,000 in all.",
+   "Technicians charge $50 to $150 an hour, and most jobs take 4 to 8 hours.",
+   "That puts the labor alone at roughly $200 to $1,200.",
+   "We worked out the labor figure from the hours and rates. Angi does not show the bills behind its numbers."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Angi",
+  "read": "paper"
+ },
+ {
+  "id": "report-doe-tankless-guide-2012",
+  "topics": [
+   "appliances/water-heater/tankless-temperature-swings",
+   "appliances/water-heater/tankless-hard-water-scaling"
+  ],
+  "source": "U.S. Department of Energy, Measure Guideline: Transitioning to a Tankless Water Heater, 2012",
+  "source_url": "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/measure_guide_tanklesswh.pdf",
+  "title": "Government guide: cold bursts and hard water in tankless heaters",
+  "lines": [
+   "Cold burst: turning the tap off and on can send a few seconds of cold water through. The guide calls it a rare, small problem.",
+   "A trickle may not switch the heater on at all. Most need 0.4 to 0.9 gallons a minute.",
+   "Hard water leaves scale inside, slows the flow and shortens the life of the heater.",
+   "Makers say to flush it anywhere from twice a year to once every 3 years.",
+   "Some makers require a water softener once hardness passes 8 to 14 grains.",
+   "It is a guide for builders. It does not count how many homes had trouble."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Department of Energy",
+  "read": "paper"
+ },
+ {
+  "id": "report-rheem-tankless-care",
+  "topics": [
+   "appliances/water-heater/tankless-temperature-swings",
+   "appliances/water-heater/tankless-hard-water-scaling"
+  ],
+  "source": "Rheem, How to Keep Your Tank and Tankless Water Heaters Running at Peak Performance, December 2025",
+  "source_url": "https://www.rheem.com/water-heating/articles/how-to-keep-your-tank-and-tankless-water-heaters-running-at-peak-performance/",
+  "title": "Rheem: water that jumps from hot to cold often means scale",
+  "lines": [
+   "It lists three causes: scale in the heat exchanger, a bad thermostat or a bad flow sensor.",
+   "With hard water, clean out the scale about every 6 months.",
+   "This is what the maker says. It gives no count of how often it happens."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Rheem",
+  "read": "paper"
+ },
+ {
+  "id": "report-zoeller-gfci",
+  "topics": [
+   "appliances/sump-pump/gfci-tripped"
+  ],
+  "source": "Zoeller, sump pump installation manual",
+  "source_url": "https://zoellerpumps.com/wp-content/uploads/sites/3/2023/10/fm0937.pdf",
+  "title": "Pump maker: use a safety outlet, and give the pump its own circuit",
+  "lines": [
+   "Zoeller says to plug the pump into a grounded outlet with GFCI protection. That is the kind that trips.",
+   "It suggests a circuit for the pump alone.",
+   "Never use an extension cord.",
+   "If the pump will not start, it lists a blown fuse, low voltage, bad wiring, a stuck float or a shorted motor.",
+   "Other advice says to skip the GFCI outlet, so follow your local code. This is what the maker says. It gives no count of how often it happens."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Zoeller",
+  "read": "paper"
+ },
+ {
+  "id": "report-eaton-gfci-2020",
+  "topics": [
+   "appliances/sump-pump/gfci-tripped"
+  ],
+  "source": "Eaton, 2020 National Electrical Code GFCI updates",
+  "source_url": "https://www.eaton.com/content/dam/eaton/products/residential/electrical-safety/2020-NEC-GFCI-updates-overview-presentation.pdf",
+  "title": "Electrical code: since 2020, basement outlets and sump pumps need GFCI protection",
+  "lines": [
+   "The 2020 national code calls for it on every basement outlet, finished or not.",
+   "It names sump pumps too.",
+   "Older homes and some states follow an earlier code, so check with your building office.",
+   "Eaton sells these outlets. The page does not count how many pumps tripped one."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Eaton",
+  "read": "paper"
+ },
+ {
+  "id": "report-familyhandyman-frozen-sump",
+  "topics": [
+   "appliances/sump-pump/frozen-discharge"
+  ],
+  "source": "Family Handyman, Avoid Frozen Sump Pump Pipes",
+  "source_url": "https://www.familyhandyman.com/article/avoid-frozen-sump-pump-pipes/",
+  "title": "Homeowner story: leave a gap in the pipe so ice cannot block the pump",
+  "lines": [
+   "He planned to bury the pipe 1 to 2 feet down. The installer said ice could block it and burn out the pump.",
+   "The fix was a gap between the house pipe and the buried pipe. If the buried part freezes, water spills out at the gap.",
+   "Take the hose off before winter. The installer gets calls every year from people who forget.",
+   "It is one home and one installer."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Family Handyman",
+  "read": "paper"
+ },
+ {
+  "id": "report-fda-xylitol-cats",
+  "topics": [
+   "pets/cats/xylitol-gum"
+  ],
+  "source": "FDA, Paws Off Xylitol; It's Dangerous for Dogs, December 2025",
+  "source_url": "https://www.fda.gov/consumers/consumer-updates/paws-xylitol-its-dangerous-dogs",
+  "title": "FDA: xylitol does not seem as dangerous for cats as it is for dogs",
+  "lines": [
+   "The FDA says cats may be safer partly because they do not care for sweets.",
+   "Ferrets can have low blood sugar and seizures from it.",
+   "For dogs it is an emergency.",
+   "It gives no count of cats that ate it."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "FDA",
+  "read": "paper"
+ },
+ {
+  "id": "report-pph-xylitol-cats",
+  "topics": [
+   "pets/cats/xylitol-gum"
+  ],
+  "source": "Pet Poison Helpline, Xylitol and Dogs, updated October 2026",
+  "source_url": "https://www.petpoisonhelpline.com/uncategorized/is-xylitol-poisonous-to-dogs/",
+  "title": "Poison line: cats do not seem to get the sugar crash dogs get",
+  "lines": [
+   "It says xylitol does not appear to cause the dangerous drop in blood sugar in cats.",
+   "Other things in the package can still hurt a cat. Sugar-free chocolate is one.",
+   "Keep the wrapper and call a vet or the poison line, so they can check what is in it.",
+   "This is what the poison line tells vets and owners, not a count of cases."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Pet Poison Helpline",
+  "read": "paper"
+ },
+ {
+  "id": "report-vca-caffeine",
+  "topics": [
+   "pets/cats/caffeine-coffee-energy-drink"
+  ],
+  "source": "VCA Animal Hospitals, Caffeine Toxicity in Pets",
+  "source_url": "https://vcahospitals.com/know-your-pet/caffeine-toxicity-in-pets",
+  "title": "Vet chain: a sip of coffee is rarely a problem, but a caffeine pill can kill a cat",
+  "lines": [
+   "A sip of coffee or tea will probably not hurt most pets.",
+   "One or two caffeine pills can kill a cat or a small dog.",
+   "Signs can start within a few hours: racing heart, pacing, crying and stomach upset.",
+   "They can last up to several days.",
+   "Coffee grounds and energy products count too. Call a vet right away.",
+   "This is general advice from a vet chain, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "VCA Animal Hospitals",
+  "read": "paper"
+ },
+ {
+  "id": "report-vca-cat-poison",
+  "topics": [
+   "pets/cats/ate-unknown-substance-now-sick"
+  ],
+  "source": "VCA Animal Hospitals, Toxic Household Hazards for Cats",
+  "source_url": "https://vcahospitals.com/know-your-pet/household-hazards-toxic-hazards-for-cats",
+  "title": "Vet chain: what to do when a cat may have eaten something bad",
+  "lines": [
+   "Call your vet or a poison line, and keep the package if you have it.",
+   "Do not try to make a cat throw up at home.",
+   "Watch for drooling, vomiting, hiding, wobbling, shaking or fast breathing.",
+   "Keep the cat inside for 24 hours.",
+   "The most common calls about cats to one poison line in 2023 were lilies, chocolate, onions and garlic.",
+   "This is general advice from a vet chain. It does not say how many cats got better."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "VCA Animal Hospitals",
+  "read": "paper"
+ },
+ {
+  "id": "report-merck-onion-cats",
+  "topics": [
+   "pets/cats/cheese-powder-boxed-mac"
+  ],
+  "source": "Merck Veterinary Manual, Garlic and Onion Toxicosis",
+  "source_url": "https://www.merckvetmanual.com/toxicology/food-hazards/garlic-and-onion-allium-spp-toxicosis-in-animals",
+  "title": "Vet manual: onion powder is one of the main ways cats get sick from onion",
+  "lines": [
+   "Powders, flakes and dry soup mix cause the most trouble in cats, because they are so strong.",
+   "Less than a teaspoon of cooked onion has made a cat sick.",
+   "Signs often take a few days: tired, not eating, fast breathing, yellow gums or dark urine.",
+   "Check the box for onion or garlic powder.",
+   "It does not mention boxed macaroni. This is general advice from a vet manual, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Merck Veterinary Manual",
+  "read": "paper"
+ },
+ {
+  "id": "report-vca-christmas-cats",
+  "topics": [
+   "pets/cats/christmas-tree-chewed"
+  ],
+  "source": "VCA Animal Hospitals, Holiday Safety Tips for Cat Owners",
+  "source_url": "https://vcahospitals.com/know-your-pet/holiday-safety-tips-for-cat-owners",
+  "title": "Vet chain: pine needles, tree water and tinsel around cats",
+  "lines": [
+   "Pine needles can upset the stomach and can block the gut.",
+   "Tree water can hold plant food, pine oil and germs. Keep the cat out of it.",
+   "Tinsel is the big one. It can bunch up and cut the gut, and that means surgery.",
+   "If you see tinsel coming out of the cat, do not pull it. Go to a vet.",
+   "This is general advice from a vet chain, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "VCA Animal Hospitals",
+  "read": "paper"
+ },
+ {
+  "id": "report-bluecross-christmas-cats",
+  "topics": [
+   "pets/cats/christmas-tree-chewed"
+  ],
+  "source": "Blue Cross, Keeping your cat safe at Christmas",
+  "source_url": "https://www.bluecross.org.uk/advice/cat/health-and-injuries/keeping-your-cat-safe-at-christmas",
+  "title": "UK pet charity: tree oils are mildly toxic, and needles are a small risk",
+  "lines": [
+   "Oils from some real trees can irritate the mouth and stomach.",
+   "There is a small risk that sharp needles hurt the stomach.",
+   "A tree that holds its needles, like a Nordmann fir, drops fewer of them.",
+   "Cover the water tray and the soil, since plant food can be poisonous.",
+   "This is general advice from a charity, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Blue Cross",
+  "read": "paper"
+ },
+ {
+  "id": "report-ncsu-zz-plant",
+  "topics": [
+   "pets/dogs/zz-plant"
+  ],
+  "source": "NC State Extension, Zamioculcas zamiifolia plant page",
+  "source_url": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/",
+  "title": "University plant guide: ZZ plant is a medium risk to dogs and cats",
+  "lines": [
+   "The leaves can cause vomiting and diarrhea if a pet eats a lot of them.",
+   "The cause is calcium oxalate, tiny sharp crystals in the leaves.",
+   "It rates the plant as medium for how bad the poisoning is.",
+   "It is a plant guide, not a count of dogs that got sick."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "North Carolina State University",
+  "read": "paper"
+ },
+ {
+  "id": "report-petsafe-collar-survey",
+  "topics": [
+   "pets/dogs/flea-collar-caught-strangulation"
+  ],
+  "source": "PetSafe, news release on collar safety, September 2016",
+  "source_url": "https://www.petsafe.com/press/petsafe-brand-educates-pet-owners-about-how-to-prevent-strangulation-and-in/",
+  "title": "Collar maker: over half of dog workers had seen a collar accident",
+  "lines": [
+   "A survey asked vets, trainers and doggy day cares. More than 50% had been through one.",
+   "The most common way is two dogs playing, when one gets caught in the other's collar.",
+   "Crates, fences, floor vents and bushes also catch collars.",
+   "The company sells a collar that pops open, and it does not say how many people it asked. It covers all collars, not flea collars alone."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "PetSafe",
+  "read": "paper"
+ },
+ {
+  "id": "report-akc-grooming-ears",
+  "topics": [
+   "pets/dogs/head-shaking-after-grooming"
+  ],
+  "source": "American Kennel Club, Can Grooming Cause Ear Infections?, January 2018",
+  "source_url": "https://www.akc.org/expert-advice/health/can-grooming-cause-ear-infections/",
+  "title": "Kennel club: why a dog may shake its head after the groomer",
+  "lines": [
+   "It lists water left in the ear, damp from drying, and cut hair that falls in.",
+   "It says grooming alone does not cause infections. It can stir up ears that were already prone to them.",
+   "Ask the groomer to put cotton balls in the ears for the bath, the drying and the clipping.",
+   "This is advice, not a count of dogs."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "American Kennel Club",
+  "read": "paper"
+ },
+ {
+  "id": "report-dvm360-ear-plucking",
+  "topics": [
+   "pets/dogs/head-shaking-after-grooming"
+  ],
+  "source": "dvm360, Stopping the otitis snowball, June 2021",
+  "source_url": "https://www.dvm360.com/view/stopping-the-otitis-snowball-identifying-the-infection-and-cause",
+  "title": "Vet magazine: skip plucking ear hair as a routine",
+  "lines": [
+   "Pulling the hair can inflame the ear and make an infection more likely.",
+   "Hair in the ear does not cause infections by itself.",
+   "Vets see ear trouble a lot. It says about 1 in 5 dogs on a day's schedule has it.",
+   "It is an article for vets. It does not count dogs that got sick after a groomer plucked their ears."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "dvm360",
+  "read": "paper"
+ },
+ {
+  "id": "report-merck-chlorine-fish",
+  "topics": [
+   "pets/fish/no-dechlorinator"
+  ],
+  "source": "Merck Veterinary Manual, Environmental Diseases of Aquatic Animals",
+  "source_url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/aquatic-systems/environmental-diseases-of-aquatic-animals-in-aquatic-systems",
+  "title": "Vet manual: how little chlorine it takes to kill fish",
+  "lines": [
+   "Fish can be harmed at 0.02 milligrams of chlorine per liter and die at 0.04.",
+   "A big dose can kill fast, with no signs first.",
+   "A small dose shows up as tired fish, extra slime, ragged fins and cloudy eyes.",
+   "Use a water conditioner made for chloramine too, if your city uses it.",
+   "This is general advice from a vet manual, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Merck Veterinary Manual",
+  "read": "paper"
+ },
+ {
+  "id": "report-petco-soap-tank",
+  "topics": [
+   "pets/fish/soap-cleaner-in-tank"
+  ],
+  "source": "Petco, Bubbles in Fish Tank, updated July 2026",
+  "source_url": "https://www.petco.com/pet-education/fish/health-wellness/bubbles-in-fish-tank",
+  "title": "Pet store: what to do when soap gets in the tank",
+  "lines": [
+   "Rainbow bubbles or film can mean soap. Move the fish to a clean container with treated water right away.",
+   "Empty the whole tank. Rinse everything in treated water, with no soap.",
+   "Throw out the filter pads and use new ones.",
+   "Spray cleaners used near an open tank can drift in too.",
+   "This is a store's advice. It does not say how many fish live through it."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Petco",
+  "read": "paper"
+ },
+ {
+  "id": "report-woodgreen-guinea-pig",
+  "topics": [
+   "pets/guinea-pigs/onion",
+   "pets/guinea-pigs/privet"
+  ],
+  "source": "Woodgreen Pets Charity, Poisonous food and plants for guinea pigs",
+  "source_url": "https://woodgreen.org.uk/pet-advice/guinea-pig/poisonous-food-and-plants-for-guinea-pigs/",
+  "title": "UK pet charity: onion, garlic and privet are all on the \"do not feed\" list",
+  "lines": [
+   "Onions, garlic, leeks and chives are on the list.",
+   "So are privet and other evergreen shrubs.",
+   "It says the items range from \"bad for their health\" to \"highly toxic\". It does not say which is which.",
+   "If your guinea pig ate some and you are worried, call your vet.",
+   "It is a list, not a count of guinea pigs that got sick."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Woodgreen",
+  "read": "paper"
+ },
+ {
+  "id": "report-kerr-privet-cows-1999",
+  "topics": [
+   "pets/guinea-pigs/privet"
+  ],
+  "source": "Vet Hum Toxicol, 1999, PubMed 10592950",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/10592950/",
+  "title": "Case report: 5 of 24 cows died after eating a privet hedge",
+  "lines": [
+   "The cows were in one field in Tennessee.",
+   "They could not stand, stopped chewing cud and had a fast heartbeat.",
+   "No more got sick once they were moved off, or after the hedge was killed.",
+   "These were cows, not guinea pigs. We found no report that counts guinea pigs that ate privet."
+  ],
+  "period": "1999",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Kerr and Kelch, University of Tennessee",
+  "read": "paper"
+ },
+ {
+  "id": "report-jphe-buffet-2023",
+  "topics": [
+   "other/food/food-poisoning-buffet"
+  ],
+  "source": "Stewart and others, Journal of Public Health and Emergency, 2023",
+  "source_url": "https://doi.org/10.21037/jphe-23-2",
+  "title": "CDC outbreak records, 2000 to 2020: few were traced to a buffet",
+  "lines": [
+   "Buffets: 23 outbreaks and 172 sick people.",
+   "Fast food: 202 outbreaks and 7,067 sick people.",
+   "Sit-down restaurants: 892 outbreaks and 17,907 sick people.",
+   "Another kind of place, or not known: 1,005 outbreaks and 29,670 sick people.",
+   "It counted only nine germs, and one person getting sick is not an outbreak. It does not show how risky one buffet meal is."
+  ],
+  "period": "2000 to 2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Stewart and others",
+  "read": "paper"
+ },
+ {
+  "id": "report-brow-lamination-case-2025",
+  "topics": [
+   "other/brows/brow-lamination-reaction"
+  ],
+  "source": "Ukrainian Journal of Ophthalmology, 2025",
+  "source_url": "https://doi.org/10.31288/oftalmolzh202556264",
+  "title": "Case report: swollen eyelids after a first brow lamination",
+  "lines": [
+   "One woman had an allergic reaction after her first session.",
+   "Her eyelids swelled and her eyes got dry.",
+   "She got treatment and fully recovered.",
+   "It is one person, and we read only the summary. It does not show how often this happens."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Ukrainian Journal of Ophthalmology",
+  "read": "paper"
+ },
+ {
+  "id": "report-berberine-cycling-2016",
+  "topics": [
+   "supplements/berberine/cycling"
+  ],
+  "source": "Chinese Journal of Integrated Traditional and Western Medicine, 2016",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/27491226/",
+  "title": "Trial: berberine for 3 months, a 2-month break, then 3 more months",
+  "lines": [
+   "97 people with mildly high cholesterol took part. 49 took berberine, 300 mg three times a day. 48 took a dummy pill.",
+   "Their blood fats got better in the first 3 months.",
+   "During the 2-month break, the numbers went back up.",
+   "They got better again when people went back on it.",
+   "It did not test whether taking breaks is better than taking it nonstop. We read only the English summary of a Chinese paper."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Chinese Journal of Integrated Traditional and Western Medicine",
+  "read": "paper"
+ },
+ {
+  "id": "report-lisinopril-label-muscle",
+  "topics": [
+   "prescriptions/blood-pressure/lisinopril-muscle-joint-pain"
+  ],
+  "source": "Lisinopril tablets, US drug label on DailyMed",
+  "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26ce821b-bb78-4afd-96ee-528b1dbf88c4&audience=consumer",
+  "title": "Drug label: muscle cramps were as common on a dummy pill",
+  "lines": [
+   "Muscle cramps: 0.5% of 1,349 people on lisinopril, and 0.5% of 207 on a dummy pill.",
+   "With a water pill (HCTZ) added, 2.9% of 629 people had cramps.",
+   "Back pain and sore muscles were a bit more common on the dummy pill.",
+   "Joint pain is only on a list of rarer problems, with no number.",
+   "These numbers come from the trials on the label. They don't show what happens after years on the drug."
+  ],
+  "period": "Label read December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "US drug label",
+  "read": "paper"
+ },
+ {
+  "id": "report-drugscom-allegra-excedrin",
+  "topics": [
+   "prescriptions/otc/allegra-plus-excedrin"
+  ],
+  "source": "Drugs.com interaction checker, Allegra with Excedrin Migraine",
+  "source_url": "https://www.drugs.com/drug-interactions/allegra-with-excedrin-migraine-1086-622-14-8530.html",
+  "title": "Interaction checker: no clash listed between Allegra and Excedrin",
+  "lines": [
+   "The one drug clash it lists is minor. It is between the caffeine and the aspirin inside Excedrin itself.",
+   "Take Allegra with water. Fruit juice can keep it from working as well.",
+   "It is a lookup tool, not a study of people who took both. A pharmacist can check your full list."
+  ],
+  "period": "Read December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Drugs.com",
+  "read": "paper"
+ },
+ {
+  "id": "report-drugscom-adderall-sudafed",
+  "topics": [
+   "prescriptions/otc/cold-or-allergy-med-with-adhd-stimulant"
+  ],
+  "source": "Drugs.com interaction checker, Adderall with Sudafed 24 Hour",
+  "source_url": "https://www.drugs.com/drug-interactions/adderall-with-sudafed-24-hour-190-1645-1964-4295.html?professional=1",
+  "title": "Interaction checker: Adderall with Sudafed is rated \"moderate\"",
+  "lines": [
+   "Both can raise blood pressure and speed up the heart, so together they can do it more.",
+   "It says to keep an eye on pulse and blood pressure.",
+   "It gives no study of people who took the two together.",
+   "It covers Sudafed (pseudoephedrine), not every cold or allergy pill. Ask a pharmacist before you mix them."
+  ],
+  "period": "Read December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Drugs.com",
+  "read": "paper"
+ },
+ {
+  "id": "report-mayo-melatonin-bp",
+  "topics": [
+   "prescriptions/otc/herbal-sleep-supplement-with-bp-meds"
+  ],
+  "source": "Mayo Clinic, Melatonin",
+  "source_url": "https://www.mayoclinic.org/drugs-supplements-melatonin/art-20363071",
+  "title": "Mayo Clinic: melatonin might make blood pressure worse in people on blood pressure pills",
+  "lines": [
+   "It also says melatonin can add to the drowsy effect of other drugs that slow the brain.",
+   "Common side effects are headache, dizziness, nausea and feeling drowsy.",
+   "Do not drive for five hours after you take it.",
+   "This is advice, not a count of cases. It covers melatonin only, not valerian or other herbs. Ask your doctor or pharmacist first."
+  ],
+  "period": "Read December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Mayo Clinic",
+  "read": "paper"
+ },
+ {
+  "id": "report-cen-bleach-acid-2019",
+  "topics": [
+   "diy/exposure/bleach-peroxide-oxygen-cleaner"
+  ],
+  "source": "Chemical & Engineering News, November 2019",
+  "source_url": "https://cen.acs.org/safety/consumer-safety/Accidental-mix-bleach-acid-kills/97/i45",
+  "title": "Chemistry magazine: bleach and hydrogen peroxide can burst their container",
+  "lines": [
+   "Mixed together, they make oxygen gas so fast that it can explode.",
+   "Bleach with an acid makes chlorine gas. A restaurant manager died after bleach met an acid floor cleaner.",
+   "US poison centers got 2,284 reports of people breathing that kind of gas in 2017.",
+   "That count is for bleach and acid. The article gives no count for bleach with peroxide."
+  ],
+  "period": "2017 and 2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Chemical & Engineering News",
+  "read": "paper"
+ },
+ {
+  "id": "report-utah-bleach-alcohol-2020",
+  "topics": [
+   "diy/exposure/bleach-rubbing-alcohol"
+  ],
+  "source": "University of Utah Health, Cleaning Your Home the Safe Way, April 2020",
+  "source_url": "https://healthcare.utah.edu/the-scope/health-library/all/2020/04/cleaning-your-home-safe-way-during-covid-19",
+  "title": "Hospital advice: bleach and rubbing alcohol make chloroform",
+  "lines": [
+   "Bleach and vinegar make chlorine gas.",
+   "Mix bleach only with plain water.",
+   "The page does not list symptoms or count cases. If someone breathed fumes and feels sick, call Poison Control at 1-800-222-1222."
+  ],
+  "period": "April 2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "University of Utah Health",
+  "read": "paper"
+ },
+ {
+  "id": "report-pge-flame-out",
+  "topics": [
+   "diy/exposure/pot-boiled-over-flame-out"
+  ],
+  "source": "PG&E, Natural gas safety",
+  "source_url": "https://www.pge.com/en/outages-and-safety/safety/gas-safety.html",
+  "title": "Gas company: what to do when the burner flame goes out",
+  "lines": [
+   "Turn the burner off. Let the gas clear out before you light it again.",
+   "If you smell gas, leave the house right away. Call 911 and the gas company from outside.",
+   "It is safety advice. It does not say how often this happens."
+  ],
+  "period": "Read December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "PG&E",
+  "read": "paper"
+ },
+ {
+  "id": "report-fda-unilever-dry-shampoo",
+  "topics": [
+   "other/hair/dry-shampoo-recall-used-it"
+  ],
+  "source": "FDA, Unilever recall notice, October 18, 2022",
+  "source_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/unilever-issues-voluntary-us-recall-select-dry-shampoos-due-potential-presence-benzene",
+  "title": "Recall notice: Dove, Nexxus, Suave, TIGI and TRESemme dry shampoo",
+  "lines": [
+   "Some cans made before October 2021 may have had too much benzene. That is a chemical that can cause cancer.",
+   "The company said it had no reports of anyone being harmed.",
+   "It said daily use at the levels found was not expected to hurt people. That was the company's own review.",
+   "Owners were told to stop using it and ask for their money back.",
+   "No reports of harm so far does not rule out harm later. Cancer can take years to show up."
+  ],
+  "period": "October 2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Unilever",
+  "read": "paper"
+ },
+ {
+  "id": "report-valisure-dry-shampoo-2022",
+  "topics": [
+   "other/hair/dry-shampoo-recall-used-it"
+  ],
+  "source": "Valisure, lab test of dry shampoo, 2022",
+  "source_url": "https://www.valisure.com/valisure-newsroom/valisure-detects-benzene-in-dry-shampoo",
+  "title": "Private lab: 70% of dry shampoo batches had some benzene",
+  "lines": [
+   "It tested 148 batches from 34 brands.",
+   "11 batches had more than 10 times the 2 parts per million limit the lab used.",
+   "It asked the FDA for recalls and tighter rules.",
+   "Valisure is a private testing company, and it picked the products. It tested cans, not people."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Valisure",
+  "read": "paper"
+ },
+ {
+  "id": "report-csmonitor-capri-sun-2013",
+  "topics": [
+   "other/food/mold-in-drink"
+  ],
+  "source": "The Christian Science Monitor, May 2013",
+  "source_url": "https://www.csmonitor.com/Science/2013/0502/Fungus-in-Capri-Sun-Yes-but-so-what",
+  "title": "College lab: five kinds of mold found in juice pouches",
+  "lines": [
+   "Researchers at Indiana State University found them in Capri Sun.",
+   "Pouches they poked with a needle grew thick mats of mold in three weeks.",
+   "They said it is mostly harmless for healthy people. It is a worry for people with weak immune systems.",
+   "Kraft said the drink has no preservatives, so mold can grow if air gets in.",
+   "It is a news story about lab work. It does not count people who drank it or got sick."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Indiana State University",
+  "read": "paper"
+ },
+ {
+  "id": "report-ftc-fashion-nova-2020",
+  "topics": [
+   "other/delivery/replacement-only-no-refund"
+  ],
+  "source": "Federal Trade Commission, April 2020",
+  "source_url": "https://www.ftc.gov/news-events/news/press-releases/2020/04/fashion-nova-will-pay-93-million-consumer-refunds-settle-ftc-charges-it-violated-rules-shipping",
+  "title": "FTC case: Fashion Nova gave gift cards instead of refunds and paid $9.3 million",
+  "lines": [
+   "The FTC said the store shipped late and did not let buyers cancel for their money back.",
+   "A gift card does not count as a refund when an order never ships.",
+   "If a store can't ship on time, it has to tell you and offer a full refund.",
+   "This is about orders that came late or never came. It does not cover every broken or wrong item.",
+   "The store settled. A settlement is not the same as losing in court."
+  ],
+  "period": "April 2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Federal Trade Commission",
+  "read": "paper"
+ },
+ {
+  "id": "report-fixr-spray-foam-2025",
+  "topics": [
+   "diy/insulation/spray-foam-removal",
+   "diy/insulation/spray-foam-vs-cellulose"
+  ],
+  "source": "Fixr, spray foam insulation cost guide, January 2025",
+  "source_url": "https://www.fixr.com/costs/spray-foam-insulation",
+  "title": "Cost guide: taking spray foam out, and foam against cellulose",
+  "lines": [
+   "Taking it out: $1.50 to $3 a square foot, and most is done by machine. Chipping it off by hand is near $5.",
+   "Putting foam in: $2.75 to $7.50 a square foot.",
+   "Putting cellulose in: $1 to $1.50 a square foot.",
+   "These are the guide's own ranges. It does not show a count of jobs or say which one saved more on bills."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Fixr",
+  "read": "paper"
+ },
+ {
+  "id": "report-bsc-densepack-2011",
+  "topics": [
+   "diy/insulation/spray-foam-vs-cellulose"
+  ],
+  "source": "Building Science Corporation, report BA-1109",
+  "source_url": "https://buildingscience.com/documents/bareports/ba-1109-high-impact-project-densepack-airflow-resistance/view",
+  "title": "Building lab: homes leaked 40% to 54% less air after packed-in cellulose",
+  "lines": [
+   "That was four homes where packed-in cellulose was the only thing added.",
+   "The four homes come from an older article, from 1990, that this report looks back at.",
+   "It did not test spray foam next to it, so it can't say which one is better."
+  ],
+  "period": "1990 and later",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Building Science Corporation",
+  "read": "paper"
+ },
+ {
+  "id": "report-homeguide-bowing-wall",
+  "topics": [
+   "diy/cost/bowing-basement-wall-bracing"
+  ],
+  "source": "HomeGuide, bowing basement wall repair cost, October 2025",
+  "source_url": "https://homeguide.com/costs/bowing-basement-wall-repair-cost",
+  "title": "Cost guide: bracing a bowing basement wall",
+  "lines": [
+   "Straps made of steel or carbon fiber: $85 to $280 for each foot of wall.",
+   "Wall anchors: $80 to $150 a foot.",
+   "Digging outside and pushing the wall straight: $340 to $550 a foot.",
+   "A 20-foot wall: about $1,600 to $11,000.",
+   "These are the guide's own ranges. It does not show how many jobs are behind them or how long each fix lasts."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "HomeGuide",
+  "read": "paper"
+ },
+ {
+  "id": "report-stain-patent-sealers",
+  "topics": [
+   "diy/tile/sealed-grout-stained-anyway",
+   "diy/tile/grout-sealer-worth-it"
+  ],
+  "source": "US patent 9,688,785, filed by a grout sealer maker",
+  "source_url": "https://patents.google.com/patent/US9688785B2/en",
+  "title": "Sealer maker lab test: no store sealer kept grout fully clean",
+  "lines": [
+   "They sealed grout, left coffee, grape juice and red wine on it for an hour, then scrubbed it with dish soap.",
+   "A score of 5 was the best. One store sealer (TEC Guard All Invisible) scored 4 and another (TileLab SurfaceGard) scored 2.",
+   "None of them scored 5.",
+   "They didn't test bare grout next to it, so it can't show how much a sealer helps. The inventors were also testing their own sealers."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Patent inventors",
+  "read": "paper"
+ },
+ {
+  "id": "report-ctl-grout-stain-2017",
+  "topics": [
+   "diy/tile/grout-sealer-worth-it"
+  ],
+  "source": "CTLGroup, stain test for H.B. Fuller, May 2017",
+  "source_url": "https://www.tecspecialty.com/hbfuller-media/1552/391502_stainplustestplusreport_final.pdf",
+  "title": "Lab test: newer grouts with no sealer mostly shrugged off food stains",
+  "lines": [
+   "Nine things were put on white grout for 30 minutes. They included coffee, mustard, oil, ketchup and red wine.",
+   "0 means no stain and 5 means a heavy one. Nothing scored above 3.",
+   "Red wine was the worst. It scored 3 on two of the grouts and 1 on the other two.",
+   "Cola and ketchup left nothing on any of the four.",
+   "A grout maker paid for the test. These are newer stain-resistant grouts, so plain old grout may do worse."
+  ],
+  "period": "2016 to 2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "CTLGroup",
+  "read": "paper"
+ },
+ {
+  "id": "report-mapei-grout-crack",
+  "topics": [
+   "diy/tile/grout-crack-shower-base-joint"
+  ],
+  "source": "MAPEI, Grout Troubleshooting Guide",
+  "source_url": "https://cdnmedia.mapei.com/docs/librariesprovider65/line-technical-documentation-documents/25-1672-grout-troubleshooting-guide-en.pdf",
+  "title": "Grout maker: use caulk, not grout, where two surfaces meet",
+  "lines": [
+   "Grout cracks where a wall meets the floor or base, because the two sides move.",
+   "A floor that bends under your feet can crack it too.",
+   "So can too much water in the mix, spacers left in the joint, or grouting before the tile glue is dry.",
+   "A loose tile has to be stuck back down before you grout again.",
+   "This is what the maker says. It gives no count of how often it happens."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "MAPEI",
+  "read": "paper"
+ },
+ {
+  "id": "report-fhb-shower-membrane-2021",
+  "topics": [
+   "diy/tile/shower-no-waterproof-membrane",
+   "diy/mold/mold-behind-shower-sealant"
+  ],
+  "source": "Fine Homebuilding, Waterproofing Tile Showers, March 2021",
+  "source_url": "https://www.finehomebuilding.com/2021/03/17/waterproofing-tile-showers",
+  "title": "Tile contractor: old showers with no waterproof layer often had mold and rot inside",
+  "lines": [
+   "He tears out showers from the 1990s and earlier. He often finds mold and rotten wood behind the tile.",
+   "Tile and grout let water through. With no waterproof layer, the wall behind soaks it up.",
+   "A shower that gets used every day never fully dries out.",
+   "In one big bathroom, even cement board with tar paper behind it was ruined.",
+   "He gives no count of jobs. People call him when a shower has gone bad, so he sees the worst ones."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Joshua Oduin",
+  "read": "paper"
+ },
+ {
+  "id": "report-toh-soggy-shower-wall",
+  "topics": [
+   "diy/mold/mold-behind-shower-sealant",
+   "diy/tile/shower-no-waterproof-membrane"
+  ],
+  "source": "This Old House, Fixing a Soggy Shower Wall, updated May 2026",
+  "source_url": "https://www.thisoldhouse.com/bathrooms/saving-a-soggy-shower-wall",
+  "title": "Home site advice: worn caulk and grout let water in behind the tile",
+  "lines": [
+   "Water that gets behind the tile can feed mold there.",
+   "Warning signs: a musty smell, a soft or spongy wall, peeling paint, or tile that sounds hollow when you tap it.",
+   "A loose shower valve is a cause people often miss.",
+   "To fix it, take out the wet part, dry it with fans for several days and put in a waterproof layer before you tile again.",
+   "It is general advice, with no count of how often mold turns up."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "This Old House",
+  "read": "paper"
+ },
+ {
+  "id": "report-allpro-soda-blasting-2014",
+  "topics": [
+   "diy/mold/soda-blasting"
+  ],
+  "source": "Restoration & Remediation Magazine, August 2014",
+  "source_url": "https://www.randrmagonline.com/articles/86164-restorers-perspective-making-the-case-for-mold-chemicals",
+  "title": "Mold company: soda blasting an attic cost about twice as much as a spray",
+  "lines": [
+   "A usual attic job with soda blasting ran $3,500 to $4,500.",
+   "After it switched to a chemical stain remover, a job cost under $2,000.",
+   "Its manager said blasting was costly, messy and took a lot of work.",
+   "All 85 of its contract jobs with the chemical passed a second inspection.",
+   "It is one New York company praising one product. It doesn't say blasting failed to remove the mold."
+  ],
+  "period": "2013 to 2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Allpro Restoration Services",
+  "read": "paper"
+ },
+ {
+  "id": "report-angi-soda-blasting",
+  "topics": [
+   "diy/mold/soda-blasting"
+  ],
+  "source": "Angi, What Is Soda Blasting?",
+  "source_url": "https://www.angi.com/articles/what-is-soda-blasting.htm",
+  "title": "Home site: what soda blasting costs and what to watch for",
+  "lines": [
+   "Hiring a company: about $1.50 to $7 a square foot.",
+   "Doing it yourself: about $200 to rent the machine, plus $1.50 to $2.50 a pound for the soda. It takes 5 to 10 pounds for each square foot.",
+   "It says it can take off mold without scratching the surface.",
+   "Wear goggles and gloves. Keep the dust off plants, because it can kill them.",
+   "It is general advice. It does not say how often mold came back."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Angi",
+  "read": "paper"
+ },
+ {
+  "id": "report-brisbin-gilby-2007",
+  "topics": [
+   "diy/waterproofing/painted-walls-hid-leaks"
+  ],
+  "source": "Nova Scotia Small Claims Court, Brisbin v. Gilby, 2007",
+  "source_url": "https://decisions.courts.ns.ca/nsc/nssm/en/12498/1/document.do",
+  "title": "Court case: a freshly painted basement flooded within a week of moving in",
+  "lines": [
+   "The basement floor had just been painted. The inspector said that made it hard to tell if it leaked.",
+   "The buyer moved in on June 9, 2006. Water covered half the floor on June 15 and all of it on June 26.",
+   "The seller had written that there had been no water for years. The court said that was not accurate.",
+   "The court gave the buyer $10,040 in Canadian dollars. She had asked for $18,700.",
+   "It is one case in Canada, and it was the floor that was painted, not the walls."
+  ],
+  "period": "2006 to 2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Nova Scotia Small Claims Court",
+  "read": "paper"
+ },
+ {
+  "id": "report-angi-basement-paint",
+  "topics": [
+   "diy/waterproofing/painted-walls-hid-leaks"
+  ],
+  "source": "Angi, What Do Pros Check for During a Basement Inspection?",
+  "source_url": "https://www.angi.com/articles/how-to-inspect-your-basement.htm",
+  "title": "Home site: signs a basement wall has been wet",
+  "lines": [
+   "Peeling or chipping paint often means an older leak. It shows up after a wet wall dries.",
+   "Look for a musty smell, foggy windows, doors that stick and rotten trim.",
+   "Mold can mean a leak from the past, a leak now, or one that keeps coming back.",
+   "It is general advice. It doesn't say how often paint hides a leak."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Angi",
+  "read": "paper"
+ },
+ {
+  "id": "report-angi-joist-2026",
+  "topics": [
+   "appliances/leaks/subfloor-joist-damage"
+  ],
+  "source": "Angi, floor joist repair cost, October 2026",
+  "source_url": "https://www.angi.com/articles/fixing-broken-floor-joist.htm",
+  "title": "Cost guide: fixing the wood under a floor after a leak",
+  "lines": [
+   "Most people pay $4,000 to $12,000 to repair joists. Joists are the beams that hold the floor up.",
+   "Adding a new board next to a weak joist: $100 to $300 each. Replacing one: $1,000 to $2,000.",
+   "Fixing the plywood on top: $500 to $700 a room. Replacing it: $1,800 to $3,000 a room.",
+   "Insurance may pay if a pipe burst. It usually won't pay for wear or poor upkeep.",
+   "These are the guide's own ranges, for all causes, not just appliance leaks."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Angi",
+  "read": "paper"
+ },
+ {
+  "id": "report-petmd-anesthesia-anxious",
+  "topics": [
+   "pets/dogs/anxious-itchy-after-dental"
+  ],
+  "source": "PetMD, Anesthesia for Dogs, June 2024",
+  "source_url": "https://www.petmd.com/dog/procedure/anesthesia-for-dogs",
+  "title": "Vet advice: dogs can be anxious and noisy as anesthesia wears off",
+  "lines": [
+   "It is usually from the drugs, not pain, though pain can play a part.",
+   "Vets sometimes give medicine to calm the dog.",
+   "Feeling sleepy or low can last one or two days. Older dogs can take longer.",
+   "Call the vet if your dog is throwing up, or if it isn't eating normally after two days.",
+   "It does not mention itching, and it doesn't count cases. If your dog's face swells or it gets hives, call a vet right away."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "PetMD",
+  "read": "paper"
+ },
+ {
+  "id": "report-bvrla-ev-brakes-2026",
+  "topics": [
+   "cars/brakes/ev-brakes-rust-seize"
+  ],
+  "source": "New AutoMotive for the British Vehicle Rental and Leasing Association, September 2026",
+  "source_url": "https://www.bvrla.co.uk/getmedia/7b551d07-8232-4e29-8f27-0b5911cb201d/How-durable-are-electric-vehicles-BVRLA-report-by-New-Automotive-September-2026.pdf",
+  "title": "UK safety tests: electric cars start with fewer brake faults, then pass gas cars at about age 10",
+  "lines": [
+   "It used 47.4 million UK car inspections. These numbers are for cars with 20,000 to 60,000 miles.",
+   "At 2 to 3 years old: 1.9 brake faults per 100 tests for electric cars and 7.0 for gas cars.",
+   "At 8 to 9 years old: 7.7 for electric and 8.6 for gas.",
+   "At 12 to 13 years old: 15.1 for electric and 10.8 for gas.",
+   "The authors blame rust from brakes that hardly get used. They did not count rust or stuck parts on their own.",
+   "The oldest electric cars are early models, so newer ones may age better. A car leasing group paid for it."
+  ],
+  "period": "2024 to 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "New AutoMotive",
+  "read": "paper"
+ },
+ {
+  "id": "report-carhunch-ev-brakes-2026",
+  "topics": [
+   "cars/brakes/ev-brakes-rust-seize"
+  ],
+  "source": "Fleet News, CarHunch analysis of UK inspections",
+  "source_url": "https://www.fleetnews.co.uk/news/ev-brake-underuse-creates-corrosion-risk-for-fleets",
+  "title": "UK safety tests: rust or stuck parts were about 7% of early brake failures",
+  "lines": [
+   "It looked at more than 10 million UK inspections.",
+   "Of electric cars that failed on brakes at their first test, nearly 7% failed for rust or a stuck part. For gas cars it was 6.6%.",
+   "Electric cars failed on brakes much less often overall.",
+   "A first UK test comes at about 3 years, so this says nothing about old cars."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "CarHunch",
+  "read": "paper"
+ },
+ {
+  "id": "report-cr-bolt-2019-brakes",
+  "topics": [
+   "cars/brakes/ev-brakes-rust-seize"
+  ],
+  "source": "Consumer Reports, 2019 Chevrolet Bolt reliability page",
+  "source_url": "https://www.consumerreports.org/cars/chevrolet/bolt/2019/reliability/",
+  "title": "Bolt owners: brakes that stuck or rusted from not being used",
+  "lines": [
+   "One owner leaned on regenerative braking for 5 years. Several calipers stuck, and all the pads and rotors had to be replaced.",
+   "One was told that brakes that sit idle build up rust. The brakes were replaced twice in 7 years.",
+   "Two others had front brakes that dragged and got hot. New calipers fixed both.",
+   "These are a few comments from a survey of owners. They show it happens, not how often."
+  ],
+  "period": "Read December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Consumer Reports",
+  "read": "paper"
+ },
+ {
+  "id": "report-electrek-lfp-2026",
+  "topics": [
+   "cars/ev/lfp-vs-nmc-degradation"
+  ],
+  "source": "Electrek, July 15, 2026, on battery tests by Carla",
+  "source_url": "https://electrek.co/2026/07/15/tesla-lfp-battery-outlasts-nickel-model-3/",
+  "title": "Used-car seller: LFP batteries in the Model 3 held up a little better",
+  "lines": [
+   "Carla sells used electric cars in Sweden. It looked at 9,954 battery tests from 2022 to 2026.",
+   "These numbers are for Model 3s with more than 62,000 miles.",
+   "LFP batteries could still hold 93.3% of their first charge.",
+   "Nickel batteries held 91.5% (LG) and 88.2% to 89.8% (Panasonic).",
+   "It does not say how many cars had each battery. The seller tested its own stock, so very bad cars may be missing."
+  ],
+  "period": "2022 to 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Carla",
+  "read": "paper"
+ },
+ {
+  "id": "report-ford-diagnostic-fee",
+  "topics": [
+   "cars/warranty/diagnostic-fee-not-covered"
+  ],
+  "source": "Ford, support page on diagnostic fees",
+  "source_url": "https://www.ford.com/support/how-tos/ford-services/parts-and-service/what-is-a-diagnostic-fee-when-i-take-my-vehicle-to-a-dealer/",
+  "title": "Ford: if the repair is not covered, you pay for the diagnosis",
+  "lines": [
+   "If a warranty, service plan or recall covers the repair, dealers usually drop the fee.",
+   "If it is not covered, the fee is added to your repair bill.",
+   "The dealer sets the fee, not Ford. You can talk it over with the dealer.",
+   "Ask about the fee before you leave the car. This page doesn't say how much it is or how many people get charged."
+  ],
+  "period": "Read December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Ford",
+  "read": "paper"
+ },
+ {
+  "id": "report-michigan-ag-teardown",
+  "topics": [
+   "cars/warranty/diagnostic-fee-not-covered"
+  ],
+  "source": "Michigan Attorney General, Auto Extended Warranties alert",
+  "source_url": "https://www.michigan.gov/documents/ag/Auto_Extended_Warranties_final_579042_7.pdf",
+  "title": "State warning: some paid to have the engine taken apart, then got no coverage",
+  "lines": [
+   "It is about extended warranties, not the one that comes with a new car.",
+   "Some buyers paid a big tear-down fee and then learned the repair was not covered.",
+   "Some lost coverage because they skipped service at an approved shop.",
+   "Some found the company was out of business when they filed a claim.",
+   "It gives no count of how many people this happened to."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Michigan Attorney General",
+  "read": "paper"
+ },
+ {
+  "id": "report-aaa-repair-replace",
+  "topics": [
+   "cars/transmission/repair-or-replace-car"
+  ],
+  "source": "AAA Club Alliance, Auto Repair or Replace?",
+  "source_url": "https://cluballiance.aaa.com/insurance/askanagent/auto-repair-replace",
+  "title": "AAA: think about trading it in if the repair costs over half of what the car is worth",
+  "lines": [
+   "Ask how much longer the repair will keep the car going.",
+   "A new car costs less to keep up, but you get monthly payments and higher registration fees.",
+   "Ask if the car still feels safe and fits your life.",
+   "This is a rule of thumb for any big repair, not just a transmission. It is not a count of what people chose."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "AAA Club Alliance",
+  "read": "paper"
+ },
+ {
+  "id": "report-cargurus-uk-repair-2024",
+  "topics": [
+   "cars/transmission/repair-or-replace-car"
+  ],
+  "source": "Motor1, September 2024, on a CarGurus survey",
+  "source_url": "https://www.motor1.com/news/735025/772-enough-drivers-brits-replace-car/",
+  "title": "UK survey: drivers would spend about 772 pounds on surprise repairs in a year",
+  "lines": [
+   "CarGurus asked 1,000 UK drivers whose cars were out of warranty.",
+   "57% said they would replace a car they could not count on.",
+   "45% said repair costs would be the last straw.",
+   "Most would put up with about three faults first.",
+   "It asks what people think they would do, not what they did. CarGurus makes money when people shop for cars."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "CarGurus",
+  "read": "paper"
+ },
+ {
+  "id": "report-aaa-refurbished-hybrid-2026",
+  "topics": [
+   "cars/hybrid/refurbished-battery-how-long-lasts"
+  ],
+  "source": "AAA Mountain West Group, March 2, 2026",
+  "source_url": "https://mwg.aaa.com/via/car/how-long-hybrid-battery-last",
+  "title": "AAA: a used hybrid battery costs less but has already lost some life",
+  "lines": [
+   "A used battery runs about $1,000 to $2,500. A new one runs $4,000 to $5,000.",
+   "Used ones often come from wrecked or worn-out cars.",
+   "They may be a bit worn but can have plenty of life left.",
+   "AAA says they can make sense in an older car.",
+   "It does not say how many years or miles a used one lasts."
+  ],
+  "period": "March 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "AAA Mountain West Group",
+  "read": "paper"
+ },
+ {
+  "id": "report-phoenix-hybrid-reconditioned",
+  "topics": [
+   "cars/hybrid/refurbished-battery-how-long-lasts"
+  ],
+  "source": "Phoenix Hybrid Batteries, FAQ page",
+  "source_url": "https://deb-keith-ra80.squarespace.com/faq",
+  "title": "Battery shop: most reconditioned hybrid batteries last 2 to 3 years",
+  "lines": [
+   "Many of its batteries have lasted 5 years or more. A few came back under warranty.",
+   "The parts inside are often more than 10 years old, with 80,000 to 200,000 miles on them.",
+   "The shop sells these, and it still says a new battery is better.",
+   "It is one Arizona shop, and it shows no count."
+  ],
+  "period": "Read November 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Phoenix Hybrid Batteries",
+  "read": "paper"
+ },
+ {
+  "id": "report-insideevs-prius-engine",
+  "topics": [
+   "cars/hybrid/new-battery-then-other-failure"
+  ],
+  "source": "InsideEVs, on a Prius owner's video",
+  "source_url": "https://insideevs.com/news/782820/prius-battery-engine-trouble/",
+  "title": "Prius owner: a $4,000 battery, then engine noise in less than a year",
+  "lines": [
+   "She had already put in new spark plugs and coils.",
+   "Mechanics who saw the video said not to keep swapping parts. They said to test the engine first.",
+   "They said Priuses from about 2010 to 2015 are known for bad head gaskets after 150,000 miles.",
+   "The story doesn't give her car's year or miles, or say what was wrong in the end.",
+   "It is one owner's story from social media."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "InsideEVs",
+  "read": "paper"
+ },
+ {
+  "id": "report-nissan-cvt-fluid-schedule",
+  "topics": [
+   "cars/cvt/cvt-fluid-change-and-failure"
+  ],
+  "source": "Nissan, 2019 Rogue maintenance schedule, CVT fluid",
+  "source_url": "https://maintenance-schedules.nissanusa.com/maintenance-schedules/2019/rogue/components/cvt-transmission-fluid",
+  "title": "Nissan: when it says to change the CVT fluid in a 2019 Rogue",
+  "lines": [
+   "Gas Rogue, normal driving: check the fluid every 10,000 miles. No set time to change it is listed.",
+   "Gas Rogue, hard use such as towing: change it every 60,000 miles.",
+   "Hybrid Rogue: change it every 30,000 miles, or every 15,000 with hard use.",
+   "Nissan says heat and dirt wear the fluid out over time.",
+   "The page doesn't say what happens if you skip it. Check your own manual, because each car is different."
+  ],
+  "period": "2019 model year",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Nissan",
+  "read": "paper"
+ },
+ {
+  "id": "report-toyota-gr86-denial-2022",
+  "topics": [
+   "cars/engine/warranty-denied-track-use"
+  ],
+  "source": "AOL, updated August 2, 2022",
+  "source_url": "https://www.aol.com/lifestyle/toyota-denied-warranty-repair-gr86-153200228.html",
+  "title": "GR86 owner: Toyota turned him down over a drifting photo, then changed its mind",
+  "lines": [
+   "His engine failed at 13,770 miles. The dealer wanted $11,000 to fix it.",
+   "Toyota's field worker did not look at the engine. He pointed to a photo of the car drifting at an event.",
+   "The owner paid about $7,000 himself for a used engine.",
+   "An update on August 2, 2022 says Toyota reportedly agreed to honor the warranty after all.",
+   "It is one case, and it was in the news. It does not show how often a denial gets reversed."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "AOL",
+  "read": "paper"
+ },
+ {
+  "id": "nhtsa-bulletin-cvt-fluid-honda-spark",
+  "topics": [
+   "cars/cvt/cvt-fluid-change-and-failure"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Honda and Chevrolet told dealers that low or worn-out CVT fluid causes trouble",
+  "lines": [
+   "Honda, on the 2013 to 2016 Accord and CR-V: a new CVT that isn't filled to the right level can fail.",
+   "Honda says a CVT that is low on fluid makes a pump noise when you speed up.",
+   "Chevrolet, on the 2014 to 2018 Spark: worn-out CVT fluid can make the car shudder. Dealers are told to change it if it has gone bad.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem."
+  ],
+  "period": "filed 2015 to 2019",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10084347, 10143786."
+ },
+ {
+  "id": "nhtsa-bulletin-low-fluid-honda-dodge",
+  "topics": [
+   "cars/transmission/dealer-blames-low-fluid"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Honda and Dodge told dealers that the wrong fluid level can cause bad shifting",
+  "lines": [
+   "Dodge, on the 2015 Grand Caravan: low fluid can make it shift hard when you speed up. The fix is to set the fluid to the right level.",
+   "Honda, on its 9-speed automatic: too much fluid can make it shift hard, and too little can make it slip.",
+   "The Honda 9-speed has no dipstick, so an owner can't easily check it at home.",
+   "So low fluid can be the real cause. If it was low, ask where it went, because it may be leaking.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem."
+  ],
+  "period": "filed 2015 to 2019",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10149681, 10163800, 10100424."
+ },
+ {
+  "id": "nhtsa-bulletin-gm-aftermarket-tune",
+  "topics": [
+   "cars/engine/warranty-denied-track-use"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "GM tells dealers to look for engine tunes before they fix a damaged engine",
+  "lines": [
+   "When a piston is melted or a cylinder has lost pressure, dealers are told to look for parts that are not from GM.",
+   "They also check if the engine computer was changed with a tune that is not from GM.",
+   "They are told to take photos of what they find.",
+   "It covers many Buick, Cadillac and Chevrolet cars and trucks from 2007 to 2017.",
+   "It doesn't mention track days or say how many claims were turned down. A bulletin is what the carmaker told its dealers."
+  ],
+  "period": "filed 2015 to 2019",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10082412, 10112400, 10114245."
+ },
+ {
+  "id": "study-pubmed-18381997",
+  "topics": [
+   "diy/exposure/mold-cleanup-symptoms"
+  ],
+  "source": "Am J Public Health, 2008, PubMed 18381997",
+  "source_url": "https://doi.org/10.2105/AJPH.2007.118398",
+  "title": "Survey: 553 New Orleans adults, six months after the hurricanes",
+  "lines": [
+   "372 of them (about two-thirds) had helped clean up. 233 of those (63%) wore a mask or respirator.",
+   "The more time people spent in water-damaged homes, the more nose, throat and chest symptoms they had. That was true even if they didn't clean.",
+   "People who wore a disposable mask had about a third of the odds of their chest getting worse inside.",
+   "People described their own symptoms. The homes had flood dirt and dust as well as mold, so it can't pin it on mold alone."
+  ],
+  "period": "2008",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30227182",
+  "topics": [
+   "other/food/cutting-sugar-first-week"
+  ],
+  "source": "Appetite, 2018, PubMed 30227182",
+  "source_url": "https://doi.org/10.1016/j.appet.2018.09.013",
+  "title": "Survey: 231 adults who cut back on highly processed food",
+  "lines": [
+   "They said the bad feelings were strongest on days 2 to 5.",
+   "All of them had tried cutting back in the past year and answered from memory.",
+   "It covers highly processed food, not just sugar. It was an online survey made to test a new set of questions."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40918053",
+  "topics": [
+   "supplements/magnesium/glycinate-for-sleep",
+   "supplements/magnesium/vivid-dreams"
+  ],
+  "source": "Nat Sci Sleep, 2025, PubMed 40918053",
+  "source_url": "https://doi.org/10.2147/NSS.S524348",
+  "title": "Trial: magnesium for 155 adults who sleep poorly",
+  "lines": [
+   "They took 250 mg of magnesium (bisglycinate) a day or a dummy pill.",
+   "After 4 weeks, sleep trouble scores fell 3.9 points with magnesium and 2.3 points with the dummy pill.",
+   "The authors call that a small effect.",
+   "The summary we read says nothing about dreams, vivid or not. It only shows what happened to sleep overall."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17020139",
+  "topics": [
+   "pets/dogs/black-mould-exposure"
+  ],
+  "source": "Acta Vet Hung, 2006, PubMed 17020139",
+  "source_url": "https://doi.org/10.1556/AVet.54.2006.3.6",
+  "title": "Vet records: 600 dogs with skin allergies in Hungary",
+  "lines": [
+   "Vets put small amounts of allergens under the skin to see what each dog reacted to.",
+   "Dogs in one leafy suburb of Budapest reacted more to dust mites, fleas and molds.",
+   "Dust mites were the most common trigger of all.",
+   "It is about allergy tests, not moldy homes. It does not say how much mold any dog lived with."
+  ],
+  "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-3987179",
+  "topics": [
+   "prescriptions/otc/doxylamine-vs-diphenhydramine-morning"
+  ],
+  "source": "Clin Pharmacol Ther, 1985, PubMed 3987179",
+  "source_url": "https://doi.org/10.1038/clpt.1985.87",
+  "title": "Trial: doxylamine for sleep in 2,931 patients after surgery",
+  "lines": [
+   "They got 25 mg of doxylamine, a pain reliever, both, or a dummy pill.",
+   "Doxylamine helped them sleep better than the dummy pill did.",
+   "It also left people feeling drugged. The pain reliever left them feeling rested.",
+   "It did not test diphenhydramine, so it can't say which one feels worse in the morning. These were hospital patients."
+  ],
+  "period": "1985",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34055906",
+  "topics": [
+   "other/hair/dry-shampoo-scalp-itch-flaking"
+  ],
+  "source": "Skin Appendage Disord, 2021, PubMed 34055906",
+  "source_url": "https://doi.org/10.1159/000512786",
+  "title": "Two studies: how often people in Asia washed their hair, and how their scalp did",
+  "lines": [
+   "People were happiest with their hair and scalp when they washed 5 to 6 times a week.",
+   "In a second test, washing every day beat washing once a week on every measure.",
+   "They found no harm to hair from washing that often.",
+   "It did not test dry shampoo. It only shows what happens with more or fewer washes. A shampoo maker ran it, and nobody in it had a scalp disease."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "report-tundra-camshaft-filing",
+  "topics": [
+   "cars/engine/toyota-tundra-camshaft-recall"
+  ],
+  "source": "Toyota safety recall report to NHTSA, recall 26V750, November 12, 2026",
+  "source_url": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V750-5940.pdf",
+  "title": "Toyota told the government that about 300 of the 62,490 trucks have the bad camshaft",
+  "lines": [
+   "That is less than 1 in 100 of the trucks in the recall.",
+   "By October 30, 2026, Toyota had 31 field reports and 60 warranty claims in the US.",
+   "A parts supplier added metal to one batch twice by mistake. The extra magnesium can make the part crack and snap.",
+   "The first one showed up in October 2025. The owner got a warning light, then the engine would not start.",
+   "Dealers check the camshaft and replace it free if it came from the bad batch. Letters go out from December 28, 2026 to January 11, 2027.",
+   "These are Toyota's own numbers. A claim is not always a snapped camshaft."
+  ],
+  "period": "October 2025 to November 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Toyota",
+  "read": "paper"
+ },
+ {
+  "id": "report-autoblog-tacoma-teardown",
+  "topics": [
+   "cars/engine/toyota-tacoma-cylinder-scoring"
+  ],
+  "source": "Autoblog, December 5, 2025, on a video by The Car Care Nut",
+  "source_url": "https://www.autoblog.com/news/engine-teardown-reveals-surprising-problems-inside-toyotas-3-5-liter-v6",
+  "title": "Mechanic took apart a scored 2017 Tacoma engine at about 69,000 miles",
+  "lines": [
+   "The owner heard loud knocking.",
+   "The walls of the middle cylinders were deeply scratched on both sides of the engine. The oil rings on those pistons were stuck.",
+   "The bottom of the engine and the timing parts looked fine.",
+   "He suspects the way the oil holes in the pistons were designed. The article says Toyota changed them starting in 2018. He could not prove it was the cause.",
+   "It is one engine. It does not show how many Tacomas this happens to."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "The Car Care Nut",
+  "read": "paper"
+ },
+ {
+  "id": "study-pubmed-37893950",
+  "topics": [
+   "pets/cats/household-mold-exposure"
+  ],
+  "source": "Animals (Basel), 2023, PubMed 37893950",
+  "source_url": "https://doi.org/10.3390/ani13203226",
+  "title": "Blood test study: allergy signs in 34 cats with lung trouble and 14 healthy cats",
+  "lines": [
+   "They checked the blood for signs of allergy to 34 things. Those included molds and other fungi, pollen, dust mites and bugs.",
+   "31 of the 34 sick cats reacted to at least one thing. So did 11 of the 14 healthy cats.",
+   "Cats with one kind of lung trouble reacted more to dust mites.",
+   "It did not look at the cats' homes. The summary we read has no separate number for mold. A blood reaction does not prove what is making a cat sick."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
  }
 ]
