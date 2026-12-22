@@ -22600,7 +22600,9 @@
  {
   "id": "study-pubmed-1506258",
   "topics": [
-   "pets/cats/carprofen-dog-pain-pill"
+   "pets/cats/carprofen-dog-pain-pill",
+   "pets/dogs/acetaminophen",
+   "pets/cats/ibuprofen"
   ],
   "source": "J Am Vet Med Assoc, 1992, PubMed 1506258",
   "source_url": "https://pubmed.ncbi.nlm.nih.gov/1506258/",
@@ -27948,6 +27950,775 @@
   "counted": "2026-12-21",
   "methods": "M4",
   "note": "Counted by the city's own business, complaint and result labels.",
+  "kind": "export"
+ },
+ {
+  "id": "study-pubmed-2180186",
+  "topics": [
+   "pets/dogs/antidepressant"
+  ],
+  "source": "Vet Clin North Am Small Anim Pract, 1990, PubMed 2180186",
+  "source_url": "https://doi.org/10.1016/s0195-5616(90)50034-0",
+  "title": "Review: pets that swallowed older antidepressants",
+  "lines": [
+   "Over 4 years, a U.S. animal poison center took more than 450 calls about tricyclics, an older kind such as amitriptyline.",
+   "At least 7% of the animals that got sick died, mostly from heart trouble.",
+   "After a very large dose, death can come within 1 to 2 hours without treatment.",
+   "It is from 1990 and covers older antidepressants, not Prozac or Lexapro. Call a vet or animal poison line right away."
+  ],
+  "period": "1990",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26228539",
+  "topics": [
+   "pets/cats/antidepressant-pill"
+  ],
+  "source": "J Feline Med Surg, 2016, PubMed 26228539",
+  "source_url": "https://doi.org/10.1177/1098612X15599026",
+  "title": "Poison center study: 84 cats that had mirtazapine",
+  "lines": [
+   "59 (70%) swallowed it by accident. The other 25 got it as prescribed.",
+   "The most common signs were loud meowing (56%), agitation (31%) and vomiting (26%).",
+   "Signs began 15 minutes to 3 hours after, and were gone in 12 to 48 hours.",
+   "It covers one antidepressant, which vets also give cats to make them hungry. Others can hit cats harder."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27685366",
+  "topics": [
+   "pets/horses/oleander"
+  ],
+  "source": "J Am Anim Hosp Assoc, 2016, PubMed 27685366",
+  "source_url": "https://doi.org/10.5326/JAAHA-MS-6433",
+  "title": "Case report: two miniature horses poisoned by oleander",
+  "lines": [
+   "Both were tired, off their food and had an uneven heartbeat.",
+   "Both had strong treatment. One died about 3 days in, and the other was put down.",
+   "There were oleander plants and dried leaves on the farm.",
+   "It is two horses on one farm."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-8844581",
+  "topics": [
+   "pets/horses/oleander"
+  ],
+  "source": "J Vet Diagn Invest, 1996, PubMed 8844581",
+  "source_url": "https://doi.org/10.1177/104063879600800314",
+  "title": "Lab study: 37 cases of oleander poisoning in California livestock",
+  "lines": [
+   "Plant clippings were the most common source.",
+   "Sudden death was the most common first sign.",
+   "Others had diarrhea, colic, a fast or uneven heartbeat, or were very tired.",
+   "These are cases sent to a lab, so animals that got better may be missing. It covers all livestock, not only horses."
+  ],
+  "period": "1996",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39898164",
+  "topics": [
+   "pets/horses/rodenticide"
+  ],
+  "source": "Can Vet J, 2025, PubMed 39898164",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/39898164/",
+  "title": "Lab study: 51 animals poisoned by strychnine in western Canada",
+  "lines": [
+   "Strychnine was used there to kill ground squirrels until a ban in 2023.",
+   "Of the 51 confirmed cases from 2014 to 2023, 38 were dogs, 5 were horses and 8 were wild animals.",
+   "The authors say this poison usually kills.",
+   "These are cases a lab confirmed, not every animal that ate the poison. Barn rat baits often use other poisons."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-9333092",
+  "topics": [
+   "pets/horses/rodenticide"
+  ],
+  "source": "J Am Vet Med Assoc, 1997, PubMed 9333092",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/9333092/",
+  "title": "Case report: two horses that ate a common rat bait",
+  "lines": [
+   "The bait was brodifacoum, which stops blood from clotting.",
+   "Both were caught early, given vitamin K1 and tested often. Both were treated successfully.",
+   "A national poison center had about 50 reports of horses exposed to it from 1993 to 1997.",
+   "It is two horses that got care early. Call a vet right away, before any bleeding starts."
+  ],
+  "period": "1997",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41361847",
+  "topics": [
+   "pets/horses/herbicide-fertilizer"
+  ],
+  "source": "Equine Vet J, 2026, PubMed 41361847",
+  "source_url": "https://doi.org/10.1111/evj.70132",
+  "title": "Study: 31 horses on a field sprayed with too much weed killer",
+  "lines": [
+   "14 of the 31 (45%) got sick, and 6 died.",
+   "The weed killer held arsenic, and too much had been used.",
+   "Horses on a field sprayed with the normal amount stayed well.",
+   "It is one farm in Brazil and one arsenic weed killer. Other weed killers differ, so check the label and call a vet."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2061431",
+  "topics": [
+   "pets/horses/black-walnut-shavings"
+  ],
+  "source": "J Comp Pathol, 1991, PubMed 2061431",
+  "source_url": "https://doi.org/10.1016/s0021-9975(08)80043-6",
+  "title": "Lab study: 12 horses dosed with black walnut extract",
+  "lines": [
+   "All 12 got laminitis, a painful hoof disease, within 8 to 12 hours.",
+   "4 of the 12 got a severe form: they limped at a walk and would not lift their feet.",
+   "The extract was put in their stomachs through a tube. Horses standing on shavings may react differently."
+  ],
+  "period": "1991",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23820206",
+  "topics": [
+   "pets/cats/low-thiamine-food-recall"
+  ],
+  "source": "J Vet Sci, 2013, PubMed 23820206",
+  "source_url": "https://doi.org/10.4142/jvs.2013.14.4.499",
+  "title": "Case report: two cats short on vitamin B1 after a food change",
+  "lines": [
+   "They had balance trouble and seizures.",
+   "After vitamin B1 was given, they slowly got better.",
+   "Brain scans 3 weeks later looked almost normal.",
+   "It is two cats."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24378026",
+  "topics": [
+   "pets/cats/low-thiamine-food-recall"
+  ],
+  "source": "J Am Vet Med Assoc, 2014, PubMed 24378026",
+  "source_url": "https://doi.org/10.2460/javma.244.2.175",
+  "title": "Lab study: vitamin B1 in 90 canned cat foods",
+  "lines": [
+   "12 of the 90 (13%) had less vitamin B1 than the U.S. feed standard asks for.",
+   "Smooth paté foods, and foods from smaller companies, tended to have less.",
+   "It tested food, not cats, and it's from 2014. It doesn't say whether any cat got sick."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28814332",
+  "topics": [
+   "pets/dogs/comfortis-spinosad-vomiting"
+  ],
+  "source": "Parasit Vectors, 2017, PubMed 28814332",
+  "source_url": "https://doi.org/10.1186/s13071-017-2321-3",
+  "title": "Trial: two flea pills in 162 pet dogs in Australia",
+  "lines": [
+   "Dogs got either Simparica or Comfortis (spinosad) once a month for 3 months.",
+   "The vets saw no side effects they blamed on either pill.",
+   "Not every dog got Comfortis, and other studies do report vomiting. We didn't check who paid for this one."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36006323",
+  "topics": [
+   "pets/dogs/proheart-injection-reaction"
+  ],
+  "source": "Vet Sci, 2022, PubMed 36006323",
+  "source_url": "https://doi.org/10.3390/vetsci9080408",
+  "title": "Study: 583 dogs given a 6-month heartworm shot in Italy",
+  "lines": [
+   "The shot was slow-release moxidectin, the same kind of drug as ProHeart.",
+   "13% had mild reactions.",
+   "2 of the 583 (0.3%) had a serious allergic-type reaction. Both got better with steroids.",
+   "It is another brand, Afilaria SR, not ProHeart itself."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33751791",
+  "topics": [
+   "pets/dogs/calming-chews-overdose"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2021, PubMed 33751791",
+  "source_url": "https://doi.org/10.1111/vec.13033",
+  "title": "Case report: a dog that ate a lot of joint supplements",
+  "lines": [
+   "The 6-year-old Dachshund had dangerously high salt in its blood, and several organs were failing.",
+   "After several days in the hospital, it went home.",
+   "It is one dog that ate a large amount."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-436208",
+  "topics": [
+   "prescriptions/blood-pressure/beta-blocker-stopping-racing-heart"
+  ],
+  "source": "Circulation, 1979, PubMed 436208",
+  "source_url": "https://doi.org/10.1161/01.cir.59.6.1158",
+  "title": "Study: 9 people who stopped propranolol all at once",
+  "lines": [
+   "Their hearts became extra sensitive 2 to 6 days after stopping. It lasted 3 to 13 days, and 6 days was typical.",
+   "6 of the 9 had headache, chest pain, a pounding heart or sweating for a while.",
+   "It is nine people from 1979. Don't stop a beta blocker suddenly without a doctor. Chest pain needs emergency care."
+  ],
+  "period": "1979",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-7053309",
+  "topics": [
+   "prescriptions/blood-pressure/beta-blocker-stopping-racing-heart"
+  ],
+  "source": "Clin Pharmacol Ther, 1982, PubMed 7053309",
+  "source_url": "https://doi.org/10.1038/clpt.1982.2",
+  "title": "Study: 8 people who stopped metoprolol all at once",
+  "lines": [
+   "Resting heart rate rose above its old level by 15% on average, 2 to 8 days after stopping.",
+   "3 of the 8 felt withdrawal symptoms. Heart monitors showed no dangerous rhythm.",
+   "Stepping down on a low dose for 10 days made the effect smaller but did not stop it.",
+   "It is eight people on a high dose. Don't stop a beta blocker suddenly without a doctor."
+  ],
+  "period": "1982",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-1534713",
+  "topics": [
+   "prescriptions/blood-pressure/amlodipine-stopped-bp"
+  ],
+  "source": "Cardiology, 1992, PubMed 1534713",
+  "source_url": "https://doi.org/10.1159/000175050",
+  "title": "Review: how amlodipine leaves the body",
+  "lines": [
+   "After people stop it, blood pressure slowly goes back to where it started over 7 to 10 days.",
+   "The authors saw no sign that it shoots up past the old level.",
+   "High blood pressure usually has no symptoms, so a home cuff and a doctor are the way to check."
+  ],
+  "period": "1992",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40364508",
+  "topics": [
+   "prescriptions/glp1/missed-one-weekly-dose"
+  ],
+  "source": "Diabetes Obes Metab, 2025, PubMed 40364508",
+  "source_url": "https://doi.org/10.1111/dom.16438",
+  "title": "Computer model: weight loss when people miss weekly shots",
+  "lines": [
+   "In the model, taking 80% of semaglutide or tirzepatide doses still gave about 90% of the weight loss.",
+   "Taking only half gave nearly 70%.",
+   "Weight moved only a little, as long as people did not often miss several doses in a row.",
+   "These are simulated patients, not real ones. It doesn't cover side effects when you start again."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-504549",
+  "topics": [
+   "other/food/green-potatoes"
+  ],
+  "source": "Q J Med, 1979, PubMed 504549",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/504549/",
+  "title": "Outbreak report: 78 schoolboys sick after eating old potatoes",
+  "lines": [
+   "17 of the 78 went to the hospital.",
+   "They had stomach and nerve symptoms.",
+   "The potatoes seem to have come from a bag left over from the term before. They held a lot of solanine, a natural potato poison.",
+   "It is one school in the 1970s. The authors call it suspected solanine poisoning, not proven."
+  ],
+  "period": "1979",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39377163",
+  "topics": [
+   "other/food/coffee-late-day-sleep"
+  ],
+  "source": "Sleep, 2025, PubMed 39377163",
+  "source_url": "https://doi.org/10.1093/sleep/zsae230",
+  "title": "Trial: caffeine 4, 8 or 12 hours before bed",
+  "lines": [
+   "100 mg, about one small cup, made no clear change to sleep, even 4 hours before bed.",
+   "400 mg taken within 12 hours of bed made it harder to fall asleep.",
+   "400 mg taken 4 hours before bed cut how well people said they slept by 34%.",
+   "It was 23 young men. Women, older people and people who rarely have caffeine may differ."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25115507",
+  "topics": [
+   "other/food/coffee-late-day-sleep"
+  ],
+  "source": "Eur J Appl Physiol, 2014, PubMed 25115507",
+  "source_url": "https://doi.org/10.1007/s00421-014-2973-z",
+  "title": "Trial: six athletes who had caffeine in the late afternoon",
+  "lines": [
+   "They took about 51 minutes to fall asleep, against 10 on a fake pill.",
+   "They slept about 6.5 hours, against 7.7.",
+   "It is six male athletes on a large dose, with hard exercise. A cup of coffee is much less."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2069491",
+  "topics": [
+   "other/food/caffeine-withdrawal-quitting"
+  ],
+  "source": "Arch Gen Psychiatry, 1991, PubMed 2069491",
+  "source_url": "https://doi.org/10.1001/archpsyc.1991.01810310029006",
+  "title": "Trial: 22 coffee drinkers switched to decaf without knowing",
+  "lines": [
+   "They normally drank 3 to 7 cups a day.",
+   "On decaf days, some got headaches, felt sleepy or were very tired.",
+   "Each test was one day long, so it says nothing about how long the symptoms last."
+  ],
+  "period": "1991",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20937568",
+  "topics": [
+   "other/food/carnivore-diet-digestion"
+  ],
+  "source": "Epilepsy Behav, 2010, PubMed 20937568",
+  "source_url": "https://doi.org/10.1016/j.yebeh.2010.09.016",
+  "title": "Study: 12 adults on a very high-fat diet for epilepsy",
+  "lines": [
+   "They followed it for up to 26 months.",
+   "Side effects were mild: nausea, vomiting, diarrhea, constipation and weight loss.",
+   "It was a doctor-run ketogenic diet, not an all-meat diet, and it was a small study."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24675110",
+  "topics": [
+   "other/food/carnivore-diet-digestion"
+  ],
+  "source": "Seizure, 2014, PubMed 24675110",
+  "source_url": "https://doi.org/10.1016/j.seizure.2014.02.015",
+  "title": "Study: 29 teens and adults on a ketogenic diet for epilepsy",
+  "lines": [
+   "They stayed on it for 9 months on average.",
+   "The most common side effects were constipation and losing weight they did not want to lose.",
+   "It was a doctor-run ketogenic diet, not an all-meat diet."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26499460",
+  "topics": [
+   "other/tattoo/sun-swelling"
+  ],
+  "source": "Int J Dermatol, 2016, PubMed 26499460",
+  "source_url": "https://doi.org/10.1111/ijd.13030",
+  "title": "Survey: 448 tattoo artists in France",
+  "lines": [
+   "43% had a reaction in at least one of their own tattoos.",
+   "Swelling that comes and goes was the most common kind. Swelling after sun was also reported (23%).",
+   "Lasting itch or swelling was rare.",
+   "These are artists with many tattoos, and they reported it themselves. More tattooed skin meant more reactions."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17919201",
+  "topics": [
+   "other/hair/relaxer-scalp-burn"
+  ],
+  "source": "Int J Dermatol, 2007, PubMed 17919201",
+  "source_url": "https://doi.org/10.1111/j.1365-4632.2007.03458.x",
+  "title": "Survey: 242 women in Kenya who used hair relaxers",
+  "lines": [
+   "About two in three had a problem at least once. The problems included hair loss, scalp burns and color change.",
+   "Three in four of the women with problems stopped, but half of those went back to relaxers.",
+   "It doesn't say how many had burns, or whether hair grew back. Women were found through friends, not picked at random."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24077489",
+  "topics": [
+   "other/lashes/extension-natural-lash-loss"
+  ],
+  "source": "Nihon Eiseigaku Zasshi, 2013, PubMed 24077489",
+  "source_url": "https://doi.org/10.1265/jjh.68.168",
+  "title": "Survey: eyelash extensions among 2,000 women in Japan",
+  "lines": [
+   "205 of the 2,000 had tried them.",
+   "55 of the 205 (27%) had problems such as red eyes, pain or itchy, swollen lids.",
+   "Women who had them redone more often had more problems.",
+   "The summary lists eye and eyelid problems. It doesn't say how many women lost their own lashes."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36610611",
+  "topics": [
+   "other/hair/keratin-neck-rash",
+   "other/hair/keratin-hair-breakage-shedding"
+  ],
+  "source": "Am J Kidney Dis, 2023, PubMed 36610611",
+  "source_url": "https://doi.org/10.1053/j.ajkd.2022.11.016",
+  "title": "Study: 26 people with kidney injury after hair straightening",
+  "lines": [
+   "All 26 had serious kidney injury soon after a straightening treatment in Israel, from 2019 to 2022.",
+   "10 of them (38%) had a scalp rash. Nausea, vomiting and belly pain were the most common signs.",
+   "3 needed dialysis for a while. 2 had it happen again after another treatment.",
+   "It only counts people who got very sick, so it can't show how often this happens. It doesn't report on hair breakage."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34242464",
+  "topics": [
+   "other/injectables/after-dissolving-swelling"
+  ],
+  "source": "J Cosmet Dermatol, 2021, PubMed 34242464",
+  "source_url": "https://doi.org/10.1111/jocd.14303",
+  "title": "Study: 114 people given hyaluronidase to dissolve filler",
+  "lines": [
+   "Most had too much filler (45%) or a bluish tint under the skin (44%). 11% had late lumps.",
+   "The clinic reported no severe side effects.",
+   "It is one private clinic. The summary doesn't say how much people swelled or for how long."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24033800",
+  "topics": [
+   "pets/dogs/skunk-sprayed-in-face"
+  ],
+  "source": "Vet Clin Pathol, 2013, PubMed 24033800",
+  "source_url": "https://doi.org/10.1111/vcp.12074",
+  "title": "Lab study: skunk spray mixed with dog blood",
+  "lines": [
+   "It damaged red blood cells from dogs and cats within 4 hours, and more over time.",
+   "The authors say this supports a link between skunk spray and a rare kind of anemia in dogs.",
+   "It was done in lab dishes, so it doesn't show how often a sprayed dog gets sick."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41390976",
+  "topics": [
+   "prescriptions/otc/grapefruit-with-cough-medicine"
+  ],
+  "source": "Clin Pharmacol Ther, 2026, PubMed 41390976",
+  "source_url": "https://doi.org/10.1002/cpt.70165",
+  "title": "Trial: grapefruit juice and eight test medicines",
+  "lines": [
+   "Eleven volunteers drank grapefruit juice three times a day for 3 days.",
+   "It raised blood levels of two of the test drugs, midazolam and simvastatin. It also slowed how the body clears some others.",
+   "Dextromethorphan, the cough medicine, was tested too. The summary reports no effect of grapefruit on it.",
+   "It measured drug levels, not side effects. Ask a pharmacist about your own medicines."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "cpsc-notice-samsung-ranges",
+  "topics": [
+   "appliances/range/samsung-range-knob-turned-on-accidentally",
+   "appliances/range/samsung-knob-lock-recall-received"
+  ],
+  "source": "CPSC recall notice",
+  "source_url": "https://www.cpsc.gov/Recalls/2024/Samsung-Recalls-Slide-In-Electric-Ranges-Due-to-Fire-Hazard",
+  "title": "Samsung electric range knob recall",
+  "lines": [
+   "Recall 24-335, August 2024: about 1.12 million slide-in electric ranges with knobs on the front.",
+   "Samsung had more than 300 reports since 2013 of people or pets turning a knob on by accident.",
+   "The ranges were involved in about 250 fires. At least 18 did major damage, and seven involved pets that died.",
+   "About 40 people were hurt, and 8 of them needed medical care.",
+   "Samsung offered free knob locks or covers. People put them on themselves.",
+   "The notice doesn't say how many people got the covers, or how well they work."
+  ],
+  "period": "August 2024",
+  "counted": "2026-12-21",
+  "note": "Recall number: 24-335.",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "cpsc-notice-dishwasher-fires",
+  "topics": [
+   "appliances/dishwasher/fire-or-burning-smell",
+   "appliances/dishwasher/recall-repair-outcome"
+  ],
+  "source": "CPSC recall notices",
+  "source_url": "https://www.cpsc.gov/Recalls",
+  "title": "Dishwasher fire recalls since 2007",
+  "lines": [
+   "13 dishwasher recalls came out from 2007 to 2021, all for fire risk. Together they cover about 9 million machines.",
+   "The biggest were GE in 2007 (2.5 million; 191 reports of overheated wiring), Maytag in 2007 (2.3 million; 135 fire reports) and Maytag in 2010 (1.7 million; 12 reports).",
+   "12 of the 13 offered a free repair. Asko offered a rebate in 2007. GE and Maytag also gave some owners the choice of money toward a new one.",
+   "The notices don't say how many people had the repair done. A recall covers machines that could have the fault, not ones that failed."
+  ],
+  "period": "2007 to 2021",
+  "counted": "2026-12-21",
+  "note": "Recall numbers: 07-094, 07-190, 07-213, 09-100, 10-255, 11-022, 12-147, 12-244, 15-210, 16-003, 18-013, 19-210 and 21-151. Read from the full recall list on December 21, 2026.",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "cpsc-notice-microwave-fires",
+  "topics": [
+   "appliances/microwave/sparking-or-burning",
+   "appliances/microwave/over-range-microwave-failure"
+  ],
+  "source": "CPSC recall notices",
+  "source_url": "https://www.cpsc.gov/Recalls",
+  "title": "Microwave recalls for fire or shock",
+  "lines": [
+   "Whirlpool, August 2016: about 15,200 over-the-range microwaves. Sparking inside could set a plastic part on fire.",
+   "Whirlpool had five reports: one home fire, two fires in nearby cabinets, one of smoke and one of a burning smell. It offered a free new microwave.",
+   "Samsung, November 2009: about 43,000 over-the-range microwaves, for a shock risk. No one had reported a problem.",
+   "A recall covers machines that could have the fault. It is not a count of ones that failed."
+  ],
+  "period": "2009 to 2016",
+  "counted": "2026-12-21",
+  "note": "Recall numbers: 16-253 and 10-031.",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "cpsc-notice-gas-oven-delayed",
+  "topics": [
+   "appliances/range/gas-igniter-failure"
+  ],
+  "source": "CPSC recall notices",
+  "source_url": "https://www.cpsc.gov/Recalls",
+  "title": "Gas ovens that light late",
+  "lines": [
+   "When an oven burner lights late, gas builds up and can flare when it catches.",
+   "Frigidaire, March 2026: about 174,800 gas ranges. There were 62 reports and 30 burn injuries. The free repair is a new bake burner.",
+   "Fisher & Paykel, April 2026: about 433 gas ranges. There were 18 reports and one minor burn. The free repair is to the igniter.",
+   "BlueStar and Big Chill, September 2018: about 7,100 ranges and ovens. There were 51 reports and 7 minor burns.",
+   "These recalls are about ovens that light late, not ones that won't light at all. If you smell gas, leave and call the gas company."
+  ],
+  "period": "2018 to 2026",
+  "counted": "2026-12-21",
+  "note": "Recall numbers: 26-333, 26-419 and 18-218.",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "cpsc-notice-power-banks",
+  "topics": [
+   "appliances/charger/power-bank-overheated",
+   "appliances/charger/recall-refund-outcome"
+  ],
+  "source": "CPSC recall notices",
+  "source_url": "https://www.cpsc.gov/Recalls",
+  "title": "Power bank recalls, 2024 to 2026",
+  "lines": [
+   "24 recalls since January 2024 are for power banks and portable chargers. Together they cover about 3.5 million.",
+   "The biggest were Anker in June 2025 (about 1.16 million; 19 reports of fires and explosions), myCharge in June 2024 (567,000), Charmast in December 2024 (488,000) and Casely in April 2025 (429,200).",
+   "15 of the 24 offered a refund and 10 offered a replacement. One offered both.",
+   "A recall covers units that could have the fault. The notices don't say how many people got their money or a new one."
+  ],
+  "period": "2024 to December 2026",
+  "counted": "2026-12-21",
+  "note": "Read from the full recall list on December 21, 2026. Recall numbers of the four biggest: 25-338, 24-271, 25-072 and 25-227.",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "cpsc-notice-magnetic-packs",
+  "topics": [
+   "appliances/charger/magsafe-power-bank-overheat"
+  ],
+  "source": "CPSC recall notices",
+  "source_url": "https://www.cpsc.gov/Recalls",
+  "title": "Magnetic power bank recalls, 2024 to 2026",
+  "lines": [
+   "Baseus, June 2024: about 132,000. There were 171 reports: 132 of bulging or swollen batteries and 39 of fires, with 13 burn injuries. Refund.",
+   "Quad Lock MAG, November 2024: about 13,700. There were 39 reports, 3 of them fires. Refund.",
+   "iWALK, May 2025: about 27,500. There were 15 reports of the battery catching fire, with 10 burn injuries. Refund.",
+   "ESR HaloLock, August and October 2025: about 43,500 in two recalls. There were 29 reports of fires and explosions, and no injuries. Refund.",
+   "Casely Power Pods, April 2025: about 429,200. There were 51 reports of overheating, swelling or fire, with 6 minor burns. Free replacement.",
+   "A recall covers units that could have the fault. It is not a count of ones that failed."
+  ],
+  "period": "June 2024 to October 2025",
+  "counted": "2026-12-21",
+  "note": "Recall numbers: 24-287, 25-035, 25-304, 25-437, 26-011 and 25-227.",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "cpsc-notice-swollen-packs",
+  "topics": [
+   "appliances/battery/swollen-battery-fire",
+   "appliances/phone/swollen-battery-coverage"
+  ],
+  "source": "CPSC recall notices",
+  "source_url": "https://www.cpsc.gov/Recalls",
+  "title": "Recalls that counted swollen batteries and fires",
+  "lines": [
+   "Baseus magnetic power banks, June 2024: 132 reports of swelling and 39 of fires.",
+   "Baseus 65W portable chargers, May 2025: 72 reports of bulging and 4 of fires.",
+   "In both, reports of swelling were far more common than reports of fire. Baseus offered a refund for the first and a free replacement for the second.",
+   "These are power banks, not phones or laptops. The notices don't say whether the ones that burned had swollen first. Don't charge or use a swollen battery."
+  ],
+  "period": "June 2024 to May 2025",
+  "counted": "2026-12-21",
+  "note": "Recall numbers: 24-287 and 25-248.",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "cpsc-notice-battery-chargers",
+  "topics": [
+   "appliances/charger/universal-battery-charger-fire"
+  ],
+  "source": "CPSC recall notices",
+  "source_url": "https://www.cpsc.gov/Recalls",
+  "title": "Hobby battery charger recalls",
+  "lines": [
+   "HTRC C240, December 2024: about 34,600 chargers. There were 32 reports of fire or overheating, 5 of major damage and one injury.",
+   "HTRC and Haisito T400, April 2026: about 4,800 chargers. There were 33 reports of fires and explosions, 3 of injuries, and $224,000 in damage.",
+   "The charger could catch fire, or set the battery on it on fire. Both came with a full refund.",
+   "A recall covers units that could have the fault. Look up your charger at cpsc.gov/Recalls."
+  ],
+  "period": "December 2024 to April 2026",
+  "counted": "2026-12-21",
+  "note": "Recall numbers: 25-066 and 26-379.",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "cpsc-big-appliance-remedies",
+  "topics": [
+   "appliances/general/recall-remedy-received"
+  ],
+  "source": "CPSC recall database",
+  "source_url": "https://www.cpsc.gov/Recalls",
+  "title": "CPSC recalls: what makers offered for big appliances",
+  "lines": [
+   "55 recalls from 2012 to December 2026 are for home dishwashers, ranges, ovens, microwaves, washers, dryers and refrigerators.",
+   "What the maker offered: a repair in 51, a replacement in 6 and a refund in 3. Three offered more than one choice.",
+   "This is what makers said they would do. The recall list doesn't show how many people asked, or how long it took."
+  ],
+  "period": "2012 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted from the full recall list on December 21, 2026. We left out countertop ovens, air fryers and commercial machines.",
   "kind": "export"
  }
 ]
