@@ -1097,7 +1097,7 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   const label = labelOf(set, a);
   const min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10"), ready = (await topicSum(env, topic.t)).n >= min;
   if ((fast || mismatch) && f.get("checked") !== "1") {
-    const keep = [...f.entries()].filter(([k]) => typeof k === "string" && k !== "cf-turnstile-response" && k !== "hv" && k !== REPORT_ACCOUNT_FIELD).map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(String(v))}">`).join("") + keepReportAccountChoice(f) + (typeof hv === "string" ? `<input type="hidden" name="hv" value="${esc(hv)}">` : "");
+    const keep = [...f.entries()].filter(([k]) => typeof k === "string" && k !== "cf-turnstile-response" && k !== "hv" && k !== REPORT_ACCOUNT_FIELD && k !== "via").map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(String(v))}">`).join("") + viaField(viaOf(f.get("via"))) + keepReportAccountChoice(f) + (typeof hv === "string" ? `<input type="hidden" name="hv" value="${esc(hv)}">` : "");
     return page("Check your answers", `<div class="card" style="max-width:720px"><h1>Check your answers</h1>
 <p>${mismatch ? esc(mismatch) + " " : ""}${fast ? "You went through those very quickly. " : ""}${ready ? "Your result is matched to these answers, so a wrong answer gets you the result for a different case." : "Please make sure they’re right, so your report counts for the right kind of case."}</p>
 <ul class="list">${set.qs.map((q) => `<li><strong>${esc(q.q)}</strong> ${esc(label(q.id))}</li>`).join("")}</ul>
@@ -1948,7 +1948,7 @@ async function submitReport(req: Request, env: Env) {
     if (terms.length) hits = (await env.CORE.prepare("SELECT topic,title FROM topics_fts WHERE topics_fts MATCH ? ORDER BY rank LIMIT 6").bind(terms.map((w) => `"${w}"*`).join(" OR ")).all<{ topic: string; title: string }>()).results ?? [];
     hits = hits.filter((h) => !DROPPED[h.topic] && isCloseTopic(lim(f.get("new_title"), 160), h, true));
     if (hits.length) {
-      const keep = ["lane", "new_title", "outcome", "story", "difference", "found", "via", "research_ok", "age_ok", "consent_ok", ...PET_TIMELINE_FIELDS].map((k) => `<input type="hidden" name="${k}" value="${esc(String(f.get(k) ?? ""))}">`).join("") + keepReportAccountChoice(f) + (typeof hv === "string" ? `<input type="hidden" name="hv" value="${esc(hv)}">` : "");
+      const keep = ["lane", "new_title", "outcome", "story", "difference", "found", "research_ok", "age_ok", "consent_ok", ...PET_TIMELINE_FIELDS].map((k) => `<input type="hidden" name="${k}" value="${esc(String(f.get(k) ?? ""))}">`).join("") + viaField(viaOf(f.get("via"))) + keepReportAccountChoice(f) + (typeof hv === "string" ? `<input type="hidden" name="hv" value="${esc(hv)}">` : "");
       return page("Is it one of these?", `<div class="card" style="max-width:760px"><h1>Before we add a new topic</h1>
 <p>Does one of these match what happened? Choosing it keeps your answers and lets you review them before sending. Nothing is saved just by switching topics.</p>
 <form method="post" action="/report">${keep}
