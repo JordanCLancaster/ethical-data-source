@@ -965,6 +965,7 @@ async function topicPage(req: Request, env: Env, slug: string, url: URL) {
   }
   const accountChoice = reportAccountChoice(await reportAccountDefault(req, env));
   const set = questionsFor(topic.t, topic.l);
+  const ready = sum.n >= min; // only promise a result when there is one to show
   const step = (inner: string, cls = "", only = "") => `<fieldset class="qstep card ${cls}"${only ? ` data-only="${only}"` : ""}>${inner}</fieldset>`;
   const radio = (name: string, opts: [string, string][], req = true) => `<div class="opts tap">${opts.map(([v, l]) => `<label><input type="radio" name="${name}" value="${esc(v)}"${req ? " required" : ""}> ${esc(l)}</label>`).join("")}</div>`;
   const steps = [
@@ -974,17 +975,18 @@ async function topicPage(req: Request, env: Env, slug: string, url: URL) {
     step(`<legend>${esc(careQuestion(topic.t))}</legend>${radio("care", careFor(topic.t))}`, "", "done"),
     step(`<legend>${esc(lastingQuestion(topic.t))}</legend>${radio("lasting", LASTING)}`, "", "done"),
     step(`<legend>Anything else about what happened? <span class="small">(optional)</span></legend><textarea name="story" maxlength="4000" placeholder="${esc(storyHint(topic.t))}"></textarea><p class="small">Please leave out names, phone numbers and addresses. We remove any we spot.</p><button type="button" class="btn out qnext">Next</button>`, "", "done"),
-    step(`<legend>Last step: see your result</legend>
+    step(`<legend>${ready ? "Last step: see your result" : "Last step: send your answers"}</legend>
 <div id="consent-box" tabindex="0" role="region" aria-label="Consent statement">${consentStatement(env)}</div>
 <p id="consent-hint" class="small" aria-live="polite">Please read to the end of the statement to unlock the boxes.</p>
 <div class="chk"><input type="checkbox" id="age_ok" name="age_ok" value="1" required><label for="age_ok">I'm 18 or older.</label></div>
 <div class="chk"><input type="checkbox" id="consent_ok" name="consent_ok" value="1" required><label for="consent_ok">I agree to the consent statement above.</label></div>
 <div class="chk"><input type="checkbox" id="release_ok" name="release_ok" value="1" required><label for="release_ok">${esc(RELEASE)}</label></div>
 ${accountChoice}
-${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`, "final"),
+${humanBox(env)}<button class="btn" style="width:100%">${ready ? "Show my result" : "Send my answers"}</button>`, "final"),
   ];
   const answer = topic.t === PORCH_THEFT_TOPIC ? porchForm(env, accountChoice) : `<section class="card survey-intro"><h2 style="margin-top:0">Share what happened</h2>
-<p>Answer a few questions about ${esc(set.who)}. If it’s still happening, you can add the outcome later. You don’t need an account.</p>
+<p>Answer a few questions about ${esc(set.who)}. If it’s still happening, you can add the outcome later. You don’t need an account.</p>${ready ? "" : `
+<p>We show results once a topic has ${min} reports. This one isn’t there yet, so yours helps get it there. At the end we’ll show you what published records say.</p>`}
 <a class="curious" href="/t/${topic.t}?view=teaser" rel="nofollow">${icon("compass", "ic")}<span><strong>Just curious?</strong> See the short version</span>${icon("chevron-right", "ic chev")}</a></section>
 <form method="post" action="/t/${topic.t}" id="qform" data-total="${set.qs.length + 1}">
 <input type="hidden" name="t0" value="${Date.now()}"><input type="hidden" name="ms" value="">
@@ -1091,12 +1093,13 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   const fast = sec > 0 && sec < nq * SEC_PER_Q;
   const mismatch = set.mismatch?.(a) ?? null;
   const label = labelOf(set, a);
+  const min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10"), ready = (await topicSum(env, topic.t)).n >= min;
   if ((fast || mismatch) && f.get("checked") !== "1") {
     const keep = [...f.entries()].filter(([k]) => typeof k === "string" && k !== "cf-turnstile-response" && k !== "hv" && k !== REPORT_ACCOUNT_FIELD).map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(String(v))}">`).join("") + keepReportAccountChoice(f) + (typeof hv === "string" ? `<input type="hidden" name="hv" value="${esc(hv)}">` : "");
     return page("Check your answers", `<div class="card" style="max-width:720px"><h1>Check your answers</h1>
-<p>${mismatch ? esc(mismatch) + " " : ""}${fast ? "You went through those very quickly. " : ""}Your result is matched to these answers, so a wrong answer gets you the result for a different case.</p>
+<p>${mismatch ? esc(mismatch) + " " : ""}${fast ? "You went through those very quickly. " : ""}${ready ? "Your result is matched to these answers, so a wrong answer gets you the result for a different case." : "Please make sure they’re right, so your report counts for the right kind of case."}</p>
 <ul class="list">${set.qs.map((q) => `<li><strong>${esc(q.q)}</strong> ${esc(label(q.id))}</li>`).join("")}</ul>
-<form method="post" action="/t/${topic.t}">${keep}<input type="hidden" name="checked" value="1"><div class="btns"><button class="btn">These are right. Show my result</button><a class="btn out" href="/t/${topic.t}#survey">Fix my answers</a></div></form></div>`);
+<form method="post" action="/t/${topic.t}">${keep}<input type="hidden" name="checked" value="1"><div class="btns"><button class="btn">These are right. ${ready ? "Show my result" : "Send my answers"}</button><a class="btn out" href="/t/${topic.t}#survey">Fix my answers</a></div></form></div>`);
   }
   let weight = fast || mismatch ? 0.5 : 1;
   const id = rand(26), m = month(), now = Date.now();
@@ -1123,7 +1126,6 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   await tokPut(env, `fu:${await sha(tok)}`, JSON.stringify({ id, topic: topic.t, mode }));
   const accountLink = await linkReportIfChosen(req, env, f, id);
 
-  const min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
   const res = await matchedResult(env, topic.t, set, a, min);
   const whoLike = set.whoLike(a, label);
   const dropped = set.qs.filter((q) => q.key && !res.use.includes(q.id) && a[q.id] && a[q.id] !== "unsure" && a[q.id] !== "skip").map((q) => q.q.replace(/\?$/, "").replace(/^(How|What|Where|Who) /, "").toLowerCase());
@@ -1138,8 +1140,8 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
 <p class="small">From ${res.n} reports.${dropped.length ? ` Not enough reports match all your answers yet, so this leaves out: ${esc(dropped.join(", "))}.` : ""} Bars count rushed or contradictory answers at half weight.</p>${bars}`;
   } else {
     const tsum = await topicSum(env, topic.t);
-    result = `<h2 style="margin-top:0">We don't have enough reports from cases like yours yet</h2>
-<p>You're one of the first. So far on this topic: ${tsum.n} report${tsum.n === 1 ? "" : "s"}, too few to show a result safely. Your answers just brought it closer for the next person.</p>
+    result = `<h2 style="margin-top:0">Thank you. We have your answers.</h2>
+<p>${tsum.n < min ? `We show results once a topic has ${min} reports. The last count here was ${tsum.n}. ${mode === "now" ? "Yours counts once you tell us how it turned out." : "Yours is added after our checks."}` : "There aren't enough reports from cases like yours to show a result safely yet."}</p>
 <p>Know someone else this happened to? Ask them to answer too. Your own answers are never in the link.</p><p>${shareButton(topicShareData(ORIGIN, topic), "Ask others", "share-main")}</p>`;
   }
   const yours = `<details class="yours"><summary>Your answers</summary><ul class="list">${set.qs.map((q) => `<li>${esc(q.q)} <strong>${esc(label(q.id))}</strong></li>`).join("")}</ul></details>`;
@@ -1149,11 +1151,12 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
 <div class="chk"><input type="checkbox" id="fu_ok" name="fu_ok" value="1" required><label for="fu_ok">Email me these follow-up questions. My email is kept apart from my answers, used only for these follow-ups, and deleted when they end or when I stop them.</label></div>
 <input type="hidden" name="action" value="optin"><button class="btn">Send me the follow-ups</button>
 <p class="small">Rather not give an email? <a href="/f/${tok}">Bookmark this link</a> and come back to it, keep your code below, or <a href="/account/create">create a free account</a>.</p></form>`;
-  return page(`Your result: ${topic.ti}`, `${banner(topic, topic.l)}<h1>${esc(topic.ti)}</h1>
-<section class="card">${result}${yours}<p class="warn">${esc(riskWarning(topic.l))}</p>${CAVEAT}</section>
+  const pub = res.enough ? "" : await refRecordsBox(env, topic.t);
+  return page(`${res.enough ? "Your result" : "Answers received"}: ${topic.ti}`, `${banner(topic, topic.l)}<h1>${esc(topic.ti)}</h1>
+<section class="card">${result}${yours}${res.enough ? `<p class="warn">${esc(riskWarning(topic.l))}</p>${CAVEAT}` : ""}</section>
 ${optin}
 <div class="card"><h2 style="margin-top:0">Your private code</h2><p>Save it. You can use it to update or delete what you just told us, and we can't show it again.</p><div class="code">${code}</div><p class="small">Use it at <a href="/my">ethicaldatasource.com/my</a>. ${reportAccountReceipt(accountLink)}</p></div>
-${res.enough ? askOthers(topicShareData(ORIGIN, topic), "Know someone this happened to?", ASK_LINE) : ""}`);
+${res.enough ? askOthers(topicShareData(ORIGIN, topic), "Know someone this happened to?", ASK_LINE) : guideLine(topic) + pub}`);
 }
 
 // ---------------- guides (articles) ----------------
@@ -1527,6 +1530,7 @@ async function guidePage(env: Env, slug: string, fromShare = false) {
   const t = TOPIC_MAP.get(a.topic);
   const counts = await reportCounts(env), min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
   const rel = [a.topic, ...(a.related ?? [])].map((x) => TOPIC_MAP.get(x)).filter(Boolean).map((x) => ({ topic: x!.t, title: x!.ti, question: x!.q, lane: x!.l }));
+  const pets = a.topic.startsWith("pets/cats/") ? "cats" : "dogs";
   const shared = guideShareData(ORIGIN, a.slug, t ?? { t: a.topic, ti: a.title }), answerUrl = `/t/${a.topic}#survey`;
   const html = `${banner(t, a.lane)}
 <div class="topic-top guide-top"><p class="small"><a href="/guides">Guides</a> · <a href="/${a.lane}">${esc(LANES[a.lane] ?? a.lane)}</a></p>${shareIcon(shared)}</div>
@@ -1535,7 +1539,9 @@ ${fromShare ? askedBox(shared, answerUrl) : askLine(answerUrl)}
 <p class="pub">${icon("shield-check", "ic ic-sm")} ${esc(PUBLISHER_LINE)}</p>
 <div class="quick"><strong>The short answer</strong><p>${esc(a.short)}</p></div>
 ${md(a.body).replace('<div class="md card">', '<div class="md">')}
-<div class="card cta"><h2 style="margin-top:0">See what happened to ${a.topic.startsWith("pets/cats/") ? "cats" : "dogs"} like yours</h2><p>Answer a few quick questions. Your answers decide which result you see, and they help the next person.</p><a class="btn" href="/t/${a.topic}#survey">Answer the questions</a></div>
+${(counts[a.topic] ?? 0) >= min
+    ? `<div class="card cta"><h2 style="margin-top:0">See what happened to ${pets} like yours</h2><p>Answer a few quick questions. Your answers decide which result you see, and they help the next person.</p>`
+    : `<div class="card cta"><h2 style="margin-top:0">Has this happened to you?</h2><p>We don't have enough reports to show results for this yet. Tell us how it went for your ${pets.slice(0, -1)}, and you'll help the next person who looks this up.</p>`}<a class="btn" href="/t/${a.topic}#survey">Answer the questions</a></div>
 ${rel.length ? `<h2>Related topics</h2>${topicRows(rel, counts, min)}` : ""}
 <h2>Sources</h2><ul class="list">${(await Promise.all(a.sources.map(async (s) => `<li>${await verifBadge(env, s.url, s.note)} <a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>. <span class="small">${esc(s.note)}</span></li>`))).join("")}</ul>
 <p class="small">Written by the Ed's Ethical Data Source team and checked against the sources above. Not yet reviewed by a veterinarian. Published ${esc(a.published)}, updated ${esc(a.updated)}. This is general information, not veterinary, medical or legal advice.</p></article>${CAVEAT}`;

@@ -14,7 +14,7 @@ test("every guide points at real topics, cites its sources, and gives no dose", 
     assert.doesNotMatch(a.body+a.short,/\b\d+(\.\d+)?\s?(mg|ml|mcg|g)\b/i,a.slug);
     const r=await get("/guides/"+a.slug);assert.equal(r.status,200);const html=await r.text();
     for(const s of a.sources)assert.ok(html.includes(s.url.replace(/&/g,"&amp;")),s.url);
-    assert.match(html,new RegExp(`See what happened to ${a.topic.startsWith("pets/cats/")?"cats":"dogs"} like yours`));
+    assert.match(html,new RegExp(`how it went for your ${a.topic.startsWith("pets/cats/")?"cat":"dog"},`));assert.doesNotMatch(html,/which result you see/);
     assert.match(html,/Not yet reviewed by a veterinarian/);
   }
 });
@@ -32,4 +32,10 @@ test("each guide is linked from its own topic page and from close topics about t
 test("the rat poison guide keeps its safety steps for gas-forming bait", ()=>{
   const g=ARTICLES.find(a=>a.slug==="dog-ate-rat-poison");
   assert.match(g.body,/don't give any food/);assert.match(g.body,/windows open/);assert.match(g.body,/There is no antidote/);
+});
+test("the survey only promises a result when the topic has enough reports", async()=>{
+  const at=n=>{const e=env();e.VAULT.get=async k=>k.startsWith("mig:")?"done":k==="sum:t:pets/dogs/raisins"?{n,o:{fine:n}}:null;return e;};
+  const page=async n=>(await worker.fetch(new Request("https://ethicaldatasource.com/t/pets/dogs/raisins"),at(n))).text();
+  const few=await page(3);assert.match(few,/Send my answers/);assert.doesNotMatch(few,/Show my result|see your result/);assert.match(few,/once a topic has 10 reports/);
+  const many=await page(10);assert.match(many,/Show my result/);assert.doesNotMatch(many,/Send my answers|once a topic has 10 reports/);
 });
