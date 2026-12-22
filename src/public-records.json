@@ -6320,17 +6320,24 @@
   "title": "Study: 61 dogs that ate iron-based slug bait or fertilizer",
   "lines": [
    "56 of the 61 dogs (92%) went home. 2 were put to sleep, 1 died, and 2 moved to another vet.",
-   "16 dogs never got sick at all.",
+   "One dog that went home came back 12 days later with liver failure and was put to sleep.",
+   "16 dogs never got sick at all. 19 (31%) went on to a more serious stage, often with ongoing vomiting or diarrhea.",
    "Vomiting (21), sleepiness (16) and diarrhea (15) were the most common signs before they arrived.",
-   "19 dogs (31%) went on to serious organ trouble.",
-   "60 of the 61 had eaten iron EDTA slug bait. One had eaten a plant fertilizer that contains it.",
+   "60 of the 61 had eaten iron EDTA slug bait. The authors say the 'pet friendly' label can mislead owners.",
+   "Most got a drug that grabs the iron out of the blood. The study can't say how they would have done without it.",
    "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
   ],
   "period": "2025",
   "counted": "2026-12-22",
-  "methods": "M4 M8 M9",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "paper"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-8944802",
@@ -6703,16 +6710,24 @@
   "source_url": "https://doi.org/10.1186/s13028-023-00670-5",
   "title": "Study: problems after pyometra surgery in 140 dogs",
   "lines": [
-   "27 of 140 dogs (19%) had a complication. An infected incision was the most common, then a reaction to the stitches.",
+   "27 of 140 dogs (19%) had a complication within 30 days. An infection was the most common (10 dogs), then a reaction to the stitches (7).",
    "3 dogs died or were put to sleep soon after surgery.",
-   "Infected incisions only happened in dogs that got no antibiotics before or during surgery.",
+   "4 of the 10 infected dogs had to be put under again to treat the wound. 3 had an infection deep inside.",
+   "Infections only happened in dogs that got no antibiotics before or during surgery (10 of 90). None of the 50 that got them had one, though they were sicker to begin with.",
+   "A dog can go back to the vet days later. The skin infections showed up 4 to 7 days after surgery.",
    "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-31364324",
@@ -6770,16 +6785,23 @@
   "title": "Study: 130 dogs that had surgery for bloat (GDV) in Italy",
   "lines": [
    "Vets knew what happened to 118 of the dogs. 102 (86%) lived.",
-   "8 died during surgery, and 7 more while recovering. One died over 6 months later when the bloat came back.",
-   "About half had some problem during or after surgery.",
-   "A quarter were German Shepherds. The most common age was 5 to 10 years.",
+   "8 died during surgery. 6 of those were put to sleep because too much of the stomach had died. 7 more died while recovering.",
+   "Owners of 43 other dogs turned surgery down. Those dogs aren't counted here.",
+   "About half had some problem during or after surgery. Of 53 dogs followed at home, 13 vomited and 5 bloated again.",
+   "A quarter were German Shepherds. The most common age was 5 to 10 years. About half came in at night.",
    "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
   ],
   "period": "2025",
   "counted": "2026-12-22",
-  "methods": "M4 M8 M9",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "paper"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-34989433",
@@ -10737,14 +10759,20 @@
    "In 32 real homes, the professional gels cut trap counts within 1 month, and they were still down at 4 months.",
    "Hot Shot liquid stations did that too. Combat gel took 2 months. Combat stations never showed a clear drop.",
    "The professional gels were Vendetta Nitro, Advion Evolution and Maxforce, used one after another. So it can't say how Advion did alone.",
-   "Cost per home: about $18 for Combat gel, $31 for either kind of station and $114 for the professional gels.",
-   "These were apartments with a lot of roaches. Results vary with how bad the problem is."
+   "Bait cost per home: about $20 for Combat gel, $31 for either kind of station and $114 for the professional gels.",
+   "These were apartments in Kentucky with a lot of roaches. Results vary with how bad the problem is."
   ],
   "period": "2025",
   "counted": "2026-12-22",
-  "methods": "M4 M8 M9",
+  "methods": "M4 M8 M9 M10 M13",
   "kind": "study",
-  "read": "paper"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-16813325",
@@ -14574,15 +14602,22 @@
    "147 of the 166 cats (88.6%) lived. 16 were put to sleep and 3 died.",
    "Vets never found out what the poison was in 48.2% of the cats. 90% of those cats lived.",
    "Rat poison came next (35 cats). 31 of the 35 lived.",
-   "Toxic plants made up 12.0%.",
-   "More than half of the cats that lived were fully well when they went home.",
+   "Lilies were among the worst. 3 of 6 cats that ate them had their kidneys fail and were put to sleep.",
+   "4 of 6 cats exposed to permethrin, a flea medicine made for dogs, lived.",
+   "Two thirds came in with nerve signs such as shaking, seizures or stumbling. Signs usually started about 3 hours after contact.",
    "These animals were brought to a vet, so milder cases that stayed home are missing. One study can't tell you what will happen to your pet."
   ],
   "period": "2023",
   "counted": "2026-12-22",
-  "methods": "M4 M8 M9",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "paper"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-8621317",
@@ -15561,15 +15596,23 @@
   "title": "Study: air in 73 Iowa homes after a flood",
   "lines": [
    "49 homes had finished their clean-up and 24 were still working on it.",
-   "Homes still being fixed had much more mold and dust in the air.",
-   "People in those homes had more doctor-diagnosed allergies.",
+   "Homes still being fixed had about 2.6 times as much live mold in the air and 2.3 times as much dust.",
+   "Finished homes had low levels, about like homes that never flooded.",
+   "38% of the people said they had wheezed in the 6 months after the flood, against 16% before it.",
+   "57% of people in unfinished homes had doctor-diagnosed allergies, against 29% in finished ones. Those homes also had more damage to start with.",
    "The paper doesn't compare owners who did the work themselves with hired crews. The city made contractors get certified."
   ],
   "period": "2012",
   "counted": "2026-12-22",
-  "methods": "M4 M8 M9",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "paper"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-43137928",
@@ -15684,17 +15727,23 @@
   "source_url": "https://doi.org/10.1016/j.jclepro.2019.01.044",
   "title": "Repair center study: about 11,000 broken washers and dishwashers",
   "lines": [
+   "Of about 6,650 broken washers, 77% were repaired.",
    "Common washer faults were the electronics, shock absorbers and bearings, doors, carbon brushes and pumps.",
    "Broken electronics were fixed 50% of the time. Bad bearings were fixed 24% of the time, and drums and tubs 27%.",
    "For 78% of the washers not fixed, the owner decided the repair cost too much. About 15% couldn't be fixed.",
-   "Washers that weren't repaired were 12.6 years old on average.",
-   "The repairs were done in Europe, where most washers are front loaders. The paper doesn't list repair prices."
+   "Washers that weren't repaired were 12.6 years old on average. Repaired ones were 13.2, so age alone didn't decide it.",
+   "The repairs were done by one shop in Austria, where most washers are front loaders. The paper doesn't list repair prices."
   ],
   "period": "2019",
   "counted": "2026-12-22",
-  "methods": "M4 M8 M9",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "paper"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-34970071",
@@ -15708,15 +15757,21 @@
    "With lab-made hard water, a regular salt softener stopped 99.8% of the scale. An electric deionizer stopped 99%.",
    "Two kinds of cartridge that add a chemical (phosphate or citric acid) stopped about half.",
    "A magnet stopped 5% and an electric field device 4%.",
-   "A salt-free device that turns hardness into crystals was tested twice. It stopped 52% once and 12% the other time.",
+   "A salt-free device that turns hardness into crystals stopped 52% in its first 5 days and 12% in the next 5. It had quit working within days.",
    "With real well water, the magnet stopped 28% and the electric field device 16%.",
-   "Each test lasted about 5 days, and most were run only once or twice."
+   "Each test lasted about 5 days, and most were run only once or twice.",
+   "A water industry research group paid for the study."
   ],
   "period": "2021",
   "counted": "2026-12-22",
-  "methods": "M4 M8 M9",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "paper"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-14972075",
@@ -15871,16 +15926,23 @@
   "title": "Study: healing after 404 teeth were pulled from 87 dogs",
   "lines": [
    "Wounds came open in 17 of the 87 dogs (19.5%) within 10 days.",
-   "Most of those were mild, and none needed more surgery.",
-   "All of them healed within a month.",
+   "Most of those were mild, and none needed more surgery. All of them healed within a month.",
+   "It was more common in bigger dogs, and when a broken tooth had to be cut out. Simple pulls almost never came open (1 in 220).",
    "Owners of 3 dogs told the vet that eating hurt. All 3 were among the dogs whose wounds had come open.",
+   "Vets told owners to feed only soft food for 7 to 10 days.",
    "The dogs were healthy adults. The paper doesn't say how long it took them to eat normally."
   ],
   "period": "2026",
   "counted": "2026-12-22",
-  "methods": "M4 M8 M9",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "paper"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-17265903",
@@ -16121,15 +16183,23 @@
   "source_url": "https://doi.org/10.3390/microorganisms13112462",
   "title": "Trial: a second test of switching dogs to canned food overnight",
   "lines": [
-   "After the switch, the dogs' stools got softer and wetter.",
-   "A probiotic made only a small difference.",
-   "These were healthy lab dogs. The summary doesn't say if any had real diarrhea."
+   "Twelve healthy lab dogs went from dry kibble to canned food overnight.",
+   "Their stools got softer and wetter. The paper doesn't say how many had real diarrhea.",
+   "Vets checked the dogs for two weeks after the switch.",
+   "A probiotic didn't stop the change. At the low dose, stools were only slightly firmer.",
+   "They ate about 3 times as much food by weight, because canned food is mostly water. It was also much richer in fat and protein."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-9472582",
@@ -17383,16 +17453,21 @@
   "title": "Survey: flooding in 3,842 Detroit homes, 2012 to 2020",
   "lines": [
    "54% said rain had flooded their home at some point.",
-   "88% of the homes that flooded had also had a sewer backup. So had 36% of the homes that hadn't flooded.",
-   "Homes with a cracked basement wall or a roof in poor shape were more likely to flood.",
-   "Renters reported it more than owners.",
+   "Homes where a sewer had backed up were much more likely to have flooded too.",
+   "Renters reported flooding more often than owners.",
+   "People whose homes had flooded may have been more willing to answer.",
    "The paper never mentions sump pumps, so it can't say how well they worked."
   ],
   "period": "2021",
   "counted": "2026-12-22",
-  "methods": "M4 M8 M9",
+  "methods": "M3 M4 M8 M9",
   "kind": "study",
-  "read": "paper"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "open"
+  }
  },
  {
   "id": "nhtsa-rodent-damage",
@@ -18078,17 +18153,24 @@
   "source_url": "https://doi.org/10.1111/jvim.15317",
   "title": "Study: 157 cats in the hospital with a swollen pancreas",
   "lines": [
-   "122 of the 157 (77.7%) lived to go home.",
-   "Cats that waited longer to see a vet did worse.",
+   "122 of the 157 (77.7%) lived to go home. 16 died and 19 were put to sleep.",
+   "Cats that waited longer to see a vet did worse. Those that lived had been sick for 4 days, typically, and those that didn't for 7.",
    "In 87% of them, no cause was found. The paper doesn't link any case to fatty food.",
    "121 of 154 cats ate only dry store-bought food. What they usually ate made no clear difference to who lived.",
+   "Only about half of them vomited. Being tired, dried out or off food was more common.",
    "All of these cats were sick enough to stay in the hospital."
   ],
   "period": "2018",
   "counted": "2026-12-22",
-  "methods": "M4 M8 M9",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "paper"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-32808903",
@@ -21103,16 +21185,22 @@
   "lines": [
    "High B6, usually from supplements, can cause numbness and tingling.",
    "In one group of 16 people who took a lot of it, everyone got better after stopping. None of them got all the way back to normal.",
-   "In another study, most people with nerve trouble from an unknown cause kept slowly getting worse after stopping.",
+   "In a study of 381 people with nerve trouble from an unknown cause, most kept slowly getting worse after they stopped. Their B6 levels were no higher than other people's.",
    "In tuberculosis patients, those given 200 mg a day were 2.8 times as likely to get nerve problems as those given 150 mg.",
    "The paper gives 100 mg a day as the U.S. upper limit for adults.",
    "The studies are small and don't agree on how much is too much. Ask your doctor before stopping a vitamin they told you to take."
   ],
   "period": "2023",
   "counted": "2026-12-22",
-  "methods": "M4 M8 M9",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "paper"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-33809274",
@@ -28696,16 +28784,21 @@
   "title": "Trial: grapefruit juice and eight test medicines",
   "lines": [
    "Eleven volunteers drank grapefruit juice three times a day for 3 days.",
-   "It raised blood levels of two of the test drugs, midazolam and simvastatin. It also slowed how the body clears some others.",
+   "It raised the total amount of simvastatin, a cholesterol drug, in the blood to 5 times as high. A sedative (midazolam) went to 2.4 times and a heartburn drug (omeprazole) to 2 times.",
    "The peak level of dextromethorphan, the cough medicine, was 1.7 times as high after grapefruit juice.",
    "The authors still say grapefruit doesn't block the main way the body breaks that medicine down.",
-   "It measured drug levels in 11 healthy people, not side effects. Ask a pharmacist about your own medicines."
+   "Nobody reported side effects. But these were 11 healthy young adults on small doses. Ask a pharmacist about your own medicines."
   ],
   "period": "2026",
   "counted": "2026-12-22",
-  "methods": "M4 M8 M9",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "paper"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "cpsc-notice-samsung-ranges",
@@ -31506,16 +31599,22 @@
   "source_url": "https://doi.org/10.1038/s41467-025-58014-y",
   "title": "Study: 1,023 home heat pumps tracked for two years",
   "lines": [
-   "About 7% to 11% of the systems looked too big for the house. About 1% looked too small.",
+   "About 7% to 11% of the systems looked too big for the house. About 1% looked too small. That part covers 637 of the homes.",
    "17% of the air-source units fell short of the efficiency standard. So did 2% of the ground-source ones.",
    "The authors say many installers go too big so customers won't complain, and that this can make the system work less well.",
-   "The homes were in Central Europe. The study measured energy use, not how comfortable or humid the rooms were."
+   "They worked out that turning the heating water down by 1 °C would cut power use by about 2.6%.",
+   "The homes were in Europe, with heat pumps from one maker. The study measured energy use, not how comfortable or humid the rooms were."
   ],
   "period": "2025",
   "counted": "2026-12-22",
-  "methods": "M4 M8 M9",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "paper"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-35067493",
