@@ -851,19 +851,36 @@ function topicAside(topic: Topic) {
 }
 // Related topics (Jordan, 19 Dec: show topics people might also want). Same category only, nearest first by shared words,
 // and only topics that already show a public record, so nobody is sent to an empty page.
-const REL_STOP = new Set("the and for with after from that this was were did does not but you your its his her any all out off got had has have what when how long long-term years year other others people person someone happen happened dog dogs cat cats ate used use still one two".split(" "));
-const relWords = (t: Topic) => new Set(`${t.ti} ${t.t.split("/").pop()}`.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !REL_STOP.has(w)).map((w) => w.replace(/s$/, "")));
+const REL_STOP = new Set("the and for with after from that this was were did does not but you your its his her any all out off got had has have what when how long long-term years year other others people person someone happen happened dog dogs cat cats ate used use still one two loose piece pieces type unknown".split(" "));
+// Different words for the same kind of thing, so these topics can find each other.
+const REL_SAME: Record<string, string> = {
+  ibuprofen: "painkiller", acetaminophen: "painkiller", tylenol: "painkiller", naproxen: "painkiller", aspirin: "painkiller", carprofen: "painkiller", nsaid: "painkiller", opioid: "painkiller",
+  raisin: "grape", apoquel: "itch drug", cytopoint: "itch drug", lyme: "tick",
+};
+const relWords = (t: Topic) => new Set(`${t.ti} ${t.t.split("/").pop()}`.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !REL_STOP.has(w)).flatMap((w) => { const k = w.replace(/s$/, ""); return REL_SAME[k] ? [k, REL_SAME[k]] : [k]; }));
 // A topic page links to the guide written about it, or about a close relative of the same animal (dog guides stay off cat pages).
 const animalOf = (t: string) => t.split("/").slice(0, 2).join("/");
 function guideLine(topic: Topic): string {
   const g = ARTICLES.find((a) => a.topic === topic.t) ?? ARTICLES.find((a) => a.related?.includes(topic.t) && animalOf(a.topic) === animalOf(topic.t));
   return g ? `<p class="ask-line">Our guide: <a href="/guides/${g.slug}">${esc(g.title)}</a></p>` : "";
 }
+// What a topic can share with another: title words, the public records shown on both, a guide, and its group.
+// A trait held by few topics counts for more ("raisin" says more than "ate"), so big groups like all dogs barely count,
+// and sharing only that is not enough to be listed: a short list beats a padded one.
+const relTraits = (t: Topic): string[] => [
+  ...[...relWords(t)].map((w) => `w:${w}`),
+  ...(SEED_BY_TOPIC.get(t.t) ?? []).map((r: any) => `r:${r.id}`),
+  ...ARTICLES.filter((a) => [a.topic, ...(a.related ?? [])].includes(t.t)).map((a) => `g:${a.slug}`),
+  `s:${animalOf(t.t)}`,
+];
+let relCount: Map<string, number> | null = null; // built on first use, once per running copy of the site
 function relatedTopics(topic: Topic, limit = 5): Topic[] {
-  const mine = relWords(topic), group = groupOf(topic.t), place = placeOf(topic.t);
+  if (!relCount) { relCount = new Map(); for (const t of TOPIC_LIST) for (const k of relTraits(t)) relCount.set(k, (relCount.get(k) ?? 0) + 1); }
+  const count = relCount, mine = new Set(relTraits(topic)), place = placeOf(topic.t), animal = animalOf(topic.t);
+  const worth = (k: string) => Math.log(TOPIC_LIST.length / (count.get(k) ?? 1)) * (k[0] === "g" ? 2 : 1);
   return TOPIC_LIST.filter((x) => x.t !== topic.t && placeOf(x.t) === place && SEED_BY_TOPIC.has(x.t))
-    .map((x) => ({ x, n: [...relWords(x)].filter((w) => mine.has(w)).length * 2 + (group && groupOf(x.t) === group ? 3 : 0) }))
-    .filter((r) => r.n > 1).sort((a, b) => b.n - a.n || a.x.ti.localeCompare(b.x.ti)).slice(0, limit).map((r) => r.x);
+    .map((x) => ({ x, n: relTraits(x).filter((k) => mine.has(k)).reduce((s, k) => s + worth(k), 0) * (topic.l === "pets" && animalOf(x.t) !== animal ? 0.5 : 1) }))
+    .filter((r) => r.n > 2.6).sort((a, b) => b.n - a.n || a.x.ti.localeCompare(b.x.ti)).slice(0, limit).map((r) => r.x);
 }
 function topicLd(topic: Topic, n: number) {
   return `<link rel="canonical" href="${ORIGIN}/t/${topic.t}"><script type="application/ld+json">${JSON.stringify({

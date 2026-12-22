@@ -63,6 +63,12 @@ test("a topic links to its category and to related topics that already have a re
     assert.equal(trail[1].item,`https://ethicaldatasource.com/${place}`);assert.equal(trail[2].item,`https://ethicaldatasource.com/t/${t}`);
   }
 });
+test("related topics are close ones, not just the same animal in alphabetical order", async()=>{
+  const rel=async t=>{const h=await (await get("/t/"+t)).text(),i=h.indexOf('id="related-title"');return i<0?[]:[...h.slice(i).matchAll(/class="trow" href="\/t\/([^"]+)"/g)].map(m=>m[1]);};
+  const raisins=await rel("pets/dogs/raisins");assert.equal(raisins[0],"pets/dogs/single-grape");assert.ok(!raisins.includes("pets/dogs/anxious-itchy-after-dental"));
+  assert.ok((await rel("pets/dogs/xylitol-gum")).slice(0,3).every(t=>t.startsWith("pets/dogs/xylitol-")));
+  assert.ok((await rel("other/food/expired-milk")).every(t=>t.startsWith("other/food/")));
+});
 test("sitemap dates come from each topic's own records", async()=>{
   const xml=await (await get("/sitemap.xml")).text();
   const dates=new Set([...xml.matchAll(/\/t\/[^<]+<\/loc><lastmod>([^<]+)/g)].map(m=>m[1]));
