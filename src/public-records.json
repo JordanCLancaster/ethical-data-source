@@ -7075,7 +7075,9 @@
    "pets/cats/string-or-thread-swallowed",
    "pets/cats/string-hanging-from-mouth-or-bottom",
    "pets/cats/small-rubber-toy",
-   "pets/cats/hair-tie-swallowed"
+   "pets/cats/hair-tie-swallowed",
+   "pets/dogs/carpet-drywall",
+   "pets/dogs/pistachio-shells"
   ],
   "source": "J Small Anim Pract, 2009, PubMed 19814770",
   "source_url": "https://doi.org/10.1111/j.1748-5827.2009.00783.x",
@@ -30556,7 +30558,9 @@
  {
   "id": "report-jdpower-public-charging-2026",
   "topics": [
-   "cars/ev/charger-payment-refused"
+   "cars/ev/charger-payment-refused",
+   "cars/ev/charging-session-billed-wrong",
+   "cars/ev/public-charger-broken"
   ],
   "source": "JD Power 2026 U.S. Electric Vehicle Experience Public Charging Study, August 2026",
   "source_url": "https://www.jdpower.com/business/press-releases/2026-u-s-electric-vehicle-experience-evx-public-charging-study/",
@@ -32715,6 +32719,892 @@
    "It counts all ear infections. It doesn't say how many came after grooming or ear plucking. Head shaking that lasts more than a day or so is worth a vet visit."
   ],
   "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "report-carrier-flame-sensor",
+  "topics": [
+   "appliances/furnace/ignitor-flame-sensor"
+  ],
+  "source": "Carrier, Furnace Flame Sensor: What It Is and How to Fix It",
+  "source_url": "https://www.carrier.com/us/en/residential/hvac-resources/furnaces/furnace-flame-sensor/",
+  "title": "Furnace maker: a dirty flame sensor can shut the burners off in seconds",
+  "lines": [
+   "The sign is a furnace that lights, then quits after about 2 to 5 seconds.",
+   "The most common cause is soot or rust on the sensor rod. A technician can often just clean it.",
+   "Carrier puts a new one at $75 to $200 with labor. The part alone is $5 to $25.",
+   "Bad wiring, gas supply or a control board can look the same.",
+   "Never bypass the sensor. It is there to stop gas from flowing with no flame. If you smell gas, leave and call from outside.",
+   "This is the maker's guide. It does not count how often cleaning fixed it."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Carrier",
+  "read": "paper"
+ },
+ {
+  "id": "report-bryant-ignitor",
+  "topics": [
+   "appliances/furnace/ignitor-flame-sensor"
+  ],
+  "source": "Bryant, Your Guide to Furnace Ignitors",
+  "source_url": "https://www.bryant.com/en/ca/products/gas-furnaces/furnace-ignitor/",
+  "title": "Furnace maker: signs of a bad ignitor and what a new one costs",
+  "lines": [
+   "Signs: it clicks but never lights, blows only cold air, or runs a few seconds and quits.",
+   "A new ignitor runs $150 to $400 with labor.",
+   "The page gives two different life spans: 7 to 10 years in one place, 3 to 7 years in another.",
+   "The part breaks easily, so Bryant says to have a technician put it in.",
+   "This is the maker's guide. It does not count how often an ignitor was the cause."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Bryant",
+  "read": "paper"
+ },
+ {
+  "id": "report-umn-basement-moisture",
+  "topics": [
+   "diy/waterproofing/gutter-extension-regrade",
+   "diy/waterproofing/basement-floor-crack-flood",
+   "diy/waterproofing/painted-walls-hid-leaks",
+   "diy/waterproofing/drylok-basement-wall"
+  ],
+  "source": "University of Minnesota Extension, Moisture in Basements: Causes and Solutions",
+  "source_url": "https://extension.umn.edu/moisture-and-mold-indoors/moisture-basements-causes-and-solutions",
+  "title": "University advice: which wet-basement fixes last, and which are short term",
+  "lines": [
+   "Gutters and slope first: it says these solve many basement water problems. The ground should drop 1 inch per foot for at least 6 feet, and downspouts should end at least 4 feet from the wall.",
+   "Paint and coatings on inside walls: it calls them a short-term fix. They can wear out, or push the water to another spot.",
+   "Water up through the floor: a drain channel on top of the slab can't lower water under it. That takes drainage below the floor.",
+   "If it is still wet after the outside work, add a drain system and a sump pump.",
+   "It gives no count of how often each fix worked, and no costs."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "University of Minnesota Extension",
+  "read": "paper"
+ },
+ {
+  "id": "report-naic-life-denials-2017",
+  "topics": [
+   "other/insurance/false-application-answer-claim"
+  ],
+  "source": "Journal of Insurance Regulation, Denied and Resisted Life Insurance Claims, 2017",
+  "source_url": "https://content.naic.org/sites/default/files/inline-files/JIR-ZA-36-10-EL.pdf",
+  "title": "Study: why life insurers turned down claims, 2001 to 2014",
+  "lines": [
+   "Insurers denied or fought about 21 of every 1,000 life claims.",
+   "For regular life policies, a wrong or missing answer on the application was the top reason. It was behind 56% of those claims.",
+   "72% of all the claims they fought were denied outright. The rest were partly paid or still in dispute.",
+   "After a policy is about two years old, insurers mostly lose the right to use a wrong answer against you.",
+   "Some claims were listed in more than one year. It covers life insurance only, not car, home or renters."
+  ],
+  "period": "2001 to 2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "National Association of Insurance Commissioners",
+  "read": "paper"
+ },
+ {
+  "id": "report-cfpb-refuse-to-pay",
+  "topics": [
+   "other/payments/withhold-payment-partial-purchase",
+   "other/payments/marketplace-dispute-vs-card-chargeback"
+  ],
+  "source": "Consumer Financial Protection Bureau, How can I get a refund on a product or service I purchased with my credit card?, 2026",
+  "source_url": "https://www.consumerfinance.gov/ask-cfpb/how-can-i-get-a-refund-on-a-product-or-service-i-purchased-with-my-credit-card-en-1969/",
+  "title": "Government advice: when you can refuse to pay the rest on a credit card",
+  "lines": [
+   "You may be able to hold back what you still owe if you tried to work it out with the seller first.",
+   "The item must have cost more than $50. You must have bought it in your home state or within 100 miles of home.",
+   "You can't have paid it all off yet.",
+   "For a wrong charge, like something that never came, tell the card company within 60 days of the statement.",
+   "Pay-later plans from other companies have their own rules.",
+   "It is a guide to your rights. It does not say how often this works, or whether a website or the card pays you back faster."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Consumer Financial Protection Bureau",
+  "read": "paper"
+ },
+ {
+  "id": "report-squaretrade-terms-2024",
+  "topics": [
+   "other/warranty/extended-warranty-cash-out-instead-of-repair",
+   "other/warranty/extended-warranty-accidental-damage-denied"
+  ],
+  "source": "Allstate Protection Plans (SquareTrade), plan terms, June 2024",
+  "source_url": "https://www.squaretrade.com/sites/default/files/2024-07/2024-6-28-APP-Arlo-8.5x11-MCP-4643.pdf",
+  "title": "Plan contract: when they can hand you cash, and when a drop is covered",
+  "lines": [
+   "Cash instead of a repair: the company picks. It can pay you what it decides a replacement costs, up to what you paid.",
+   "Once it pays that, the plan is over.",
+   "Drops and spills count only if you bought the extra accident coverage. Without it, they are left out.",
+   "Scratches, dents, theft and loss are not covered either way.",
+   "This is one company's contract for one brand. It shows the rules, not what people got."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Allstate Protection Plans",
+  "read": "paper"
+ },
+ {
+  "id": "report-idph-fiberglass",
+  "topics": [
+   "diy/exposure/fiberglass-hot-vs-cold-shower",
+   "diy/exposure/fiberglass-itch-insulation",
+   "diy/exposure/fiberglass-dust-cough"
+  ],
+  "source": "Illinois Department of Public Health, Fiberglass fact sheet, 2025",
+  "source_url": "https://dph.illinois.gov/content/dam/soi/en/web/idph/publications/idph/topics-and-services/environmental-health-protection/toxicology/hazardous-substances/fiberglass-factsheet-2025.pdf",
+  "title": "State health advice: wash fiberglass off with soap and warm water",
+  "lines": [
+   "It says warm water, not cold or hot. It does not compare them.",
+   "The itch, and any sore throat or eyes, go away after you stop being around it.",
+   "Wash the clothes by themselves, then rinse out the washer.",
+   "It says serious health problems are unlikely from a short home project.",
+   "It is general advice, not a count of cases."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Illinois Department of Public Health",
+  "read": "paper"
+ },
+ {
+  "id": "report-naima-fibers-skin",
+  "topics": [
+   "diy/exposure/fiberglass-hot-vs-cold-shower",
+   "diy/exposure/fiberglass-itch-insulation"
+  ],
+  "source": "NAIMA Insulation Institute, Health and Safety",
+  "source_url": "https://insulationinstitute.org/about-naima/health-and-safety/",
+  "title": "Insulation makers' group: use tape to pull fibers out of skin",
+  "lines": [
+   "Press sticky tape on the spot and peel it off. The fibers come out with the tape.",
+   "Do not rub or scratch.",
+   "Never blow fibers off with compressed air.",
+   "It says nothing about hot or cold water. The advice comes from the companies that make insulation."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "NAIMA",
+  "read": "paper"
+ },
+ {
+  "id": "report-npic-mothball",
+  "topics": [
+   "diy/exposure/mothball-smell-indoors"
+  ],
+  "source": "National Pesticide Information Center, A Mothball Mishap?",
+  "source_url": "https://npic.orst.edu/capro/mothball.html",
+  "title": "Pesticide hotline: a house where mothballs were scattered around",
+  "lines": [
+   "A man spread several boxes in the attic and basement to chase off rats. The next day his wife had a headache that would not go away and found it hard to breathe.",
+   "They were told to pick up the mothballs with gloves on, open doors and windows, run a fan, and leave while it aired out.",
+   "If you smell mothballs, you are breathing the pesticide. They are meant only for sealed containers.",
+   "It does not say how long the smell took to clear. If you feel ill, call Poison Control at 1-800-222-1222."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "National Pesticide Information Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-mmwr-mothballs-1983",
+  "topics": [
+   "diy/exposure/mothball-smell-indoors"
+  ],
+  "source": "CDC Morbidity and Mortality Weekly Report, Illness Associated with Exposure to Naphthalene in Mothballs, Indiana",
+  "source_url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/00001236.htm",
+  "title": "CDC report: nine people in three homes got sick from mothballs",
+  "lines": [
+   "One home had about 300 to 500 mothballs spread through the rooms. Friends who visited got sick too.",
+   "They had headaches, upset stomachs and felt run-down. Some had low red blood cells, yellow skin or kidney trouble.",
+   "The headaches, nausea and cramps went away in all three homes after the mothballs were gone.",
+   "It is one old report of heavy use, not a normal closet."
+  ],
+  "period": "1983",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "CDC",
+  "read": "paper"
+ },
+ {
+  "id": "report-poison-teflon-oven",
+  "topics": [
+   "diy/exposure/self-cleaning-oven-fumes"
+  ],
+  "source": "National Capital Poison Center, Protect Yourself from Teflon Flu",
+  "source_url": "https://www.poison.org/articles/teflon-flu",
+  "title": "Poison center: a nonstick pan left in the oven during cleaning",
+  "lines": [
+   "A woman smelled something odd while cleaning her oven, then saw a nonstick pan inside.",
+   "She was told to open windows and keep everyone out until it cooled. No one got sick.",
+   "Nonstick coating starts to break down above about 500 degrees.",
+   "When people do get ill, it feels like the flu. It starts within hours and is usually gone in 1 to 2 days.",
+   "Those fumes can kill pet birds.",
+   "It is a few cases, and only covers nonstick coating, not burned food or grease."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "National Capital Poison Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-cr-cpo-2026",
+  "topics": [
+   "cars/engine/cpo-powertrain-claim"
+  ],
+  "source": "Consumer Reports, The Truth About Certified Pre-Owned Cars, June 2026",
+  "source_url": "https://www.consumerreports.org/cars/the-truth-about-certified-pre-owned-cars-a8333898965/",
+  "title": "Member survey: certified used cars had about 14% fewer problems",
+  "lines": [
+   "That is compared with other used cars, in a survey of over 300,000 vehicles.",
+   "Some dealers \"certify\" cars on their own. Then the carmaker is not behind the warranty, and a claim can turn into a paperwork mess.",
+   "Get the full warranty papers before you buy.",
+   "These are its own members. It does not say how often an engine claim was paid or denied."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Consumer Reports",
+  "read": "paper"
+ },
+ {
+  "id": "report-nih-ashwagandha",
+  "topics": [
+   "supplements/ashwagandha/emotional-numbness",
+   "supplements/herbal/ashwagandha-emotional-blunting"
+  ],
+  "source": "NIH Office of Dietary Supplements, Ashwagandha fact sheet, May 2025",
+  "source_url": "https://ods.od.nih.gov/factsheets/Ashwagandha-HealthProfessional/",
+  "title": "NIH fact sheet: feeling numb is not on its list of side effects",
+  "lines": [
+   "We searched the whole page. It does not mention feeling flat, numb or without emotion.",
+   "The side effects it lists are mostly mild: upset stomach, loose stools, nausea and feeling sleepy.",
+   "It notes rare liver injury, and changes in thyroid levels.",
+   "Most studies ran 3 months or less, so longer use has not been checked.",
+   "Not being listed does not mean it never happens. It may just not have been asked about."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "NIH Office of Dietary Supplements",
+  "read": "paper"
+ },
+ {
+  "id": "report-nih-vitamin-d",
+  "topics": [
+   "supplements/vitamin-d/heart-palpitations"
+  ],
+  "source": "NIH Office of Dietary Supplements, Vitamin D fact sheet",
+  "source_url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+  "title": "NIH fact sheet: far too much vitamin D can upset the heartbeat",
+  "lines": [
+   "An uneven heartbeat is one sign of vitamin D poisoning. It comes from too much calcium in the blood.",
+   "Signs like that are unlikely below 10,000 IU a day. The daily limit for adults is 4,000 IU.",
+   "The main risk is high-dose pills, not food or sun.",
+   "A blood test can show if your level is too high.",
+   "It does not cover a racing heart at normal doses. See a doctor for a heartbeat that worries you."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "NIH Office of Dietary Supplements",
+  "read": "paper"
+ },
+ {
+  "id": "report-tdi-spoiled-food",
+  "topics": [
+   "appliances/refrigerator/food-lost-when-fridge-failed"
+  ],
+  "source": "Texas Department of Insurance, Homeowners insurance questions",
+  "source_url": "https://www.tdi.texas.gov/consumer/home-insurance-faq.html",
+  "title": "State insurance office: most home policies pay up to $500 for spoiled food",
+  "lines": [
+   "That is when the power went out because of something your policy covers.",
+   "It does not say a policy pays when the fridge itself breaks. Ask your agent.",
+   "It is one state's guide. It gives no count of claims."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Texas Department of Insurance",
+  "read": "paper"
+ },
+ {
+  "id": "report-fsis-pizza-out",
+  "topics": [
+   "other/food/pizza-left-out-overnight"
+  ],
+  "source": "USDA Food Safety and Inspection Service, Keeping Food Safe During an Emergency",
+  "source_url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/keeping-food-safe-during",
+  "title": "USDA advice: throw out pizza left warm for over 2 hours",
+  "lines": [
+   "Its chart says to toss pizza \"with any topping\" once it has been above 40 degrees for more than 2 hours.",
+   "That goes for plain cheese and veggie pizza too.",
+   "It is a safety rule, not a count. It does not say how many people get sick from old pizza."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "USDA",
+  "read": "paper"
+ },
+ {
+  "id": "report-epa-indoor-painting",
+  "topics": [
+   "diy/exposure/spray-paint-indoors",
+   "diy/exposure/slept-in-freshly-painted-room",
+   "diy/exposure/floor-finish-fumes"
+  ],
+  "source": "U.S. Environmental Protection Agency, Healthy Indoor Painting Practices",
+  "source_url": "https://www.epa.gov/sites/default/files/2015-09/documents/inpaint5.pdf",
+  "title": "EPA guide: air the room out for 2 to 3 days after painting",
+  "lines": [
+   "Leave the room if your eyes water, your head hurts, you get dizzy or it is hard to breathe.",
+   "Keep windows open for 2 to 3 days, even if the paint looks dry. Some paints give off fumes for days.",
+   "Keep young children and people with breathing trouble out of the room.",
+   "If you are pregnant, stay away from painting, most of all with oil-based paint.",
+   "It is about wall paint, not spray cans or floor varnish. It gives no count of people who got sick."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Environmental Protection Agency",
+  "read": "paper"
+ },
+ {
+  "id": "report-poison-varnish",
+  "topics": [
+   "diy/exposure/floor-finish-fumes",
+   "diy/exposure/spray-paint-indoors"
+  ],
+  "source": "National Capital Poison Center, Toxicity of Paint, Varnish, and Lacquers",
+  "source_url": "https://www.poison.org/articles/paint-varnish-lacquer",
+  "title": "Poison center: what breathing varnish or paint fumes can do",
+  "lines": [
+   "It can bring on nausea, a headache, dizziness, coughing or wheezing.",
+   "Get out and breathe fresh air. Call Poison Control at 1-800-222-1222 if you don't feel better.",
+   "Lasting harm is linked to years of breathing it at work.",
+   "It does not say how many people got sick or how long the symptoms last."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "National Capital Poison Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-ct-diy-products",
+  "topics": [
+   "diy/exposure/adhesive-caulk-fumes",
+   "diy/exposure/floor-finish-fumes"
+  ],
+  "source": "Connecticut Department of Public Health, Do-It-Yourself Home Improvement Products",
+  "source_url": "https://portal.ct.gov/dph/environmental-health/environmental-and-occupational-health-assessment/do-it-yourself-home-improvement-products",
+  "title": "State health advice: fumes from glues, stains and varnishes",
+  "lines": [
+   "These give off fumes as they dry. The kinds with petroleum solvents can cause headaches and make you sleepy.",
+   "Some glues and crack fillers have chemicals that are very harsh on your eyes, nose and lungs.",
+   "Keep children away until it is fully dry and cured.",
+   "Do the work when the house can air out fast. Water-based and low-fume kinds are safer.",
+   "It is general advice. It does not say how many people got sick or how long to stay out."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Connecticut Department of Public Health",
+  "read": "paper"
+ },
+ {
+  "id": "report-psu-softener-resin",
+  "topics": [
+   "appliances/water-softener/resin-replacement",
+   "appliances/water-softener/stopped-softening"
+  ],
+  "source": "Penn State Extension, Water Softening",
+  "source_url": "https://extension.psu.edu/water-softening",
+  "title": "University advice: when softener resin needs replacing",
+  "lines": [
+   "It says resin should not need replacing if the unit is cleaned and recharged on time.",
+   "Rusty iron, mud or bacteria can coat the resin so it stops softening.",
+   "Try a resin cleaner first. If the resin can't be cleaned, replace it.",
+   "It gives no life span in years, and no count of how often new resin fixed the problem."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Penn State Extension",
+  "read": "paper"
+ },
+ {
+  "id": "report-culligan-hard-again",
+  "topics": [
+   "appliances/water-softener/stopped-softening"
+  ],
+  "source": "Culligan, Water softener troubleshooting, 2026",
+  "source_url": "https://www.culligan.com/blog/water-softener-troubleshooting-common-problems-and-solutions",
+  "title": "Softener company: six things to check when the water turns hard again",
+  "lines": [
+   "Low salt, or a hard crust of salt with a gap under it. Break the crust with a blunt tool that is not metal.",
+   "Salt turned to sludge at the bottom of the tank. Empty it and start over with fresh salt.",
+   "No power, or the timer is set wrong, so it never cleans itself.",
+   "More people or more water use than the unit was built for.",
+   "A blocked drain line or a stuck valve.",
+   "Culligan sells softeners. It does not say which cause is most common."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Culligan",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-aloe",
+  "topics": [
+   "pets/dogs/aloe"
+  ],
+  "source": "ASPCA Animal Poison Control Center, Aloe",
+  "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/aloe",
+  "title": "Poison line: aloe can make dogs and cats throw up",
+  "lines": [
+   "Signs are vomiting, loose stools and low energy.",
+   "The clear gel inside is thought to be safe to eat. The trouble comes from other parts of the leaf.",
+   "It lists aloe as toxic to dogs, cats and horses.",
+   "It does not say how many pets got sick or how long it lasts."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA Animal Poison Control Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-pph-plants",
+  "topics": [
+   "pets/dogs/avocado-flesh-skin",
+   "pets/dogs/avocado-pit",
+   "pets/dogs/aloe"
+  ],
+  "source": "Pet Poison Helpline, This Plant or That Plant?",
+  "source_url": "https://www.petpoisonhelpline.com/uncategorized/this-plant-or-that-plant/",
+  "title": "Poison line: avocado and aloe are less toxic to dogs than people think",
+  "lines": [
+   "Avocado: it says it is not toxic to dogs or cats. The fat can still upset the pancreas, and a pit swallowed whole can block the gut.",
+   "The ASPCA is more careful. It says avocado can cause vomiting and loose stools in dogs.",
+   "Aloe: the white sap can cause vomiting, loose stools and a poor appetite. It is not expected to poison the whole body.",
+   "Aloe can also turn urine a color that looks like blood.",
+   "Avocado is very toxic to birds.",
+   "This is what the poison line tells owners, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Pet Poison Helpline",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-pistachio",
+  "topics": [
+   "pets/dogs/pistachio-shells"
+  ],
+  "source": "ASPCApro, Debunking Internet Myths and Rumors About Pet Toxins",
+  "source_url": "https://www.aspcapro.org/resource/debunking-internet-myths-rumors-about-pet-toxins",
+  "title": "Poison line: pistachios are not really toxic, but the shells can get stuck",
+  "lines": [
+   "A lot of them can upset the stomach, and may inflame the pancreas.",
+   "Nuts eaten with the shells on can block the gut.",
+   "It does not say how often shells pass on their own."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA Animal Poison Control Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-vca-cat-near-treated-dog",
+  "topics": [
+   "pets/cats/contact-with-recently-treated-dog"
+  ],
+  "source": "VCA Animal Hospitals, Pyrethrin and Pyrethroid Poisoning in Cats",
+  "source_url": "https://vcahospitals.com/know-your-pet/pyrethrinpyrethroid-poisoning-in-cats",
+  "title": "Vet clinic guide: keep cats away from a dog with fresh flea drops",
+  "lines": [
+   "Cats that groom or sleep next to a treated dog can be poisoned by some dog flea drops.",
+   "It says to keep them apart for 12 to 24 hours, until the drops dry.",
+   "A T-shirt on the dog can help until then.",
+   "International Cat Care, a charity, says 72 hours to be safe.",
+   "It is advice from a vet clinic chain, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "VCA Animal Hospitals",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-cat-toxins-2006",
+  "topics": [
+   "pets/cats/contact-with-recently-treated-dog",
+   "pets/cats/dog-flea-spot-on-applied-to-cat"
+  ],
+  "source": "ASPCA Animal Poison Control Center, in Veterinary Medicine, June 2006",
+  "source_url": "https://www.aspcapro.org/sites/default/files/zl-vetm0606_339-342.pdf",
+  "title": "Poison line: cats poisoned by dog flea drops mostly do well with care",
+  "lines": [
+   "Some cats got sick after sleeping near or grooming a dog that had just been treated.",
+   "Signs can start in a few hours, but may take 1 to 3 days. Shaking all over is the most common one. Some cats have seizures.",
+   "With strong care from a vet, the outlook is generally good.",
+   "It is one of the 10 poisonings the line heard about most for cats over four years. It gives no number of cases."
+  ],
+  "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA Animal Poison Control Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-aaha-after-anesthesia",
+  "topics": [
+   "pets/dogs/disoriented-pacing-after-dental",
+   "pets/dogs/hind-leg-weakness-after-anesthesia",
+   "pets/dogs/not-the-same-weeks-after-dental",
+   "pets/dogs/groggy-after-dental-anesthesia"
+  ],
+  "source": "American Animal Hospital Association, What Can I Expect When My Pet Needs Anesthesia?",
+  "source_url": "https://aaha.org/your-pet/pet-owner-education/aaha-guidelines-for-pet-owners/anesthesia-for-dogs-and-cats",
+  "title": "Vet group: what is normal in the first day after anesthesia",
+  "lines": [
+   "A dog may seem groggy or confused for 12 to 24 hours.",
+   "Wobbly walking can last a few hours, most of all after strong pain medicine.",
+   "Some whining is normal. Call if it goes on for more than an hour.",
+   "Call the vet if your dog is still wobbly, bumping into things or hard to wake after 24 hours.",
+   "So odd behavior that lasts days or weeks is not part of the normal wake-up. It needs a vet visit.",
+   "This is general advice. It does not count how many dogs had trouble."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "American Animal Hospital Association",
+  "read": "paper"
+ },
+ {
+  "id": "report-vca-cat-new-food",
+  "topics": [
+   "pets/cats/refuses-new-food"
+  ],
+  "source": "VCA Animal Hospitals, Following a Weight Loss Plan for Cats",
+  "source_url": "https://vcahospitals.com/know-your-pet/creating-a-weight-reduction-plan-for-cats",
+  "title": "Vet clinic guide: picky cats may take 2 to 3 weeks to accept a new food",
+  "lines": [
+   "Put a little of the new food in its own bowl first.",
+   "Then mix it in: a quarter new, then half, then three quarters. Give each step a few days, and go slower if you need to.",
+   "Warming the food can help. Ask your vet before you add tuna juice or toppers.",
+   "Do not wait your cat out. Call the vet if it won't eat.",
+   "It is advice from a vet clinic chain, not a count of cats."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "VCA Animal Hospitals",
+  "read": "paper"
+ },
+ {
+  "id": "report-vca-fatty-liver",
+  "topics": [
+   "pets/cats/refuses-new-food"
+  ],
+  "source": "VCA Animal Hospitals, Hepatic Lipidosis in Cats",
+  "source_url": "https://vcahospitals.com/know-your-pet/liver-disease-fatty-liver-syndrome-in-cats",
+  "title": "Vet clinic guide: 3 to 4 days without food can make a cat very sick",
+  "lines": [
+   "Cats that barely eat for that long can get fatty liver disease. Overweight cats are at the most risk.",
+   "It kills if it is not treated fast. If the cause can be fixed, the outlook is fairly good.",
+   "Treatment often means a feeding tube for 6 to 7 weeks.",
+   "It is advice from a vet clinic chain. It gives no survival rate."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "VCA Animal Hospitals",
+  "read": "paper"
+ },
+ {
+  "id": "report-vca-bearded-dragon-floor",
+  "topics": [
+   "pets/reptiles/bearded-dragon-sand-impaction"
+  ],
+  "source": "VCA Animal Hospitals, Bearded Dragons: Housing",
+  "source_url": "https://vcahospitals.com/know-your-pet/bearded-dragons-housing",
+  "title": "Vet clinic guide: skip sand, even the \"calcium\" kind",
+  "lines": [
+   "Loose floor cover can block the gut if it is swallowed, often while the lizard grabs a bug.",
+   "It says to avoid sand, gravel, wood shavings, walnut shell and corncob.",
+   "Newspaper, butcher paper or reptile carpet are safer.",
+   "Not everyone agrees. The RSPCA in the UK says play sand is fine for healthy adults, but not calcium sand.",
+   "It is advice, not a count of how many got blocked."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "VCA Animal Hospitals",
+  "read": "paper"
+ },
+ {
+  "id": "report-merck-selenium-horses",
+  "topics": [
+   "pets/horses/supplement-overdose"
+  ],
+  "source": "Merck Veterinary Manual, Selenium Toxicosis in Animals",
+  "source_url": "https://www.merckvetmanual.com/toxicology/selenium-toxicosis/selenium-toxicosis-in-animals",
+  "title": "Vet manual: a big selenium overdose can kill a horse in hours to days",
+  "lines": [
+   "Selenium is in many horse supplements. A single dose of 1 mg or more per kilogram of body weight can be deadly.",
+   "Signs are belly pain, heavy sweating, fast breathing and breath that smells like garlic.",
+   "Treatment often does not work once the heart is failing.",
+   "Call a vet right away.",
+   "It covers selenium only, and gives no count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Merck Veterinary Manual",
+  "read": "paper"
+ },
+ {
+  "id": "report-cdc-dog-rabies",
+  "topics": [
+   "pets/dogs/killed-wild-animal"
+  ],
+  "source": "CDC, Rabies: Information for Veterinarians",
+  "source_url": "https://www.cdc.gov/rabies/hcp/veterinarians/index.html",
+  "title": "CDC rules: what happens to a dog that may have met a rabid animal",
+  "lines": [
+   "Shots up to date: a booster right away, then watch the dog at home for 45 days.",
+   "Shots overdue: health officials decide case by case. Most get a booster and are watched the same way.",
+   "Never had a rabies shot: the CDC advises putting the dog down. If the owner says no, it is a strict 4-month quarantine.",
+   "Bats, skunks, raccoons and foxes are the ones to report to your local health department.",
+   "These are rules for vets. It does not say how many dogs that kill wild animals get sick."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "CDC",
+  "read": "paper"
+ },
+ {
+  "id": "report-angi-oven-element",
+  "topics": [
+   "appliances/range/heating-element-burned-out",
+   "appliances/range/oven-door-wont-close"
+  ],
+  "source": "Angi, oven repair cost guide, 2026",
+  "source_url": "https://www.angi.com/articles/how-much-does-oven-repair-cost.htm",
+  "title": "Cost guide: a new oven element runs $150 to $400",
+  "lines": [
+   "Most bad elements can't be repaired, so it is usually a swap.",
+   "A door repair or new door runs $100 to $400. A bad hinge or lock is often a cheap fix.",
+   "The average oven repair of any kind is about $200.",
+   "Angi sells leads to contractors and does not say how many jobs these prices come from."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Angi",
+  "read": "paper"
+ },
+ {
+  "id": "report-angi-dryer-no-heat",
+  "topics": [
+   "appliances/dryer/not-heating"
+  ],
+  "source": "Angi, dryer repair cost guide, 2026",
+  "source_url": "https://www.angi.com/articles/dryer-repair-cost.htm",
+  "title": "Cost guide: fixing a dryer that won't heat runs $80 to $420",
+  "lines": [
+   "The usual causes are a bad heating element, a bad thermostat or a blown thermal fuse.",
+   "The fuse itself is a $5 to $18 part.",
+   "These are for electric dryers.",
+   "Angi sells leads to contractors and does not say how many jobs these prices come from."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Angi",
+  "read": "paper"
+ },
+ {
+  "id": "report-angi-ac-compressor",
+  "topics": [
+   "appliances/ac/compressor-failure-repair-vs-replace"
+  ],
+  "source": "Angi, AC compressor cost guide, 2026",
+  "source_url": "https://www.angi.com/articles/ac-compressor-cost.htm",
+  "title": "Cost guide: a new AC compressor runs $800 to $2,300",
+  "lines": [
+   "With the warranty still good, it is about $600 to $1,200. Out of warranty, about $1,300 to $2,500.",
+   "It says to replace the whole unit if other parts are bad too, or if a compressor would cost more than a new unit.",
+   "It does not say how long a repaired system lasted.",
+   "Angi sells leads to contractors and does not say how many jobs these prices come from."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Angi",
+  "read": "paper"
+ },
+ {
+  "id": "report-angi-ac-leak",
+  "topics": [
+   "appliances/ac/repeated-recharges",
+   "appliances/ac/r22-system-leak",
+   "appliances/ac/evaporator-coil-leak"
+  ],
+  "source": "Angi, AC refrigerant leak cost guide, 2026",
+  "source_url": "https://www.angi.com/articles/ac-freon-leak-repair-cost.htm",
+  "title": "Cost guide: fixing an AC leak runs $250 to $1,600",
+  "lines": [
+   "It says to fix a small leak if the unit is under 10 years old.",
+   "It says to replace the unit if it is old and uses R-22, or keeps breaking down.",
+   "A new unit runs about $3,900 to $8,000.",
+   "It says topping up a leaking system is common, but the leak should be found and fixed.",
+   "Angi sells leads to contractors and does not say how many jobs these prices come from."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Angi",
+  "read": "paper"
+ },
+ {
+  "id": "report-angi-heat-pump-board",
+  "topics": [
+   "appliances/ac/mini-split-board-failure"
+  ],
+  "source": "Angi, heat pump repair cost guide, 2026",
+  "source_url": "https://www.angi.com/articles/heat-pump-repair-cost.htm",
+  "title": "Cost guide: a heat pump control board runs $150 to $700",
+  "lines": [
+   "Most heat pump repairs of any kind cost $161 to $661. That comes from 4,007 jobs.",
+   "The board price covers all heat pumps. It says ductless units have parts that can push the price up.",
+   "It does not say how old the units were. Angi sells leads to contractors."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Angi",
+  "read": "paper"
+ },
+ {
+  "id": "report-ma-ct-heat-pump-2025",
+  "topics": [
+   "appliances/ac/mini-split-board-failure"
+  ],
+  "source": "Massachusetts and Connecticut Heat Pump Metering Study, final report, April 2025",
+  "source_url": "https://ma-eeac.org/wp-content/uploads/MA-HPMS-CT-R2246-Heat-Pump-Metering-Study-Final-Report_April_2025.pdf",
+  "title": "Study of 134 homes: 19% with a mini-split had a repair or upkeep problem",
+  "lines": [
+   "For central heat pumps it was 9%.",
+   "About 2% of all the homes had a bad circuit board that shut the unit down. One went after a power outage.",
+   "Owners said they waited a long time for new boards.",
+   "About 2% had a refrigerant leak. Most were fixed once, for free.",
+   "It is a small group, and most units were only a few years old."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Massachusetts Energy Efficiency Advisory Council",
+  "read": "paper"
+ },
+ {
+  "id": "study-pubmed-32979240",
+  "topics": [
+   "pets/dogs/carpet-drywall",
+   "pets/dogs/pistachio-shells"
+  ],
+  "source": "Veterinary surgery : VS, 2021, PubMed 32979240",
+  "source_url": "https://doi.org/10.1111/vsu.13520",
+  "title": "Vet records: 855 dogs with something stuck in the gut, five hospitals",
+  "lines": [
+   "Dogs operated on within 6 hours did about as well as dogs that waited longer.",
+   "Going in early did mean a shorter surgery, eating again sooner and going home sooner.",
+   "Being sick for longer, or swallowing string-like stuff, went with more damage to the gut.",
+   "It does not list carpet, drywall or shells by name. Every dog here was bad enough for a referral hospital, so dogs that passed it at home are missing."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37259640",
+  "topics": [
+   "pets/dogs/decaf-tea-bags"
+  ],
+  "source": "Veterinary medicine and science, 2023, PubMed 37259640",
+  "source_url": "https://doi.org/10.1002/vms3.1147",
+  "title": "Case report: a dog that ate a massive dose of caffeine",
+  "lines": [
+   "The dog was a 12-year-old Border Terrier. It soon had a racing heart and shaking.",
+   "Vets cleaned its blood with a machine for 6 hours. That took out 89% of the caffeine.",
+   "It still had an uneven heartbeat and needed heart medicine for the next week.",
+   "It is one dog, and the dose was far more than coffee grounds or tea bags would give most dogs. The summary we read doesn't name what it ate."
+  ],
+  "period": "2023",
   "counted": "2026-12-21",
   "methods": "M4 M8 M9",
   "kind": "study",
