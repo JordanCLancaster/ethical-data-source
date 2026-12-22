@@ -1,14 +1,19 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {build} from "esbuild";
+import {readFile} from "node:fs/promises";
 const {outputFiles:[f]}=await build({entryPoints:["src/index.ts"], external: ["node:crypto"],bundle:true,format:"esm",loader:{".md":"text"},write:false});
 const {default:worker}=await import("data:text/javascript;base64,"+Buffer.from(f.contents).toString("base64"));
+const HELD=["diy/roofing/roof-over-existing-layer","diy/waterproofing/flex-seal-roof-leak"];
+const withoutHeld={name:"without-held-topics",setup(b){b.onLoad({filter:/public-records\.json$/},async(a)=>({loader:"json",contents:JSON.stringify(JSON.parse(await readFile(a.path,"utf8")).map(r=>({...r,topics:r.topics.filter(t=>!HELD.includes(t))})).filter(r=>r.topics.length))}))}};
+const {outputFiles:[g]}=await build({entryPoints:["src/index.ts"], external: ["node:crypto"],bundle:true,format:"esm",loader:{".md":"text"},write:false,plugins:[withoutHeld]});
+const {default:heldWorker}=await import("data:text/javascript;base64,"+Buffer.from(g.contents).toString("base64"));
 const origin="https://ethicaldatasource.com";
 const bank={topic:"appliances/charger/power-bank-overheated",title:"Power bank overheated, melted or caught fire"};
 const sock={topic:"pets/dogs/sock",title:"Dog swallowed a sock"};
 const ice={topic:"appliances/refrigerator/samsung-ice-maker-freezing-leaking",title:"Samsung French-door ice maker freezing over or leaking"};
 const grape={topic:"pets/dogs/single-grape",title:"Dog ate one or two grapes"};
-const fixture=(rows=[],model,records=[])=>{
+const fixture=(rows=[],model,records=[],site=worker)=>{
   let reads=0,calls=0;
   const env={CORE:{batch:async()=>[],prepare(sql){
     let params=[];
@@ -22,7 +27,7 @@ const fixture=(rows=[],model,records=[])=>{
       return {results:[]};
     },run:async()=>({success:true})}
   }},VAULT:{get:async()=>null,put:async()=>{}},AI:{run:async()=>{calls++;return {response:model}}}};
-  return {get:(p)=>worker.fetch(new Request(origin+p),env),find:q=>worker.fetch(new Request(origin+"/find",{method:"POST",headers:{origin},body:new URLSearchParams({q})}),env),counts:()=>[reads,calls]};
+  return {get:(p)=>site.fetch(new Request(origin+p),env),find:q=>site.fetch(new Request(origin+"/find",{method:"POST",headers:{origin},body:new URLSearchParams({q})}),env),counts:()=>[reads,calls]};
 };
 test("home has one question field, a no-JavaScript search alternative, and a visible new-topic option",async()=>{
  const html=await (await fixture().get("/")).text();assert.match(html,/method="post" action="\/find"/);assert.match(html,/for="what-happened">What happened\?/);assert.equal((html.match(/name="q"/g)||[]).length,1);
@@ -51,13 +56,13 @@ test("an explicit ice-maker query still returns the matching model family",async
 });
 
 test("checked-only evidence appears in question results and the public directory without surfacing unapproved entries", async()=>{
-  // Both topics must have no entry in public-records.json yet, so only the checked table can supply evidence.
+  // Build a copy of the site without these two topics' public records, so only the checked table can supply evidence.
   const topic="diy/roofing/roof-over-existing-layer";
   const question="My shingles were installed over an old layer";
   const row={topic,title:"Shingles installed over an old layer"};
   const entry={topic,source:"Example checked source",title:"Sample evidence about roof layers",verdict:"partly"};
   const pending={...entry,topic:"diy/waterproofing/flex-seal-roof-leak",title:"Unapproved evidence",verdict:"rejected"};
-  const {find,get}=fixture([row],undefined,[entry,entry,pending,{...entry,topic:"missing/topic"}]);
+  const {find,get}=fixture([row],undefined,[entry,entry,pending,{...entry,topic:"missing/topic"}],heldWorker);
   const result=await (await find(question)).text();
   assert.match(result,/Example checked source/);
   assert.match(result,/Sample evidence about roof layers/);
@@ -66,7 +71,7 @@ test("checked-only evidence appears in question results and the public directory
   const directory=await (await get("/public-records")).text();
   assert.equal([...directory.matchAll(/\/t\/diy\/roofing\/roof-over-existing-layer#public-records/g)].length,1);
   assert.doesNotMatch(directory,/\/t\/diy\/waterproofing\/flex-seal-roof-leak#public-records|missing\/topic/);
-  const down=fixture([row],undefined,new Error("unavailable"));
+  const down=fixture([row],undefined,new Error("unavailable"),heldWorker);
   const fallback=await (await down.find(question)).text();
   assert.match(fallback,/Shingles installed over an old layer/);
   assert.doesNotMatch(fallback,/Example checked source/);

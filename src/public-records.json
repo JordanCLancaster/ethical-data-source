@@ -32187,5 +32187,537 @@
   "counted": "2026-12-21",
   "methods": "M4",
   "kind": "export"
+ },
+ {
+  "id": "report-cr-fridge-repair-2024",
+  "topics": [
+   "appliances/refrigerator/sealed-system-leak-repair",
+   "appliances/refrigerator/stopped-cooling-repair-or-replace",
+   "appliances/refrigerator/ice-maker-failed-again-after-repair"
+  ],
+  "source": "Consumer Reports, Should You Repair or Replace Your Broken Refrigerator?, January 2024",
+  "source_url": "https://www.consumerreports.org/appliances/refrigerators/should-you-repair-or-replace-your-broken-refrigerator-a3570195924/",
+  "title": "Member survey: what broke on 108,573 fridges, and what repairs cost",
+  "lines": [
+   "By brand, a typical 14% had ice maker trouble, 6% stopped cooling and 3% had a compressor problem.",
+   "A bad compressor typically cost $562 to fix. Most other repairs ran about $150 to $240.",
+   "In earlier surveys, 62% of repairs worked the first time. Another 25% worked after two or more tries.",
+   "Fridges under 10 years old are usually worth fixing, it says.",
+   "These are its own members, with fridges bought from 2012 to 2022. The costs leave out people who gave up because the price was too high."
+  ],
+  "period": "2012 to 2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Consumer Reports",
+  "read": "paper"
+ },
+ {
+  "id": "report-or-renters-guide",
+  "topics": [
+   "other/insurance/renters-liability-damage-to-landlord-unit",
+   "other/insurance/renters-water-damage-tenant-installed-fixture"
+  ],
+  "source": "Oregon Division of Financial Regulation, A Consumer's Guide to Renters Insurance",
+  "source_url": "https://dfr.oregon.gov/help/outreach-education/Documents/publications/5525-Renters-insurance.pdf",
+  "title": "State guide: renters liability often leaves out damage to your own unit",
+  "lines": [
+   "It says liability cover does not usually pay for damage to the place you rent. Fire is the main exception.",
+   "Its example is a fish tank that breaks and floods your apartment. The policy would not pay for the damage to the unit.",
+   "Your own things are covered for some water damage, like a burst pipe or a tub left running upstairs.",
+   "It is one state's guide. Policies differ, so read yours. It gives no count of claims."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Oregon Division of Financial Regulation",
+  "read": "paper"
+ },
+ {
+  "id": "report-tdi-roommates",
+  "topics": [
+   "other/insurance/renters-roommate-belongings"
+  ],
+  "source": "Texas Department of Insurance, Does my roommate's renters insurance cover my stuff?, August 2026",
+  "source_url": "https://www.tdi.texas.gov/blog/category/renters.html",
+  "title": "State insurance office: a roommate's policy won't pay for your stuff",
+  "lines": [
+   "Their policy covers only what they own.",
+   "Each roommate should buy a policy.",
+   "It is general advice from one state. It gives no count of claims."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Texas Department of Insurance",
+  "read": "paper"
+ },
+ {
+  "id": "report-farmers-appliance-leak",
+  "topics": [
+   "appliances/leaks/was-the-appliance-itself-covered",
+   "appliances/washer/leak-without-contents-insurance"
+  ],
+  "source": "Farmers Insurance, Does Homeowners Insurance Cover Water Damage?",
+  "source_url": "https://www.farmers.com/learn/insurance-questions/does-homeowners-insurance-cover-water-damage/",
+  "title": "Insurer: the damage may be covered, but not the appliance",
+  "lines": [
+   "If a washer, dishwasher or fridge leaks suddenly, the harm to floors, rugs and stored things is generally covered.",
+   "Fixing the appliance itself is not.",
+   "A slow leak, or an old hose you never replaced, counts as upkeep and is not covered.",
+   "This is one insurer's general guide. Your policy may differ. It gives no count of claims."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Farmers Insurance",
+  "read": "paper"
+ },
+ {
+  "id": "report-cr-flex-seal-2012",
+  "topics": [
+   "diy/waterproofing/flex-seal-roof-leak"
+  ],
+  "source": "Consumer Reports, Flex Seal claim check, June 2012",
+  "source_url": "https://www.consumerreports.org/cro/magazine/2012/06/flex-seal-claim-check/index.htm",
+  "title": "Consumer Reports test: Flex Seal spray on a boat, pipes and gutters",
+  "lines": [
+   "It kept a toy-size boat with a screen bottom afloat.",
+   "On a pipe, three coats plugged small holes. Bigger holes blew out under water pressure.",
+   "On a gutter, three coats did not seal the upright seams. The spray ran down.",
+   "It tore when bent too far.",
+   "They did not test a roof or say how long a patch lasts. It is an old test, and the product may have changed."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Consumer Reports",
+  "read": "paper"
+ },
+ {
+  "id": "report-kdka-flex-tape-2018",
+  "topics": [
+   "diy/waterproofing/flex-seal-roof-leak"
+  ],
+  "source": "KDKA-TV, CBS Pittsburgh, May 2018",
+  "source_url": "https://www.cbsnews.com/pittsburgh/news/does-it-really-do-that-flex-tape/",
+  "title": "TV station test: Flex Tape on buckets, a hose and a kiddie pool",
+  "lines": [
+   "Every patch they tried leaked, inside or outside a bucket, underwater, on a hose and on a small pool.",
+   "The buckets were still leaking the next day.",
+   "It was a quick test by a reporter and a viewer, not a lab. They did not try it on a roof."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "CBS Pittsburgh",
+  "read": "paper"
+ },
+ {
+  "id": "report-arma-recover",
+  "topics": [
+   "diy/roofing/roof-over-existing-layer"
+  ],
+  "source": "Asphalt Roofing Manufacturers Association, Reroofing: Replacement vs. Recover",
+  "source_url": "https://www.asphaltroofing.org/reroofing-replacement-vs-recover/",
+  "title": "Shingle makers' group: putting new shingles over old ones",
+  "lines": [
+   "It saves the cost of tearing off the old roof.",
+   "It can hide a bad roof deck that you would fix during a tear-off.",
+   "New shingles may not hold up to hail as well as their rating says.",
+   "Most local codes allow no more than two layers. Most makers say not to go over thick laminated shingles.",
+   "It does not say how long a second layer lasts."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Asphalt Roofing Manufacturers Association",
+  "read": "paper"
+ },
+ {
+  "id": "report-gaf-overlay-2026",
+  "topics": [
+   "diy/roofing/roof-over-existing-layer"
+  ],
+  "source": "GAF, Roof Tear-Off vs. Overlay, December 2026",
+  "source_url": "https://www.gaf.com/en-us/blog/your-home/roof-tear-off-vs-overlay-which-roofing-option-is-right-for-you-b3eb707a-5c2c-40d0-ad69-72ef91048b85",
+  "title": "Shingle maker: a second layer often lasts half as long",
+  "lines": [
+   "Heat gets trapped, and bumps in the old roof show through. That can make the new shingles curl, blister and fail early.",
+   "Leaks are hard to trace between two layers.",
+   "The best GAF warranties do not cover a roof laid over an old one.",
+   "Next time costs more, since both layers have to come off.",
+   "It shows no study behind \"half as long,\" and GAF sells roofs."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "GAF",
+  "read": "paper"
+ },
+ {
+  "id": "report-flexmar-quv-epoxy",
+  "topics": [
+   "diy/floors/epoxy-uv-yellowing"
+  ],
+  "source": "Flexmar Coatings, QUV Yellowing Study",
+  "source_url": "https://www.flexmarpolyaspartics.com/home/resources/quv-study/",
+  "title": "Coating maker test: gray epoxy turned yellow under UV lamps",
+  "lines": [
+   "It put three gray floor coatings under strong UV light for 500 hours.",
+   "Epoxy changed color the most, at 8.83. A change over 2 is one you can see.",
+   "Polyurea scored 4.83. The maker's own coating, a polyaspartic, scored 0.89.",
+   "Flexmar sells the winner, ran the test itself and does not name the other brands. Lamp hours do not turn neatly into years in a garage."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Flexmar Coatings",
+  "read": "paper"
+ },
+ {
+  "id": "report-zintex-behind-shower",
+  "topics": [
+   "diy/mold/mold-behind-shower-sealant"
+  ],
+  "source": "Zintex, What's Behind Old Shower Walls?, 2026",
+  "source_url": "https://www.zintex.com/blog/behind-shower-walls",
+  "title": "Remodeling company: water damage behind old showers",
+  "lines": [
+   "It says about 70% of the showers it replaces have some hidden water damage.",
+   "One of its staff guesses 40% to 50% need at least one new stud.",
+   "It counts water damage, not mold. It gives no number for mold.",
+   "The company sells new showers, and people who replace one may already have a problem. So the share in all homes is likely lower."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Zintex",
+  "read": "paper"
+ },
+ {
+  "id": "report-nps-oily-towels-2023",
+  "topics": [
+   "appliances/dryer/load-self-ignited"
+  ],
+  "source": "National Park Service, safety alert on oily rags, May 2023",
+  "source_url": "https://www.nps.gov/subjects/concessions/upload/SF-Alert-Rags-20230517.pdf",
+  "title": "Park Service alert: seven times oily rags or towels heated up by themselves",
+  "lines": [
+   "The seven cases came over two years, in park kitchens and buildings under repair.",
+   "In one, towels were washed, dried and put away in a crate. Later they were found smoldering.",
+   "A normal wash does not get all the oil out.",
+   "Take loads out when the dryer stops, let them cool, and don't leave them in a pile.",
+   "These were mostly work kitchens. It does not count fires at home."
+  ],
+  "period": "2021 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "National Park Service",
+  "read": "paper"
+ },
+ {
+  "id": "report-cpsc-oily-cloths-1992",
+  "topics": [
+   "appliances/dryer/load-self-ignited"
+  ],
+  "source": "U.S. Consumer Product Safety Commission, 1992",
+  "source_url": "https://www.cpsc.gov/Newsroom/News-Releases/1992/Hidden-Hazard-In-The-Home-Cloths-Heavily-Soiled-With-Vegetable-Oil-Can-Start-Fires",
+  "title": "Safety agency warning: towels with cooking oil can catch fire after drying",
+  "lines": [
+   "Washing may not get all of the oil out of the cloth.",
+   "If the towels go through a dryer, sit in a warm pile or are stored somewhere warm, they can smoke and catch fire.",
+   "The agency knew of only a few confirmed fires then, but thought there could be more.",
+   "It is an old notice based on early lab tests."
+  ],
+  "period": "1992",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Consumer Product Safety Commission",
+  "read": "paper"
+ },
+ {
+  "id": "report-vca-frostbite",
+  "topics": [
+   "pets/dogs/frostbite"
+  ],
+  "source": "VCA Animal Hospitals, Frostbite in Dogs",
+  "source_url": "https://vcahospitals.com/know-your-pet/frostbite-in-dogs",
+  "title": "Vet clinic guide: how frostbite in dogs turns out",
+  "lines": [
+   "Mild cases usually heal with little lasting harm.",
+   "Bad cases can leave scars, and some dogs lose part of an ear, tail or paw.",
+   "It can take days to see how bad it is. Dead skin turns dark and falls off over days to weeks.",
+   "Don't rub it or use a heating pad or hair dryer. See a vet right away.",
+   "It is advice from a vet clinic chain, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "VCA Animal Hospitals",
+  "read": "paper"
+ },
+ {
+  "id": "report-vca-burns",
+  "topics": [
+   "pets/dogs/hot-pavement-paw-burn"
+  ],
+  "source": "VCA Animal Hospitals, Burns in Dogs",
+  "source_url": "https://vcahospitals.com/know-your-pet/burns-in-dogs",
+  "title": "Vet clinic guide: how long burns take to heal in dogs",
+  "lines": [
+   "Red and sore, but no blisters: a few days.",
+   "Deeper burns, which often blister: about two weeks with vet care.",
+   "Burns through all the skin: many months, often with surgery.",
+   "It covers burns anywhere on the body, not just paw pads. Pads may take longer because dogs walk on them. It is advice from a vet clinic chain, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "VCA Animal Hospitals",
+  "read": "paper"
+ },
+ {
+  "id": "report-wsu-hot-pavement-2017",
+  "topics": [
+   "pets/dogs/hot-pavement-paw-burn"
+  ],
+  "source": "Washington State University College of Veterinary Medicine, July 2017",
+  "source_url": "https://archive.news.wsu.edu/press-release/2017/07/06/protect-pets-feet-from-heat/",
+  "title": "Vet school: how hot pavement gets and signs of burned paws",
+  "lines": [
+   "On a 77 degree day in full sun, blacktop can hit 125 degrees. At 87 degrees out, it can hit 143.",
+   "Hold the back of your hand on it for 7 seconds. If you can't, it is too hot for paws.",
+   "Signs of a burn are limping, not wanting to walk, blisters, peeling and a lot of licking.",
+   "See a vet soon. It does not say how long healing takes or how many dogs get burned."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Washington State University",
+  "read": "paper"
+ },
+ {
+  "id": "report-merck-spider-bites",
+  "topics": [
+   "pets/dogs/unknown-bite-lump"
+  ],
+  "source": "Merck Veterinary Manual, Spider Bites",
+  "source_url": "https://www.merckvetmanual.com/special-pet-topics/poisoning/spider-bites",
+  "title": "Vet manual: spider bites in pets are uncommon and hard to spot",
+  "lines": [
+   "Bites from dangerous spiders do not hurt much, so most people never see it happen.",
+   "A brown recluse bite blisters in 4 to 8 hours and can look like a bull's-eye.",
+   "It can turn into a sore that takes months to heal.",
+   "A plain lump with no blister may be something else, such as a sting, an infection or a growth. Have a vet look if it grows, hurts or lasts.",
+   "This is general advice from a vet manual, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Merck Veterinary Manual",
+  "read": "paper"
+ },
+ {
+  "id": "report-merck-tick-mouthparts",
+  "topics": [
+   "pets/dogs/tick-head-left-in"
+  ],
+  "source": "Merck Veterinary Manual, Tick Removal",
+  "source_url": "https://www.merckvetmanual.com/integumentary-system/ticks/tick-removal",
+  "title": "Vet manual: leave stuck tick parts alone and let the skin heal",
+  "lines": [
+   "If the mouth breaks off and won't come out easily with clean tweezers, leave it.",
+   "The chance of a skin infection from it is small.",
+   "It does not say how long the bump lasts.",
+   "This is general advice from a vet manual, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Merck Veterinary Manual",
+  "read": "paper"
+ },
+ {
+  "id": "nhtsa-prius-battery-price",
+  "topics": [
+   "cars/hybrid/prius-battery-replacement-cost"
+  ],
+  "title": "NHTSA complaints: what Prius owners said a new hybrid battery cost",
+  "lines": [
+   "We found 6 complaints that give a price.",
+   "2 owners said what they paid: $2,800 on a 2004 car and just over $3,000 on another 2004 car.",
+   "4 gave a price they were told or expected: $2,400 and $3,000 on 2008 cars, near $4,000 on a 2010 car and $3,600 on a 2014 car.",
+   "The owner quoted $3,600 went to a battery shop the next day. It said the battery was fine.",
+   "None gives a price for a rebuilt or used battery.",
+   "Six people is too few to show a typical price. These are from 2015 to 2020, and people who write to NHTSA are often unhappy with a repair."
+  ],
+  "note": "Matched by model and words in the complaint. We read every match.",
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "period": "2015 to 2020",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-hybrid-battery-then-more",
+  "topics": [
+   "cars/hybrid/new-battery-then-other-failure"
+  ],
+  "title": "NHTSA complaints: hybrids that had a new battery, then another big repair",
+  "lines": [
+   "We found 5 owners who had replaced the hybrid battery and then hit another big problem.",
+   "2004 Prius: burning 2 to 3 quarts of oil between changes, soon after a $2,800 battery.",
+   "Another 2004 Prius: the dashboard screen died a week after a battery that cost over $3,000.",
+   "2009 Civic Hybrid: a $5,250 transmission quote about a year after the battery.",
+   "2009 Prius: a $3,500 brake part. The engine and battery had already been replaced.",
+   "2013 Prius: still shutting down after a new battery, pumps and a used engine.",
+   "It shows this happens, not how often. We searched by words, so we likely missed some."
+  ],
+  "note": "Matched by words in the complaint. We read every match. Complaint numbers: 11048149, 10700735, 10479998, 11428897, 11434349.",
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "kind": "export"
+ },
+ {
+  "id": "study-pubmed-42039908",
+  "topics": [
+   "supplements/detox-tea/weight-came-back",
+   "supplements/detox-tea/with-medication"
+  ],
+  "source": "Front Nutr, 2026, PubMed 42039908",
+  "source_url": "https://doi.org/10.3389/fnut.2026.1777795",
+  "title": "Review: 10 studies of diet and detox teas",
+  "lines": [
+   "There was little proof that the teas help people lose weight. A few small studies saw a modest change.",
+   "Lab checks found prescription drugs that were not on the label, and high levels of stimulants. Those can clash with medicine you take.",
+   "Several people had serious harm, such as liver injury, heart trouble or salt levels that were off.",
+   "Most of the evidence is single cases and product tests. It doesn't say how many people who drink these teas get sick, or whether lost weight stays off."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33936895",
+  "topics": [
+   "supplements/detox-tea/dizzy-weak-cramping"
+  ],
+  "source": "Cureus, 2021, PubMed 33936895",
+  "source_url": "https://doi.org/10.7759/cureus.14184",
+  "title": "Case report: a woman whose sodium crashed after detox tea",
+  "lines": [
+   "She was 51 and had been healthy.",
+   "For a week she had sore muscles, a headache, shaky hands and trouble walking steadily.",
+   "Her blood sodium was dangerously low. She was treated in intensive care and recovered well.",
+   "The doctors say reports like hers are growing.",
+   "It is one person. Feeling weak, shaky or confused after a detox tea is a reason to get medical help right away."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30761245",
+  "topics": [
+   "supplements/detox-tea/dizzy-weak-cramping"
+  ],
+  "source": "Cureus, 2018, PubMed 30761245",
+  "source_url": "https://doi.org/10.7759/cureus.3697",
+  "title": "Case report: a man whose sodium crashed on a 5-day kidney detox",
+  "lines": [
+   "He was 67. The plan had him drink over a gallon of fluid a day, plus an herbal tea.",
+   "On the last day he went to the ER with nerve and brain symptoms.",
+   "His blood sodium was dangerously low.",
+   "It is one person, and the large amount of fluid may have done much of the harm."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29851313",
+  "topics": [
+   "pets/dogs/cat-poop"
+  ],
+  "source": "Vet Med Sci, 2018, PubMed 29851313",
+  "source_url": "https://doi.org/10.1002/vms3.92",
+  "title": "Survey: owners of about 3,000 dogs on dogs that eat poop",
+  "lines": [
+   "16% of dogs had been seen eating dog poop at least six times.",
+   "It was not linked to diet or age. These dogs were more often called greedy eaters.",
+   "Products and training to stop it almost never worked.",
+   "It is about dog poop, not cat poop, and it does not cover medicine left in the poop."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25468379",
+  "topics": [
+   "pets/dogs/cat-poop"
+  ],
+  "source": "Parasitol Res, 2015, PubMed 25468379",
+  "source_url": "https://doi.org/10.1007/s00436-014-4218-9",
+  "title": "Study: worm eggs in the poop of 916 pet dogs in the Netherlands",
+  "lines": [
+   "4.6% of the dogs were passing roundworm eggs.",
+   "Dogs that eat poop were more likely to be.",
+   "So were dogs that run off leash most of the time and dogs that had just been in a kennel.",
+   "Some eggs may just pass through a dog that ate them. The study doesn't say if the dogs were sick, and it doesn't cover medicine in the poop."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33593363",
+  "topics": [
+   "pets/dogs/head-shaking-after-grooming"
+  ],
+  "source": "BMC Vet Res, 2021, PubMed 33593363",
+  "source_url": "https://doi.org/10.1186/s12917-021-02775-3",
+  "title": "Vet records: how common ear infections are in 22,333 UK dogs",
+  "lines": [
+   "7.3% of the dogs had an ear infection noted in one year.",
+   "It was the second most common problem, after gum disease.",
+   "It counts all ear infections. It doesn't say how many came after grooming or ear plucking. Head shaking that lasts more than a day or so is worth a vet visit."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
  }
 ]
