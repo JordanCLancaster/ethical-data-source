@@ -25404,13 +25404,14 @@
   "lines": [
    "Tesla: some 2024 Model 3 and Model Y cars got battery modules below its own standard, which can cut range.",
    "Tesla: a manufacturing flaw in some 2024 Cybertrucks can cut range. Tesla replaces those batteries free.",
+   "Tesla: some 2023 Model 3 and Model Y cars may need a new battery because of badly made wire bonds, which can also cut range.",
    "Volkswagen: a bulletin for the 2021 to 2023 ID.4 covers lost range and replacing battery cells.",
    "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
   ],
-  "period": "filed 2025 to 2026",
+  "period": "filed 2020 to 2026",
   "counted": "2026-12-21",
   "kind": "filing",
-  "note": "NHTSA bulletin numbers: 11016320, 11012222, 11038152."
+  "note": "NHTSA bulletin numbers: 11016320, 11012222, 10234054, 11038152."
  },
  {
   "id": "nhtsa-bulletin-leaf-buyback",
@@ -26705,5 +26706,461 @@
   "methods": "M4 M8 M9",
   "kind": "study",
   "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37057032",
+  "topics": [
+   "pets/dogs/cooked-store-mushrooms"
+  ],
+  "source": "Vet Rec Open, 2023, PubMed 37057032",
+  "source_url": "https://doi.org/10.1002/vro2.60",
+  "title": "Study: 421 dogs that ate mushrooms in Norway, 2011 to 2022",
+  "lines": [
+   "98.6% lived.",
+   "45% of the time the mushroom turned out not to be poisonous.",
+   "64% were looked after at home. 33% were treated in a hospital.",
+   "The deaths came from wild mushrooms such as fly agaric and destroying angel.",
+   "These are mushrooms from yards and woods, from calls to a poison center. Plain store mushrooms are a different thing."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39209303",
+  "topics": [
+   "supplements/iron/alternate-day-dosing"
+  ],
+  "source": "Am J Perinatol, 2025, PubMed 39209303",
+  "source_url": "https://doi.org/10.1055/a-2405-1381",
+  "title": "Trial: iron every day or every other day in pregnancy",
+  "lines": [
+   "Blood counts rose about the same after 6 weeks.",
+   "Side effects were about as common in both groups.",
+   "It was a small trial, and nearly all the women had only mild anemia."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29032957",
+  "topics": [
+   "supplements/iron/alternate-day-dosing"
+  ],
+  "source": "Lancet Haematol, 2017, PubMed 29032957",
+  "source_url": "https://doi.org/10.1016/S2352-3026(17)30182-5",
+  "title": "Trial: how much iron women absorb on different schedules",
+  "lines": [
+   "Women who took it every other day absorbed about a third more iron in total, 175 mg against 131 mg.",
+   "Splitting a day's dose in two didn't help.",
+   "It measured absorption in women low on iron who weren't anemic. It didn't compare how they felt."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39582678",
+  "topics": [
+   "supplements/iron/switched-to-gentler-form",
+   "supplements/iron/black-or-green-stool"
+  ],
+  "source": "J Pregnancy, 2024, PubMed 39582678",
+  "source_url": "https://doi.org/10.1155/2024/1716798",
+  "title": "Trial: three kinds of iron in pregnancy",
+  "lines": [
+   "Black stools: 8% on bisglycinate, 22% on fumarate and 31% on sulfate.",
+   "Bisglycinate caused the fewest stomach problems.",
+   "Nobody had to stop or switch because of side effects.",
+   "The bisglycinate dose was lower, 25 mg against 40 and 50 mg. The authors chose doses they thought work equally well."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36728680",
+  "topics": [
+   "supplements/iron/switched-to-gentler-form"
+  ],
+  "source": "Nutr Rev, 2023, PubMed 36728680",
+  "source_url": "https://doi.org/10.1093/nutrit/nuac106",
+  "title": "Review: iron bisglycinate against other iron",
+  "lines": [
+   "Pregnant women on bisglycinate reported about a third as many stomach problems.",
+   "Their blood counts also rose a little more.",
+   "In children it made no clear difference.",
+   "Most of the trials were in pregnant women, so it may not hold for everyone."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24672232",
+  "topics": [
+   "supplements/turmeric/stomach-reflux"
+  ],
+  "source": "Clin Interv Aging, 2014, PubMed 24672232",
+  "source_url": "https://doi.org/10.2147/CIA.S58535",
+  "title": "Trial: turmeric extract or ibuprofen for sore knees, 367 people",
+  "lines": [
+   "About as many people had a side effect in each group.",
+   "Stomach pain was more common on ibuprofen than on turmeric.",
+   "Both eased knee pain about the same after 4 weeks.",
+   "There was no fake-pill group, so it can't show whether turmeric upsets the stomach more than nothing."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33478482",
+  "topics": [
+   "supplements/turmeric/stomach-reflux"
+  ],
+  "source": "BMC Complement Med Ther, 2021, PubMed 33478482",
+  "source_url": "https://doi.org/10.1186/s12906-021-03220-6",
+  "title": "Trial: a turmeric extract for people with stomach complaints",
+  "lines": [
+   "After 8 weeks, stomach complaints had dropped more on turmeric than on a fake pill.",
+   "The authors saw no important side effects.",
+   "It was 79 adults taking 500 mg a day of one brand. Larger doses may act differently."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41556283",
+  "topics": [
+   "supplements/protein-powder/bloating-gas"
+  ],
+  "source": "J Int Soc Sports Nutr, 2026, PubMed 41556283",
+  "source_url": "https://doi.org/10.1080/15502783.2026.2615270",
+  "title": "Trial: whey protein an hour before a 10K run",
+  "lines": [
+   "A bigger whey shake caused more bloating during the run than a small one.",
+   "Other stomach symptoms were about the same.",
+   "It was 13 runners. It covers one shake, not weeks of protein powder."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-12780761",
+  "topics": [
+   "supplements/energy-drinks/quitting-withdrawal"
+  ],
+  "source": "Cephalalgia, 2003, PubMed 12780761",
+  "source_url": "https://doi.org/10.1046/j.1468-2982.2003.00576.x",
+  "title": "Study: 36 children and teens with daily headaches from cola",
+  "lines": [
+   "They drank at least 1.5 liters of cola a day.",
+   "They cut down slowly, and none had withdrawal headaches.",
+   "33 of the 36 stopped having headaches at all.",
+   "It is about cola and cutting down slowly at one clinic. Stopping all at once can feel different."
+  ],
+  "period": "2003",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28511598",
+  "topics": [
+   "supplements/stress-blends/lavender-capsules"
+  ],
+  "source": "World J Biol Psychiatry, 2018, PubMed 28511598",
+  "source_url": "https://doi.org/10.1080/15622975.2017.1331046",
+  "title": "Review: lavender oil capsules for anxiety, 7 trials",
+  "lines": [
+   "Anxiety eased after about 2 weeks, more than on a fake pill.",
+   "They did about as well as two prescription anxiety drugs.",
+   "The only side effects were mild stomach symptoms.",
+   "It covers one brand, Silexan, and we didn't check who paid for the trials. Store capsules may differ."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26834969",
+  "topics": [
+   "prescriptions/ssri/switched-drug-to-come-off",
+   "prescriptions/ssri/restarted-to-stop-withdrawal"
+  ],
+  "source": "Ther Adv Psychopharmacol, 2015, PubMed 26834969",
+  "source_url": "https://doi.org/10.1177/2045125315612334",
+  "title": "Review: what helps when coming off an antidepressant",
+  "lines": [
+   "Withdrawal is rarer and milder with longer-lasting drugs such as fluoxetine (Prozac), so some doctors switch to it first.",
+   "For bad symptoms, the usual advice is to go back on the drug and come off more slowly.",
+   "The authors say there is little solid trial evidence for any of this.",
+   "It pulls together expert advice, not results from many patients. A prescriber should plan any change."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-12008858",
+  "topics": [
+   "prescriptions/ssri/restarted-to-stop-withdrawal"
+  ],
+  "source": "Adv Ther, 2002, PubMed 12008858",
+  "source_url": "https://doi.org/10.1007/BF02850015",
+  "title": "Review: withdrawal after stopping an SSRI",
+  "lines": [
+   "Symptoms go away by themselves in time, and they stop when the drug is started again.",
+   "The advice is to restart it, then cut down more slowly.",
+   "It is from 2002, and the summary gives no numbers on how long symptoms last."
+  ],
+  "period": "2002",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30484571",
+  "topics": [
+   "prescriptions/ssri/switched-drug-to-come-off"
+  ],
+  "source": "Tijdschr Psychiatr, 2018, PubMed 30484571",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/30484571/",
+  "title": "Case report: coming off venlafaxine by switching to fluoxetine",
+  "lines": [
+   "A 48-year-old woman could not stop venlafaxine on her first try.",
+   "After switching to fluoxetine, she was able to stop.",
+   "It is one person."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40330819",
+  "topics": [
+   "prescriptions/glp1/tirzepatide-and-birth-control"
+  ],
+  "source": "Drug Des Devel Ther, 2025, PubMed 40330819",
+  "source_url": "https://doi.org/10.2147/DDDT.S506957",
+  "title": "Review: do weight-loss shots change how other medicines work?",
+  "lines": [
+   "Tirzepatide clearly changed how much of a birth control pill the body took in.",
+   "For most other medicines, the change was too small to matter.",
+   "It measured drug levels in blood. It doesn't count pregnancies. A pharmacist can say what backup to use."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41085075",
+  "topics": [
+   "pets/ferrets/human-medication"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2025, PubMed 41085075",
+  "source_url": "https://doi.org/10.1111/vec.70044",
+  "title": "Case report: a ferret that ate cannabis candy",
+  "lines": [
+   "It was barely conscious, cold and breathing slowly.",
+   "It got better over 4 days in the hospital, and was healthy a month later.",
+   "The vets only knew the cause after the owner remembered the candy, 17 hours in.",
+   "It is one ferret, and cannabis, not a medicine cabinet pill."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "nhtsa-bulletin-battery-modules",
+  "topics": [
+   "cars/ev/battery-module-repair-vs-pack",
+   "cars/ev/battery-replacement-cost-out-of-warranty"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Carmakers do swap single modules inside an EV battery",
+  "lines": [
+   "Ford: on some 2021 to 2023 Mach-E and 2022 to 2025 E-Transit, a dealer can replace one bad module if the battery still has 70% or more of its health.",
+   "Ford: some early module swaps on 2021 and 2022 cars used the wrong template. Those batteries can run hotter than intended and slowly lose range, so Ford has a program to replace the modules again.",
+   "Nissan: modules in the 2018 to 2023 Leaf can't be mixed between battery packs, but a whole 40 kWh pack fits any of those years.",
+   "Volkswagen, Audi and the F-150 Lightning also have module repair steps.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2020 to 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 11025811, 11007073, 10239063, 10251630, 11040565, 11000185."
+ },
+ {
+  "id": "nhtsa-bulletin-nacs-adapter",
+  "topics": [
+   "cars/ev/nacs-adapter-problems"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Carmakers on adapters for Tesla-style plugs",
+  "lines": [
+   "GM found a quality problem in some home-charging adapters it sold and gives owners a new design.",
+   "Kia says the wrong adapter on some 2025 and 2026 EV6 and 2026 EV9 cars doesn't connect right and sets off a charging error.",
+   "Toyota and Lexus give owners of the 2023 to 2025 bZ4X and RZ one free adapter.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2025 to 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 11029444, 11027857, 11026302, 11026301."
+ },
+ {
+  "id": "nhtsa-bulletin-mazda-tire-wear",
+  "topics": [
+   "cars/tires/tread-life-vs-warranty-mileage"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Mazda on 21-inch tires that wear out too fast",
+  "lines": [
+   "Some 2024 to 2026 CX-90 and CX-70 cars wore out their Falken 275/45/21 tires faster than owners expected, with the pressure and alignment right.",
+   "Mazda changed the recommended pressure.",
+   "It looks at each complaint and may help pay, but only for that tire.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2025 to 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 11034432, 11038960."
+ },
+ {
+  "id": "nhtsa-bulletin-phev-range",
+  "topics": [
+   "cars/phev/battery-range-loss"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Ford on plug-in hybrids that don't reach their electric range",
+  "lines": [
+   "The window sticker says 0 to 20 miles for the C-Max Energi and 0 to 21 for the Fusion Energi, so it changes from charge to charge.",
+   "Ford says very hot or cold weather, hills, fast driving, low tire pressure, the heater and the A/C all cut it.",
+   "A shorter range by itself doesn't mean the battery is bad.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2019",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10140321."
+ },
+ {
+  "id": "nhtsa-bulletin-hybrid-battery-fan",
+  "topics": [
+   "cars/hybrid/battery-lifespan-miles",
+   "cars/hybrid/12v-battery-vs-hybrid-battery"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "A dusty fan can set off hybrid battery warnings",
+  "lines": [
+   "Toyota says dust in the battery's cooling fan can turn on the check engine light with code P0A80 or P0A7F.",
+   "It lists the 2004 to 2009 Prius. A second bulletin covers clogged fans and filters on 2004 to 2020 Toyota hybrids.",
+   "The fix is to clean the fan and filter.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2024",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10169322, 10183185, 10142477."
+ },
+ {
+  "id": "nhtsa-bulletin-prius-inverter-deal",
+  "topics": [
+   "cars/electrical/ev-hybrid-battery-replacement",
+   "cars/recalls/reimbursed-for-prior-repair"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Prius inverter settlement: 20 years of cover and money back",
+  "lines": [
+   "It covers certain 2010 to 2015 Prius and 2012 to 2017 Prius v cars.",
+   "The inverter is covered for 20 years with no mileage limit.",
+   "In some cases it includes a free loaner and towing, and it pays back owners who already paid for an inverter repair.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2020 to 2024",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10220213."
+ },
+ {
+  "id": "nhtsa-bulletin-recall-loaner",
+  "topics": [
+   "cars/recalls/loaner-during-recall",
+   "cars/recalls/parts-not-available-wait"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "When carmakers told dealers to give out loaners",
+  "lines": [
+   "Subaru, 2015 airbag recall: parts ran short, and dealers were told to make every effort to give a loaner to anyone who asked.",
+   "Subaru, steering column recall: a rental was covered when parts had to be ordered, and towing if the owner didn't want to drive.",
+   "Volkswagen, 2014 transmission cooler recall: up to $35 a day for a loaner or rental.",
+   "BMW, Takata airbag recall: rentals, and later towing to the shop.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2010 to 2019",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10092537, 10141540, 10239265, 10152654."
+ },
+ {
+  "id": "nhtsa-bulletin-parts-short",
+  "topics": [
+   "cars/recalls/parts-not-available-wait",
+   "cars/recall/recall-remedy-wait"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "When carmakers ran out of repair parts",
+  "lines": [
+   "Mazda: some 2025 and 2026 CX-70 owners were told in April 2026 that parts for a brake squeal fix weren't ready. A later letter said they were.",
+   "Toyota: the oil burning repair on the 2AZ engine had to start in two steps because there weren't enough parts.",
+   "Ford: a shortage of transmission computers for the Focus and Fiesta changed the program's terms.",
+   "Nissan: rebuilt CVTs for the 2013 and 2014 Pathfinder were put on hold, and dealers' waiting orders were canceled, then filled as parts came in.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 11040441, 10134494, 10237441, 10109160."
  }
 ]
