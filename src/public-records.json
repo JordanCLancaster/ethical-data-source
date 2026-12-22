@@ -9426,15 +9426,15 @@
   "source_url": "https://data.ct.gov/d/t64r-mt64",
   "title": "Connecticut complaints: policies canceled over application answers",
   "lines": [
-   "58 complaints to Connecticut's insurance regulator are about an insurer canceling a policy or a claim because of something on the application.",
-   "In 20 of them (34%), the state recorded money going back to the person. The middle amount was about $4,484.",
-   "In 19 (33%), the state backed the company's position.",
-   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result."
+   "25 complaints to Connecticut's insurance regulator are about an insurer canceling a policy or a claim because of something on the application.",
+   "In 3 of them (12%), the state recorded money going back to the person.",
+   "In 12 (48%), the state backed the company's position.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result. A complaint can have more than one result."
   ],
   "period": "2022 to December 2026",
   "counted": "2026-12-21",
   "methods": "M4",
-  "note": "Counted by the state's own coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
+  "note": "Counted by the state's own file number, coverage and reason labels.",
   "kind": "export"
  },
  {
@@ -9442,22 +9442,27 @@
   "topics": [
    "other/insurance/renters-liability-damage-to-landlord-unit",
    "other/insurance/renters-water-damage-tenant-installed-fixture",
-   "other/insurance/renters-roommate-belongings"
+   "other/insurance/renters-roommate-belongings",
+   "other/insurance/renters-ale-displacement",
+   "other/insurance/renters-fire-smoke-claim",
+   "other/insurance/renters-jewelry-sublimit",
+   "other/insurance/renters-bike-theft-sublimit"
   ],
   "by": "Connecticut insurance regulator",
   "source": "Connecticut Insurance Department, complaints open data",
   "source_url": "https://data.ct.gov/d/t64r-mt64",
   "title": "Connecticut complaints: renters insurance",
   "lines": [
-   "281 complaints to Connecticut's insurance regulator are about renters insurance.",
-   "In 48 of them (17%), the state recorded money going back to the person. The middle amount was about $1,692.",
-   "In 107 (38%), the state backed the company's position.",
-   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result."
+   "143 complaints to Connecticut's insurance regulator are about renters insurance.",
+   "In 15 of them (10%), the state recorded money going back to the person. The middle amount was about $1,253.",
+   "In 75 (52%), the state backed the company's position. In 18 (13%), it pointed to arbitration, an appraisal or a court.",
+   "Per year: about 26 a year over 2022 to 2025. The file holds few complaints from before late 2021, so there is no 10-year figure.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result. A complaint can have more than one result."
   ],
   "period": "2019 to December 2026",
   "counted": "2026-12-21",
   "methods": "M4",
-  "note": "Counted by the state's own coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
+  "note": "Counted by the state's own file number, coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
   "kind": "export"
  },
  {
@@ -9472,15 +9477,16 @@
   "source_url": "https://data.ct.gov/d/t64r-mt64",
   "title": "Connecticut complaints: extended warranties and service contracts",
   "lines": [
-   "166 complaints to Connecticut's insurance regulator are about extended warranties and service contracts.",
-   "In 36 of them (22%), the state recorded money going back to the person. The middle amount was about $750.",
-   "In 59 (36%), the state backed the company's position.",
-   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result."
+   "90 complaints to Connecticut's insurance regulator are about extended warranties and service contracts.",
+   "In 16 of them (18%), the state recorded money going back to the person. The middle amount was about $1,726.",
+   "In 37 (41%), the state backed the company's position.",
+   "Per year: about 14 a year over 2022 to 2025. The file holds few complaints from before late 2021, so there is no 10-year figure.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result. A complaint can have more than one result."
   ],
   "period": "2020 to December 2026",
   "counted": "2026-12-21",
   "methods": "M4",
-  "note": "Counted by the state's own coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
+  "note": "Counted by the state's own file number, coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
   "kind": "export"
  },
  {
@@ -27162,5 +27168,786 @@
   "counted": "2026-12-21",
   "kind": "filing",
   "note": "NHTSA bulletin numbers: 11040441, 10134494, 10237441, 10109160."
+ },
+ {
+  "id": "ct-cid-renters-denial",
+  "topics": [
+   "other/insurance/renters-water-damage-claim",
+   "other/insurance/renters-theft-no-forced-entry",
+   "other/insurance/renters-theft-from-car"
+  ],
+  "by": "Connecticut insurance regulator",
+  "source": "Connecticut Insurance Department, complaints open data",
+  "source_url": "https://data.ct.gov/d/t64r-mt64",
+  "title": "Connecticut complaints: denied renters claims",
+  "lines": [
+   "47 complaints to Connecticut's insurance regulator are about a denied renters insurance claim.",
+   "In 2 of them (4%), the state recorded money going back to the person.",
+   "In 29 (62%), the state backed the company's position.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result. A complaint can have more than one result."
+  ],
+  "period": "2019 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own file number, coverage and reason labels.",
+  "kind": "export"
+ },
+ {
+  "id": "ct-cid-auto-value",
+  "topics": [
+   "cars/insurance/total-loss-offer-too-low",
+   "cars/insurance/keep-salvage-buyback"
+  ],
+  "by": "Connecticut insurance regulator",
+  "source": "Connecticut Insurance Department, complaints open data",
+  "source_url": "https://data.ct.gov/d/t64r-mt64",
+  "title": "Connecticut complaints: what a totaled car was worth",
+  "lines": [
+   "513 complaints to Connecticut's insurance regulator are about how much a personal car was worth (an \"actual cash value\" dispute).",
+   "In 78 of them (15%), the state recorded money going back to the person. The middle amount was about $1,767.",
+   "In 215 (42%), the state backed the company's position. In 199 (39%), it pointed to arbitration, an appraisal or a court.",
+   "Per year: about 97 a year over 2022 to 2025. The file holds few complaints from before late 2021, so there is no 10-year figure.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result. A complaint can have more than one result."
+  ],
+  "period": "2021 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own file number, coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "ct-cid-auto-delay",
+  "topics": [
+   "cars/insurance/claim-time-to-pay",
+   "cars/insurance/ev-repair-delay-total-loss"
+  ],
+  "by": "Connecticut insurance regulator",
+  "source": "Connecticut Insurance Department, complaints open data",
+  "source_url": "https://data.ct.gov/d/t64r-mt64",
+  "title": "Connecticut complaints: slow car insurance claims",
+  "lines": [
+   "2,015 complaints to Connecticut's insurance regulator are about slow personal car insurance claims.",
+   "In 405 of them (20%), the state recorded money going back to the person. The middle amount was about $2,638.",
+   "In 899 (45%), the state backed the company's position. In 217 (11%), it pointed to arbitration, an appraisal or a court.",
+   "Per year: about 378 a year over 2022 to 2025. The file holds few complaints from before late 2021, so there is no 10-year figure.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result. A complaint can have more than one result."
+  ],
+  "period": "2018 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own file number, coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "ct-cid-auto-liab-delay",
+  "topics": [
+   "cars/insurance/other-driver-insurer-unresponsive"
+  ],
+  "by": "Connecticut insurance regulator",
+  "source": "Connecticut Insurance Department, complaints open data",
+  "source_url": "https://data.ct.gov/d/t64r-mt64",
+  "title": "Connecticut complaints: slow claims against a driver's liability cover",
+  "lines": [
+   "1,179 complaints to Connecticut's insurance regulator are about slow claims on car liability cover, the part that pays the other driver.",
+   "In 252 of them (21%), the state recorded money going back to the person. The middle amount was about $2,868.",
+   "In 515 (44%), the state backed the company's position. In 125 (11%), it pointed to arbitration, an appraisal or a court.",
+   "Per year: about 222 a year over 2022 to 2025. The file holds few complaints from before late 2021, so there is no 10-year figure.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result. A complaint can have more than one result."
+  ],
+  "period": "2021 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own file number, coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "ct-cid-auto-rental",
+  "topics": [
+   "cars/insurance/rental-coverage-ended"
+  ],
+  "by": "Connecticut insurance regulator",
+  "source": "Connecticut Insurance Department, complaints open data",
+  "source_url": "https://data.ct.gov/d/t64r-mt64",
+  "title": "Connecticut complaints: rental cars and time without a car",
+  "lines": [
+   "509 complaints to Connecticut's insurance regulator are about a rental car or being without a car during a claim.",
+   "In 112 of them (22%), the state recorded money going back to the person. The middle amount was about $856.",
+   "In 212 (42%), the state backed the company's position. In 158 (31%), it pointed to arbitration, an appraisal or a court.",
+   "Per year: about 100 a year over 2022 to 2025. The file holds few complaints from before late 2021, so there is no 10-year figure.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result. A complaint can have more than one result."
+  ],
+  "period": "2021 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own file number, coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "ct-cid-auto-resale",
+  "topics": [
+   "cars/insurance/diminished-value-claim"
+  ],
+  "by": "Connecticut insurance regulator",
+  "source": "Connecticut Insurance Department, complaints open data",
+  "source_url": "https://data.ct.gov/d/t64r-mt64",
+  "title": "Connecticut complaints: lost resale value after a crash",
+  "lines": [
+   "294 complaints to Connecticut's insurance regulator are about \"diminished value,\" the resale value a car loses after a crash.",
+   "In 26 of them (9%), the state recorded money going back to the person. The middle amount was about $2,202.",
+   "In 119 (40%), the state backed the company's position. In 199 (68%), it pointed to arbitration, an appraisal or a court.",
+   "Per year: about 50 a year over 2022 to 2025. The file holds few complaints from before late 2021, so there is no 10-year figure.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result. A complaint can have more than one result."
+  ],
+  "period": "2021 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own file number, coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "ct-cid-auto-rate",
+  "topics": [
+   "cars/insurance/premium-increase-after-claim"
+  ],
+  "by": "Connecticut insurance regulator",
+  "source": "Connecticut Insurance Department, complaints open data",
+  "source_url": "https://data.ct.gov/d/t64r-mt64",
+  "title": "Connecticut complaints: car insurance prices",
+  "lines": [
+   "615 complaints to Connecticut's insurance regulator are about the price of personal car insurance. They can be about a claim or any other reason.",
+   "In 41 of them (7%), the state recorded money going back to the person. The middle amount was about $429.",
+   "In 478 (78%), the state backed the company's position.",
+   "Per year: about 123 a year over 2022 to 2025. The file holds few complaints from before late 2021, so there is no 10-year figure.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result. A complaint can have more than one result."
+  ],
+  "period": "2021 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own file number, coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "ct-cid-auto-repair",
+  "topics": [
+   "cars/insurance/shop-repair-quality-dispute"
+  ],
+  "by": "Connecticut insurance regulator",
+  "source": "Connecticut Insurance Department, complaints open data",
+  "source_url": "https://data.ct.gov/d/t64r-mt64",
+  "title": "Connecticut complaints: repair shops, parts and labor rates",
+  "lines": [
+   "376 complaints to Connecticut's insurance regulator are about repair labor rates, non-original parts or being pushed toward a certain shop.",
+   "In 51 of them (14%), the state recorded money going back to the person. The middle amount was about $1,016.",
+   "In 201 (53%), the state backed the company's position. In 120 (32%), it pointed to arbitration, an appraisal or a court.",
+   "Per year: about 72 a year over 2022 to 2025. The file holds few complaints from before late 2021, so there is no 10-year figure.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result. A complaint can have more than one result."
+  ],
+  "period": "2021 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own file number, coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "ct-cid-home-denial",
+  "topics": [
+   "other/insurance/home-water-damage-sudden-vs-gradual",
+   "other/insurance/home-water-damage-hidden-leak-found-during-diy",
+   "appliances/leaks/insurance-sudden-vs-gradual",
+   "appliances/washer/slow-hidden-leak-gradual-damage"
+  ],
+  "by": "Connecticut insurance regulator",
+  "source": "Connecticut Insurance Department, complaints open data",
+  "source_url": "https://data.ct.gov/d/t64r-mt64",
+  "title": "Connecticut complaints: denied homeowners claims",
+  "lines": [
+   "1,090 complaints to Connecticut's insurance regulator are about a denied homeowners insurance claim of any kind.",
+   "In 54 of them (5%), the state recorded money going back to the person. The middle amount was about $10,000.",
+   "In 570 (52%), the state backed the company's position. In 243 (22%), it pointed to arbitration, an appraisal or a court.",
+   "Per year: about 194 a year over 2022 to 2025. The file holds few complaints from before late 2021, so there is no 10-year figure.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result. A complaint can have more than one result."
+  ],
+  "period": "2016 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own file number, coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "ct-cid-home-offer",
+  "topics": [
+   "appliances/washer/hose-burst-insurance-outcome"
+  ],
+  "by": "Connecticut insurance regulator",
+  "source": "Connecticut Insurance Department, complaints open data",
+  "source_url": "https://data.ct.gov/d/t64r-mt64",
+  "title": "Connecticut complaints: homeowners insurance offers people disputed",
+  "lines": [
+   "1,115 complaints to Connecticut's insurance regulator are about a homeowners insurer's settlement or offer, for any kind of damage.",
+   "In 177 of them (16%), the state recorded money going back to the person. The middle amount was about $10,000.",
+   "In 471 (42%), the state backed the company's position. In 419 (38%), it pointed to arbitration, an appraisal or a court.",
+   "Per year: about 194 a year over 2022 to 2025. The file holds few complaints from before late 2021, so there is no 10-year figure.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result. A complaint can have more than one result."
+  ],
+  "period": "2018 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own file number, coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "ct-cid-home-delay",
+  "topics": [
+   "other/insurance/home-loss-of-use-after-disaster"
+  ],
+  "by": "Connecticut insurance regulator",
+  "source": "Connecticut Insurance Department, complaints open data",
+  "source_url": "https://data.ct.gov/d/t64r-mt64",
+  "title": "Connecticut complaints: slow homeowners claims",
+  "lines": [
+   "937 complaints to Connecticut's insurance regulator are about slow homeowners insurance claims of any kind.",
+   "In 198 of them (21%), the state recorded money going back to the person. The middle amount was about $12,885.",
+   "In 361 (39%), the state backed the company's position. In 198 (21%), it pointed to arbitration, an appraisal or a court.",
+   "Per year: about 156 a year over 2022 to 2025. The file holds few complaints from before late 2021, so there is no 10-year figure.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result. A complaint can have more than one result."
+  ],
+  "period": "2018 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own file number, coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "ct-cid-mold",
+  "topics": [
+   "other/insurance/renters-mold-claim",
+   "appliances/leaks/mold-after-appliance-leak"
+  ],
+  "by": "Connecticut insurance regulator",
+  "source": "Connecticut Insurance Department, complaints open data",
+  "source_url": "https://data.ct.gov/d/t64r-mt64",
+  "title": "Connecticut complaints: home insurance and mold",
+  "lines": [
+   "43 complaints to Connecticut's insurance regulator are about mold, under homeowners, condo or renters insurance.",
+   "In 6 of them (14%), the state recorded money going back to the person.",
+   "In 11 (26%), the state backed the company's position. In 16 (37%), it pointed to arbitration, an appraisal or a court.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result. A complaint can have more than one result."
+  ],
+  "period": "2022 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own file number, coverage and reason labels.",
+  "kind": "export"
+ },
+ {
+  "id": "ct-cid-dwelling",
+  "topics": [
+   "other/insurance/landlord-policy-water-damage-named-perils"
+  ],
+  "by": "Connecticut insurance regulator",
+  "source": "Connecticut Insurance Department, complaints open data",
+  "source_url": "https://data.ct.gov/d/t64r-mt64",
+  "title": "Connecticut complaints: dwelling policies",
+  "lines": [
+   "58 complaints to Connecticut's insurance regulator are about \"dwelling fire\" policies, a type often used for rental homes.",
+   "In 8 of them (14%), the state recorded money going back to the person.",
+   "In 17 (29%), the state backed the company's position. In 18 (31%), it pointed to arbitration, an appraisal or a court.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result. A complaint can have more than one result."
+  ],
+  "period": "2021 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own file number, coverage and reason labels.",
+  "kind": "export"
+ },
+ {
+  "id": "ct-cid-claims-denied",
+  "topics": [
+   "other/insurance/claim-denied-then-regulator-complaint"
+  ],
+  "by": "Connecticut insurance regulator",
+  "source": "Connecticut Insurance Department, complaints open data",
+  "source_url": "https://data.ct.gov/d/t64r-mt64",
+  "title": "Connecticut complaints: denied car, home and renters claims",
+  "lines": [
+   "2,550 complaints to Connecticut's insurance regulator are about a denied car, home, condo or renters insurance claim.",
+   "In 176 of them (7%), the state recorded money going back to the person. The middle amount was about $3,870.",
+   "In 1,295 (51%), the state backed the company's position. In 639 (25%), it pointed to arbitration, an appraisal or a court.",
+   "Per year: about 476 a year over 2022 to 2025. The file holds few complaints from before late 2021, so there is no 10-year figure.",
+   "This is one state, and only people who complained. The file doesn't say what happened to each person, and some complaints have no recorded result. A complaint can have more than one result."
+  ],
+  "period": "2016 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own file number, coverage and reason labels. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-internet",
+  "topics": [
+   "other/telecom/internet-outage-credit",
+   "other/telecom/repeated-outages-no-credit",
+   "other/telecom/credit-smaller-than-expected",
+   "other/telecom/slow-speed-not-as-advertised"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: cable, internet and satellite TV companies",
+  "lines": [
+   "11,369 complaints to Washington State's attorney general since 2013 are about cable, internet and satellite TV companies. More than half are about Comcast (Xfinity).",
+   "In 3,001 of them (26%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $128.",
+   "Per year: about 705 a year over 2021 to 2025; about 816 a year over 2016 to 2025. That is down 24% from 2016 to 2020.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-online-stores",
+  "topics": [
+   "other/returns/return-shipped-refund-not-issued",
+   "other/returns/return-refused-outside-window",
+   "other/returns/restocking-fee-charged"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: online and mail-order stores",
+  "lines": [
+   "19,482 complaints to Washington State's attorney general since 2013 are about online and mail-order stores. About 4 in 10 are about Amazon.",
+   "In 4,075 of them (21%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $119.",
+   "Per year: about 1,670 a year over 2021 to 2025; about 1,443 a year over 2016 to 2025. That is up 37% from 2016 to 2020.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-tires",
+  "topics": [
+   "cars/tires/road-hazard-warranty-claim"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: tire shops and tire makers",
+  "lines": [
+   "234 complaints to Washington State's attorney general since 2013 are about tire shops and tire makers. More than half are about Les Schwab.",
+   "In 28 of them (12%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $290.",
+   "Per year: about 16 a year over 2021 to 2025; about 15 a year over 2016 to 2025.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-auto-repair",
+  "topics": [
+   "cars/brakes/shop-upsell-rotors",
+   "cars/transmission/replacement-failed-again",
+   "cars/shop/days-in-shop-major-repair"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: car repair shops",
+  "lines": [
+   "5,125 complaints to Washington State's attorney general since 2013 are about car repair and maintenance shops.",
+   "In 514 of them (10%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $625.",
+   "Per year: about 384 a year over 2021 to 2025; about 349 a year over 2016 to 2025. That is up 23% from 2016 to 2020.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-carmakers",
+  "topics": [
+   "cars/engine/goodwill-request-outcome",
+   "cars/engine/engine-buyback-after-failure",
+   "cars/engine/failure-just-after-warranty",
+   "cars/engine/engine-claim-denied-maintenance"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: carmakers",
+  "lines": [
+   "1,890 complaints to Washington State's attorney general since 2013 are about carmakers such as Tesla, Ford and General Motors.",
+   "In 217 of them (11%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $1,009.",
+   "Per year: about 171 a year over 2021 to 2025; about 136 a year over 2016 to 2025. The yearly count from 2021 to 2025 was 1.7 times that of 2016 to 2020.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-pay-later",
+  "topics": [
+   "other/payments/bnpl-purchase-dispute"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: pay-later companies",
+  "lines": [
+   "80 complaints to Washington State's attorney general since 2013 are about Affirm, Klarna, Afterpay and Sezzle.",
+   "In 27 of them (34%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $430.",
+   "Per year: about 10 a year over 2021 to 2025; about 6 a year over 2016 to 2025.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-card-issuers",
+  "topics": [
+   "other/payments/credit-card-chargeback-not-as-described",
+   "other/payments/chargeback-lost-then-regulator-complaint"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: credit card companies",
+  "lines": [
+   "2,408 complaints to Washington State's attorney general since 2013 are about credit card companies.",
+   "In 622 of them (26%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $200.",
+   "Per year: about 181 a year over 2021 to 2025; about 171 a year over 2016 to 2025. The yearly counts of 2021 to 2025 and 2016 to 2020 were close.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "wa-ag-memberships",
+  "topics": [
+   "other/subscriptions/hard-to-cancel-online-membership",
+   "other/subscriptions/enrolled-without-consent",
+   "other/subscriptions/free-trial-charged"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: dating and reunion sites",
+  "lines": [
+   "401 complaints to Washington State's attorney general since 2013 are about dating sites and class reunion sites, such as Classmates.com, eHarmony and Match.com.",
+   "In 140 of them (35%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $81.",
+   "Per year: about 35 a year over 2021 to 2025; about 27 a year over 2016 to 2025.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business type or by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-rentals",
+  "topics": [
+   "other/housing/security-deposit-partial-return",
+   "other/housing/security-deposit-late-no-itemization",
+   "other/housing/security-deposit-small-claims"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: rental home managers",
+  "lines": [
+   "180 complaints to Oregon's Department of Justice from 2017 to 2019 are about companies that manage rental homes. They can be about a deposit or anything else.",
+   "In 125 (69%), the state said it had no power over the complaint. 9 (5%) were resolved by agreement.",
+   "The next most common endings: sent to another office (10), reviewed and closed (7), the person didn't ask for action (6).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-couriers",
+  "topics": [
+   "other/delivery/carrier-damage-claim",
+   "other/delivery/delivered-to-wrong-address",
+   "other/delivery/porch-theft-camera-evidence"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: package carriers",
+  "lines": [
+   "55 complaints to Oregon's Department of Justice from 2017 to 2019 are about UPS, OnTrac, FedEx and other carriers.",
+   "16 (29%) were resolved by agreement and 1 more was partly resolved. In 6, the business never answered.",
+   "The next most common endings: reviewed and closed (9), the person stopped replying (7), filed as information only (4).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-not-delivered",
+  "topics": [
+   "other/delivery/tracking-conflict-delivered-vs-refused",
+   "other/delivery/seller-side-buyer-claims-not-received"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: things that were never delivered",
+  "lines": [
+   "701 complaints to Oregon's Department of Justice from 2017 to 2019 say a business never delivered the goods or services.",
+   "214 (31%) were resolved by agreement and 19 more were partly resolved. In 97, the business never answered.",
+   "The next most common endings: reviewed and closed (66), the company had gone out of business (66), sent to another office (65).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-no-refund",
+  "topics": [
+   "other/returns/return-shipped-refund-not-issued",
+   "other/payments/chargeback-subscription-after-cancel"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: refunds that never came",
+  "lines": [
+   "762 complaints to Oregon's Department of Justice from 2017 to 2019 say a business didn't deliver, or didn't refund, after the person asked.",
+   "280 (37%) were resolved by agreement and 48 more were partly resolved. In 79, the business never answered.",
+   "The next most common endings: reviewed and closed (89), sent to another office (85), the person stopped replying (36).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-car-title",
+  "topics": [
+   "cars/used/title-delay-or-problem"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: missing vehicle titles",
+  "lines": [
+   "70 complaints to Oregon's Department of Justice from 2017 to 2019 say the seller never handed over the title. Most are about cars, some about trailers or RVs.",
+   "26 (37%) were resolved by agreement. In 4, the business never answered.",
+   "The next most common endings: sent to another office (12), reviewed and closed (10), the person stopped replying (5).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-hidden-damage",
+  "topics": [
+   "cars/used/flood-or-salvage-not-disclosed",
+   "cars/used/pre-purchase-inspection-missed"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: hidden damage or defects in cars",
+  "lines": [
+   "348 complaints to Oregon's Department of Justice from 2017 to 2019 say a vehicle seller or shop didn't disclose earlier damage or another serious defect.",
+   "75 (22%) were resolved by agreement and 15 more were partly resolved. In 22, the business never answered.",
+   "The next most common endings: reviewed and closed (94), a private lawsuit (38), the person stopped replying (29).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-needless-repair",
+  "topics": [
+   "cars/brakes/shop-upsell-rotors"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: car repairs people say they didn't need",
+  "lines": [
+   "32 complaints to Oregon's Department of Justice from 2017 to 2019 say a car shop did repairs that weren't needed.",
+   "6 (19%) were resolved by agreement and 1 more was partly resolved. In 5, the business never answered.",
+   "The next most common endings: reviewed and closed (9), the person was working it out themselves (2), the person didn't ask for action (1).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-contractors",
+  "topics": [
+   "diy/contractor/manager-hired-contractor-no-show",
+   "diy/contractor/chargeback-against-contractor",
+   "diy/cost/hidden-problem-found-during-reno"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: building contractors",
+  "lines": [
+   "494 complaints to Oregon's Department of Justice from 2017 to 2019 are about building contractors of any kind.",
+   "71 (14%) were resolved by agreement and 7 more were partly resolved. In 12, the business never answered.",
+   "The next most common endings: sent to another office (186), a private lawsuit (49), reviewed and closed (27).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-roofers",
+  "topics": [
+   "diy/roofing/shingle-warranty-claim",
+   "diy/roofing/premature-shingle-failure"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: roofing and siding companies",
+  "lines": [
+   "95 complaints to Oregon's Department of Justice from 2017 to 2019 are about roofing, siding and sheet metal contractors.",
+   "26 (27%) were resolved by agreement and 1 more was partly resolved. In 2, the business never answered.",
+   "The next most common endings: sent to another office (33), the business could not be found (6), a private lawsuit (4).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-appliance-makers",
+  "topics": [
+   "appliances/warranty/goodwill-repair-out-of-warranty",
+   "appliances/warranty/discount-on-new-instead-of-repair",
+   "appliances/refrigerator/compressor-warranty-labor-not-covered"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: big appliance makers",
+  "lines": [
+   "43 complaints to Oregon's Department of Justice from 2017 to 2019 are about makers of big appliances, such as LG, Whirlpool and Electrolux.",
+   "16 (37%) were resolved by agreement and 3 more were partly resolved. In 4, the business never answered.",
+   "The next most common endings: reviewed and closed (10), settled by someone else (2), the person stopped replying (2).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "or-doj-internet",
+  "topics": [
+   "other/telecom/credit-smaller-than-expected",
+   "other/telecom/slow-speed-not-as-advertised"
+  ],
+  "by": "Oregon Department of Justice",
+  "source": "Oregon Department of Justice, consumer complaints open data",
+  "source_url": "https://data.oregon.gov/d/2ix7-8hwk",
+  "title": "Oregon complaints: internet providers",
+  "lines": [
+   "980 complaints to Oregon's Department of Justice from 2017 to 2019 are about internet providers.",
+   "408 (42%) were resolved by agreement and 75 more were partly resolved. In 4, the business never answered.",
+   "The next most common endings: reviewed and closed (226), the company had gone out of business (79), sent to another office (48).",
+   "This is one state, over three years, and only people who complained. The state doesn't confirm that each complaint is true."
+  ],
+  "period": "2017 to 2019",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the state's own business, complaint and closing labels.",
+  "kind": "export"
+ },
+ {
+  "id": "nyc-dcwp-cancel",
+  "topics": [
+   "other/subscriptions/hard-to-cancel-online-membership",
+   "other/subscriptions/hard-to-cancel-gym"
+  ],
+  "by": "New York City consumer agency",
+  "source": "NYC Department of Consumer and Worker Protection, consumer complaints open data",
+  "source_url": "https://data.cityofnewyork.us/d/nre2-6m2s",
+  "title": "New York City complaints: canceling a subscription",
+  "lines": [
+   "377 complaints to New York City's consumer agency in October 2026 are about trouble canceling a subscription. The city's file has no such label before that month.",
+   "85 of them (23%) are about gyms and health clubs.",
+   "376 closed as \"review complete,\" with no result stated.",
+   "This is one city and one month, and only people who complained. It doesn't show whether anyone got out of the subscription or got money back."
+  ],
+  "period": "October 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the city's own business, complaint and result labels.",
+  "kind": "export"
+ },
+ {
+  "id": "nyc-dcwp-gyms",
+  "topics": [
+   "other/subscriptions/hard-to-cancel-gym"
+  ],
+  "by": "New York City consumer agency",
+  "source": "NYC Department of Consumer and Worker Protection, consumer complaints open data",
+  "source_url": "https://data.cityofnewyork.us/d/nre2-6m2s",
+  "title": "New York City complaints: gyms and health clubs",
+  "lines": [
+   "306 complaints to New York City's consumer agency from 2023 to October 2026 are about gyms and health clubs.",
+   "5 (2%) closed with a refund, store credit, a canceled contract or a satisfied customer.",
+   "56 (18%) closed because information the city asked for never came. The city told 6 people they could sue, and 10 businesses never answered.",
+   "This is one city, and only people who complained. The rest were referred elsewhere, were duplicates or closed without a stated result."
+  ],
+  "period": "2023 to October 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by the city's own business, complaint and result labels.",
+  "kind": "export"
  }
 ]
