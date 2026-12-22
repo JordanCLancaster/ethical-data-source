@@ -853,6 +853,12 @@ function topicAside(topic: Topic) {
 // and only topics that already show a public record, so nobody is sent to an empty page.
 const REL_STOP = new Set("the and for with after from that this was were did does not but you your its his her any all out off got had has have what when how long long-term years year other others people person someone happen happened dog dogs cat cats ate used use still one two".split(" "));
 const relWords = (t: Topic) => new Set(`${t.ti} ${t.t.split("/").pop()}`.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !REL_STOP.has(w)).map((w) => w.replace(/s$/, "")));
+// A topic page links to the guide written about it, or about a close relative of the same animal (dog guides stay off cat pages).
+const animalOf = (t: string) => t.split("/").slice(0, 2).join("/");
+function guideLine(topic: Topic): string {
+  const g = ARTICLES.find((a) => a.topic === topic.t) ?? ARTICLES.find((a) => a.related?.includes(topic.t) && animalOf(a.topic) === animalOf(topic.t));
+  return g ? `<p class="ask-line">Our guide: <a href="/guides/${g.slug}">${esc(g.title)}</a></p>` : "";
+}
 function relatedTopics(topic: Topic, limit = 5): Topic[] {
   const mine = relWords(topic), group = groupOf(topic.t), place = placeOf(topic.t);
   return TOPIC_LIST.filter((x) => x.t !== topic.t && placeOf(x.t) === place && SEED_BY_TOPIC.has(x.t))
@@ -975,7 +981,7 @@ ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`,
   const rel = relatedTopics(topic);
   const res = page(topic.ti, `<article class="site-topic"><div class="topic-top"><p class="topic-tag"><a href="/${esc(placeOf(topic.t))}">${esc(placeName(placeOf(topic.t)))}</a></p>${shareIcon(shared)}</div>
 <h1>${esc(topic.t === "pets/dogs/single-grape" ? "Dog ate grapes" : topic.ti)}</h1>${topicAnswer(topic)}
-${topicHelp(topic)}${firstSteps(topic)}${url.searchParams.get("from") === "share" ? askedBox(shared) : askLine("#survey")}${pub}${topicEditorial(sum, min, topic.t)}
+${topicHelp(topic)}${firstSteps(topic)}${guideLine(topic)}${url.searchParams.get("from") === "share" ? askedBox(shared) : askLine("#survey")}${pub}${topicEditorial(sum, min, topic.t)}
 <details class="report-accordion" id="survey"${url.hash === "#survey" || url.searchParams.has("from") ? " open" : ""}><summary>Answer the topic questions</summary>${answer}</details>
 <p class="small">${topic.t === PORCH_THEFT_TOPIC ? "" : `<a href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a> · `}<a href="/report?new=1&lane=${esc(topic.l)}">Start a different topic</a></p>
 ${askOthers(shared, "Know someone this happened to?", "Ask them to answer too. The more people who do, the more this page can tell everyone.")}${topicShare(topic)}

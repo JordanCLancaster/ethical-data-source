@@ -23,3 +23,13 @@ test("no topic shows an internal note, even when the database copy is old", asyn
   const html=await (await get("/food",[{topic:"other/food/caffeine-pills-powder",title:"Caffeine pills or powder",question:"(restricted, no detail)"}])).text();
   assert.doesNotMatch(html,/restricted, no detail/);assert.match(html,/Caffeine pills or powder/);
 });
+test("each guide is linked from its own topic page and from close topics about the same animal", async()=>{
+  const link=async t=>(await (await get("/t/"+t)).text()).match(/Our guide: <a href="\/guides\/([^"]+)"/)?.[1];
+  for(const a of ARTICLES)assert.equal(await link(a.topic),a.slug,a.topic);
+  assert.equal(await link("pets/dogs/rat-poison-bromethalin"),"dog-ate-rat-poison");
+  assert.equal(await link("pets/cats/rat-or-mouse-poison"),undefined);
+});
+test("the rat poison guide keeps its safety steps for gas-forming bait", ()=>{
+  const g=ARTICLES.find(a=>a.slug==="dog-ate-rat-poison");
+  assert.match(g.body,/don't give any food/);assert.match(g.body,/windows open/);assert.match(g.body,/There is no antidote/);
+});

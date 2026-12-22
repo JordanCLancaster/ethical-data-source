@@ -211,4 +211,100 @@ Our counts come only from people who tell us what happened to their own cat. If 
       { name: "57 cats exposed to lilies at home (J Am Anim Hosp Assoc, 2011)", url: "https://doi.org/10.5326/JAAHA-MS-5629", note: "87% no signs or brief signs; 5% put to sleep for kidney failure; 93% prompt care; 27% of owners knew." },
     ],
   },
+  {
+    slug: "dog-ate-xylitol",
+    title: "My dog ate xylitol or sugar-free gum: how fast it acts, and what to do",
+    description: "Xylitol (birch sugar) can crash a dog's blood sugar within an hour. Where it hides, the signs, and what happened to 295 dogs in three studies.",
+    topic: "pets/dogs/xylitol-gum", lane: "pets", related: ["pets/dogs/xylitol-lozenges-mints", "pets/dogs/xylitol-gummy-vitamins", "pets/dogs/xylitol-melatonin", "pets/cats/xylitol-gum"],
+    published: "2026-12-22", updated: "2026-12-22",
+    short: "This is an emergency. Go to a vet now, even if your dog seems fine. Xylitol can drop a dog's blood sugar to a dangerous level within an hour, and it can hurt the liver a day or two later. Dogs seen by a vet early usually do well.",
+    body: `## Where xylitol hides
+Xylitol is a sweetener that is safe for people. Labels may also call it **birch sugar** or **wood sugar**. It can be in:
+- sugar-free gum, mints and candy
+- some peanut and nut butters
+- chewable vitamins, cough syrup and other medicines
+- toothpaste and mouthwash
+- sugar-free baked goods and "skinny" ice cream
+
+"Sugar-free" doesn't always mean xylitol, so check the ingredients. If you can't check, treat it as xylitol.
+
+## Signs and timing
+- **Often within 10 to 60 minutes:** blood sugar falls. Look for vomiting, weakness, staggering, collapse or seizures.
+- **Sometimes much later:** some gum lets xylitol out slowly, so signs can take 12 to 18 hours.
+- **After 1 to 2 days:** signs of liver damage, such as tiredness, vomiting, yellow gums or eyes, or bleeding. A dog can get liver damage without the early signs.
+
+## What to do right now
+- **Go to your vet or an emergency vet.** Call on the way.
+- **Bring the packet.** The vet needs the ingredients, how much is missing, and when it was eaten.
+- **Don't make your dog vomit at home unless a vet tells you to.** It isn't safe for a dog that already has signs.
+
+## What a vet usually does
+If your dog still seems normal, a vet may make it vomit. Then they check blood sugar every hour or two for at least 12 hours, give sugar through a vein if it drops, and check the liver over about three days.
+
+## What the records show
+- **192 dogs at three animal hospitals:** all 192 lived to go home. 1 in 5 had signs when they arrived, and 30 had low blood sugar at some point.
+- **95 dogs in a newer study:** about half had liver tests go up, but none had liver failure. Dogs that were made to vomit were less likely to have liver trouble.
+- **8 dogs that were already very sick:** this 2006 report was the first to link xylitol to liver failure. 5 of the 8 died or were put to sleep.
+
+These dogs all got to a vet. The numbers can't tell you what happens to a dog that stays home.
+
+## What about cats and ferrets?
+Xylitol hasn't been shown to cause low blood sugar or liver damage in cats. Ferrets can get low blood sugar and seizures like dogs, so treat it as an emergency for them too.
+
+## What other owners reported
+Our counts come only from people who tell us what happened to their own dog. If this happened to you before, your answers help the next person.`,
+    sources: [
+      { name: "FDA: Paws Off Xylitol; It's Dangerous for Dogs (updated Dec 2025)", url: "https://www.fda.gov/consumers/consumer-updates/paws-xylitol-its-dangerous-dogs", note: "Products and other names; blood sugar falls in 10 to 60 minutes; signs; go to a vet at once; cats and ferrets." },
+      { name: "Merck Veterinary Manual: Xylitol Toxicosis in Dogs (C. Hayes, DVM; reviewed Sep 2024)", url: "https://www.merckvetmanual.com/toxicology/food-hazards/xylitol-toxicosis-in-dogs", note: "Signs can be delayed 12 to 18 hours with some gum; liver signs after 24 to 48 hours; blood sugar and liver checks; vomiting under a vet's supervision; cats." },
+      { name: "192 dogs that ate xylitol (J Vet Emerg Crit Care, 2015)", url: "https://doi.org/10.1111/vec.12350", note: "All lived to go home; 39 had signs on arrival; 30 had low blood sugar; 30 had raised liver values." },
+      { name: "95 dogs and liver injury after xylitol (J Vet Emerg Crit Care, 2025)", url: "https://doi.org/10.1111/vec.70041", note: "47 of 95 had raised liver values; none had liver failure; less likely in dogs made to vomit." },
+      { name: "Liver failure in 8 dogs after xylitol (J Am Vet Med Assoc, 2006)", url: "https://doi.org/10.2460/javma.229.7.1113", note: "3 put to sleep, 2 died, 2 recovered fully, 1 recovering when last seen." },
+    ],
+  },
+  {
+    slug: "dog-ate-rat-poison",
+    title: "My dog ate rat or mouse poison: what to do, and why the type matters",
+    description: "Call a vet now and find the packet. The four kinds of rat poison act differently, and one gives off a gas that can hurt people. What studies of dogs show.",
+    topic: "pets/dogs/ate-rodent-bait", lane: "pets", related: ["pets/dogs/rat-poison-anticoagulant", "pets/dogs/rat-poison-bromethalin", "pets/dogs/ate-mole-gopher-bait", "pets/cats/rat-or-mouse-poison"],
+    published: "2026-12-22", updated: "2026-12-22",
+    short: "Call a vet or a pet poison line now, even if your dog seems fine. Signs can take days to show, and treatment works best before they do. Bring the packet: the kinds of poison act in different ways, and only some have an antidote.",
+    body: `## What to do right now
+- **Call your vet, an emergency vet, or a pet poison line.** Early treatment gives a dog the best chance.
+- **Find the packet or take a photo of it.** The name under "active ingredient" matters most.
+- **Don't make your dog vomit at home unless a vet tells you to.** With some poisons that can hurt you too.
+- **If it could be mole or gopher bait:** don't give any food, and drive with the windows open. If your dog vomits, keep your face away from it and get everyone into fresh air. This kind can give off a poisonous gas.
+
+## The four kinds
+- **Blood thinners** (diphacinone, chlorophacinone, warfarin, brodifacoum, bromadiolone): these stop blood from clotting. Bleeding usually shows 3 to 7 days later. Look for tiredness, weakness, trouble breathing, nosebleeds, or blood in pee or poop. **There is an antidote,** vitamin K1 from a vet, often for 2 to 4 weeks.
+- **Bromethalin:** this makes the brain and spinal cord swell. Look for shaking, seizures, wobbling, or weak back legs, from a few hours to 5 days later. **There is no antidote,** so getting it out early matters most.
+- **Vitamin D3** (cholecalciferol): this pushes calcium too high and can damage the kidneys. Look for weakness, vomiting, not eating, or drinking and peeing a lot, often within 12 to 48 hours.
+- **Zinc phosphide,** mostly mole and gopher bait: it turns into a poisonous gas in the stomach. Signs can start within minutes and can kill within hours.
+
+Don't know which one? Tell the vet that. In one published case, a puppy was first thought to have eaten bromethalin. It was a blood thinner, and she got better quickly with plasma and vitamin K1.
+
+## Why bromethalin comes up so often now
+The newer, stronger blood thinners, such as brodifacoum, are no longer allowed in rat poison made for the public in the U.S. Of the dog rat poison cases reported to the ASPCA, bromethalin went from 19% in 2010 to 52% in 2020.
+
+## What the records show
+- **349 dogs that ate blood thinners, in Canada:** 245 had no signs when they arrived, and all of them lived. Of the 104 that already had signs, 91 lived (88%). Most had eaten a newer kind that isn't in U.S. store products now.
+- **192 dogs that ate bromethalin:** 187 lived. Only 25 ever had signs, and half were at a vet within about 2 hours. The 5 that didn't live arrived with severe signs and were put to sleep.
+
+Nearly all of these dogs got care. The numbers can't tell you what happens to a dog that stays home.
+
+## What if my dog ate a poisoned mouse?
+It's less common, but it can happen, mostly with blood thinners. Call your vet and tell them what bait was used.
+
+## What other owners reported
+Our counts come only from people who tell us what happened to their own dog. If this happened to you before, your answers help the next person.`,
+    sources: [
+      { name: "Merck Veterinary Manual: Anticoagulant Rodenticide Poisoning in Animals (D. Tauer, DVM; updated Nov 2025)", url: "https://www.merckvetmanual.com/toxicology/rodenticide-poisoning/anticoagulant-rodenticide-poisoning-in-animals", note: "Bleeding usually 3 to 7 days after eating it; signs; vitamin K1 for 2 to 4 weeks; poisoning from eating prey." },
+      { name: "Merck Veterinary Manual: Bromethalin Poisoning in Animals (D. Tauer, DVM; updated Feb 2026)", url: "https://www.merckvetmanual.com/toxicology/rodenticide-poisoning/bromethalin-poisoning-in-animals", note: "Signs from 4 hours to 5 days; no antidote; early decontamination." },
+      { name: "Merck Veterinary Manual: Cholecalciferol (Vitamin D3) Poisoning in Animals (updated Nov 2025)", url: "https://www.merckvetmanual.com/toxicology/rodenticide-poisoning/cholecalciferol-vitamin-d3-poisoning-in-animals", note: "Signs often in 12 to 48 hours; kidney damage." },
+      { name: "Merck Veterinary Manual: Phosphide Poisoning in Animals (D. Tauer, DVM; updated Nov 2025)", url: "https://www.merckvetmanual.com/toxicology/rodenticide-poisoning/phosphide-zinc-magnesium-aluminum-poisoning-in-animals", note: "Mole and gopher bait; gas risk to people; open windows on the way; no food; signs within minutes, death possible within 5 hours." },
+      { name: "EPA: Restrictions on Rodenticide Products (updated Sep 2026)", url: "https://www.epa.gov/rodenticides/restrictions-rodenticide-products", note: "Brodifacoum, bromadiolone, difenacoum and difethialone are no longer registered for consumer products." },
+      { name: "349 dogs with blood thinner poisoning, Saskatchewan (Can Vet J, 2024)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11017940/", note: "All dogs without signs on arrival lived; 91 of 104 with signs lived; 92% ate a second-generation blood thinner." },
+      { name: "192 dogs that ate bromethalin (J Vet Emerg Crit Care, 2021)", url: "https://doi.org/10.1111/vec.13026", note: "187 lived; 25 had signs; 5 put to sleep after arriving with severe signs; median 2 hours to reach a vet." },
+      { name: "Case report and ASPCA figures (Can Vet J, 2023)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10581352/", note: "The puppy first thought to have eaten bromethalin; ASPCA share of dog cases by type, 2010 and 2020." },
+    ],
+  },
 ];
