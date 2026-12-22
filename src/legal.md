@@ -2,7 +2,7 @@
 
 # PART A: TERMS OF USE
 
-**Effective date:** December 19, 2026
+**Effective date:** December 19, 2026 (research line in section 9 clarified December 22, 2026)
 **Operator:** Global Panopticon LLC, an Arizona limited liability company ("Global Panopticon," "we," "us," "our"), operator of ethicaldatasource.com and ethicaldatasource.org (the "Site").
 
 By accessing the Site or submitting a report, you agree to these Terms of Use and to the Privacy Policy in Part B. If you do not agree, do not use the Site.
@@ -49,7 +49,7 @@ We may remove any report, or block any user or source, that we reasonably believ
 ## 9. License you grant us
 By submitting a report and checking the consent box, you grant Global Panopticon LLC a perpetual, worldwide, non-exclusive, royalty-free, irrevocable license to store, de-identify, aggregate, analyze, publish, and distribute your **text and structured answers** (never your photo) as follows:
 - **Public summaries.** Aggregated summaries, never individual reports, are published free of charge under the Creative Commons Attribution 4.0 license (CC BY 4.0).
-- **Vetted research access.** De-identified, report-level data may be licensed, **for a fee**, to approved researchers and organizations. Each must sign a data use agreement that forbids attempting to identify any contributor. We may refuse access to anyone, including insurers.
+- **Vetted research access.** Only if you ticked the optional research box, your de-identified, report-level data may be licensed, **for a fee**, to approved researchers and organizations. Each must sign a data use agreement that forbids attempting to identify any contributor. We may refuse access to anyone, including insurers.
 - **Service operation.** We may use your report to run, secure, and improve the Site, including to train and test the systems that check reports for fraud.
 
 We never sell your personal contact information. You may withdraw a report at any time (see Part B, section 6). Data already included in a published summary or released to an approved researcher before you withdrew cannot be recalled. It will be left out of all future releases.

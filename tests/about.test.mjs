@@ -22,3 +22,7 @@ test("internal links on both pages resolve", async()=>{
     for(const m of main.matchAll(/href="(\/[^"#]*)/g)){const {r}=await get(m[1]);assert.ok(r.status<400,`${p} -> ${m[1]} ${r.status}`);}
   }
 });
+test("the Terms, like the Privacy Policy, only allow research sharing when the optional box is ticked", async()=>{
+  const {readFileSync}=await import("node:fs");const legal=readFileSync("src/legal.md","utf8");
+  assert.match(legal,/Only if you ticked the optional research box, your de-identified/);assert.doesNotMatch(legal,/research access\.\*\* De-identified/);
+});
