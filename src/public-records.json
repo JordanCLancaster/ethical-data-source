@@ -29018,5 +29018,1401 @@
   "methods": "M4 M8 M9",
   "kind": "study",
   "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37222073",
+  "topics": [
+   "pets/cats/minoxidil-hair-product-exposure"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2023, PubMed 37222073",
+  "source_url": "https://doi.org/10.1111/vec.13296",
+  "title": "Case report: two cats from one home that swallowed 5% minoxidil",
+  "lines": [
+   "Both got heart damage and heart failure.",
+   "They needed drugs to hold up their blood pressure.",
+   "Both went home. Their heart tests were normal 7 weeks later.",
+   "It is two cats at one hospital. Cats that did badly are less likely to be written up."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39453079",
+  "topics": [
+   "pets/cats/minoxidil-hair-product-exposure"
+  ],
+  "source": "Vet Sci, 2024, PubMed 39453079",
+  "source_url": "https://doi.org/10.3390/vetsci11100487",
+  "title": "Case report: a cat that knocked over a bottle of minoxidil",
+  "lines": [
+   "It spilled on his body. He got weak, cold and short of breath, with low blood pressure.",
+   "Fluids, oxygen and drugs did not help at first. Two rounds of dialysis did.",
+   "He went home on day 11.",
+   "It is one cat."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39100643",
+  "topics": [
+   "pets/cats/minoxidil-hair-product-exposure"
+  ],
+  "source": "Vet Med (Praha), 2022, PubMed 39100643",
+  "source_url": "https://doi.org/10.17221/105/2020-VETMED",
+  "title": "Case report: a cat that got minoxidil on its skin",
+  "lines": [
+   "He came in with trouble breathing and low blood pressure. The vets learned later that he had been near minoxidil 3 days before he was admitted.",
+   "He got blood pressure drugs for 3 days.",
+   "He recovered fully and went home 6 days after the exposure.",
+   "It is one cat. The authors call the poisoning suspected, not proven."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41046802",
+  "topics": [
+   "pets/cats/minoxidil-hair-product-exposure"
+  ],
+  "source": "J Vet Cardiol, 2025, PubMed 41046802",
+  "source_url": "https://doi.org/10.1016/j.jvc.2025.08.006",
+  "title": "Case report: a cat that licked the hair of someone using minoxidil",
+  "lines": [
+   "A 13-month-old cat had heart failure twice, 8 months apart.",
+   "Both times came after she licked the hair of a family member who used minoxidil.",
+   "Her heart went back to normal both times.",
+   "It is one cat. The vets worked out the link afterward and call minoxidil a likely cause."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34766711",
+  "topics": [
+   "pets/cats/adhd-medication"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2022, PubMed 34766711",
+  "source_url": "https://doi.org/10.1111/vec.13150",
+  "title": "Case reports: three cats that got into Vyvanse",
+  "lines": [
+   "They had the usual signs of a stimulant overdose at first.",
+   "Days later, their blood sugar dropped and tests pointed to muscle damage.",
+   "They stayed in the hospital 4 to 5 days. All three lived.",
+   "It is three cats, all treated in a hospital."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28246413",
+  "topics": [
+   "pets/cats/adhd-medication"
+  ],
+  "source": "Can Vet J, 2017, PubMed 28246413",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/28246413/",
+  "title": "Case report: a kitten that ate Vyvanse",
+  "lines": [
+   "The 5-month-old cat had wide pupils and could not settle down.",
+   "Several treatments did not stop it. A sedative called dexmedetomidine did.",
+   "She seemed normal 5 days after going home.",
+   "It is one cat."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28834579",
+  "topics": [
+   "pets/cats/topical-pain-gel-licked"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2017, PubMed 28834579",
+  "source_url": "https://doi.org/10.1111/vec.12638",
+  "title": "Case report: a cat poisoned by its owner's pain cream",
+  "lines": [
+   "The cream was made by a pharmacy and held 10% flurbiprofen.",
+   "The cat was vomiting blood. It had failing kidneys, stomach ulcers and a hole in its gut.",
+   "It needed several blood transfusions and surgery, and went home after 9 days.",
+   "A urine test confirmed the drug.",
+   "It is one cat. The cream was a prescription mix, not a store-bought gel."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36008040",
+  "topics": [
+   "pets/cats/bee-wasp-sting"
+  ],
+  "source": "J Comp Pathol, 2022, PubMed 36008040",
+  "source_url": "https://doi.org/10.1016/j.jcpa.2022.06.001",
+  "title": "Case report: mouth lumps in a cat after a wasp sting",
+  "lines": [
+   "The sting made one side of the cat's face swell.",
+   "The swelling went down with a steroid, but hard lumps grew inside the cheek.",
+   "They were removed after 6 months and turned out to be calcium deposits.",
+   "It is one unusual case. The authors say it is the first one reported in an animal."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33798604",
+  "topics": [
+   "pets/cats/poinsettia-chewed"
+  ],
+  "source": "Toxicon, 2021, PubMed 33798604",
+  "source_url": "https://doi.org/10.1016/j.toxicon.2021.03.019",
+  "title": "Poison center study: plants and pets in Italy, 2015 to 2019",
+  "lines": [
+   "The Milan center got 95 calls about animals and plants. Most were about dogs, then cats.",
+   "Sago palm, poinsettia and hydrangea came up most.",
+   "The outcome was known for 49. Three of those animals died.",
+   "The summary doesn't say which plants the three that died had eaten."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-14513888",
+  "topics": [
+   "pets/dogs/monstera",
+   "pets/dogs/pothos",
+   "pets/dogs/dumbcane-alocasia"
+  ],
+  "source": "Vet Hum Toxicol, 2003, PubMed 14513888",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/14513888/",
+  "title": "Case report: a dog that died after chewing a dumb cane",
+  "lines": [
+   "The 9-year-old poodle chewed hard on the thick stem of a potted plant.",
+   "Her throat swelled shut and she died within hours.",
+   "The authors say most dogs poisoned by this plant recover, and that deaths like this are rare.",
+   "It is one dog. Dumb cane is in the same plant family as pothos and monstera, but it is not the same plant."
+  ],
+  "period": "2003",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20017771",
+  "topics": [
+   "pets/dogs/monstera",
+   "pets/dogs/pothos",
+   "pets/dogs/dumbcane-alocasia"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2009, PubMed 20017771",
+  "source_url": "https://doi.org/10.1111/j.1476-4431.2009.00486.x",
+  "title": "Case report: a dog whose throat swelled after eating dumb cane",
+  "lines": [
+   "A Labrador came in choking and gagging, with a stomach full of dog bedding and plant pieces.",
+   "The swelling was so bad he needed a breathing hole cut in his neck.",
+   "He went home after 6 days with no lasting problems.",
+   "It is one dog. Dumb cane is in the same plant family as pothos and monstera, but it is not the same plant."
+  ],
+  "period": "2009",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29687945",
+  "topics": [
+   "pets/dogs/metformin-statin"
+  ],
+  "source": "J Vet Emerg Crit Care (San Antonio), 2018, PubMed 29687945",
+  "source_url": "https://doi.org/10.1111/vec.12711",
+  "title": "Case report: a dog that ate a large amount of metformin",
+  "lines": [
+   "The dose was 198 mg per kg. About 14 hours later the dog was vomiting, weak and having what looked like seizures.",
+   "It had very low blood sugar and too much acid in the blood.",
+   "With fluids and sugar it went home within 24 hours, and it was fine a year later.",
+   "It is one dog and one very large dose. It doesn't cover statins."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30272517",
+  "topics": [
+   "pets/dogs/cooked-bone-treat-splinter",
+   "pets/dogs/cooked-chicken-bone"
+  ],
+  "source": "J Am Vet Med Assoc, 2018, PubMed 30272517",
+  "source_url": "https://doi.org/10.2460/javma.253.8.1053",
+  "title": "Study: 125 dogs with something stuck in the throat pipe",
+  "lines": [
+   "Bones were the most common thing: 55 of the 125 (44%).",
+   "5 of the dogs with a bone had a hole torn in the food pipe.",
+   "Waiting longer to see a vet went with a higher chance of a tear.",
+   "13 of all 15 dogs with a tear lived.",
+   "These dogs were sick enough to go to an animal hospital. It doesn't say if the bones were cooked."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41069716",
+  "topics": [
+   "pets/dogs/cooked-bone-treat-splinter"
+  ],
+  "source": "J Adv Vet Anim Res, 2025, PubMed 41069716",
+  "source_url": "https://doi.org/10.5455/javar.2025.l924",
+  "title": "Study: 261 dogs with something stuck in the food pipe or stomach",
+  "lines": [
+   "111 had it in the food pipe, mostly bones and dried dog treats. Nearly all of those were small dogs.",
+   "Most were fixed with a camera tube. 4 of the 111 needed surgery.",
+   "With full follow-up, 3 of 56 died after the camera tube and 3 of 4 after surgery.",
+   "It only counts dogs with something stuck. It doesn't say if the bones were cooked."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34219763",
+  "topics": [
+   "pets/dogs/acorns"
+  ],
+  "source": "Can Vet J, 2021, PubMed 34219763",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/34219763/",
+  "title": "Case report: a Labrador with liver and kidney injury after acorns",
+  "lines": [
+   "The 7-year-old dog ate acorns and was sent to a specialist hospital 4 days later. He had stomach trouble and yellow skin or eyes.",
+   "He needed intensive care.",
+   "He recovered fully and went home after 6 days.",
+   "It is one dog. The authors call the acorn poisoning suspected."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41030422",
+  "topics": [
+   "pets/dogs/chocolate-chip-cookies",
+   "pets/dogs/dark-chocolate",
+   "pets/dogs/milk-chocolate"
+  ],
+  "source": "Can Vet J, 2025, PubMed 41030422",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/41030422/",
+  "title": "Case report: a corgi that ate chocolate brownies",
+  "lines": [
+   "The dose of the chocolate chemical was large, about 88 mg per kg. The dog had tremors and seizures 4.5 hours later.",
+   "After activated charcoal, the salt in the dog's blood rose to a dangerous level and it nearly died.",
+   "It went home after 57 hours. Mild balance trouble took 10 months to clear.",
+   "It is one dog. Part of what happened came from the treatment, not the chocolate."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-6501051",
+  "topics": [
+   "pets/dogs/dark-chocolate"
+  ],
+  "source": "J Am Vet Med Assoc, 1984, PubMed 6501051",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/6501051/",
+  "title": "Case report: a dog that ate cocoa shell garden mulch",
+  "lines": [
+   "The mulch holds the same chemical that makes chocolate toxic to dogs.",
+   "The dog had severe seizures and died 17 hours later.",
+   "It is one dog, and garden mulch is not the same as a chocolate bar."
+  ],
+  "period": "1984",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-12523480",
+  "topics": [
+   "pets/dogs/trash-spoiled-food"
+  ],
+  "source": "J Am Vet Med Assoc, 2003, PubMed 12523480",
+  "source_url": "https://doi.org/10.2460/javma.2003.222.52",
+  "title": "Case reports: two dogs that ate moldy dairy food from the trash",
+  "lines": [
+   "One got into moldy cream cheese, the other moldy macaroni and cheese.",
+   "Both had muscle tremors or seizures. Mold toxins were found in the leftovers.",
+   "The authors say signs like these clear up over 24 to 48 hours, with care.",
+   "It is two dogs, both sick enough to see a vet."
+  ],
+  "period": "2003",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-39087735",
+  "topics": [
+   "pets/dogs/nicotine-pouch"
+  ],
+  "source": "Nicotine Tob Res, 2025, PubMed 39087735",
+  "source_url": "https://doi.org/10.1093/ntr/ntae111",
+  "title": "Case report: a man poisoned by nicotine pouches",
+  "lines": [
+   "He was 21 and used 15 extra-strength pouches in 12 hours while studying.",
+   "He was confused and sick to his stomach, and was admitted to the hospital.",
+   "He was better after 24 hours.",
+   "It is one person, not a dog. He kept the pouches in his lip and did not eat them."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24926513",
+  "topics": [
+   "pets/dogs/nicotine-gum-patch"
+  ],
+  "source": "Prescrire Int, 2014, PubMed 24926513",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/24926513/",
+  "title": "Poison center study: 318 children who got into nicotine gum, patches or lozenges",
+  "lines": [
+   "The cases came from France, from 2000 to 2010, in children under 10.",
+   "62 of the 318 had symptoms.",
+   "The first signs are an upset stomach, a fast heart rate and shaking.",
+   "These were children, not dogs. A dog can chew up a whole pack or patch."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-12458638",
+  "topics": [
+   "pets/birds/lead-item"
+  ],
+  "source": "Vet Hum Toxicol, 2002, PubMed 12458638",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/12458638/",
+  "title": "Case report: an Amazon parrot that swallowed lead",
+  "lines": [
+   "The parrot had seizures for 36 hours before it was seen. An X-ray showed a small round piece of metal in its stomach.",
+   "The vets gave drugs that pull lead out of the body, then took the piece out with a camera tube.",
+   "It had been fed game birds shot with lead pellets.",
+   "It is one parrot. The summary doesn't say how it did in the long run."
+  ],
+  "period": "2002",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-1577644",
+  "topics": [
+   "pets/birds/avocado-leaves"
+  ],
+  "source": "J Am Vet Med Assoc, 1992, PubMed 1577644",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/1577644/",
+  "title": "Lab study: 19 plants given to parakeets",
+  "lines": [
+   "Pairs of parakeets were fed each plant by tube.",
+   "Only 6 plants made them sick: avocado, yew, oleander, clematis, black locust and Virginia creeper.",
+   "Each plant was tested in two birds, as a concentrated dose. The summary doesn't say how sick they got."
+  ],
+  "period": "1992",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24081927",
+  "topics": [
+   "pets/chickens/rodenticide"
+  ],
+  "source": "J Vet Diagn Invest, 2013, PubMed 24081927",
+  "source_url": "https://doi.org/10.1177/1040638713501510",
+  "title": "Lab study: rat poison in eggs after 6,000 hens were poisoned",
+  "lines": [
+   "Someone had put rat poison and bug killers in the hens' water.",
+   "A small amount of the rat poison showed up in the yolks on days 2 and 4.",
+   "The summary doesn't say how many hens died, or how long the poison stayed in the eggs after that."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-15945382",
+  "topics": [
+   "pets/horses/yew-clippings"
+  ],
+  "source": "J Vet Diagn Invest, 2005, PubMed 15945382",
+  "source_url": "https://doi.org/10.1177/104063870501700307",
+  "title": "Case report: a horse that died after eating yew",
+  "lines": [
+   "A healthy 2-year-old horse was found dead in its stall.",
+   "Yew poison was found in its stomach, and its heart muscle was damaged.",
+   "It is one horse. Nobody knew it had eaten yew until the tests came back."
+  ],
+  "period": "2005",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27043735",
+  "topics": [
+   "other/food/caffeine-pills-powder"
+  ],
+  "source": "J Med Toxicol, 2016, PubMed 27043735",
+  "source_url": "https://doi.org/10.1007/s13181-016-0545-9",
+  "title": "Poison center study: 40 calls about powdered caffeine",
+  "lines": [
+   "The calls came to three U.S. centers over 30 months, from 2013 to 2015.",
+   "24 of the 40 people had symptoms. 4 were admitted to a hospital.",
+   "21 of the calls were about taking too much by accident. The authors blame unclear directions on the package.",
+   "It only counts people who called. People with no trouble rarely call."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36947466",
+  "topics": [
+   "other/food/too-much-coffee"
+  ],
+  "source": "N Engl J Med, 2023, PubMed 36947466",
+  "source_url": "https://doi.org/10.1056/NEJMoa2204737",
+  "title": "Trial: coffee days against no-caffeine days",
+  "lines": [
+   "Adults wore heart, step and sleep trackers and were told each day to have coffee or skip it.",
+   "On coffee days they slept 36 minutes less and walked about 1,000 more steps.",
+   "One kind of extra heartbeat went up, from 102 to 154 a day. Another kind did not clearly change.",
+   "People had their usual kind of coffee. The trial was not about very large amounts."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2885203",
+  "topics": [
+   "prescriptions/otc/nyquil-and-alcohol"
+  ],
+  "source": "Eur J Clin Pharmacol, 1987, PubMed 2885203",
+  "source_url": "https://doi.org/10.1007/BF00607576",
+  "title": "Trial: an antihistamine like the one in NyQuil, taken with alcohol",
+  "lines": [
+   "12 healthy volunteers took 50 mg of diphenhydramine (Benadryl), alcohol, or both, and did tracking, balance and reaction tests.",
+   "Benadryl with alcohol hurt more of the test scores than a newer antihistamine with alcohol did.",
+   "NyQuil has a close cousin of this drug, called doxylamine. The study did not test NyQuil itself."
+  ],
+  "period": "1987",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-7749974",
+  "topics": [
+   "prescriptions/otc/nyquil-in-the-daytime"
+  ],
+  "source": "Ann Allergy Asthma Immunol, 1995, PubMed 7749974",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/7749974/",
+  "title": "Trial: older antihistamines taken during the day",
+  "lines": [
+   "Healthy volunteers took 25 or 50 mg of diphenhydramine (Benadryl), another older antihistamine, or a fake pill.",
+   "All of the older drugs made people sleepier than the fake pill 3 hours later, and slower on a reaction test 1 and 3 hours later.",
+   "50 mg of diphenhydramine did the most.",
+   "NyQuil has a close cousin of this drug, called doxylamine. The study did not test NyQuil itself."
+  ],
+  "period": "1995",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-7807033",
+  "topics": [
+   "prescriptions/otc/sudafed-plus-nyquil"
+  ],
+  "source": "J Fam Pract, 1995, PubMed 7807033",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/7807033/",
+  "title": "Trial: Sudafed in 25 people with controlled high blood pressure",
+  "lines": [
+   "They took the drug in Sudafed for one week and a fake pill for the others, without knowing which.",
+   "Their blood pressure and pulse were about the same on both.",
+   "It is a small, one-week test at normal doses. It didn't test Sudafed together with NyQuil."
+  ],
+  "period": "1995",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2557947",
+  "topics": [
+   "prescriptions/otc/mucinex-multisymptom-plus-ibuprofen"
+  ],
+  "source": "Bull N Y Acad Med, 1989, PubMed 2557947",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/2557947/",
+  "title": "Trial: ibuprofen with a decongestant in 58 people given a cold",
+  "lines": [
+   "Symptom scores were 59% lower than with a fake pill on both drugs, and 48% lower on the decongestant alone.",
+   "The authors say the drugs were well tolerated.",
+   "It used pseudoephedrine, not Mucinex. The multi-symptom kind has more drugs in it, and this doesn't test that mix."
+  ],
+  "period": "1989",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37856531",
+  "topics": [
+   "prescriptions/otc/nyquil-dayquil-with-paxlovid"
+  ],
+  "source": "PLoS One, 2023, PubMed 37856531",
+  "source_url": "https://doi.org/10.1371/journal.pone.0293302",
+  "title": "Study: 572 people followed after Paxlovid in Toronto",
+  "lines": [
+   "More than 70% took another medicine that mixes badly with it and needed a plan for that.",
+   "62% had at least one side effect, most often a bad taste or stomach trouble.",
+   "95% finished all 5 days.",
+   "It covers all medicines, mostly prescriptions. The summary doesn't mention NyQuil or DayQuil."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37953113",
+  "topics": [
+   "prescriptions/otc/nyquil-dayquil-with-paxlovid"
+  ],
+  "source": "Farm Hosp, 2024, PubMed 37953113",
+  "source_url": "https://doi.org/10.1016/j.farma.2023.10.009",
+  "title": "Study: 146 Paxlovid patients at a hospital in Madrid",
+  "lines": [
+   "62% took at least one medicine that can react with it.",
+   "18 people had a side effect. 11 of the side effects may have come from a drug mix.",
+   "Blood thinners and one kind of blood pressure pill were the main ones.",
+   "The summary doesn't mention cold medicine."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-10838651",
+  "topics": [
+   "prescriptions/otc/antacid-near-other-medicine"
+  ],
+  "source": "JAMA, 2000, PubMed 10838651",
+  "source_url": "https://doi.org/10.1001/jama.283.21.2822",
+  "title": "Study: calcium taken along with thyroid medicine, 20 people",
+  "lines": [
+   "Their thyroid hormone levels fell while they took calcium carbonate, the drug in Tums, and went back up when they stopped.",
+   "1 in 5 went outside the normal range on their thyroid test.",
+   "They took both every day for months. One antacid now and then is different."
+  ],
+  "period": "2000",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30368654",
+  "topics": [
+   "prescriptions/otc/antacid-near-other-medicine"
+  ],
+  "source": "Endocrine, 2019, PubMed 30368654",
+  "source_url": "https://doi.org/10.1007/s12020-018-1798-7",
+  "title": "Study: 50 women who took calcium too soon after thyroid medicine",
+  "lines": [
+   "18% had a thyroid test above normal when they took calcium within 2 hours of the pill.",
+   "None did when they waited 6 to 8 hours.",
+   "Their cholesterol, blood sugar and blood pressure were also a little higher in the first case.",
+   "They took calcium as a daily supplement, not as an antacid. They were all older women."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-1503446",
+  "topics": [
+   "prescriptions/otc/antacid-near-other-medicine"
+  ],
+  "source": "Antimicrob Agents Chemother, 1992, PubMed 1503446",
+  "source_url": "https://doi.org/10.1128/AAC.36.4.830",
+  "title": "Trial: antacids taken 5 minutes before the antibiotic Cipro",
+  "lines": [
+   "12 healthy people took part.",
+   "With a calcium antacid, about 60% as much Cipro got into the body.",
+   "With an aluminum antacid, it was about 15%.",
+   "It is one dose of one antibiotic. Other medicines may act differently."
+  ],
+  "period": "1992",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-3082591",
+  "topics": [
+   "prescriptions/birth-control/vomiting-diarrhea-on-pill"
+  ],
+  "source": "Contraception, 1986, PubMed 3082591",
+  "source_url": "https://doi.org/10.1016/0010-7824(86)90032-6",
+  "title": "Study: how women with no large bowel absorb the pill",
+  "lines": [
+   "Five women with an ileostomy, where the gut empties into a bag, were compared with five without.",
+   "The hormones got into the blood about as well in both groups.",
+   "The authors say these women can count on the pill being absorbed.",
+   "It is 10 women. It doesn't cover throwing up a pill or a bad bout of diarrhea."
+  ],
+  "period": "1986",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-2716563",
+  "topics": [
+   "prescriptions/birth-control/vomiting-diarrhea-on-pill"
+  ],
+  "source": "Med J Aust, 1989, PubMed 2716563",
+  "source_url": "https://doi.org/10.5694/j.1326-5377.1989.tb136691.x",
+  "title": "Study: 209 pregnancies in women on the pill in Australia",
+  "lines": [
+   "Stomach upsets, missed pills, late pills and other medicines were all commonly reported.",
+   "The summary gives no numbers for stomach upsets, and it can't show what caused any one pregnancy."
+  ],
+  "period": "1989",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-14533035",
+  "topics": [
+   "other/hair-dye/eyebrow-tint-reaction"
+  ],
+  "source": "Ocul Immunol Inflamm, 2003, PubMed 14533035",
+  "source_url": "https://doi.org/10.1076/ocii.11.2.149.15921",
+  "title": "Case report: a woman whose eyes swelled after dyeing her brows and lashes",
+  "lines": [
+   "A day after using a black cream dye, she had bad itching, red eyes and blurry vision.",
+   "With steroid drops she was back to normal after 5 days.",
+   "It is one person. She dyed both her brows and her lashes."
+  ],
+  "period": "2003",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16930233",
+  "topics": [
+   "other/hair-dye/eyebrow-tint-reaction"
+  ],
+  "source": "Contact Dermatitis, 2006, PubMed 16930233",
+  "source_url": "https://doi.org/10.1111/j.0105-1873.2006.00883.x",
+  "title": "Case report: a bad rash after a lash and brow dye at a salon",
+  "lines": [
+   "A 30-year-old woman had her lashes tinted with a permanent black dye. Her eyelids broke out badly.",
+   "A patch test showed she was allergic to PPD, a common dark dye.",
+   "The dye held PPD, which was not legal there in that kind of product.",
+   "It is one person, and the dye went on her lashes."
+  ],
+  "period": "2006",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "report-cr-fridge-problems-2026",
+  "topics": [
+   "appliances/refrigerator/ice-maker-stopped-making-ice",
+   "appliances/refrigerator/ice-maker-failed-again-after-repair",
+   "appliances/refrigerator/lg-linear-compressor-stopped-cooling"
+  ],
+  "source": "Consumer Reports member surveys, fridges bought new from 2015 to 2025",
+  "source_url": "https://www.consumerreports.org/appliances/most-and-least-reliable-refrigerator-brands-a8271265835/",
+  "title": "Member survey: problems with 71,534 fridges that have ice makers",
+  "lines": [
+   "About 31% are expected to have a problem by the end of the fifth year.",
+   "Ice makers and water or ice dispensers were the two most common trouble spots.",
+   "Most kinds of LG fridge, and some Kenmore ones, were more likely than most brands to have compressor trouble.",
+   "The free part of the page gives no numbers for LG, or for ice makers that broke again after a repair."
+  ],
+  "period": "2015 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Consumer Reports",
+  "read": "paper"
+ },
+ {
+  "id": "report-yale-french-door-2026",
+  "topics": [
+   "appliances/refrigerator/ice-maker-stopped-making-ice",
+   "appliances/refrigerator/french-door-vs-top-freezer-lifespan"
+  ],
+  "source": "Yale Appliance service records, Boston area, February 2026",
+  "source_url": "https://blog.yaleappliance.com/most-reliable-counter-depth-french-door-refrigerators",
+  "title": "Store service records: first-year repairs on French-door fridges",
+  "lines": [
+   "About 12% of the counter-depth French-door fridges it sold needed a service call in the first year.",
+   "Ice and water dispensers were the most common reason.",
+   "Brands ran from 10% (LG) to 18% (Thermador).",
+   "The store says most of these fridges last 7 to 12 years.",
+   "It is one store that sells these brands, and it covers only the first year. It gives no numbers here for top-freezer fridges."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Yale Appliance",
+  "read": "paper"
+ },
+ {
+  "id": "report-lg-fridge-settlement-terms",
+  "topics": [
+   "appliances/refrigerator/lg-compressor-settlement-claim-paid",
+   "appliances/refrigerator/lg-linear-compressor-stopped-cooling"
+  ],
+  "source": "ClassAction.org page on the LG fridge settlement, updated February 2026",
+  "source_url": "https://www.classaction.org/blog/lg-fridge-settlement-heres-how-to-file-a-claim-for-some-cash",
+  "title": "What the LG fridge settlement offered",
+  "lines": [
+   "A judge gave it final approval on December 18, 2020.",
+   "People could claim up to $450 without much paperwork, or up to several thousand dollars with proof of their costs.",
+   "It covered certain fridges made from 2014 to 2017, and stretched the warranty to 5 years with labor included.",
+   "The deadline to file was February 5, 2021.",
+   "These are the terms. The page does not say how many people were paid or how much they got."
+  ],
+  "period": "2020 to 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ClassAction.org",
+  "read": "paper"
+ },
+ {
+  "id": "report-samsung-ice-maker-case-end",
+  "topics": [
+   "appliances/refrigerator/samsung-ice-maker-case-outcome"
+  ],
+  "source": "ClassAction.org page on the Samsung ice maker lawsuit",
+  "source_url": "https://classaction.org/samsung-refrigerator-ice-maker-lawsuit",
+  "title": "How the 2017 Samsung ice maker lawsuit ended",
+  "lines": [
+   "It was filed in 2017 and hoped to cover all owners. It never got that far.",
+   "It was dismissed, as the page reported in January 2024.",
+   "Certain people in the case took private settlements from Samsung.",
+   "The page does not say how many people settled or for how much. Newer cases have been filed since."
+  ],
+  "period": "2017 to 2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ClassAction.org",
+  "read": "paper"
+ },
+ {
+  "id": "report-cr-washer-mold-2025",
+  "topics": [
+   "appliances/washer/front-load-mold-smell"
+  ],
+  "source": "Consumer Reports member survey, washers bought new from 2015 to 2025",
+  "source_url": "https://www.consumerreports.org/washing-machines/least-and-most-reliable-washing-machines/",
+  "title": "Member survey: mold and smells in 108,608 washers",
+  "lines": [
+   "13% of front-loaders had mold or mildew, and 13% had a smell.",
+   "Across all kinds of washers it was 7% and 8%.",
+   "By brand, front-loader mold ran from 3% (Speed Queen) to 21% (Kenmore).",
+   "Owners reported this themselves. It doesn't say what fixed it."
+  ],
+  "period": "2015 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Consumer Reports",
+  "read": "paper"
+ },
+ {
+  "id": "report-mi-heat-pump-water-heaters-2021",
+  "topics": [
+   "appliances/water-heater/heat-pump-cold-basement",
+   "appliances/water-heater/heat-pump-noise",
+   "appliances/water-heater/heat-pump-running-cost"
+  ],
+  "source": "Slipstream paper, ACEEE Summer Study 2022",
+  "source_url": "https://www.aceee.org/wp-content/uploads/2026/10/residential-heat-pump-water-heater-performance.pdf",
+  "title": "Field study: heat pump water heaters in rural Michigan homes",
+  "lines": [
+   "In 9 homes tracked for a year, the air near the tank dropped about 2.3°F while it ran and came back within a few hours.",
+   "The homes did not clearly use more heat because of it.",
+   "Against a standard electric tank, the savings were worked out at about $300 a year. Against natural gas, it was about $15.",
+   "In a survey of 81 owners, 30% noticed the noise and 9% ran short of hot water more often.",
+   "Only 9 homes were measured. The savings use an electric rate of 12.5 cents, and many people pay more now."
+  ],
+  "period": "2020 to 2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Slipstream",
+  "read": "paper"
+ },
+ {
+  "id": "report-doe-cold-climate-hp-21-homes",
+  "topics": [
+   "appliances/heat-pump/cold-climate-performance",
+   "appliances/heat-pump/backup-heat-needed"
+  ],
+  "source": "U.S. Department of Energy field study, September 2023",
+  "source_url": "https://www.osti.gov/servlets/purl/2000471",
+  "title": "Field study: cold-climate heat pumps in 21 homes in the Northeast and Minnesota",
+  "lines": [
+   "Over a winter, most gave back 1.2 to 2.5 units of heat for each unit of power. Plain electric heat gives 1.",
+   "At 5°F, ducted systems averaged about 2.5 and ductless ones with a single indoor unit about 1.8.",
+   "Backup heat ran most on the coldest days. Some homes leaned on it for all of their heat at times.",
+   "It is 21 homes, and some sensors failed. The report does not give a count of homes that never used backup heat."
+  ],
+  "period": "2021 to 2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Department of Energy",
+  "read": "paper"
+ },
+ {
+  "id": "report-ny-ma-whole-home-hp-43",
+  "topics": [
+   "appliances/heat-pump/cold-climate-performance",
+   "appliances/heat-pump/backup-heat-needed",
+   "appliances/heat-pump/winter-bills-vs-furnace"
+  ],
+  "source": "Residential cold-climate heat pump study for New York and Massachusetts, June 2022",
+  "source_url": "https://build-up.ec.europa.eu/sites/default/files/content/residential-ccashp-building-electrification_060322.pdf",
+  "title": "Field study: homes in New York and Massachusetts heated mainly by heat pumps",
+  "lines": [
+   "628 owners rated the heating 8.5 out of 10 on average.",
+   "In 43 homes with meters, the heat pumps gave about 2.3 units of heat for each unit of power. That was about 70% of what the label promised.",
+   "14 of the 43 had no backup heat or never used it.",
+   "Bills were worked out at about $272 a year lower overall. Homes that had used gas paid more: about $150 to $260 a year.",
+   "These owners had taken a rebate and chose to answer, so they may be happier than most."
+  ],
+  "period": "2020 to 2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "State energy agencies of New York and Massachusetts",
+  "read": "paper"
+ },
+ {
+  "id": "report-harvard-ma-heat-pump-bills",
+  "topics": [
+   "appliances/heat-pump/winter-bills-vs-furnace"
+  ],
+  "source": "Belfer Center, Harvard Kennedy School, using April 2024 prices",
+  "source_url": "https://www.belfercenter.org/research-analysis/opportunities-cost-effective-residential-heat-pump-adoption-massachusetts",
+  "title": "Study: what a heat pump would do to heating bills across Massachusetts",
+  "lines": [
+   "For most homes on natural gas, bills would go up by about $300 to $500 a year.",
+   "About a quarter of homes, mostly on oil, would save about $100 a year on average.",
+   "Homes with plain electric heat would save the most, in some cases more than $2,000 a year.",
+   "This is a calculation, not real bills. Power in Massachusetts costs far more than in most states."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Harvard Kennedy School",
+  "read": "paper"
+ },
+ {
+  "id": "report-nahb-component-life-2007",
+  "topics": [
+   "diy/siding/siding-lifespan-by-material",
+   "appliances/water-heater/tankless-lifespan-by-brand"
+  ],
+  "source": "National Association of Home Builders, Study of Life Expectancy of Home Components, February 2007",
+  "source_url": "https://www.portseattle.org/sites/default/files/2025-02/SEA-SIPP%20Technical%20Report%20Appendix%20C%20Life%20Expectancy%20of%20Building%20Materials.pdf",
+  "title": "Home builders' study: how long siding and water heaters should last",
+  "lines": [
+   "Vinyl, fiber cement, brick and engineered wood siding: the life of the house. Stucco: 50 to 100 years.",
+   "Tankless water heaters: more than 20 years. Regular gas tanks: 10. Electric tanks: 11.",
+   "The numbers came from phone calls with makers and trade groups in 2006.",
+   "Makers may be hopeful about their own products. It does not compare brands."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "National Association of Home Builders",
+  "read": "paper"
+ },
+ {
+  "id": "report-internachi-life-chart",
+  "topics": [
+   "appliances/sump-pump/brand-longevity",
+   "appliances/water-softener/lifespan",
+   "diy/siding/siding-lifespan-by-material"
+  ],
+  "source": "International Association of Certified Home Inspectors, life expectancy chart",
+  "source_url": "https://www.portseattle.org/sites/default/files/2025-02/SEA-SIPP%20Technical%20Report%20Appendix%20C%20Life%20Expectancy%20of%20Building%20Materials.pdf",
+  "title": "Home inspectors' chart: years to expect from a sump pump, softener and siding",
+  "lines": [
+   "Sump pump: 7 years.",
+   "Water softener: 20 years.",
+   "Vinyl siding: 60 years. Fiber cement and brick: 100 or more. Aluminum: 25 to 40 or more.",
+   "These are rules of thumb for normal use and care, not a count of real failures. It does not compare brands."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "InterNACHI",
+  "read": "paper"
+ },
+ {
+  "id": "report-fpl-deck-finishes-2013",
+  "topics": [
+   "diy/deck/deck-stain-peeling-first-year",
+   "diy/deck/deck-stain-brand-durability",
+   "diy/deck/deck-stain-cedar-vs-pt"
+  ],
+  "source": "USDA Forest Products Laboratory, Finishes for Wood Decks, revised July 2013",
+  "source_url": "https://research.fs.usda.gov/treesearch/32439",
+  "title": "Government wood lab: why deck finishes peel",
+  "lines": [
+   "Paint and solid-color stain trap moisture and tend to fail by peeling on decks.",
+   "The lab says to use finishes that soak in instead.",
+   "A clear water-repellent finish lasts about 1 year on the exposed parts of a deck.",
+   "Color in the finish makes it last longer, mainly where people walk less.",
+   "It is advice from lab work. It names no brands, and it does not compare cedar with treated pine."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "USDA Forest Service",
+  "read": "paper"
+ },
+ {
+  "id": "report-generational-ev-battery-2025",
+  "topics": [
+   "cars/ev/battery-health-high-mileage",
+   "cars/ev/battery-range-loss-by-age"
+  ],
+  "source": "Generational, 2025 Battery Performance Index",
+  "source_url": "https://generational.ac/2025-battery-performance-index/",
+  "title": "Company tests: battery health in more than 8,000 used electric cars and vans in the UK",
+  "lines": [
+   "On average they had 95% of the battery they started with.",
+   "At 8 to 9 years old, the middle car still had about 85%.",
+   "Cars past 100,000 miles often had 88% to 95%.",
+   "The company sells battery tests. Cars whose batteries had already failed may not have been tested."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Generational",
+  "read": "paper"
+ },
+ {
+  "id": "report-aviloo-ev-battery-2026",
+  "topics": [
+   "cars/ev/battery-health-high-mileage",
+   "cars/ev/used-ev-battery-health-check"
+  ],
+  "source": "Aviloo Certified EV Battery Report, September 2026",
+  "source_url": "https://aviloo.com/files/Aviloo/Presse/Berichte/AVILOO%20Launches%20Worlds%20Largest%20Independent%20EV%20Battery%20Study.pdf",
+  "title": "Company tests: 500,000 battery tests on used electric cars",
+  "lines": [
+   "Battery left at about 93,000 miles, for the middle car: Hyundai Ioniq 5 92.8%, VW ID.4 90.6%, Tesla Model Y 90.3%, Nissan Leaf (40 kWh) 86.3%.",
+   "Two cars of the same model at the same mileage could differ by up to 13.5 points.",
+   "The test measures the battery. It does not use the number the car shows.",
+   "The company makes its money selling these tests. Cars whose batteries had already failed may not have been tested."
+  ],
+  "period": "2022 to 2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Aviloo",
+  "read": "paper"
+ },
+ {
+  "id": "report-cr-extended-warranty-2013",
+  "topics": [
+   "cars/warranty/dealer-sold-service-contract-worth-it"
+  ],
+  "source": "Consumer Reports survey, late 2013",
+  "source_url": "https://www.consumerreports.org/extended-warranties/extended-car-warranties-an-expensive-gamble",
+  "title": "Member survey: 12,000 people who bought an extended car warranty",
+  "lines": [
+   "55% never used it.",
+   "They paid about $1,200. The people who used it saved about $840 on repairs.",
+   "About 1 in 4 said they would surely buy one again.",
+   "It is an old survey, of 2006 to 2010 cars. Prices for both repairs and warranties have gone up."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Consumer Reports",
+  "read": "paper"
+ },
+ {
+  "id": "report-ftc-carshield-refunds-2025",
+  "topics": [
+   "cars/warranty/carshield-claim"
+  ],
+  "source": "Federal Trade Commission, CarShield refunds, December 2025",
+  "source_url": "https://www.ftc.gov/carshield",
+  "title": "Government case: refunds for CarShield buyers whose claims were denied",
+  "lines": [
+   "The FTC mailed 168,179 checks, for more than $9.6 million in all. That is about $57 each on average.",
+   "They went to people who paid CarShield between September 2019 and September 2024 and had a claim denied.",
+   "The FTC said the ads promised coverage that many people did not get. CarShield and its partner agreed to pay $10 million.",
+   "It does not say what share of all claims were denied."
+  ],
+  "period": "2019 to 2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Federal Trade Commission",
+  "read": "paper"
+ },
+ {
+  "id": "report-fcc-auto-warranty-robocalls-2023",
+  "topics": [
+   "cars/warranty/warranty-robocall-scam"
+  ],
+  "source": "Federal Communications Commission, August 3, 2023",
+  "source_url": "https://docs.fcc.gov/public/attachments/DOC-395728A1.pdf",
+  "title": "Government case: the car warranty robocalls",
+  "lines": [
+   "One group made more than 5 billion calls to more than 500 million phone numbers in three months of 2021.",
+   "The FCC fined them nearly $300 million. It called this its largest robocall case.",
+   "After phone companies were told to block the group, these calls dropped by 99%, the FCC says.",
+   "It does not say how much money people lost, or whether the fine was ever paid."
+  ],
+  "period": "2021 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Federal Communications Commission",
+  "read": "paper"
+ },
+ {
+  "id": "report-carfax-odometer-2026",
+  "topics": [
+   "cars/used/odometer-rollback-discovered"
+  ],
+  "source": "Carfax press release, December 10, 2026",
+  "source_url": "https://www.prnewswire.com/news-releases/carfax-odometer-fraud-costing-american-consumers-nearly-6-billion-this-year-302962908.html",
+  "title": "Company estimate: cars on U.S. roads with rolled-back miles",
+  "lines": [
+   "Carfax thinks about 2.5 million cars have been rolled back. That is about 20% more than five years ago.",
+   "The average rollback hid more than 57,000 miles.",
+   "The average car lost about $2,500 in value once it came out.",
+   "These are suspected cases, from a company that sells car history reports. They are not proven one by one."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Carfax",
+  "read": "paper"
+ },
+ {
+  "id": "report-npr-yoyo-sales-2023",
+  "topics": [
+   "cars/used/spot-delivery-financing-fell-through"
+  ],
+  "source": "NPR investigation, February 2023",
+  "source_url": "https://www.npr.org/transcripts/1152932192",
+  "title": "News survey: how often lawyers hear about car deals that get undone",
+  "lines": [
+   "NPR asked consumer lawyers who handle car cases. 40 answered.",
+   "Together they had calls from nearly 900 buyers in one year who said it happened to them.",
+   "In Maryland, complaints fell by more than half after a 2015 law made a sale final after four days.",
+   "It only counts people who called a lawyer or complained. It cannot show how often it happens in all sales."
+  ],
+  "period": "2022 to 2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "NPR",
+  "read": "paper"
+ },
+ {
+  "id": "report-pirg-autonation-recalls-2019",
+  "topics": [
+   "cars/recalls/used-car-open-recall",
+   "cars/used/cpo-problems"
+  ],
+  "source": "U.S. PIRG Education Fund and the CARS Foundation, October 2019",
+  "source_url": "https://pirg.org/missouri/foundation/?p=437",
+  "title": "Consumer group check: used cars for sale with unfixed recalls",
+  "lines": [
+   "They looked up 2,429 used cars at 28 AutoNation lots in July and August 2019.",
+   "285 of them, about 1 in 9, had a safety recall that had not been fixed.",
+   "For 47 of those, no fix was ready yet.",
+   "14 of the cars were sold as \"certified.\"",
+   "It is one dealer chain in one summer. Some cars may have been fixed before they were sold."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. PIRG Education Fund",
+  "read": "paper"
+ },
+ {
+  "id": "report-gazelle-wet-phones-2014",
+  "topics": [
+   "appliances/phone/water-damage-rice"
+  ],
+  "source": "Gazelle test, May 2014",
+  "source_url": "https://www.gazelle.com/thehorn/2014/05/06/gazelles-guide-water-damage-truth-rice-galaxy-everything/",
+  "title": "Company test: nine soaked phones, and rice against other drying tricks",
+  "lines": [
+   "The phones spent 10 seconds under water, then a weekend in rice, silica gel or something like them. 6 of 9 worked again.",
+   "All five Samsung phones came back. Only one of the four iPhones did.",
+   "In a test with wet sponges, plain rice pulled out the least water of the seven things tried.",
+   "A sponge left out in the open air dried better than any of them.",
+   "It is nine old phones, from a company that buys used ones. Phones now are much better at keeping water out."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Gazelle",
+  "read": "paper"
+ },
+ {
+  "id": "report-epa-battery-fires-2021",
+  "topics": [
+   "appliances/battery/swollen-battery-disposal"
+  ],
+  "source": "U.S. Environmental Protection Agency, July 2021",
+  "source_url": "https://www.epa.gov/system/files/documents/2021-08/lithium-ion-battery-report-update-7.01_508.pdf",
+  "title": "Government study: battery fires at trash and recycling sites",
+  "lines": [
+   "It found 245 fires at 64 sites in 28 states from 2013 to 2020, caused or likely caused by lithium batteries.",
+   "Two in three of the sites had to call the fire department or other help at least once.",
+   "The EPA says to keep these batteries out of the trash and the recycling bin. Tape the ends or bag each one, and take it to a drop-off site.",
+   "It is based mostly on news reports, so the real number is likely higher. It does not count swollen batteries on their own."
+  ],
+  "period": "2013 to 2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "U.S. Environmental Protection Agency",
+  "read": "paper"
+ },
+ {
+  "id": "report-toh-home-warranty-2026",
+  "topics": [
+   "appliances/warranty/home-warranty-appliance-claim",
+   "appliances/warranty/service-call-fee-deposit",
+   "appliances/water-heater/home-warranty-claim",
+   "other/warranty/home-warranty-service-fee-and-cap",
+   "appliances/warranty/repair-wait-time"
+  ],
+  "source": "This Old House survey, January 2026",
+  "source_url": "https://www.thisoldhouse.com/home-finances/home-warranty-survey",
+  "title": "Survey: 2,000 people who filed a home warranty claim",
+  "lines": [
+   "90% said their claim was approved and about 4% said it was denied. The rest were still waiting.",
+   "Of the approved claims, 44% got a repair, 39% a replacement and 15% cash.",
+   "The usual service fee was $75. Most paid $50 to $100.",
+   "Nearly half were settled within a week. 29% took 2 to 3 weeks.",
+   "The site reviews and recommends home warranty companies, and everyone surveyed still had a plan. People who quit angry were left out."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "This Old House",
+  "read": "paper"
+ },
+ {
+  "id": "report-zillow-deposits-2023",
+  "topics": [
+   "other/housing/security-deposit-wear-and-tear"
+  ],
+  "source": "Zillow Consumer Housing Trends Report 2023",
+  "source_url": "https://www.zillow.com/research/renters-consumer-housing-trends-report-2023-33317",
+  "title": "Survey: how many renters got their whole deposit back",
+  "lines": [
+   "91% of renters who had moved from another rental had paid a deposit there.",
+   "Only 42% of them got all of it back.",
+   "The surveys ran from April to July 2023.",
+   "It does not say how many of the charges were for normal wear, or how many were fair."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Zillow",
+  "read": "paper"
+ },
+ {
+  "id": "report-zillow-deposit-photos",
+  "topics": [
+   "other/housing/deposit-move-in-photos-mattered"
+  ],
+  "source": "Zillow renter guide, using its own renter surveys",
+  "source_url": "https://www.zillow.com/learn/get-rental-deposit-back",
+  "title": "Survey: did photos and a checklist help renters get the deposit back?",
+  "lines": [
+   "Across all renters, about 40% got the full deposit back and nearly a quarter got nothing.",
+   "Among those who used a move-in checklist, took photos or video and told the landlord, 50% got it all back and 80% got at least some.",
+   "Careful renters may also leave a place cleaner, so the photos may not be the whole reason."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Zillow",
+  "read": "paper"
+ },
+ {
+  "id": "report-jdpower-appliance-problems-2026",
+  "topics": [
+   "appliances/general/smart-appliance-problems",
+   "appliances/refrigerator/french-door-vs-top-freezer-lifespan"
+  ],
+  "source": "JD Power 2026 U.S. Appliance Reliability & Service Study, October 2026",
+  "source_url": "https://www.jdpower.com/business/press-releases/2026-u-s-appliance-reliability-service-study/",
+  "title": "Owner survey: how many problems people have with each kind of appliance",
+  "lines": [
+   "Problems for every 100 machines, all 1 to 3 years old: dishwashers 92, front-load washers 91, French-door fridges 76, side-by-side fridges 72.",
+   "Ranges, ovens and cooktops 66, top-load washers 64, top-freezer fridges 59, dryers 55.",
+   "Owners of cooking appliances had 8 problems per 100 with control panels and touch buttons.",
+   "It is based on 12,997 answers.",
+   "One machine can have more than one problem. It covers the first few years only, not how long they last."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "JD Power",
+  "read": "paper"
+ },
+ {
+  "id": "report-jdpower-appliance-service-2026",
+  "topics": [
+   "appliances/warranty/repair-wait-time"
+  ],
+  "source": "JD Power 2026 U.S. Appliance Reliability & Service Study, October 2026",
+  "source_url": "https://www.jdpower.com/business/press-releases/2026-u-s-appliance-reliability-service-study/",
+  "title": "Owner survey: how home repair visits went",
+  "lines": [
+   "94% said the technician fixed the problem.",
+   "88% said the technician came in the time window they were given.",
+   "75% did not have the first appointment moved.",
+   "It is based on 1,511 people whose repair was set up by the appliance brand. It does not say how many days they waited or who paid."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "JD Power",
+  "read": "paper"
+ },
+ {
+  "id": "report-epyx-ev-tires-2025",
+  "topics": [
+   "cars/tires/ev-tires-wear-fast"
+  ],
+  "source": "Epyx, UK company car records, October 2025",
+  "source_url": "https://www.epyx.co.uk/2025/10/22/electric-company-car-tyre-price-difference-persisting/",
+  "title": "Company car records: how soon electric cars need new tires",
+  "lines": [
+   "Electric cars got their first new tire at 14,352 miles on average. Gas and diesel cars got there at 18,333.",
+   "That was after 336 days, against 383 days.",
+   "A tire for an electric car cost £246, against £187 for a gas or diesel car.",
+   "It is UK company cars only. It does not adjust for size, and electric company cars tend to be heavier."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Epyx",
+  "read": "paper"
  }
 ]
