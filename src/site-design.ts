@@ -35,7 +35,7 @@ export const SITE_DESIGN = `
 .site-design .report-accordion>summary::before{width:.45em;height:.45em;border-right:2px solid;border-bottom:2px solid;transform:rotate(-45deg);vertical-align:.08em}
 .site-design .report-accordion[open]>summary::before{transform:rotate(45deg)}
 
-.site-design .tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 18px}
+.site-design .tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 18px}
 .site-design .btn{color:#fff;background:var(--slate);border:1px solid var(--slate);border-radius:6px;box-shadow:none;min-height:44px}
 .site-design .btn.out{color:#243f52;background:#fff;border-color:#728691}
 .site-design .btn.red{background:var(--urgent);border-color:var(--urgent)}

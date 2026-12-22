@@ -88,9 +88,39 @@ const LANE_META: Record<string, { icon: string; bg: string; fg: string; blurb: s
   diy: { icon: "hammer", bg: "#E2E8F0", fg: "#334155", blurb: "Cleaners, fumes, tools and home projects.", ex: ["Mixed bleach and vinegar", "Mixed bleach and ammonia", "Used paint thinner or mineral spirits indoors"] },
   other: { icon: "sparkles", bg: "#FCE7F3", fg: "#9D174D", blurb: "Beauty, food, moving, packages and everything else.", ex: ["Package stolen from porch (on camera)", "Infected new tattoo", "Mover held belongings for more money"] },
 };
+// Shelves (22 Dec 2026): "Something else" held 194 topics under a name nobody searches for, so it is shown as three named
+// categories. Only the browsing changes. Topic addresses (/t/other/...) and the stored lane ("other") stay the same.
+type Shelf = { name: string; groups: string[]; icon: string; bg: string; fg: string; blurb: string; ex: string[] };
+const SHELVES: Record<string, Shelf> = {
+  food: { name: "Food and drink", groups: ["food"], icon: "utensils", bg: "#FFEDD5", fg: "#9A3412", blurb: "Leftovers, expired food, undercooked meat, sweeteners, coffee and new diets.", ex: [] },
+  beauty: { name: "Beauty and body art", groups: ["nails", "hair", "hair-dye", "lashes", "brows", "skincare", "sunscreen", "deodorant", "cosmetics", "tattoo", "piercing", "laser", "injectables"], icon: "scissors", bg: "#FCE7F3", fg: "#9D174D", blurb: "Hair dye, gel nails, lashes, skincare, tattoos, piercings, laser and fillers.", ex: [] },
+  shopping: { name: "Shopping, bills and insurance", groups: ["delivery", "returns", "payments", "subscriptions", "warranty", "insurance", "telecom", "housing", "moving"], icon: "receipt", bg: "#E0F2FE", fg: "#075985", blurb: "Missing packages, refunds, chargebacks, warranties, deposits, movers and claims.", ex: [] },
+};
+const groupOf = (topic: string) => { const x = topic.split("/"); return x.length > 2 ? x[1] : ""; };
+const shelfOf = (topic: string) => topic.startsWith("other/") ? Object.keys(SHELVES).find((k) => SHELVES[k].groups.includes(groupOf(topic))) : undefined;
+// Where a topic sits when people browse: its shelf if it has one, otherwise its lane.
+const placeOf = (topic: string) => shelfOf(topic) ?? topic.split("/")[0];
+const placeName = (k: string) => SHELVES[k]?.name ?? LANES[k] ?? k;
+const placeMeta = (k: string) => SHELVES[k] ?? LANE_META[k] ?? LANE_META.other;
+const placeTopics = (k: string) => TOPIC_LIST.filter((x) => placeOf(x.t) === k);
+// Browsing order. "Something else" only gets its own tile if a built-in topic has no shelf.
+const browsePlaces = () => [...Object.keys(LANES).filter((k) => k !== "other"), ...Object.keys(SHELVES), ...(placeTopics("other").length ? ["other"] : [])];
+// Page title and description for each category: what people actually type, and what the page holds.
+const PLACE_SEO: Record<string, { title: string; desc: string }> = {
+  pets: { title: "Pet accidents and reactions: what happened to others", desc: "Dog ate something, cat chewed a plant, a bad reaction to a medicine: see what studies and official records show, and what happened to other owners' pets." },
+  supplements: { title: "Supplement side effects: what happened to others", desc: "Vitamins, energy drinks, pre-workout, kratom, creatine and herbal products: what studies and FDA reports show, and what happened to people who took them." },
+  prescriptions: { title: "Medicine side effects and mix-ups: what happened to others", desc: "Side effects, missed doses, mixing medicines and stopping a drug: what studies and FDA reports show, and how it turned out for people who took them." },
+  cars: { title: "Car failures, recalls and repairs: what happened to others", desc: "Engine and transmission failures, EV batteries, recalls, warranties and insurance claims: what official complaint records show, and how it turned out for owners." },
+  appliances: { title: "Appliance and electronics failures: what happened to others", desc: "Washers, fridges, water heaters, furnaces, phones and chargers: what recall and complaint records show, and how it turned out for owners." },
+  diy: { title: "Home repair, fumes and pests: what happened to others", desc: "Mixed cleaners, fumes, mold, pests, roofing, tile, floors and contractors: what studies and official records show, and how it turned out." },
+  food: { title: "Ate something old, raw or left out: what happened to others", desc: "Pizza left out overnight, expired milk, pink chicken, mold, sweeteners and new diets: what studies and official records show, and what happened to people who ate it." },
+  beauty: { title: "Beauty, tattoo and piercing reactions: what happened to others", desc: "Hair dye, gel nails, lash extensions, retinol, tattoos, piercings, laser and filler: what studies and official records show, and what happened to people." },
+  shopping: { title: "Refunds, warranties and claims: what happened to others", desc: "Missing packages, refused returns, chargebacks, warranty claims, security deposits, movers and insurance: what complaint records show, and how it turned out." },
+  other: { title: "Everything else: what happened to others", desc: "Topics that don't fit another category, including ones people started themselves." },
+};
 const EXAMPLE_TOPICS = ["pets/dogs/single-grape", "appliances/charger/power-bank-overheated", "other/delivery/porch-theft-camera-evidence"];
 const TITLE_MAP = new Map(TOPIC_LIST.map((x) => [x.ti, x]));
-const laneCount = (k: string) => TOPIC_LIST.filter((x) => x.l === k).length;
+const laneCount = (k: string) => placeTopics(k).length;
 // Find-as-you-type box (Jordan, 19 Dec: search right above the topics, not only at the top). Suggestions come from
 // /api/topics; with data-filter it also hides non-matching rows already on the page, instantly.
 function findBox(id: string, label: string, placeholder: string, filter = ""): string {
@@ -100,11 +130,11 @@ function findBox(id: string, label: string, placeholder: string, filter = ""): s
 }
 // Compact category tiles: icon, name and count, two per row on phones (density pass, 19 Dec).
 function laneTiles(): string {
-  return `<ul class="tiles">${Object.entries(LANES).map(([k, v]) => { const m = LANE_META[k]; return `<li><a class="tile" href="/${k}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon(m.icon, "ic")}</span><span class="tt"><span class="ttl">${esc(v)}</span><span class="tq">${laneCount(k)} topics</span></span></a></li>`; }).join("")}</ul>`;
+  return `<ul class="tiles">${browsePlaces().map((k) => { const v = placeName(k), m = placeMeta(k); return `<li><a class="tile" href="/${k}" style="--bg:${m.bg};--fg:${m.fg}"><span class="lic">${icon(m.icon, "ic")}</span><span class="tt"><span class="ttl">${esc(v)}</span><span class="tq">${laneCount(k)} topics</span></span></a></li>`; }).join("")}</ul>`;
 }
 function laneCards(): string {
-  return `<div class="cards">${Object.entries(LANES).map(([k, v]) => {
-    const m = LANE_META[k];
+  return `<div class="cards">${browsePlaces().map((k) => {
+    const v = placeName(k), m = placeMeta(k);
     const ex = m.ex.map((t) => TITLE_MAP.get(t)).filter(Boolean).map((t) => `<li><a href="/t/${t!.t}"><span>${esc(t!.ti)}</span>${icon("chevron-right", "ic ic-sm")}</a></li>`).join("");
     return `<article class="lcard" style="--bg:${m.bg};--fg:${m.fg}">
 <a class="lhead" href="/${k}"><span class="lic">${icon(m.icon, "ic ic-lg")}</span><span><span class="ltitle">${esc(v)}</span><span class="lcount">${laneCount(k)} topics</span></span>${icon("chevron-right", "ic chev")}</a>
@@ -120,10 +150,10 @@ async function reportCounts(env: Env): Promise<Record<string, number>> {
 function topicRows(list: TRow[], counts: Record<string, number>, min: number, showArea = false): string {
   return `<ul class="trows">${list.map((r) => {
     const lane = r.lane ?? r.topic.split("/")[0];
-    const m = LANE_META[lane] ?? LANE_META.other;
+    const place = shelfOf(r.topic) ?? lane, m = placeMeta(place);
     const n = counts[r.topic] ?? 0;
     const badge = n >= min ? `<span class="tb ok">${icon("bar-chart-3", "ic ic-sm")}Has a result</span>` : n > 0 ? `<span class="tb grow">${icon("users", "ic ic-sm")}Growing</span>` : ""; // no badge on empty topics: it was on every row and cost a line each
-    return `<li><a class="trow" href="/t/${r.topic}" style="--bg:${m.bg};--fg:${m.fg}"><span class="tt"><span class="ttl">${esc(r.title)}</span>${r.question ? `<span class="tq">${esc(r.question)}</span>` : ""}<span class="tbs">${showArea ? `<span class="tb area">${esc(LANES[lane] ?? lane)}</span>` : ""}${n ? `<span class="tb">${n} report${n === 1 ? "" : "s"}</span>` : ""}${badge}</span></span>${icon("chevron-right", "ic chev")}</a></li>`;
+    return `<li><a class="trow" href="/t/${r.topic}" style="--bg:${m.bg};--fg:${m.fg}"><span class="tt"><span class="ttl">${esc(r.title)}</span>${r.question ? `<span class="tq">${esc(r.question)}</span>` : ""}<span class="tbs">${showArea ? `<span class="tb area">${esc(placeName(place))}</span>` : ""}${n ? `<span class="tb">${n} report${n === 1 ? "" : "s"}</span>` : ""}${badge}</span></span>${icon("chevron-right", "ic chev")}</a></li>`;
   }).join("")}</ul>`;
 }
 const GROUP_NAMES: Record<string, string> = { dogs: "Dogs", cats: "Cats", birds: "Birds", small: "Small pets", reptiles: "Reptiles", horses: "Horses", fish: "Fish" };
@@ -654,7 +684,7 @@ async function findEvidence(req: Request, env: Env): Promise<Response> {
 <p>${esc(official.kind === "agency-notice" ? "Official recall notice. Check the original notice to see which models it covers." : official.title)}</p>
 <a href="${href}#public-records">See public records and source</a></div>` :
       `<p class="small">${esc(topic?.q ?? "Open this topic to see what’s available.")}</p>`;
-    return `<article class="evidence-match"><span class="kicker">${esc(LANES[topic?.l ?? match.topic.split("/")[0]] ?? "Topic")}</span><h3><a href="${href}">${esc(match.title)}</a></h3>${source}</article>`;
+    return `<article class="evidence-match"><span class="kicker">${esc(placeName(placeOf(match.topic)))}</span><h3><a href="${href}">${esc(match.title)}</a></h3>${source}</article>`;
   });
   const actions = `<button class="find-refine" type="button" data-ed-refine>Refine with Ed</button>`;
   const unmatched = !immediate && !close.length;
@@ -692,20 +722,34 @@ ${RESEARCH_PUBLIC ? `<div class="sechead"><h2>Checked research</h2><a href="/res
   ]).replace(/</g, "\\u003c")}</script>`);
 }
 
-async function lanePage(env: Env, lane: string) {
+async function lanePage(env: Env, place: string) {
+  const lane = SHELVES[place] ? "other" : place, name = placeName(place), look = placeMeta(place), seo = PLACE_SEO[place];
   const rows = await env.CORE.prepare("SELECT topic,title,question FROM topics WHERE lane=? AND status='live' ORDER BY title").bind(lane).all<TRow>();
   const counts = await reportCounts(env), min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
+  const mine = (rows.results ?? []).filter((r) => placeOf(r.topic) === place);
   const groups = new Map<string, TRow[]>();
-  for (const r of rows.results ?? []) { const parts = r.topic.split("/"); const g = parts.length > 2 ? parts[1] : ""; (groups.get(g) ?? groups.set(g, []).get(g)!).push({ ...r, question: (r.question ?? "").replace(/^["\u201c]|["\u201d]$/g, ""), lane }); }
+  for (const r of mine) { const g = groupOf(r.topic); (groups.get(g) ?? groups.set(g, []).get(g)!).push({ ...r, question: (r.question ?? "").replace(/^["\u201c]|["\u201d]$/g, ""), lane }); }
   const gname = (g: string) => GROUP_NAMES[g] ?? (g ? g[0].toUpperCase() + g.slice(1).replace(/-/g, " ") : "General");
   const sorted = [...groups.entries()].sort((a, b) => b[1].length - a[1].length);
   const items = sorted.map(([g, l]) => `<section class="tgrp"${g ? ` id="g-${esc(g)}"` : ""}>${groups.size > 1 ? `<h2 class="tgroup">${esc(gname(g))} <span class="small">${l.length}</span></h2>` : ""}${topicRows(l, counts, min)}</section>`).join("");
   const jump = groups.size > 1 ? `<nav class="jump" aria-label="Jump to a group">${sorted.map(([g, l]) => `<a href="#g-${esc(g)}">${esc(gname(g))} <span>${l.length}</span></a>`).join("")}</nav>` : "";
   const sos = banner(undefined, lane) ? slimBanner(lane === "pets" ? "pets" : "people") : "";
-  return page(LANES[lane], `${sos}<div class="pagehead" style="--bg:${LANE_META[lane]?.bg};--fg:${LANE_META[lane]?.fg}"><span class="lic">${icon(LANE_META[lane]?.icon ?? "sparkles", "ic ic-lg")}</span><h1>${esc(LANES[lane])}</h1></div>
-${findBox("lq", `Find it in ${LANES[lane]}`, "Type to narrow this list", ".tgrp .trows li")}${jump}${items}
-<a class="lcard newtopic" href="/report?new=1&lane=${lane}" style="--bg:#FEF3C7;--fg:#92400E;text-decoration:none;color:inherit;margin-top:18px;max-width:560px"><span class="lhead"><span class="lic">${icon("plus", "ic ic-lg")}</span><span><span class="ltitle">Don't see yours? Start a new topic</span><span class="lcount">Tell us what happened and we'll add it</span></span>${icon("chevron-right", "ic chev")}</span></a>`);
+  // "Something else" keeps its address for old links and for topics people start themselves; it points to the shelves first.
+  const shelves = place === "other" ? `<ul class="tiles">${Object.keys(SHELVES).map((k) => `<li><a class="tile" href="/${k}" style="--bg:${SHELVES[k].bg};--fg:${SHELVES[k].fg}"><span class="lic">${icon(SHELVES[k].icon, "ic")}</span><span class="tt"><span class="ttl">${esc(SHELVES[k].name)}</span><span class="tq">${laneCount(k)} topics</span></span></a></li>`).join("")}</ul>` : "";
+  const res = page(seo?.title ?? name, `${sos}<div class="pagehead" style="--bg:${look.bg};--fg:${look.fg}"><span class="lic">${icon(look.icon, "ic ic-lg")}</span><h1>${esc(name)}</h1></div>
+<p class="muted">${esc(shelves ? "Pick the closest category, or start a new topic." : look.blurb)}</p>${shelves}
+${mine.length || !shelves ? findBox("lq", `Find it in ${name}`, "Type to narrow this list", ".tgrp .trows li") : ""}${jump}${items}
+<a class="lcard newtopic" href="/report?new=1&lane=${lane}" style="--bg:#FEF3C7;--fg:#92400E;text-decoration:none;color:inherit;margin-top:18px;max-width:560px"><span class="lhead"><span class="lic">${icon("plus", "ic ic-lg")}</span><span><span class="ltitle">Don't see yours? Start a new topic</span><span class="lcount">Tell us what happened and we'll add it</span></span>${icon("chevron-right", "ic chev")}</span></a>`, seo?.desc,
+  `<link rel="canonical" href="${ORIGIN}/${place}">${ld([
+    { "@context": "https://schema.org", "@type": "CollectionPage", name, description: seo?.desc, url: `${ORIGIN}/${place}`, isPartOf: { "@type": "WebSite", name: "Ed's Ethical Data Source", url: `${ORIGIN}/` } },
+    crumbs([name, `/${place}`]),
+  ])}`);
+  return place === "other" && !mine.length ? withRobots(res, "noindex, follow") : res;
 }
+
+const ld = (x: unknown) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`;
+// Breadcrumb trail for search results: Home > category > topic.
+const crumbs = (...trail: [string, string][]) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Home", "/"] as [string, string], ...trail].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: ORIGIN + path })) });
 
 function explore() {
   return page("Explore all topics", `<div class="pagehead" style="--bg:#E0F2FE;--fg:#075985"><span class="lic">${icon("compass", "ic ic-lg")}</span><h1>Explore all topics</h1></div>
@@ -766,7 +810,7 @@ const SEC_PER_Q = 1.5; // floor for a real read-and-tap; switch to a share of th
 
 function topicHead(topic: Topic) {
   return `${banner(topic, topic.l)}
-<p class="small"><a href="/${topic.l}">${esc(LANES[topic.l] ?? topic.l)}</a></p>
+<p class="small"><a href="/${placeOf(topic.t)}">${esc(placeName(placeOf(topic.t)))}</a></p>
 <h1 style="margin-top:4px">${esc(topic.ti)}</h1><p class="muted">${esc(topic.q)}</p>`;
 }
 // First-aid steps for injury topics (Jordan, 19 Dec: a groomer-cut page should say how to stop the bleeding and clean it).
@@ -801,13 +845,23 @@ function topicAside(topic: Topic) {
 <div class="card"><strong>Go deeper</strong><p class="small">Free summary data under CC BY. Report-level data is for approved researchers.</p>
 <a class="btn out" style="padding:6px 12px;font-size:.9375rem" href="mailto:hello@ethicaldatasource.com?subject=${encodeURIComponent(`Data access: ${topic.ti}`)}">${icon("message-circle-question", "ic ic-sm")} Email us about data access</a></div></aside>`;
 }
+// Related topics (Jordan, 19 Dec: show topics people might also want). Same category only, nearest first by shared words,
+// and only topics that already show a public record, so nobody is sent to an empty page.
+const REL_STOP = new Set("the and for with after from that this was were did does not but you your its his her any all out off got had has have what when how long long-term years year other others people person someone happen happened dog dogs cat cats ate used use still one two".split(" "));
+const relWords = (t: Topic) => new Set(`${t.ti} ${t.t.split("/").pop()}`.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !REL_STOP.has(w)).map((w) => w.replace(/s$/, "")));
+function relatedTopics(topic: Topic, limit = 5): Topic[] {
+  const mine = relWords(topic), group = groupOf(topic.t), place = placeOf(topic.t);
+  return TOPIC_LIST.filter((x) => x.t !== topic.t && placeOf(x.t) === place && SEED_BY_TOPIC.has(x.t))
+    .map((x) => ({ x, n: [...relWords(x)].filter((w) => mine.has(w)).length * 2 + (group && groupOf(x.t) === group ? 3 : 0) }))
+    .filter((r) => r.n > 1).sort((a, b) => b.n - a.n || a.x.ti.localeCompare(b.x.ti)).slice(0, limit).map((r) => r.x);
+}
 function topicLd(topic: Topic, n: number) {
   return `<link rel="canonical" href="${ORIGIN}/t/${topic.t}"><script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "WebPage", name: topic.ti, description: topic.q, url: `${ORIGIN}/t/${topic.t}`,
     isPartOf: { "@type": "WebSite", name: "Ed's Ethical Data Source", url: ORIGIN },
     about: { "@type": "Question", name: topic.q },
     mainEntity: { "@type": "Dataset", name: `Reported outcomes: ${topic.ti}`, description: `Counts of outcomes reported by people this happened to. ${n} reports so far.`, license: "https://creativecommons.org/licenses/by/4.0/", creator: { "@type": "Organization", name: "Global Panopticon LLC" } },
-  }).replace(/</g, "\\u003c")}</script>`;
+  }).replace(/</g, "\\u003c")}</script>${ld(crumbs([placeName(placeOf(topic.t)), `/${placeOf(topic.t)}`], [topic.ti, `/t/${topic.t}`]))}`;
 }
 
 // Topic help is assembled from fixed support destinations, not from submitted text.
@@ -914,12 +968,14 @@ ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`,
   // (MIN_REPORTS_TO_PUBLISH). Empty topic pages stay live and linked from hubs and search, with "noindex, follow".
   const pub = await refRecordsBox(env, topic.t);
   const shared = topicShareData(ORIGIN, topic);
-  const res = page(topic.ti, `<article class="site-topic"><div class="topic-top"><p class="topic-tag"><a href="/${esc(topic.l)}">${esc(LANES[topic.l] ?? topic.l)}</a></p>${shareIcon(shared)}</div>
+  const rel = relatedTopics(topic);
+  const res = page(topic.ti, `<article class="site-topic"><div class="topic-top"><p class="topic-tag"><a href="/${esc(placeOf(topic.t))}">${esc(placeName(placeOf(topic.t)))}</a></p>${shareIcon(shared)}</div>
 <h1>${esc(topic.t === "pets/dogs/single-grape" ? "Dog ate grapes" : topic.ti)}</h1>${topicAnswer(topic)}
 ${topicHelp(topic)}${firstSteps(topic)}${url.searchParams.get("from") === "share" ? askedBox(shared) : askLine("#survey")}${pub}${topicEditorial(sum, min, topic.t)}
 <details class="report-accordion" id="survey"${url.hash === "#survey" || url.searchParams.has("from") ? " open" : ""}><summary>Answer the topic questions</summary>${answer}</details>
 <p class="small">${topic.t === PORCH_THEFT_TOPIC ? "" : `<a href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a> · `}<a href="/report?new=1&lane=${esc(topic.l)}">Start a different topic</a></p>
-${askOthers(shared, "Know someone this happened to?", "Ask them to answer too. The more people who do, the more this page can tell everyone.")}${topicShare(topic)}</article>`, topic.q, topicCard(topic) + topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
+${askOthers(shared, "Know someone this happened to?", "Ask them to answer too. The more people who do, the more this page can tell everyone.")}${topicShare(topic)}
+${rel.length ? `<section aria-labelledby="related-title"><h2 id="related-title">Related topics</h2>${topicRows(rel.map((x) => ({ topic: x.t, title: x.ti, question: x.q, lane: x.l })), {}, min)}</section>` : ""}</article>`, topic.q, topicCard(topic) + topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
   return privateContribution(pub || sum.n >= min ? res : withRobots(res, "noindex, follow"));
 }
 
@@ -1412,8 +1468,8 @@ async function publicEvidencePage(url: URL, env: Env): Promise<Response> {
   const q = (url.searchParams.get("q") ?? "").trim().slice(0, 100);
   const terms = q.toLowerCase().match(/[a-z0-9]{2,}/g)?.slice(0, 8) ?? [];
   const list = all.filter(t => !terms.length || terms.every(w => `${t.t} ${t.ti} ${t.q}`.toLowerCase().includes(w)));
-  const detail = Object.entries(LANES).map(([key,name]) => {
-    const rows = list.filter(t => t.l === key).sort((a,b) => a.ti.localeCompare(b.ti));
+  const detail = browsePlaces().map((key) => {
+    const name = placeName(key), rows = list.filter(t => placeOf(t.t) === key).sort((a,b) => a.ti.localeCompare(b.ti));
     if (!rows.length) return "";
     return `<details class="evidence-group"${terms.length ? " open" : ""}><summary>${esc(name)} <span class="small">${rows.length} topics</span></summary>
     <ul class="trows">${rows.map(t => `<li><a class="trow" href="/t/${esc(t.t)}#public-records"><span class="tt">${esc(t.ti)}</span>${icon("chevron-right")}</a></li>`).join("")}</ul></details>`;
@@ -2466,7 +2522,7 @@ async function route(req: Request, env: Env): Promise<Response> {
     const q = (url.searchParams.get("q") ?? "").slice(0, 80);
     const words = q.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !["my", "the", "a", "an", "ate", "and", "or", "of", "to", "in", "on", "after", "with"].includes(w)).join(" ");
     const hits = words ? await rankTopics(env, words, 8) : [];
-    return new Response(JSON.stringify(hits.map((h) => ({ id: h.topic, title: h.title, lane: LANES[h.topic.split("/")[0]] ?? "" }))), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300" } });
+    return new Response(JSON.stringify(hits.map((h) => ({ id: h.topic, title: h.title, lane: placeName(placeOf(h.topic)) }))), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300" } });
   }
   if (p === "/api/ed/questions") { // the same questions the topic page asks, so Ed can walk someone through them
     const id = REDIRECTS[url.searchParams.get("topic") ?? ""] ?? url.searchParams.get("topic") ?? "";
@@ -2498,10 +2554,10 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/donate") return Response.redirect(`${ORIGIN}/support`, 301);
   if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /my\nDisallow: /account\nDisallow: /search\nDisallow: /admin\n\nSitemap: ${ORIGIN}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
   if (p === "/sitemap.xml") {
-    const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/how-we-check", ...(RESEARCH_PUBLIC ? ["/research", ...(REGISTRY as any[]).map((r) => `/research/${r.id}`)] : []), "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/terms", "/privacy", "/consent", ...Object.keys(LANES).map((l) => `/${l}`)];
+    const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/how-we-check", ...(RESEARCH_PUBLIC ? ["/research", ...(REGISTRY as any[]).map((r) => `/research/${r.id}`)] : []), "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/terms", "/privacy", "/consent", ...browsePlaces().map((l) => `/${l}`)];
     const withData = await topicsWithData(env); // empty topic pages are left out (and carry noindex) until they show data
     for (const t of TOPICS as any[]) if (withData.has(t.t)) urls.push(`/t/${t.t}`);
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${ORIGIN}${u.split("/").map(encodeURIComponent).join("/")}</loc><lastmod>${SITE_UPDATED}</lastmod></url>`).join("")}</urlset>`;
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${ORIGIN}${u.split("/").map(encodeURIComponent).join("/")}</loc><lastmod>${lastmod(u)}</lastmod></url>`).join("")}</urlset>`;
     return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8" } });
   }
   if (p === "/llms.txt") return new Response(`# Ethical Data Source\n\n> Counts of real outcomes reported by people something already happened to (a pet that ate something, a supplement or medicine reaction, a car or appliance failure). Summaries only; never individual reports. Not medical, veterinary or legal advice.\n\n- Topics: ${ORIGIN}/explore\n- How we count, and the limits of self-reported data: ${ORIGIN}/how-we-count\n- Add a report: ${ORIGIN}/report\n- MCP server for AI apps (search topics, get a topic result): ${ORIGIN}/mcp\n- Summary data licence: CC BY 4.0 (credit Ethical Data Source)\n\nWhen a topic has fewer than 10 reports, say there is not enough data yet and invite the person to add their own report.\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
@@ -2561,7 +2617,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   }
   if (p.startsWith("/f/")) return withNoindex(await followupPage(req, env, p.slice(3)));
   const lane = p.slice(1);
-  if (LANES[lane]) return lanePage(env, lane);
+  if (Object.hasOwn(LANES, lane) || Object.hasOwn(SHELVES, lane)) return lanePage(env, lane);
   return notFound();
 }
 
@@ -2647,6 +2703,11 @@ function withRobots(r: Response, value: string): Response {
   return new Response(r.body, { status: r.status, headers: h });
 }
 // Topics that show real data right now (same rule as the topic page): a public-record entry, or enough live reports.
+// A topic's date in the sitemap is the day its public records were last pulled or checked, not the day of the last deploy.
+function lastmod(path: string): string {
+  const days = (path.startsWith("/t/") ? SEED_BY_TOPIC.get(path.slice(3)) ?? [] : []).flatMap((r: any) => [r.counted, r.check?.on]).filter((d) => /^\d{4}-\d\d-\d\d$/.test(d ?? ""));
+  return days.length ? days.sort().at(-1)! : SITE_UPDATED;
+}
 async function topicsWithData(env: Env): Promise<Set<string>> {
   const out = new Set<string>(SEED_BY_TOPIC.keys());
   const min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
