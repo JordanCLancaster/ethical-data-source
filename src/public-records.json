@@ -28720,5 +28720,205 @@
   "methods": "M4",
   "note": "Counted from the full recall list on December 21, 2026. We left out countertop ovens, air fryers and commercial machines.",
   "kind": "export"
+ },
+ {
+  "id": "nhtsa-recallfile-do-not-drive",
+  "topics": [
+   "cars/recalls/do-not-drive-recall"
+  ],
+  "source": "NHTSA vehicle and equipment recall file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Recalls that told owners not to drive, or to park outside",
+  "lines": [
+   "182 vehicle recalls since 2010 told owners not to drive until the repair was done. 44 of them are about air bags, and the biggest ones are.",
+   "The largest covered 4.6 million Chrysler, Dodge and Ram vehicles in 2016.",
+   "Another 122 recalls told owners to park outside, nearly all for fire risk. Together they cover about 16 million vehicles.",
+   "Park-outside recalls are far more common now: 75 from 2021 to 2025, against 13 from 2016 to 2020.",
+   "The largest covered 1.7 million Kia and 1.6 million Hyundai vehicles in September 2023.",
+   "We searched for wording, so a few may be missed. The counts include RVs, trucks and buses. Look up your VIN at nhtsa.gov/recalls. Two recalls gave both warnings."
+  ],
+  "period": "2010 to December 16, 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "We searched the defect, risk and repair descriptions for the wording. Recall numbers: 16V352, 23V651, 23V652."
+ },
+ {
+  "id": "nhtsa-recallfile-not-ready",
+  "topics": [
+   "cars/recalls/dealer-wont-do-recall",
+   "cars/recalls/parts-not-available-wait"
+  ],
+  "source": "NHTSA vehicle and equipment recall file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Recalls where the fix wasn't ready at first",
+  "lines": [
+   "570 of 13,847 vehicle recalls since 2010 (4%) mention an interim letter. That is a first notice sent to owners before the fix is ready.",
+   "By year: 218 from 2016 to 2020, 150 from 2021 to 2025, and 76 so far in 2026.",
+   "When you get one, the dealer may have no parts or repair steps yet. A second letter says when the repair can be done.",
+   "We searched for wording, so a few may be missed. The counts include RVs, trucks and buses. Look up your VIN at nhtsa.gov/recalls. The file doesn't say how long owners waited, or how many dealers turned people away."
+  ],
+  "period": "2010 to December 16, 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "We searched the defect, risk and repair descriptions for the wording."
+ },
+ {
+  "id": "nhtsa-recallfile-buyback",
+  "topics": [
+   "cars/engine/engine-buyback-after-failure"
+  ],
+  "source": "NHTSA vehicle and equipment recall file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Recalls where the carmaker might buy the car back",
+  "lines": [
+   "39 of 13,847 vehicle recalls since 2010 mention the maker buying the vehicle back.",
+   "The largest is a 2023 recall of 616,128 Honda CR-Vs from 2007 to 2011. Honda may offer to buy one back if the frame is too rusted to fix.",
+   "Only a few of the 39 involve an engine part, and those cover small numbers of cars.",
+   "We searched for wording, so a few may be missed. The counts include RVs, trucks and buses. Look up your VIN at nhtsa.gov/recalls. These are safety recalls. The file doesn't cover buybacks under a warranty or a state lemon law."
+  ],
+  "period": "2010 to December 16, 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "We searched the defect, risk and repair descriptions for the wording. Recall numbers: 23V228."
+ },
+ {
+  "id": "nhtsa-recallfile-tire-failure",
+  "topics": [
+   "cars/tires/blowout-highway-what-happened",
+   "cars/tires/tire-recall-never-notified"
+  ],
+  "source": "NHTSA vehicle and equipment recall file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Tire recalls for tread coming apart or fast air loss",
+  "lines": [
+   "123 tire recalls since 2010 mention the tread or belt separating, a cracked sidewall or fast air loss. They cover about 4.8 million tires.",
+   "The largest were 1.2 million Michelin LTX M/S tires (December 2013), 799,900 BFGoodrich and Uniroyal light truck tires (July 2012) and 430,298 Cooper-made tires (February 2021).",
+   "The count has stayed about level: 35 from 2016 to 2020 and 34 from 2021 to 2025.",
+   "In the largest ones, dealers replaced the tires for free.",
+   "A recall covers tires that could have the defect. It is not a count of blowouts."
+  ],
+  "period": "2010 to December 16, 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "We searched the defect, risk and repair descriptions for the wording. Recall numbers: 13T012, 12T019, 21T002."
+ },
+ {
+  "id": "nhtsa-recallfile-ev-chargers",
+  "topics": [
+   "cars/ev/home-charger-install-problems"
+  ],
+  "source": "NHTSA vehicle and equipment recall file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Recalls of EV charging equipment",
+  "lines": [
+   "We found 9 recalls since 2012 of home chargers, portable charging cords and plug adapters.",
+   "The largest was GM and Webasto in August 2023: about 9,423 portable cords that might keep charging after losing their ground connection.",
+   "AeroVironment and BMW TurboCord units were recalled in 2018 because a part could fail and cause a shock or fire.",
+   "Four of the 9 are adapters that go between the plug and the car. Some could come loose or overheat.",
+   "These are defects in the equipment, not problems with the installation. Some chargers are recalled by the CPSC instead, and those aren't counted here."
+  ],
+  "period": "2010 to December 16, 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "We searched the defect, risk and repair descriptions for the wording. Recall numbers: 12E033, 13E018, 18E086, 18E092, 23E065, 24E033, 24E059, 24E081, 24E093."
+ },
+ {
+  "id": "nhtsa-bulletin-gm-ev-range",
+  "topics": [
+   "cars/ev/cold-weather-range-loss",
+   "cars/ev/cold-weather-range-loss-ford-mach-e-vw-id4"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "GM and Ford on why electric range drops",
+  "lines": [
+   "GM told dealers that all electric cars go less far in cold or hot weather. The battery stores less, and the heater or air conditioning uses power.",
+   "Both said tire pressure, hills and driving style matter too.",
+   "Ford said range that varies may not mean anything is wrong with the battery or charging. It added that tires with a more aggressive tread cut range.",
+   "GM said the best range comes with the heat, air conditioning and fan off.",
+   "These are for older cars, such as the Chevy Volt and Spark EV, Cadillac ELR and Ford Focus Electric, not the Mach-E or ID.4. The bulletins don't give a mileage loss."
+  ],
+  "period": "filed 2015 to 2019",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10095521, 10095161."
+ },
+ {
+  "id": "nhtsa-bulletin-ford-evgo-dropout",
+  "topics": [
+   "cars/ev/charger-ran-out-of-range-stranded"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Ford electric cars that stopped charging at some EVgo stations",
+  "lines": [
+   "Some 2021 to 2022 Mustang Mach-E, 2022 F-150 Lightning and 2022 E-Transit vehicles could stop fast charging partway at certain EVgo stations.",
+   "The car showed a red flashing light, with a charge failure message on the screen and in the FordPass app.",
+   "The fix was a software update at the dealer.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2020 to 2024",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10216042."
+ },
+ {
+  "id": "nhtsa-bulletin-bmw-goodwill",
+  "topics": [
+   "cars/engine/goodwill-request-outcome",
+   "cars/engine/failure-just-after-warranty"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "How BMW dealers decide on free help after the warranty",
+  "lines": [
+   "BMW lets some dealers approve \"goodwill\" help on the spot, without asking the company first. The mileage limit went up to 110,000 from 96,000.",
+   "Dealers are told to weigh the cost of the repair, the condition of the car, and how long ago or how many miles ago coverage ended.",
+   "They also look at whether a BMW center did the upkeep, whether the owner has other BMWs, and whether the owner would face unusual hardship.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2019",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10146876."
+ },
+ {
+  "id": "nhtsa-bulletin-brake-rotors",
+  "topics": [
+   "cars/brakes/shop-upsell-rotors",
+   "cars/brakes/pads-rotors-how-long-lasted"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "BMW on when brake rotors need replacing",
+  "lines": [
+   "For its M cars, BMW told dealers that hairline cracks on a rotor are normal and that rotors should not be replaced for looks alone.",
+   "Replace them if a crack is longer than 13 mm, or if the rotor is thinner than its minimum.",
+   "Shaking from rusty rotors usually fades with normal driving and needs no parts.",
+   "When rotors are replaced, BMW says to do both sides and put in new pads.",
+   "This is for BMW M cars with compound brakes. Other cars have their own limits."
+  ],
+  "period": "filed 2015 to 2019",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10147242."
+ },
+ {
+  "id": "nhtsa-bulletin-tpms-causes",
+  "topics": [
+   "cars/tires/tpms-warning-no-leak"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Nissan and Infiniti on what sets off the tire pressure light",
+  "lines": [
+   "The bulletins list causes besides a leaking tire: a change in air temperature or altitude, a leaking sensor, wheels from another maker, and radio interference.",
+   "They also cover tire sealers, and moving wheels from one car to another without registering the sensors.",
+   "Check the pressure with a gauge first, because the light can also mean a real leak. The file gives only a summary, with no count of cars."
+  ],
+  "period": "filed 2010 to 2019",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10054527, 10192639."
  }
 ]
