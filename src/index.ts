@@ -25,6 +25,8 @@ import MOVES from "./topic-moves.json"; // 19 Dec topic review: merged ids -> ta
 const REDIRECTS = (MOVES as any).redirects as Record<string, string>;
 const DROPPED = (MOVES as any).dropped as Record<string, string>;
 import LEGAL from "./legal.md";
+import ABOUT_MD from "./about.md";
+import HEALTH_DATA_MD from "./health-data.md";
 import CONSENT_DOC from "./consent.md";
 import { mcpEndpoint } from "./mcp";
 import { edChat, ED_MODELS, edNeedsUrgentHelp, edSearchWords } from "./edchat";
@@ -523,7 +525,7 @@ function page(title: string, body: string, desc = "Real outcomes from people it 
 <footer><div class="wrap"><div style="display:flex;align-items:center;gap:14px;margin-bottom:10px"><span style="font-weight:700;color:#FFFEFA;font-size:20px">Ed's Ethical Data Source</span></div>
 <p class="small" style="color:#B6C2CF">Reports from people it already happened to. We never ask anyone to test anything. This is not medical, veterinary or legal advice. In an emergency, call 911.</p>
 <p class="small" style="color:#FDF3DC">We're new and growing fast, so we may get things wrong. Spot a problem or have an idea? <a href="/feedback">Tell us</a>.</p>
-<p><a href="/accessibility">Accessibility</a><a href="/public-records">Public records</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/support">Support us</a><a href="/guides">Guides</a><a href="/licenses">Licenses</a><a href="/anonymous#tips">How to stay anonymous</a><a href="/witness">Willing Witness</a>${RESEARCH_PUBLIC ? `<a href="/research">Checked research</a>` : ""}<a href="/my">Update or delete a report</a></p>
+<p><a href="/about">About</a><a href="/accessibility">Accessibility</a><a href="/public-records">Public records</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/health-data-privacy">Consumer health data privacy</a><a href="/consent">Consent and your data</a><a href="/how-we-count">How we count</a><a href="/feedback">Feedback</a><a href="/support">Support us</a><a href="/guides">Guides</a><a href="/licenses">Licenses</a><a href="/anonymous#tips">How to stay anonymous</a><a href="/witness">Willing Witness</a>${RESEARCH_PUBLIC ? `<a href="/research">Checked research</a>` : ""}<a href="/my">Update or delete a report</a></p>
 <p class="small" style="color:#B6C2CF">Ethical Data Source is operated by Global Panopticon LLC. Contact: <a href="mailto:hello@ethicaldatasource.com">hello@ethicaldatasource.com</a>.</p></div></footer></body></html>`;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
 }
@@ -2556,7 +2558,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/donate") return Response.redirect(`${ORIGIN}/support`, 301);
   if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /my\nDisallow: /account\nDisallow: /search\nDisallow: /admin\n\nSitemap: ${ORIGIN}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
   if (p === "/sitemap.xml") {
-    const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/how-we-check", ...(RESEARCH_PUBLIC ? ["/research", ...(REGISTRY as any[]).map((r) => `/research/${r.id}`)] : []), "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/terms", "/privacy", "/consent", ...browsePlaces().map((l) => `/${l}`)];
+    const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/how-we-check", ...(RESEARCH_PUBLIC ? ["/research", ...(REGISTRY as any[]).map((r) => `/research/${r.id}`)] : []), "/support", "/licenses", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/about", "/terms", "/privacy", "/health-data-privacy", "/consent", ...browsePlaces().map((l) => `/${l}`)];
     const withData = await topicsWithData(env); // empty topic pages are left out (and carry noindex) until they show data
     for (const t of TOPICS as any[]) if (withData.has(t.t)) urls.push(`/t/${t.t}`);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${ORIGIN}${u.split("/").map(encodeURIComponent).join("/")}</loc><lastmod>${lastmod(u)}</lastmod></url>`).join("")}</urlset>`;
@@ -2571,6 +2573,11 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/explore") return explore();
   if (p === "/public-records") return publicEvidencePage(url, env);
   if (p === "/accessibility") return accessibilityPage();
+  if (p === "/about") return page("About", md(ABOUT_MD), "Who runs Ed's Ethical Data Source, how it's paid for, how reports are checked, where AI is used, and how to reach us.", `<link rel="canonical" href="${ORIGIN}/about">${ld({
+    "@context": "https://schema.org", "@type": "Organization", name: "Ethical Data Source", alternateName: "Ed's Ethical Data Source", legalName: "Global Panopticon LLC", url: `${ORIGIN}/`, logo: `${ORIGIN}/brand/icon-512.png`, email: "hello@ethicaldatasource.com",
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: "hello@ethicaldatasource.com" },
+  })}`);
+  if (p === "/health-data-privacy") return page("Consumer Health Data Privacy Policy", md(HEALTH_DATA_MD), "What health information people send us, why, who it's shared with, and how to see it, withdraw consent or delete it.", `<link rel="canonical" href="${ORIGIN}/health-data-privacy">`);
   if (p === "/search") { const rl = await overLimit(env.RL_READ, req, "search"); if (rl) return rl; return withNoindex(await search(env, url.searchParams.get("q") ?? "")); }
   if (p === "/report/search") {
     if (req.method !== "POST") return redirect("/report");

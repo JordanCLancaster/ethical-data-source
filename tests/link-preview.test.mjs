@@ -19,5 +19,5 @@ test("public pages carry one full set of link preview tags in the raw HTML",asyn
 });
 test("the address tag drops query strings, and missing pages don't get one",async()=>{
   assert.equal(tags(await (await get("/privacy?utm_source=x")).text(),"og:url")[0],"https://ethicaldatasource.com/privacy");
-  const r=await get("/about");assert.equal(r.status,404);const h=await r.text();assert.equal(tags(h,"og:url").length,0);assert.doesNotMatch(h,/<!--og:url-->/);
+  const r=await get("/no-such-page");assert.equal(r.status,404);const h=await r.text();assert.equal(tags(h,"og:url").length,0);assert.doesNotMatch(h,/<!--og:url-->/);
 });
