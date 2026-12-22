@@ -462,9 +462,21 @@ main h1{font-size:clamp(1.5rem,5.5vw,2rem);margin:4px 0}
 
 const ORIGIN = "https://ethicaldatasource.com";
 const SITE_UPDATED = "2026-12-21"; // bump when page content changes (sitemap lastmod)
+const OG_ALT = "Ed's Ethical Data Source logo: an owl with glasses holding a pencil and a clipboard, next to the words \"What happened to others when it happened to them?\"";
+// Pages without a canonical link don't know their own address, so ogUrl() fills this in from the request.
+const OG_URL_SLOT = "<!--og:url-->";
+const NO_PREVIEW = /^\/(admin|my|account|search|api|f|verify)(\/|$)/;
+async function ogUrl(req: Request, res: Response): Promise<Response> {
+  if (!res.headers.get("content-type")?.startsWith("text/html")) return res;
+  const html = await res.text();
+  const path = new URL(req.url).pathname.replace(/\/+$/, "") || "/";
+  const tag = res.status === 200 && !NO_PREVIEW.test(path) ? `<meta property="og:url" content="${ORIGIN}${esc(path)}">` : "";
+  return new Response(html.replace(OG_URL_SLOT, () => tag), { status: res.status, statusText: res.statusText, headers: res.headers });
+}
 function page(title: string, body: string, desc = "Real outcomes from people it already happened to.", head = ""): Response {
+  const canonical = head.match(/<link rel="canonical" href="([^"]+)">/)?.[1];
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} | Ed's Ethical Data Source</title><link rel="icon" type="image/svg+xml" href="/brand/ed.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0C4A6E"><meta name="apple-mobile-web-app-title" content="Ed's EDS"><meta name="theme-color" content="#0C4A6E"><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ed's Ethical Data Source"><meta property="og:type" content="website"><meta property="og:image" content="${ORIGIN}/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">${head}<style>${CSS}${SITE_DESIGN}</style><script src="/app.js" defer></script></head><body class="site-design"><a class="skip" href="#main">Skip to content</a>
+<title>${esc(title)} | Ed's Ethical Data Source</title><link rel="icon" type="image/svg+xml" href="/brand/ed.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0C4A6E"><meta name="apple-mobile-web-app-title" content="Ed's EDS"><meta name="theme-color" content="#0C4A6E"><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ed's Ethical Data Source"><meta property="og:type" content="website"><meta property="og:image" content="${ORIGIN}/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(OG_ALT)}">${canonical ? `<meta property="og:url" content="${canonical}">` : OG_URL_SLOT}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${ORIGIN}/brand/og.png"><meta name="twitter:image:alt" content="${esc(OG_ALT)}">${head}<style>${CSS}${SITE_DESIGN}</style><script src="/app.js" defer></script></head><body class="site-design"><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><a class="logo" href="/"><span class="logoed">${ED_SVG}</span>Ed's Ethical Data Source</a><nav class="nav" aria-label="Main"><a href="/explore">${icon("search")}<span>Search</span></a><a href="/report">${icon("pen-line")}<span class="lg">Add a report</span><span class="sm">Add report</span></a><a href="/anonymous">${icon("hat-glasses")}<span>Anonymous</span></a><a href="/account">${icon("circle-user")}<span>Account</span></a></nav></div></header>
 <main class="wrap" id="main" tabindex="-1">${body}</main>
 <footer><div class="wrap"><div style="display:flex;align-items:center;gap:14px;margin-bottom:10px"><span style="font-weight:700;color:#FFFEFA;font-size:20px">Ed's Ethical Data Source</span></div>
@@ -2575,10 +2587,10 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     try {
       if (req.method === "HEAD") {
-        const r = secure(await route(new Request(req.url, { method: "GET", headers: req.headers }), env));
+        const r = secure(await ogUrl(req, await route(new Request(req.url, { method: "GET", headers: req.headers }), env)));
         return new Response(null, { status: r.status, headers: r.headers });
       }
-      return secure(await route(req, env));
+      return secure(await ogUrl(req, await route(req, env)));
     } catch (e) {
       console.error(e);
       return secure(new Response("Something went wrong on our side. Please try again.", { status: 500 }));
