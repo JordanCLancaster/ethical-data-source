@@ -15322,15 +15322,23 @@
   "source_url": "https://doi.org/10.4081/dr.2017.7198",
   "title": "Case report: a woman whose eyelid rash came from artificial nails",
   "lines": [
+   "Patch testing found she was allergic to three of the acrylates used in gel nails.",
    "She was a 45-year-old accountant, so she hadn't worked with nails.",
+   "The rash cleared with a steroid cream once the nails came off.",
+   "Eyelid skin is very thin, and the allergen gets there on the hands or through the air, not from the eyes touching the nails.",
    "The authors say a rash on the eyelids from nails is rarely seen.",
    "This is only one person, so it can't show how often this happens."
   ],
   "period": "2017",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-29757951",
@@ -15367,16 +15375,25 @@
   "source_url": "https://doi.org/10.1136/bcr-2018-224185",
   "title": "Case report: a woman who took 5,000 milligrams of caffeine by mistake",
   "lines": [
-   "It was pure caffeine meant for a pre-workout drink.",
-   "She nearly fainted, and her heartbeat became dangerous.",
-   "She was treated in the hospital and went home 5 days later with no symptoms.",
+   "She measured the pure caffeine with the scoop from her protein powder and took 5,000 mg instead of the 300 mg dose.",
+   "That was 89 mg for every kilogram she weighed. Swallowing more than 5,000 mg can kill.",
+   "Within half an hour she felt sick and dizzy, then nearly fainted and vomited.",
+   "Her heart went to 160 beats a minute in a dangerous rhythm, and her blood potassium dropped hard.",
+   "A beta blocker in the vein fixed the rhythm, and she was watched for 2 days in intensive care.",
+   "She went home 5 days later and was still fine 6 months on.",
    "She got to the hospital within 30 minutes. This is only one person, so it can't show how often this happens."
   ],
   "period": "2018",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-28438661",
@@ -15446,15 +15463,25 @@
   "source_url": "https://doi.org/10.1016/j.fochx.2024.101563",
   "title": "Lab study: how far mold poisons spread in bread",
   "lines": [
-   "For most molds, the poisons stayed in the moldy spot and right below it.",
+   "Five molds were grown on five kinds of bread, and the poisons were measured at the mold and 3 cm away.",
+   "For most molds the poisons stayed in the moldy spot and right below it, and were undetectable 3 cm away in the toast.",
    "One poison, citrinin, spread through almost all of the bread that was tested.",
-   "No one ate the bread. The authors suggest cutting off mold for animal feed, not for people."
+   "At the mold spot, 1 gram of the bread already carried about 40 times the daily amount Europe's food safety body calls no concern for the kidneys. Three centimetres away it took 17 grams, and two slices down 50 grams. A normal portion of bread is more than 50 grams.",
+   "Toast with preservatives grew mold more slowly, and took two weeks to grow as much as the other breads did in one.",
+   "Six uninvited molds also grew on the cut loaves, probably from the bakery or the packaging.",
+   "No one ate the bread. The authors say it is not advisable to eat partly moldy bread."
   ],
   "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-17118875",
@@ -15619,16 +15646,24 @@
   "source_url": "https://doi.org/10.1128/mBio.01390-14",
   "title": "Study: yogurt with mold in it that made people sick",
   "lines": [
-   "More than 200 people told the FDA they had nausea, vomiting or diarrhea.",
-   "The company took the yogurt off the market.",
-   "In tests, the mold made mice and insects sick.",
-   "The cause was mold in the yogurt when it was sold, not its date."
+   "More than 200 people reported nausea, vomiting, cramps or diarrhea after eating it. The paper gives the number as more than 200 in one place and more than 300 in another.",
+   "The company recalled the yogurt, and the mold was identified as Mucor circinelloides.",
+   "The researchers grew the mold from a recalled tub and found it was the strain of this species most often seen in human infections.",
+   "Injected into the blood of mice and into wax moth larvae, it killed. Fed to mice by mouth it caused no clear illness, but it came through alive in their droppings.",
+   "Nobody has shown this mold caused the illnesses, and a toxin it makes is the other possibility.",
+   "The risk is mainly for people with a weakened immune system. The cause was mold in the yogurt when it was sold, not its date."
   ],
   "period": "2014",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-9099658",
@@ -15702,16 +15737,25 @@
   "source_url": "https://doi.org/10.3389/fnut.2020.00020",
   "title": "Study: what people online said about the \"keto flu\"",
   "lines": [
-   "101 of 300 forum users described having it themselves.",
-   "Common complaints were headache, tiredness, nausea, dizziness and an upset stomach.",
-   "Reports were most common early on and faded after 4 weeks.",
-   "These are posts from people who went online to talk about it. People who felt fine are missing."
+   "101 of 300 forum users described having it themselves, across 43 forums and 448 posts.",
+   "Common complaints were headache, tiredness, nausea, dizziness and an upset stomach, with 54 different symptoms in all.",
+   "Of the 60 who said how bad it was, 15 called it mild, 23 moderate and 22 severe.",
+   "Reports started a day or two in, peaked in the first week and faded after 4 weeks. The middle of the range was 9 or 10 days in.",
+   "The remedies people pushed most were more salt, electrolytes and broth.",
+   "Only 6 users said they had tested for ketosis at all, and only 2 of those were in it.",
+   "These are posts from people who went online to talk about it. People who felt fine are missing, and nobody checked what they actually ate."
   ],
   "period": "2020",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-15148063",
@@ -15741,16 +15785,25 @@
   "source_url": "https://doi.org/10.1080/07853890.2024.2305693",
   "title": "Trial: 65 students who went vegan or ate meat for 8 weeks",
   "lines": [
-   "The vegan group went to the bathroom slightly more often each week.",
-   "They did not have more belly discomfort, even at first.",
-   "They ate more fiber than the meat group.",
-   "These were young, fit students in Germany. One study can't tell you what will happen to you."
+   "Going vegan did not change how often people went: the vegan group's middle value went from 8 to 9 times a week and the meat group stayed at about 9.5, which is not a real difference.",
+   "Stool form barely changed in either group, and nobody reported leaking.",
+   "They did not have more belly discomfort, even in the first weeks, and their gut quality-of-life score did not drop.",
+   "The vegan group's fiber went from 27 to 35 grams a day, while the meat group's fell to 23.",
+   "Their calcium and zinc intake fell well below what Germany recommends.",
+   "Belly pain and constipation were reported slightly more often in the meat group.",
+   "65 healthy German students, 8 weeks, cooking for themselves. The vegans were all new to it, and ate less fiber than long-term vegans do."
   ],
   "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-22104320",
