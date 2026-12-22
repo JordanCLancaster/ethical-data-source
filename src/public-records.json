@@ -15199,7 +15199,8 @@
   "id": "study-pubmed-23592829",
   "topics": [
    "other/food/takeout-left-out-overnight",
-   "other/food/leftovers-past-4-days"
+   "other/food/leftovers-past-4-days",
+   "other/food/smelled-off-cooked-anyway"
   ],
   "source": "Clin Infect Dis, 2013, PubMed 23592829",
   "source_url": "https://doi.org/10.1093/cid/cit244",
@@ -23609,5 +23610,1903 @@
   "methods": "M4 M8 M9",
   "kind": "study",
   "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-28362114",
+  "topics": [
+   "other/nails/nail-technician-hand-reaction",
+   "other/nails/gel-fingertip-itch-rash"
+  ],
+  "source": "J Cutan Med Surg, 2017, PubMed 28362114",
+  "source_url": "https://doi.org/10.1177/1203475417701420",
+  "title": "Study: 6 nail technicians with a rash from gel and acrylic products",
+  "lines": [
+   "They had red, cracked skin on their hands and fingertips.",
+   "Some also had it on the face, neck or legs.",
+   "All six were allergic to HEMA.",
+   "Each was also allergic to ingredients that the usual allergy test doesn't check.",
+   "It is six people at one clinic who already had a rash."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29186266",
+  "topics": [
+   "other/nails/hema-free-gel-still-reacted"
+  ],
+  "source": "An Bras Dermatol, 2017, PubMed 29186266",
+  "source_url": "https://doi.org/10.1590/abd1806-4841.20175889",
+  "title": "Study: what is in nail polish sold as hypoallergenic",
+  "lines": [
+   "Most brands had at least one ingredient that can cause an allergy.",
+   "The authors say a patch test and the full ingredient list are the only way to know.",
+   "It looked at regular nail polish, not gel, and it read ingredient lists. It didn't test people."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30208743",
+  "topics": [
+   "other/hair/keratin-smoothing-fumes-symptoms"
+  ],
+  "source": "Drug Chem Toxicol, 2020, PubMed 30208743",
+  "source_url": "https://doi.org/10.1080/01480545.2018.1508215",
+  "title": "Study: formaldehyde in the air around 60 hairstylists doing straightening treatments",
+  "lines": [
+   "Over 15 minutes, the air had more formaldehyde than safety limits allow.",
+   "Stylists who had done it for more years had more signs of cell damage.",
+   "It was done in salons in Cairo. It measured the air and the workers, not clients or rashes."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26351198",
+  "topics": [
+   "other/hair/keratin-smoothing-fumes-symptoms"
+  ],
+  "source": "Environ Sci Pollut Res Int, 2016, PubMed 26351198",
+  "source_url": "https://doi.org/10.1007/s11356-015-5343-4",
+  "title": "Study: formaldehyde in six Brazilian salons",
+  "lines": [
+   "Products in four salons held 2.6% to 5.9% formaldehyde. Those salons had more of it in the air.",
+   "Two salons used products without it, and their air had the least.",
+   "Workers in the salons with more of it showed more DNA damage in their blood.",
+   "It covered 50 people. It doesn't report coughs or burning eyes."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37821068",
+  "topics": [
+   "other/hair/relaxer-long-term-use-health"
+  ],
+  "source": "Environ Res, 2023, PubMed 37821068",
+  "source_url": "https://doi.org/10.1016/j.envres.2023.117228",
+  "title": "Study: hair relaxers and cancer of the uterus in 44,798 Black women, 1997 to 2019",
+  "lines": [
+   "347 of them got it.",
+   "After menopause, women who had used relaxers for 20 years or more had 71% more risk than women who never or rarely did.",
+   "Before menopause there was no link.",
+   "It shows a link, not proof. The cancer was uncommon in every group."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20854194",
+  "topics": [
+   "other/hair/bleach-scalp-chemical-burn"
+  ],
+  "source": "Cutan Ocul Toxicol, 2010, PubMed 20854194",
+  "source_url": "https://doi.org/10.3109/15569527.2010.509852",
+  "title": "Review: 8 published cases of scalp burns from highlights",
+  "lines": [
+   "5 of the 8 were children or teens.",
+   "Some burns came from the chemicals. Others came from hot foil or a hair dryer.",
+   "These are only the cases that were written up, so it can't say how often it happens."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29550112",
+  "topics": [
+   "other/hair/bleach-scalp-chemical-burn"
+  ],
+  "source": "Ann Dermatol Venereol, 2018, PubMed 29550112",
+  "source_url": "https://doi.org/10.1016/j.annder.2018.02.004",
+  "title": "Case report: a 15-year-old with a deep scalp burn from hair bleach",
+  "lines": [
+   "It took about 4 months to heal.",
+   "It left a bald scar on top of her head.",
+   "The sore didn't show up right away.",
+   "It is one case, and the authors call it rare."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32390182",
+  "topics": [
+   "other/hair-dye/delayed-reaction-2-3-days"
+  ],
+  "source": "Contact Dermatitis, 2020, PubMed 32390182",
+  "source_url": "https://doi.org/10.1111/cod.13598",
+  "title": "Study: 501 people tested for hair dye allergy in Greece",
+  "lines": [
+   "362 of them were allergic to something in hair dye.",
+   "PPD was the most common cause, in 52%.",
+   "Customers mostly reacted on the scalp. Hairdressers mostly reacted on the hands.",
+   "59% of the customers had used dye for more than 10 years.",
+   "Everyone in it already seemed to have an allergy. It doesn't say how many days the rash took."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-34605159",
+  "topics": [
+   "other/tattoo/red-ink-reaction",
+   "other/brows/microblading-healing-infection"
+  ],
+  "source": "J Cosmet Dermatol, 2021, PubMed 34605159",
+  "source_url": "https://doi.org/10.1111/jocd.14498",
+  "title": "Study: 308 tattoo and permanent makeup problems at a tattoo clinic in the Netherlands",
+  "lines": [
+   "Half were allergic reactions to red ink.",
+   "92% were long-lasting.",
+   "Some started years after the tattoo was done.",
+   "These people were sent to a special clinic, so they are the worst cases. Early infections usually go to a regular doctor."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-38171996",
+  "topics": [
+   "other/lashes/eye-scratch-corneal"
+  ],
+  "source": "Cont Lens Anterior Eye, 2024, PubMed 38171996",
+  "source_url": "https://doi.org/10.1016/j.clae.2023.102109",
+  "title": "Study: the eyes of 32 people before and after lash extensions",
+  "lines": [
+   "After an hour, 84% had eye symptoms. Most often it felt like something was in the eye.",
+   "Small scratches on the eye surface were worst at one hour.",
+   "Tears dried fastest after a week.",
+   "By a week, comfort scores were back to about where they started.",
+   "It was a small group followed for one month."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33829632",
+  "topics": [
+   "other/lashes/lash-lift-reaction"
+  ],
+  "source": "J Cosmet Dermatol, 2021, PubMed 33829632",
+  "source_url": "https://doi.org/10.1111/jocd.14142",
+  "title": "Case report: an eyelid infection 2 days after a lash lift",
+  "lines": [
+   "A 55-year-old woman had red, swollen eyelids and discharge in both eyes.",
+   "It cleared within the first week on antibiotics.",
+   "It is one case. The authors say it was the first one published."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37130196",
+  "topics": [
+   "other/brows/microblading-healing-infection"
+  ],
+  "source": "Am J Dermatopathol, 2023, PubMed 37130196",
+  "source_url": "https://doi.org/10.1097/DAD.0000000000002449",
+  "title": "Review: 21 cases of lumps in the brows after microblading",
+  "lines": [
+   "About half were a reaction to the pigment.",
+   "The rest had sarcoidosis, and 7 of the 21 had it inside the body too.",
+   "These are rare cases that were written up. Lumps that come later aren't the same as an infection while healing."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-15867040",
+  "topics": [
+   "other/piercing/keloid-or-not"
+  ],
+  "source": "Pediatrics, 2005, PubMed 15867040",
+  "source_url": "https://doi.org/10.1542/peds.2004-1085",
+  "title": "Study: 32 people with keloids from ear piercing",
+  "lines": [
+   "Half got a keloid from their first piercing.",
+   "80% of those pierced at 11 or older got one, against 24% of those pierced younger.",
+   "Everyone in it had keloids already, so these aren't the odds for everyone who gets pierced."
+  ],
+  "period": "2005",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-14982914",
+  "topics": [
+   "other/piercing/ear-cartilage-bump"
+  ],
+  "source": "JAMA, 2004, PubMed 14982914",
+  "source_url": "https://doi.org/10.1001/jama.291.8.981",
+  "title": "Outbreak report: infected ear cartilage piercings at one shop in Oregon",
+  "lines": [
+   "118 people had 186 piercings. 7 had a proven infection and 18 more probably did.",
+   "4 of the 7 went to the hospital, and several were left with a misshapen ear.",
+   "All 7 had cartilage pierced with a piercing gun.",
+   "The germ was in the shop's bottle of disinfectant.",
+   "It is one shop. A simple bump isn't the same thing. Spreading redness, heat and pain in the cartilage needs a doctor fast."
+  ],
+  "period": "2004",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-8365147",
+  "topics": [
+   "other/piercing/metal-sensitivity"
+  ],
+  "source": "Contact Dermatitis, 1993, PubMed 8365147",
+  "source_url": "https://doi.org/10.1111/j.1600-0536.1993.tb04530.x",
+  "title": "Study: nickel allergy and pierced ears in 567 Danish people",
+  "lines": [
+   "15% of people with pierced ears were allergic to nickel.",
+   "2% of people without pierced ears were.",
+   "It was more common in women, 11%, than in men, 2%.",
+   "It is from 1993. Europe has since limited nickel in earrings."
+  ],
+  "period": "1993",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29282733",
+  "topics": [
+   "other/piercing/metal-sensitivity"
+  ],
+  "source": "Contact Dermatitis, 2018, PubMed 29282733",
+  "source_url": "https://doi.org/10.1111/cod.12941",
+  "title": "Lab tests: nickel coming off earrings and piercing jewelry in Germany, 2014",
+  "lines": [
+   "26 of 160 piercing posts gave off more nickel than the law allows (16%).",
+   "That hadn't improved since 2008.",
+   "These were sold in Germany, where the law limits nickel."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-14576669",
+  "topics": [
+   "other/laser/hair-removal-burn-blister"
+  ],
+  "source": "J Am Acad Dermatol, 2003, PubMed 14576669",
+  "source_url": "https://doi.org/10.1016/s0190-9622(03)02106-6",
+  "title": "Study: side effects of laser hair removal at several clinics",
+  "lines": [
+   "Side effects were uncommon, and most went away on their own.",
+   "They were most common in people with darker skin treated with a ruby laser.",
+   "The authors say an Nd:YAG laser is the better choice for darker skin.",
+   "The summary doesn't give the rate. Trained clinics did the treatments."
+  ],
+  "period": "2003",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-22270201",
+  "topics": [
+   "other/laser/hair-removal-burn-blister"
+  ],
+  "source": "J Drugs Dermatol, 2012, PubMed 22270201",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/22270201/",
+  "title": "Survey: 50 people with very dark skin after Nd:YAG laser hair removal",
+  "lines": [
+   "Nobody had blisters or scars.",
+   "Three had dark marks, which faded in 3 to 10 days.",
+   "It is a small survey at one center, using the laser type that suits dark skin."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-18654911",
+  "topics": [
+   "other/laser/hair-removal-burn-blister",
+   "other/laser/paradoxical-hair-growth",
+   "other/laser/hair-removal-bumps-ingrowns"
+  ],
+  "source": "J Dermatolog Treat, 2008, PubMed 18654911",
+  "source_url": "https://doi.org/10.1080/09546630802132627",
+  "title": "Study: 2,541 women who had IPL light hair removal in Iran",
+  "lines": [
+   "Burns, extra hair growth, hair turning white and inflamed hair bumps were the four main problems.",
+   "In the first 1,000 women, 75 got dark marks, 64 got blisters or raw spots, and 35 got inflamed bumps.",
+   "91 of the 2,541 grew more hair.",
+   "IPL is a bright light, not a laser. The settings were strong and the machines are older."
+  ],
+  "period": "2008",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-41494527",
+  "topics": [
+   "other/injectables/filler-migration"
+  ],
+  "source": "Plast Reconstr Surg, 2026, PubMed 41494527",
+  "source_url": "https://doi.org/10.1097/PRS.0000000000012772",
+  "title": "Ultrasound study: where lip filler ends up, 126 people",
+  "lines": [
+   "In most treated people the filler was in the lip muscle, often not where it was meant to go.",
+   "Filler put in with straight up-and-down shots went deeper and showed signs of moving.",
+   "Lips differ a lot from person to person, and that changed how the filler sat.",
+   "The summary doesn't say how many had filler that moved, or how long after."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-30636365",
+  "topics": [
+   "other/injectables/lip-filler-lumps"
+  ],
+  "source": "J Cosmet Dermatol, 2019, PubMed 30636365",
+  "source_url": "https://doi.org/10.1111/jocd.12861",
+  "title": "Review: lip filler in 3,965 people, 22 studies",
+  "lines": [
+   "Swelling, bruising, pain, redness and itching where the needle went in were the most common side effects.",
+   "The authors call it safe and effective.",
+   "The summary doesn't give a number for lumps. Another review says problems with lip filler are often not reported."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26855863",
+  "topics": [
+   "other/deodorant/detox-period-length"
+  ],
+  "source": "PeerJ, 2016, PubMed 26855863",
+  "source_url": "https://doi.org/10.7717/peerj.1605",
+  "title": "Study: armpit bacteria after people stopped using deodorant",
+  "lines": [
+   "Bacteria grew back within days, to about the level of people who never use any.",
+   "Two or more days after stopping, the mix of bacteria still differed from that of people who never use any.",
+   "It counted bacteria. It didn't measure smell, and it didn't test whether the body gets rid of toxins."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-40843925",
+  "topics": [
+   "other/deodorant/darkened-underarms"
+  ],
+  "source": "J Cosmet Dermatol, 2025, PubMed 40843925",
+  "source_url": "https://doi.org/10.1111/jocd.70418",
+  "title": "Review: treatments for dark underarms, 10 studies",
+  "lines": [
+   "Creams with niacinamide, desonide or glycolic acid lightened the skin.",
+   "Laser and light treatments worked too, and the laser hurt more.",
+   "Serious side effects weren't reported.",
+   "It is about treating dark underarms, not whether deodorant causes them. Desonide is a prescription steroid."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-26132456",
+  "topics": [
+   "other/skincare/at-home-peel-burn"
+  ],
+  "source": "Obstet Gynecol, 2015, PubMed 26132456",
+  "source_url": "https://doi.org/10.1097/AOG.0000000000000961",
+  "title": "Case report: a doctor burned by spilled 80% TCA acid",
+  "lines": [
+   "It caused a deep second-degree burn on her thigh.",
+   "She rinsed it for 5 minutes and it healed.",
+   "Nine months later the skin was slightly lighter.",
+   "It was a spill at work, not a face peel. The FDA has warned people not to use strong acid peels like TCA at home."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36279254",
+  "topics": [
+   "other/sunscreen/face-breakouts"
+  ],
+  "source": "Dermatitis, 2023, PubMed 36279254",
+  "source_url": "https://doi.org/10.1097/DER.0000000000000963",
+  "title": "Review: allergy to sunscreen ingredients",
+  "lines": [
+   "Oxybenzone is the one reported most.",
+   "No allergy to zinc oxide or titanium dioxide has been reported.",
+   "It covers allergic rashes, not acne. Other ingredients in a mineral sunscreen can still cause a rash."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-32348316",
+  "topics": [
+   "other/food/undercooked-pink-chicken-eaten",
+   "other/food/raw-chicken-bite-restaurant"
+  ],
+  "source": "PLoS One, 2020, PubMed 32348316",
+  "source_url": "https://doi.org/10.1371/journal.pone.0230928",
+  "title": "Study: how 75 homes in Europe decide chicken is done, with lab tests",
+  "lines": [
+   "Most people go by the color or the feel of the inside.",
+   "Chicken turns from pink to white below 140°F, before enough germs are dead.",
+   "Germs also survived on the sides that didn't touch the pan.",
+   "Few people used a thermometer.",
+   "It tested cooking, not who got sick. The US advice is 165°F in the thickest part."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23379281",
+  "topics": [
+   "other/food/soup-chili-left-in-pot-overnight",
+   "other/food/holiday-turkey-left-out",
+   "other/food/cooked-steak-left-out-overnight"
+  ],
+  "source": "Foodborne Pathog Dis, 2013, PubMed 23379281",
+  "source_url": "https://doi.org/10.1089/fpd.2012.1316",
+  "title": "CDC: 289 US outbreaks from Clostridium perfringens, 1998 to 2010",
+  "lines": [
+   "15,208 people got sick. 83 went to the hospital and 8 died.",
+   "Beef was behind 46% of the outbreaks tied to one food, and poultry behind 30%.",
+   "November and December had the most.",
+   "Restaurants made the food in 43% of them, and homes in 16%.",
+   "This germ grows in cooked meat that cools slowly or sits warm. The count only has outbreaks that were reported."
+  ],
+  "period": "2013",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27646622",
+  "topics": [
+   "other/food/mayo-salad-left-out"
+  ],
+  "source": "Zdr Varst, 2015, PubMed 27646622",
+  "source_url": "https://doi.org/10.1515/sjph-2015-0007",
+  "title": "Outbreak report: 104 people sick from a kitchen in Slovenia",
+  "lines": [
+   "French salad, a potato salad with mayonnaise, was the likely cause.",
+   "It started about 12 hours after eating and lasted about 22 hours.",
+   "Diarrhea, nausea and cramps were the main signs.",
+   "No food was left to test. The germ was Clostridium perfringens, and a cook had been sick first."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-37178053",
+  "topics": [
+   "other/food/expired-deli-meat"
+  ],
+  "source": "Public Health Rep, 2024, PubMed 37178053",
+  "source_url": "https://doi.org/10.1177/00333549231170220",
+  "title": "Outbreak report: hospital workers in Alaska sick after catered sandwiches",
+  "lines": [
+   "64 of the 79 people who ate the ham and pulled pork sandwiches got sick.",
+   "Almost all had diarrhea and cramps. Nobody went to the hospital.",
+   "Two germs that grow in food kept too warm were in the sandwiches.",
+   "The meat was cooked and neither expired nor raw. It shows what storage can do."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-21524343",
+  "topics": [
+   "other/food/raw-oysters"
+  ],
+  "source": "Epidemiol Infect, 2012, PubMed 21524343",
+  "source_url": "https://doi.org/10.1017/S0950268811000665",
+  "title": "Outbreak report: over 200 people sick from oysters at a North Carolina restaurant, 2009",
+  "lines": [
+   "The oysters had been steamed, but not enough. Some reached only 70°F.",
+   "The cause was norovirus.",
+   "In 1 of 5 homes, somebody else caught it from the person who ate out.",
+   "It is one restaurant."
+  ],
+  "period": "2012",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-17883318",
+  "topics": [
+   "other/food/raw-oysters"
+  ],
+  "source": "Foodborne Pathog Dis, 2007, PubMed 17883318",
+  "source_url": "https://doi.org/10.1089/fpd.2007.0015",
+  "title": "Outbreak report: norovirus from raw oysters in British Columbia, 2004",
+  "lines": [
+   "79 people got sick over 3 months.",
+   "The oysters came from 14 places far apart, so it wasn't one bad farm.",
+   "It counts only the cases that were found."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29166238",
+  "topics": [
+   "other/food/raw-cake-batter-or-flour"
+  ],
+  "source": "N Engl J Med, 2017, PubMed 29166238",
+  "source_url": "https://doi.org/10.1056/NEJMoa1615910",
+  "title": "Outbreak report: 56 people in 24 states sick from raw flour, 2015 to 2016",
+  "lines": [
+   "People who got sick were far more likely to have tasted raw dough or batter.",
+   "The same E. coli was found in the flour and in the people.",
+   "The flour came from one plant.",
+   "It counts only the cases that were found. Most flour is never cooked or treated to kill germs."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25865382",
+  "topics": [
+   "other/food/rare-burger-ground-beef"
+  ],
+  "source": "Epidemiol Infect, 2015, PubMed 25865382",
+  "source_url": "https://doi.org/10.1017/S0950268815000497",
+  "title": "Outbreak report: 136 people in 34 states sick from ground turkey, 2011",
+  "lines": [
+   "The company recalled 36 million pounds.",
+   "The Salmonella resisted several antibiotics.",
+   "The same germ was in leftover ground turkey in one sick person's home.",
+   "It was ground turkey, not beef. Grinding spreads germs all through both."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31638410",
+  "topics": [
+   "other/food/food-poisoning-leafy-greens"
+  ],
+  "source": "J Food Prot, 2019, PubMed 31638410",
+  "source_url": "https://doi.org/10.4315/0362-028X.JFP-19-014",
+  "title": "Review: 35 E. coli outbreaks from salad and leafy greens, 1995 to 2018",
+  "lines": [
+   "They made from 8 to more than 8,500 people sick.",
+   "The germ was found in the food itself in only 4 of the 35.",
+   "In 6, the same germ was in animal droppings near the fields.",
+   "It includes sprouts too. It counts outbreaks, not the chance of getting sick from one salad."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-16988647",
+  "topics": [
+   "other/food/erythritol-stomach",
+   "other/food/xylitol-gum-mints-lots"
+  ],
+  "source": "Eur J Clin Nutr, 2007, PubMed 16988647",
+  "source_url": "https://doi.org/10.1038/sj.ejcn.1602532",
+  "title": "Trial: 64 students drank erythritol, xylitol or sugar in water",
+  "lines": [
+   "20 g or 35 g of erythritol caused no more trouble than sugar.",
+   "50 g of erythritol caused more nausea and stomach rumbling.",
+   "35 g or 50 g of xylitol gave more people watery stool.",
+   "They took it all at once in water. A piece of gum has about 1 g of xylitol."
+  ],
+  "period": "2007",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-27840639",
+  "topics": [
+   "other/food/sorbitol-sugar-free-syrup",
+   "other/food/sugar-free-gummy-candy"
+  ],
+  "source": "Int J Dent, 2016, PubMed 27840639",
+  "source_url": "https://doi.org/10.1155/2016/5967907",
+  "title": "Review: sugar alcohols and diarrhea",
+  "lines": [
+   "Sorbitol, maltitol and similar sweeteners can cause gas and diarrhea, mostly in people who aren't used to them.",
+   "Xylitol is easier on the stomach than those, and erythritol is the easiest.",
+   "The gut itself isn't damaged, except in extreme cases.",
+   "It is one author's review and doesn't give a safe amount."
+  ],
+  "period": "2016",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31258108",
+  "topics": [
+   "other/food/sucralose-stomach"
+  ],
+  "source": "Br J Nutr, 2019, PubMed 31258108",
+  "source_url": "https://doi.org/10.1017/S0007114519001570",
+  "title": "Trial: 34 healthy adults took a large dose of sucralose or a placebo for 7 days",
+  "lines": [
+   "Their gut bacteria didn't change.",
+   "Their blood sugar control didn't change either.",
+   "It lasted one week, and the summary doesn't mention stomach upset."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25531403",
+  "topics": [
+   "other/food/raw-milk"
+  ],
+  "source": "Emerg Infect Dis, 2015, PubMed 25531403",
+  "source_url": "https://doi.org/10.3201/eid2101.140447",
+  "title": "CDC: US outbreaks from raw milk, 2007 to 2012",
+  "lines": [
+   "There were 30 outbreaks in the first 3 years and 51 in the next 3.",
+   "77% were from Campylobacter.",
+   "81% came from states where selling raw milk was legal.",
+   "It counts outbreaks, not everyone who drinks raw milk."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31742444",
+  "topics": [
+   "other/food/expired-eggs"
+  ],
+  "source": "J Food Prot, 2019, PubMed 31742444",
+  "source_url": "https://doi.org/10.4315/0362-028X.JFP-19-251",
+  "title": "Lab study: Salmonella on eggs stored for 35 days",
+  "lines": [
+   "On clean shells, the germ slowly died off.",
+   "Dirty shells kept far more of it alive.",
+   "None got inside the egg at 59°F or 72°F.",
+   "The germs were put on the outside of New Zealand eggs. Some eggs carry Salmonella inside from the start."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-31133519",
+  "topics": [
+   "other/food/runny-or-raw-eggs",
+   "other/food/egg-dish-left-out"
+  ],
+  "source": "Lancet Infect Dis, 2019, PubMed 31133519",
+  "source_url": "https://doi.org/10.1016/S1473-3099(19)30047-7",
+  "title": "Outbreak report: 1,209 people in 18 European countries sick from eggs, 2015 to 2018",
+  "lines": [
+   "The eggs came from farms in Poland.",
+   "People who got sick had eaten out more often than people who didn't.",
+   "Cases dropped after controls were put in, then rose again.",
+   "It counts only cases that were confirmed or likely. US eggs are washed and chilled, so rates may differ."
+  ],
+  "period": "2019",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35050989",
+  "topics": [
+   "other/food/rice-left-out-overnight"
+  ],
+  "source": "Toxins (Basel), 2021, PubMed 35050989",
+  "source_url": "https://doi.org/10.3390/toxins14010012",
+  "title": "Case report: five adults sick from leftover fried rice balls",
+  "lines": [
+   "All had vomiting or diarrhea.",
+   "One had liver failure and kidney damage.",
+   "The leftover rice had one of the highest amounts of this toxin ever measured in food.",
+   "These are rare, severe cases. Most people get better within a day."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24404779",
+  "topics": [
+   "other/food/smelled-off-cooked-anyway",
+   "other/food/rice-left-out-overnight"
+  ],
+  "source": "Foodborne Pathog Dis, 2014, PubMed 24404779",
+  "source_url": "https://doi.org/10.1089/fpd.2013.1609",
+  "title": "Lab study: does cooking again make old rice safe?",
+  "lines": [
+   "One toxin that rice germs make was still there after 2 hours of boiling.",
+   "A second toxin broke down within 15 minutes.",
+   "The germ's spores survived too.",
+   "The germ was added to the rice in a lab. It shows why reheating can't fix food that sat out too long."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-29474146",
+  "topics": [
+   "other/food/cooked-pasta-noodles-left-out",
+   "other/food/rice-left-out-overnight"
+  ],
+  "source": "J Food Prot, 2018, PubMed 29474146",
+  "source_url": "https://doi.org/10.4315/0362-028X.JFP-17-397",
+  "title": "Lab study: germs in rice, beans and pasta that cool slowly",
+  "lines": [
+   "The germ grew faster in rice and pasta than in beans.",
+   "Rice dishes that took 15 hours to cool had over 1,000 times more of it.",
+   "The germ was added on purpose. It measured growth, not who got sick."
+  ],
+  "period": "2018",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25590865",
+  "topics": [
+   "other/food/undercooked-pork"
+  ],
+  "source": "MMWR Surveill Summ, 2015, PubMed 25590865",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/25590865/",
+  "title": "CDC: trichinosis cases in the US, 2008 to 2012",
+  "lines": [
+   "Bear meat caused 41 of the cases, more than any other meat.",
+   "Where it was known how the meat was cooked, 47% had eaten it raw or undercooked.",
+   "The risk from store-bought pork has dropped a lot since the 1940s.",
+   "It covers one worm. Other germs in pork, such as Salmonella, aren't counted."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33471597",
+  "topics": [
+   "other/food/undercooked-pork"
+  ],
+  "source": "Foodborne Pathog Dis, 2021, PubMed 33471597",
+  "source_url": "https://doi.org/10.1089/fpd.2020.2853",
+  "title": "Study: Salmonella in 865 packs of US ground pork",
+  "lines": [
+   "1.4% of the packs had it.",
+   "It was a little more common in fall.",
+   "It tested raw ground pork in stores, not chops, and not people."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-33592979",
+  "topics": [
+   "other/food/sushi-raw-fish"
+  ],
+  "source": "Trop Biomed, 2017, PubMed 33592979",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/33592979/",
+  "title": "Study: germs in 200 samples of sushi and sashimi in Malaysia",
+  "lines": [
+   "26% had staph.",
+   "16% had Salmonella.",
+   "It tested food from markets and restaurants in Malaysia. It didn't check who got sick, and US rates may differ."
+  ],
+  "period": "2017",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-24801068",
+  "topics": [
+   "other/food/red-wine-headache"
+  ],
+  "source": "Headache, 2014, PubMed 24801068",
+  "source_url": "https://doi.org/10.1111/head.12365",
+  "title": "Review: wine and headaches",
+  "lines": [
+   "The few studies there are suggest red wine sets off headaches in fewer than 30% of people.",
+   "White and sparkling wine didn't show the same effect.",
+   "Nobody knows for sure why.",
+   "The author says careful studies are rare. Most looked at people with migraine."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-20712591",
+  "topics": [
+   "other/food/mixing-beer-and-liquor"
+  ],
+  "source": "Curr Drug Abuse Rev, 2010, PubMed 20712591",
+  "source_url": "https://doi.org/10.2174/1874473711003020076",
+  "title": "Review: does the kind of alcohol change the hangover?",
+  "lines": [
+   "Bourbon gave worse hangovers than vodka did.",
+   "How much alcohol people drank mattered much more than the kind.",
+   "The next day, both groups did equally badly on alertness tests.",
+   "It compares drinks with each other, not mixing them on one night. Few studies exist."
+  ],
+  "period": "2010",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-23795898",
+  "topics": [
+   "other/food/coffee-empty-stomach"
+  ],
+  "source": "Dis Esophagus, 2014, PubMed 23795898",
+  "source_url": "https://doi.org/10.1111/dote.12099",
+  "title": "Review: coffee and acid reflux, 15 studies",
+  "lines": [
+   "Overall, people who drink coffee had reflux about as often as people who don't.",
+   "When doctors looked with a camera, coffee drinkers had it a little more.",
+   "It doesn't look at coffee on an empty stomach."
+  ],
+  "period": "2014",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-36909028",
+  "topics": [
+   "other/food/intermittent-fasting-first-weeks"
+  ],
+  "source": "Cureus, 2023, PubMed 36909028",
+  "source_url": "https://doi.org/10.7759/cureus.34722",
+  "title": "Survey: 147 people in Saudi Arabia who tried intermittent fasting",
+  "lines": [
+   "68% felt tired.",
+   "61% had headaches.",
+   "58% had mood swings and 56% felt dizzy.",
+   "Nobody needed medical treatment.",
+   "They answered an online form about the past. It doesn't say how long each problem lasted."
+  ],
+  "period": "2023",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-35036220",
+  "topics": [
+   "other/food/keto-flu"
+  ],
+  "source": "Cureus, 2021, PubMed 35036220",
+  "source_url": "https://doi.org/10.7759/cureus.20390",
+  "title": "Survey: 226 people who tried a keto diet",
+  "lines": [
+   "79% felt dizzy at some point, and 12% severely.",
+   "70% felt tired.",
+   "51% had nausea, and 6% severely.",
+   "Most problems came in the first few days.",
+   "They answered questions about the past. People who quit early may be missing."
+  ],
+  "period": "2021",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "nhtsa-bulletin-nissan-cvt-2012-2017",
+  "topics": [
+   "cars/cvt/nissan-versa-settlement-extension",
+   "cars/cvt/nissan-sentra-cvt-failure",
+   "cars/cvt/nissan-altima-cvt-shudder",
+   "cars/cvt/nissan-cvt-past-warranty-goodwill"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Nissan extended the CVT warranty on Versa, Sentra, Altima and Juke",
+  "lines": [
+   "Nissan stretched the CVT warranty from 5 years or 60,000 miles to 7 years or 84,000 miles, whichever comes first.",
+   "The class action notice listed the 2012 to 2017 Versa sedan, 2014 to 2017 Versa Note, 2013 to 2017 Sentra, 2013 to 2016 Altima and 2013 to 2017 Juke. A later bulletin gives the same terms for some 2017 to 2019 Altima, Sentra and Versa cars.",
+   "It covers the CVT and its internal parts, the valve body, the torque converter and software updates. The first bulletin also pays for a rental during the repair.",
+   "Owners who opted out of the settlement may not have it, so the dealer has to check the VIN.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2024",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10167413, 10176202, 10176204, 10236629."
+ },
+ {
+  "id": "nhtsa-bulletin-nissan-cvt-rogue-pathfinder",
+  "topics": [
+   "cars/cvt/nissan-rogue-cvt-failure",
+   "cars/cvt/nissan-pathfinder-cvt"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Nissan extended the CVT warranty on Rogue and Pathfinder",
+  "lines": [
+   "A court approved the settlement on March 23, 2022. Nissan then stretched the CVT warranty from 5 years or 60,000 miles to 7 years or 84,000 miles, whichever comes first.",
+   "It lists the 2014 to 2018 Rogue and 2015 to 2018 Pathfinder, not the hybrids.",
+   "The 2013 and 2014 Pathfinder got the same 7 years or 84,000 miles earlier, in December 2016, with a software update that spots shudder but doesn't fix it.",
+   "A new transmission that costs more than a set limit needs Nissan's approval first. Belt and pulley kits and control valves don't.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2024",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10109118, 10139452, 10211969, 10218703."
+ },
+ {
+  "id": "nhtsa-bulletin-nissan-cvt-repair-choice",
+  "topics": [
+   "cars/cvt/cvt-shudder-what-fixed-it",
+   "cars/cvt/nissan-cvt-failure-mileage"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Nissan on fixing part of a CVT or replacing it",
+  "lines": [
+   "For cars at 84 months or 84,000 miles and up, Nissan told dealers to offer a whole new CVT when a belt and pulley repair would fix the problem, because it lasts longer.",
+   "Owners who are paying can still choose the smaller repair.",
+   "Dealers were told not to suggest a new CVT when the problem is software or a control valve.",
+   "The bulletin is for the 2012 to 2017 Versa, Sentra, Altima and Juke.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2020 to 2024",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10176203."
+ },
+ {
+  "id": "nhtsa-recallfile-nissan-cvt",
+  "topics": [
+   "cars/cvt/nissan-cvt-failure-mileage",
+   "cars/cvt/nissan-altima-cvt-shudder"
+  ],
+  "source": "NHTSA vehicle and equipment recall file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA recalls that mention Nissan's CVT",
+  "lines": [
+   "The file has three since 2010: a cooler hose on the 2013 Pathfinder (3,065 vehicles), a driveshaft on the 2024 Sentra (9,645) and a 2025 Sentra recall (946).",
+   "None of the three is for shudder or a CVT that wore out early.",
+   "A fault can be common without a recall, because recalls are for safety defects."
+  ],
+  "period": "2010 to December 16, 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "We searched the defect descriptions and part names. Recall numbers: 14V142, 24V304, 26V410."
+ },
+ {
+  "id": "nhtsa-bulletin-subaru-cvt",
+  "topics": [
+   "cars/cvt/subaru-cvt-failure-under-100k",
+   "cars/cvt/subaru-cvt-failure-over-100k",
+   "cars/cvt/subaru-cvt-reimbursement"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Subaru extended the CVT warranty to 10 years or 100,000 miles",
+  "lines": [
+   "The CVT warranty went from 5 years or 60,000 miles to 10 years or 100,000 miles, whichever comes first.",
+   "It lists the 2010 to 2015 Legacy and Outback, 2012 to 2015 Impreza, 2013 to 2015 Crosstrek, 2014 to 2015 Forester and 2015 WRX.",
+   "Cars already past 10 years or 100,000 miles when the letters went out got one more year of cover from the date of the letter.",
+   "Subaru said the change was not in response to any specific problem.",
+   "A later bulletin gives 10 years or 100,000 miles to some 2019 and 2020 models.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10125885, 10133527, 10187319, 11032037."
+ },
+ {
+  "id": "nhtsa-bulletin-subaru-valve-body",
+  "topics": [
+   "cars/cvt/subaru-cvt-valve-body"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Subaru redesigned the CVT valve body more than once",
+  "lines": [
+   "2010 to 2017 models: a new valve body to stop false P0841 codes and temperature lights caused by air bubbles in the fluid.",
+   "2012 to 2024 models: a stronger valve sleeve, to make the valve body last longer.",
+   "2019 to 2025 models: a better pressure sensor O-ring, to stop wrong readings from a leak.",
+   "These list the models in each bulletin's file entry, not every car of those years.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10154423, 11034242, 11033061."
+ },
+ {
+  "id": "nhtsa-recall-subaru-cvt",
+  "topics": [
+   "cars/cvt/subaru-cvt-failure-under-100k"
+  ],
+  "source": "NHTSA recall notice",
+  "source_url": "https://www.nhtsa.gov/recalls?nhtsaId=21V955000",
+  "title": "Subaru CVT recalls",
+  "lines": [
+   "Recall 21V955, December 2021: 198,255 vehicles, 2019 and 2020 Ascent and 2020 Legacy and Outback. The drive chain can slip and break. Dealers replace the transmission if they find slip.",
+   "Recall 19V855, December 2019: 76,842 vehicles, 2019 Ascent, for a pressure sensor fault that can make the chain slip.",
+   "A recall covers cars that could have the defect. It is not a count of cars that failed. Look up your VIN at nhtsa.gov/recalls to see if yours is open."
+  ],
+  "period": "December 2019 to December 2021",
+  "counted": "2026-12-21",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "nhtsa-bulletin-ford-dps6-clutch",
+  "topics": [
+   "cars/transmission/ford-powershift-dps6"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Ford extended the clutch warranty on the Focus and Fiesta automatic",
+  "lines": [
+   "Ford extended the warranty for clutch shudder and leaking input shaft seals on some 2011 to 2014 Fiesta and Focus cars with the dual-clutch automatic (program 14M01).",
+   "A second program covers clutch shudder on some 2014 to 2016 cars.",
+   "Ford later brought out a new clutch that needs matching software.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2024",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10092575, 10164603, 10204977, 10091429."
+ },
+ {
+  "id": "nhtsa-bulletin-ford-tcm",
+  "topics": [
+   "cars/transmission/ford-powershift-tcm-neutral",
+   "cars/transmission/ford-powershift-dps6"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Ford extended the transmission computer warranty to 10 years or 150,000 miles",
+  "lines": [
+   "It covers the transmission control module on some 2011 to 2015 Fiesta and 2012 to 2016 Focus cars with the dual-clutch automatic.",
+   "Ford lists the signs as losing drive while moving, not starting, and lack of power that comes and goes.",
+   "Ford later changed the terms because parts were short, and added pickup and delivery.",
+   "Once a car is past 8 years or 80,000 miles, the dealer may fit a used, rebuilt or aftermarket module.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2020 to 2024",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10199780, 10226944, 10237441, 10180371."
+ },
+ {
+  "id": "nhtsa-recallfile-ford-dct",
+  "topics": [
+   "cars/transmission/ford-powershift-dps6",
+   "cars/transmission/ford-powershift-tcm-neutral"
+  ],
+  "source": "NHTSA vehicle and equipment recall file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "No recall in the file covers the Focus and Fiesta dual-clutch automatic",
+  "lines": [
+   "The file has no 2010 to 2026 recall for clutch shudder or the transmission computer in these cars.",
+   "Ford handled both through longer warranties instead.",
+   "A fault can be common without a recall, because recalls are for safety defects."
+  ],
+  "period": "2010 to December 16, 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "We searched the defect descriptions and part names."
+ },
+ {
+  "id": "nhtsa-recall-vw-dsg",
+  "topics": [
+   "cars/transmission/dual-clutch-mechatronic-failure"
+  ],
+  "source": "NHTSA recall notice",
+  "source_url": "https://www.nhtsa.gov/recalls?nhtsaId=19V866000",
+  "title": "Volkswagen dual-clutch recalls",
+  "lines": [
+   "Recall 19V866, December 2019: 2,167 vehicles, 2013 to 2015 Jetta Hybrid, for a mechatronic unit that can crack.",
+   "Recall 13V568, November 2013: 3,837 vehicles, 2013 and 2014 Jetta Hybrid, for a control module fault.",
+   "A recall covers cars that could have the defect. It is not a count of cars that failed. Look up your VIN at nhtsa.gov/recalls to see if yours is open."
+  ],
+  "period": "November 2013 to December 2019",
+  "counted": "2026-12-21",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "nhtsa-bulletin-hyundai-lifetime",
+  "topics": [
+   "cars/engine/hyundai-high-mileage-goodwill",
+   "cars/engine/hyundai-kia-class-action-reimbursement"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Hyundai gave some engines a lifetime warranty",
+  "lines": [
+   "Engine damage from worn connecting rod bearings is covered for life on certain cars, for the first owner and later owners.",
+   "The bulletins list the 2011 to 2019 Santa Fe, Sonata and Tucson.",
+   "Some 2013 to 2019 Santa Fe V6 engines got 15 years or 150,000 miles.",
+   "A second settlement covers engine failures in some 2010 to 2021 Elantra, Santa Fe, Tucson, Veloster and Sonata Hybrid cars. Hyundai was not found liable.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2020 to 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10207801, 10211673, 11012335, 10240082."
+ },
+ {
+  "id": "nhtsa-bulletin-kia-reimburse",
+  "topics": [
+   "cars/engine/hyundai-kia-class-action-reimbursement",
+   "cars/recalls/reimbursed-for-prior-repair"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Kia took refund requests for engines owners had already paid for",
+  "lines": [
+   "Kia extended the engine warranty on the 2011 to 2014 Optima and Sportage and the 2012 to 2014 Sorento.",
+   "Owners who had paid for an engine because a connecting rod failed could ask for some or all of it back, with a form and paperwork.",
+   "The bulletins don't say how many asked or were paid.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2019",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10094573, 10094575, 10090108, 10090119."
+ },
+ {
+  "id": "nhtsa-investigation-hyundai-kia-ksds",
+  "topics": [
+   "cars/engine/hyundai-ksds-knock-code",
+   "cars/engine/kia-sc147-knock-test",
+   "cars/recalls/did-the-fix-work"
+  ],
+  "source": "NHTSA defect investigations file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA checked whether the Hyundai and Kia engine recalls worked",
+  "lines": [
+   "NHTSA looked at about 2.5 million recalled cars. Most models had fewer reported fires after the repair and knock-sensor software.",
+   "Most models that had not been repaired had relatively high fire rates.",
+   "Kia recalled about 80,000 more 2011 Sorentos in December 2023, for an inspection, an engine if needed, and the knock-sensor software.",
+   "Hyundai and Kia agreed to write to most owners again every 8 months for 3 years.",
+   "An investigation looks at possible defects. Owners' complaints in it are what they reported, not failures NHTSA confirmed one by one."
+  ],
+  "period": "December 2021 to February 2024",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA investigation numbers: EA21003."
+ },
+ {
+  "id": "nhtsa-recall-hk-rod-bearing",
+  "topics": [
+   "cars/engine/hyundai-ksds-knock-code",
+   "cars/engine/hyundai-kia-engine-wait-time",
+   "cars/engine/hyundai-high-mileage-goodwill"
+  ],
+  "source": "NHTSA recall notice",
+  "source_url": "https://www.nhtsa.gov/recalls?nhtsaId=20V746000",
+  "title": "Hyundai and Kia engine bearing recalls after 2019",
+  "lines": [
+   "The connecting rod bearings can wear out early. The engine can stop or catch fire.",
+   "Recall 20V746, December 2020: 128,948 vehicles, 2011 to 2016 Santa Fe, Sonata Hybrid and Veloster.",
+   "Recall 21V727, September 2021: 95,515 vehicles, 2017 Tucson and Sonata Hybrid.",
+   "Recall 21V844, October 2021: 10,731 vehicles, 2017 and 2018 Optima Hybrid and Plug-in Hybrid.",
+   "A recall covers cars that could have the defect. It is not a count of cars that failed. Look up your VIN at nhtsa.gov/recalls to see if yours is open."
+  ],
+  "period": "December 2020 to October 2021",
+  "counted": "2026-12-21",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "nhtsa-bulletin-hyundai-oil",
+  "topics": [
+   "cars/engine/hyundai-oil-consumption-test"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Hyundai and Kia on engines that burn oil",
+  "lines": [
+   "Hyundai's bulletin lays out an inspection first, then a cleaning of the combustion chambers if the car needs it.",
+   "The 2026 version covers 2002 to 2027 models. A separate one covers V6 Palisade and Santa Fe cars.",
+   "Kia has its own oil use bulletin for 2011 to 2024 models.",
+   "For some 2020 to 2023 Soul and 2021 to 2023 Seltos cars, Kia says the piston oil rings can scar the cylinder wall over time and raise oil use.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2020 to 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 11038456, 11038458, 11038430, 11017109, 11017169."
+ },
+ {
+  "id": "nhtsa-investigation-kia-ring-test",
+  "topics": [
+   "cars/engine/hyundai-oil-consumption-test"
+  ],
+  "source": "NHTSA defect investigations file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Kia's engine test gave false results during a piston ring recall",
+  "lines": [
+   "The first test was run on cold engines and failed more cars than expected. Kia changed it to warm engines.",
+   "A software error then made every test say the engine was damaged. Kia stopped the repair from April 30 to May 7, 2025 to fix it.",
+   "Kia did not write to owners about the pause.",
+   "NHTSA opened the check after owners complained of repairs that didn't work, mixed test results and no repair available.",
+   "An investigation looks at possible defects. Owners' complaints in it are what they reported, not failures NHTSA confirmed one by one."
+  ],
+  "period": "August to December 2025",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA investigation numbers: AQ25001."
+ },
+ {
+  "id": "nhtsa-recall-hk-piston-ring",
+  "topics": [
+   "cars/engine/hyundai-oil-consumption-test"
+  ],
+  "source": "NHTSA recall notice",
+  "source_url": "https://www.nhtsa.gov/recalls?nhtsaId=21V301000",
+  "title": "Hyundai and Kia piston ring recalls",
+  "lines": [
+   "The piston oil rings may not have been hardened right, which can damage the engine. It can stall or catch fire.",
+   "Recall 21V301, April 2021: 158,493 vehicles, 2019 to 2021 Elantra, Kona and Veloster.",
+   "Recall 21V259, April 2021: 147,249 vehicles, 2020 and 2021 Kia Soul and Seltos.",
+   "A recall covers cars that could have the defect. It is not a count of cars that failed. Look up your VIN at nhtsa.gov/recalls to see if yours is open."
+  ],
+  "period": "April 2021",
+  "counted": "2026-12-21",
+  "kind": "agency-notice"
+ },
+ {
+  "id": "nhtsa-investigation-ford-1-0-belt",
+  "topics": [
+   "cars/engine/ford-1-0-ecoboost-wet-belt-failure",
+   "cars/engine/ford-1-0-ecoboost-belt-preventive",
+   "cars/recalls/reimbursed-for-prior-repair"
+  ],
+  "source": "NHTSA defect investigations file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA on the Ford 1.0 timing belt",
+  "lines": [
+   "The belts failed at about 70,000 miles on average. 98% failed before Ford's 150,000-mile replacement time.",
+   "Bits of belt can clog the oil pump screen, so the engine loses oil pressure. Some failed even with proper oil changes.",
+   "In June 2026 Ford cut the replacement time to 100,000 miles or 6 years and offered to pay back some owners who had paid for a repair or engine.",
+   "NHTSA thinks it is a safety risk and moved the case to a deeper study on July 31, 2026. It covers the 2015 to 2017 Fiesta and 2015 to 2018 Focus with a manual gearbox.",
+   "An investigation looks at possible defects. Owners' complaints in it are what they reported, not failures NHTSA confirmed one by one."
+  ],
+  "period": "December 2025 to July 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA investigation numbers: PE25020, EA26004."
+ },
+ {
+  "id": "nhtsa-bulletin-ford-cam-phaser",
+  "topics": [
+   "cars/engine/ford-ecoboost-cam-phaser",
+   "cars/engine/ford-3-5-ecoboost-timing-chain"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Ford on 3.5 EcoBoost cam phaser rattle",
+  "lines": [
+   "It covers some 2017 to 2020 F-150 and 2018 to 2020 Expedition and Navigator trucks that rattle at a cold start or knock at a warm idle.",
+   "The first step was a software update. If the noise came back, Ford extended the cam phaser warranty to January 1, 2023, but only if the update was done by February 28, 2022.",
+   "The claim steps show the owner could still have a share to pay.",
+   "Ford said the noise doesn't affect safety, performance or emissions.",
+   "In 2019 Ford told dealers to replace all four phasers, and not the timing chains unless a check showed a problem.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2024",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10165685, 10199482, 10201669."
+ },
+ {
+  "id": "nhtsa-bulletin-ford-timing-chain",
+  "topics": [
+   "cars/engine/ford-3-5-ecoboost-timing-chain",
+   "cars/engine/timing-chain-stretch-cost"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Ford made a repair kit for worn 3.5 EcoBoost timing chains",
+  "lines": [
+   "It covers some 2011 to 2014 F-150 trucks with the 3.5 EcoBoost, built by October 10, 2014.",
+   "The check engine light comes on with code P0016, and a worn main timing chain can be the cause.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2019",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10099001."
+ },
+ {
+  "id": "nhtsa-recallfile-ford-timing",
+  "topics": [
+   "cars/engine/ford-3-5-ecoboost-timing-chain",
+   "cars/engine/ford-ecoboost-cam-phaser",
+   "cars/engine/ford-explorer-3-5-timing-chain",
+   "cars/engine/ford-3-5-internal-water-pump"
+  ],
+  "source": "NHTSA vehicle and equipment recall file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "No Ford recall in the file is for a timing chain, cam phaser or water pump",
+  "lines": [
+   "We found none from 2010 to 2026 for these parts in a Ford or Lincoln.",
+   "A fault can be common without a recall, because recalls are for safety defects."
+  ],
+  "period": "2010 to December 16, 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "We searched the defect descriptions and part names."
+ },
+ {
+  "id": "nhtsa-investigation-ford-f150-stumble",
+  "topics": [
+   "cars/turbo/ecoboost-stumble-power-loss"
+  ],
+  "source": "NHTSA defect investigations file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA looked into 3.5 EcoBoost power loss on the F-150",
+  "lines": [
+   "NHTSA had 525 complaints and counted 4,120 vehicles in all, on 2011 to 2013 trucks. Not all were linked to this cause.",
+   "Water can build up in the turbo's air cooler on humid or rainy drives. Hard acceleration pulls it into the engine, and it misfires.",
+   "Ford said its last fixes worked on 95% of 2011 and 2012 trucks and all 2013 trucks.",
+   "Plugs, coils, the turbo, the throttle body and the fuel pump can cause the same thing. NHTSA closed the case without a recall.",
+   "An investigation looks at possible defects. Owners' complaints in it are what they reported, not failures NHTSA confirmed one by one."
+  ],
+  "period": "May 2013 to April 2014",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA investigation numbers: PE13018."
+ },
+ {
+  "id": "nhtsa-investigation-ford-nano-valve",
+  "topics": [
+   "cars/turbo/ecoboost-stumble-power-loss"
+  ],
+  "source": "NHTSA defect investigations file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA on Ford 2.7 and 3.0 EcoBoost engine failure",
+  "lines": [
+   "An intake valve can break and wreck the engine with no warning. The cause was valves made too hard and brittle.",
+   "Ford reported 396 customer complaints, 825 warranty claims and 936 engine swaps. With NHTSA's own, that was 1,066 different vehicles.",
+   "Ford recalled 90,736 vehicles from 2021 and 2022 in August 2024 (24V635).",
+   "An investigation looks at possible defects. Owners' complaints in it are what they reported, not failures NHTSA confirmed one by one."
+  ],
+  "period": "July 2022 to October 2024",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA investigation numbers: PE22007, EA23002."
+ },
+ {
+  "id": "nhtsa-bulletin-gm-lifters",
+  "topics": [
+   "cars/engine/gm-5-3-lifter-failure",
+   "cars/engine/gm-lifter-repeat-afm-delete"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "GM on V8 lifter failures",
+  "lines": [
+   "2014 Silverado and Sierra: wrong engine settings could move the lifters at the wrong time and damage them. Dealers load new software.",
+   "2014 to 2023 models: for a misfire, ticking or a check engine light, the fix is the lifter oil manifold, the lifters, or both.",
+   "2020 and 2021 trucks and SUVs: GM says a lifter may be found in pieces, and to replace the guide and four lifters.",
+   "2023: on some trucks and SUVs the lifter bores may be too big, and GM has dealers replace the engine.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2024",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10114218, 10176651, 10233332, 10234209, 10253536."
+ },
+ {
+  "id": "nhtsa-recallfile-gm-lifters",
+  "topics": [
+   "cars/engine/gm-5-3-lifter-failure",
+   "cars/engine/gm-2-4-oil-consumption"
+  ],
+  "source": "NHTSA vehicle and equipment recall file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "No GM recall in the file is for lifters or 2.4 oil use",
+  "lines": [
+   "We found none from 2010 to 2026 for failed lifters, cylinder shut-off or oil use in the 2.4 engine.",
+   "The big GM engine recall of 2025 (597,571 vehicles) is for the 6.2 V8's connecting rods and crankshaft, a different problem.",
+   "A fault can be common without a recall, because recalls are for safety defects."
+  ],
+  "period": "2010 to December 16, 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "We searched the defect descriptions and part names. Recall numbers: 25V274."
+ },
+ {
+  "id": "nhtsa-bulletin-gm-24-oil",
+  "topics": [
+   "cars/engine/gm-2-4-oil-consumption"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "GM replaced pistons on 2.4 engines that burned oil",
+  "lines": [
+   "GM ran a special coverage for the 2010, 2011, 2012 and 2013 Equinox and Terrain with the 2.4 engine.",
+   "The test is burning more than a quart every 2,000 miles from worn piston rings.",
+   "The fix for the 2010 and 2011 cars is four new pistons.",
+   "A separate one covers a frozen or blocked crankcase vent on 2010 to 2014 cars with the 2.4, which can blow out the rear seal.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2024",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10118904, 10118905, 10118906, 10171430, 10079543, 10089894, 10090101."
+ },
+ {
+  "id": "nhtsa-bulletin-cruze-pcv",
+  "topics": [
+   "cars/engine/chevy-cruze-1-4t-valve-cover-pcv"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "GM covered cracked valve covers on the 1.4 turbo",
+  "lines": [
+   "A part inside the valve cover can crack and let in extra air. The engine runs rough and sets code P0171.",
+   "GM had dealers replace the valve cover at no charge on some 2011 to 2016 Cruze, 2012 to 2015 Sonic, and 2014 Encore and Trax cars.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2024",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10163845, 10178406."
+ },
+ {
+  "id": "nhtsa-bulletin-cruze-water-pump",
+  "topics": [
+   "cars/engine/chevy-cruze-sonic-1-4t-coolant-leak"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "GM covered leaking water pumps on the 1.4 turbo",
+  "lines": [
+   "GM ran a special coverage for some 2011 to 2014 Cruze and 2012 to 2014 Sonic cars whose water pump leaks coolant.",
+   "Dealers replace the pump if it is leaking and the car is still inside the coverage terms.",
+   "Left alone, the leak can overheat the engine.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2019",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10079307, 10079524."
+ },
+ {
+  "id": "nhtsa-bulletin-bmw-n20",
+  "topics": [
+   "cars/engine/bmw-n20-timing-chain",
+   "cars/engine/timing-chain-stretch-cost"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "BMW extended the N20 timing chain warranty to 7 years or 70,000 miles",
+  "lines": [
+   "It covers the timing chain and the oil pump chain, counted from the day the car was first in service.",
+   "The list has 2012 to 2018 cars with the N20 or N26 engine: the 228i, 320i, 328i, 428i, 528i, X1, X3, X4 and Z4.",
+   "The sign is a whine from low in the engine that rises with engine speed.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2024",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10142923, 10186213, 10203331."
+ },
+ {
+  "id": "nhtsa-bulletin-honda-15",
+  "topics": [
+   "cars/engine/honda-1-5t-oil-dilution",
+   "cars/engine/honda-1-5t-extension-claim"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Honda on the 1.5 turbo and gas in the oil",
+  "lines": [
+   "In late 2018 Honda offered a software update in 21 cold-weather states, for gas getting into the oil on some 2017 and 2018 CR-V and 2016 to 2018 Civic cars.",
+   "In April 2019 it extended the warranty on the camshafts and rocker arms in those cars from 5 years or 60,000 miles to 6 years with no mileage limit.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2019",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10152439, 10152769, 10158743."
+ },
+ {
+  "id": "nhtsa-bulletin-toyota-2az",
+  "topics": [
+   "cars/engine/toyota-2az-oil-consumption"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Toyota covered oil burning in the 2AZ engine",
+  "lines": [
+   "Toyota extended the warranty (program ZE7) on some 2006 to 2015 cars: Camry, Camry Hybrid, Solara, Corolla, Matrix, RAV4, Scion tC and Scion xB.",
+   "The car had to fail an oil use test at a dealer first.",
+   "Owners who had already paid for a repair could ask for money back.",
+   "It ran in two steps because Toyota couldn't make enough parts at first. Some cars needed a new short block.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2019",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10091971, 10134489, 10134494, 10152272."
+ },
+ {
+  "id": "nhtsa-bulletin-subaru-oil",
+  "topics": [
+   "cars/engine/subaru-head-gasket-oil-consumption"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Subaru extended the warranty for oil burning to 8 years or 100,000 miles",
+  "lines": [
+   "It lists the 2011 to 2014 Forester, 2013 and 2014 Legacy and Outback, 2012 and 2013 Impreza and Crosstrek, and some 2014 and 2015 manual cars.",
+   "A dealer has to inspect the car and may run an oil use test before it is covered.",
+   "Oil use from other causes isn't covered.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2019",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10120985, 10120998, 10144873."
+ },
+ {
+  "id": "nhtsa-bulletin-turbo",
+  "topics": [
+   "cars/turbo/turbo-failure-cost"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Turbo repairs that carmakers covered",
+  "lines": [
+   "GM: a free new turbo on some 2017 and 2018 Sonic, Trax and Buick Encore cars with the 1.4 engine.",
+   "BMW: 10 years or 120,000 miles on the turbo's oil line for some 2012 and 2013 328i, 528i, X3 and Z4 cars. The sign is blue smoke for 10 to 20 seconds at a cold start.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2024",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10250285, 10146877."
+ },
+ {
+  "id": "nhtsa-investigation-audi-turbo",
+  "topics": [
+   "cars/turbo/turbo-failure-cost"
+  ],
+  "source": "NHTSA defect investigations file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA on Audi 4.0 turbo failure",
+  "lines": [
+   "A clogged oil screen starves the turbos, and the car can stall with no warning.",
+   "NHTSA had about 98 reports of stalls. With Volkswagen's own records there were 824.",
+   "The recall (22V178, 26,093 vehicles) fits a screen with bigger holes. Cars built with that screen from 2017 had no reported failures.",
+   "It covers the 2013 to 2016 A8, S6, S7, S8 and RS7.",
+   "An investigation looks at possible defects. Owners' complaints in it are what they reported, not failures NHTSA confirmed one by one."
+  ],
+  "period": "March 2021 to May 2023",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA investigation numbers: PE21009, EA22001."
+ },
+ {
+  "id": "nhtsa-investigation-post-recall",
+  "topics": [
+   "cars/recalls/did-the-fix-work",
+   "cars/engine/replacement-engine-problems-after"
+  ],
+  "source": "NHTSA defect investigations file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Engines that failed after the recall repair: GM 6.2 V8",
+  "lines": [
+   "NHTSA has 499 complaints of engine failure after the 2025 recall repair. 473 of those vehicles had only had an oil change to a different thickness. 26 had been given a whole new engine.",
+   "GM told NHTSA it had 6,953 complaints of engine failure after the repair.",
+   "NHTSA also has 191 reports from engines built after the recall's cut-off date. It is still investigating.",
+   "The recall (25V274) covers 597,571 trucks and SUVs from 2021 to 2024.",
+   "An investigation looks at possible defects. Owners' complaints in it are what they reported, not failures NHTSA confirmed one by one."
+  ],
+  "period": "January to August 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA investigation numbers: RQ26001, EA26005."
+ },
+ {
+  "id": "nhtsa-investigation-mach-e",
+  "topics": [
+   "cars/recalls/did-the-fix-work",
+   "cars/ev/battery-fault-rate-by-age"
+  ],
+  "source": "NHTSA defect investigations file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Ford Mach-E battery contactors failed after the first recall",
+  "lines": [
+   "The first recall (22V412) was a software update. NHTSA opened a case after 12 owners said the part failed anyway.",
+   "In October 2023 Ford recalled 34,762 of the 2021 and 2022 cars with the bigger battery to replace the battery junction box (23V687).",
+   "An investigation looks at possible defects. Owners' complaints in it are what they reported, not failures NHTSA confirmed one by one."
+  ],
+  "period": "August to December 2023",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA investigation numbers: RQ23004."
+ },
+ {
+  "id": "nhtsa-investigation-tesla-range",
+  "topics": [
+   "cars/ev/sudden-range-drop",
+   "cars/ev/tesla-range-loss-high-mileage"
+  ],
+  "source": "NHTSA defect investigations file, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA on Tesla software that cut range",
+  "lines": [
+   "Tesla limited the battery voltage on some 2012 to 2016 Model S cars that had been fast-charged a lot. About 2,062 of 61,781 cars got the limit.",
+   "52 owners complained of lost range and 7 of slower charging. In 30 of the 52, the limit was on.",
+   "Later updates gave back some or all of the range.",
+   "None of those cars had a battery fire. NHTSA turned down the request for a full investigation.",
+   "An investigation looks at possible defects. Owners' complaints in it are what they reported, not failures NHTSA confirmed one by one."
+  ],
+  "period": "October 2019 to September 2021",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA investigation numbers: DP19005."
+ },
+ {
+  "id": "nhtsa-bulletin-battery-range",
+  "topics": [
+   "cars/ev/sudden-range-drop",
+   "cars/ev/battery-warranty-claim-capacity"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Carmakers on new EV batteries that lost range",
+  "lines": [
+   "Tesla: some 2024 Model 3 and Model Y cars got battery modules below its own standard, which can cut range.",
+   "Tesla: a manufacturing flaw in some 2024 Cybertrucks can cut range. Tesla replaces those batteries free.",
+   "Volkswagen: a bulletin for the 2021 to 2023 ID.4 covers lost range and replacing battery cells.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2025 to 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 11016320, 11012222, 11038152."
+ },
+ {
+  "id": "nhtsa-bulletin-leaf-buyback",
+  "topics": [
+   "cars/ev/battery-warranty-claim-capacity",
+   "cars/ev/nissan-leaf-battery-degradation"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Nissan offered a free battery or a buyback on some 2019 to 2022 Leafs",
+  "lines": [
+   "It is for cars that had the fast-charging fire recall software and then showed a certain battery code within 12 months.",
+   "Nissan replaces the battery free. If it has none, it offers to buy the car for more than its Kelley Blue Book private party value.",
+   "Mileage doesn't matter, and the battery warranty doesn't have to be in force.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2025 to 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 11034255."
+ },
+ {
+  "id": "nhtsa-bulletin-iccu-warranty",
+  "topics": [
+   "cars/electrical/hyundai-ioniq5-iccu-failure",
+   "cars/ev/charging-port-or-onboard-charger-failure"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Hyundai, Kia and Genesis extended the charging unit warranty to 15 years or 180,000 miles",
+  "lines": [
+   "It covers the Integrated Charging Control Unit and its fuse on some 2022 to 2025 Ioniq 5 and Ioniq 6, 2022 to 2024 EV6, and 2023 to 2025 Genesis electric cars.",
+   "Kia's old limit was 10 years or 100,000 miles.",
+   "Kia lists slow or failed charging from a home (AC) charger as the sign.",
+   "It covers later owners too, at Hyundai, Kia and Genesis.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2025 to 2026",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 11033695, 11034031, 11031910, 11031912."
+ },
+ {
+  "id": "nhtsa-bulletin-volt-charger",
+  "topics": [
+   "cars/ev/charging-port-or-onboard-charger-failure",
+   "cars/ev/battery-fault-rate-by-age"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Longer cover for parts that stop an electric car charging",
+  "lines": [
+   "Chevrolet Volt, 2016 to 2018: GM replaces the battery control module free. A bad one can stop the car starting or charging, or cut its power. The cover runs 15 years or 150,000 miles, up from 8 years or 100,000.",
+   "Mitsubishi i-MiEV, 2012: the on-board charger is covered for 10 years with no mileage limit.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2024",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10253040, 10166271, 10166283."
+ },
+ {
+  "id": "nhtsa-bulletin-honda-hybrid-battery",
+  "topics": [
+   "cars/electrical/ev-hybrid-battery-replacement",
+   "cars/hybrid/battery-lifespan-miles"
+  ],
+  "source": "NHTSA file of carmaker bulletins, downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "Honda extended the battery warranty on the Civic Hybrid",
+  "lines": [
+   "2009 to 2011 cars: the hybrid battery is covered for 10 years or 150,000 miles, because some batteries wore out early.",
+   "Some 2003 to 2008 cars got one more year or 12,000 more miles.",
+   "A bulletin is what the carmaker told its dealers. It doesn't say how many cars had the problem, and an offer may have ended. A dealer can check your VIN."
+  ],
+  "period": "filed 2015 to 2019",
+  "counted": "2026-12-21",
+  "kind": "filing",
+  "note": "NHTSA bulletin numbers: 10115162, 10115168, 10107355."
+ },
+ {
+  "id": "nhtsa-recall-hybrid-inverter",
+  "topics": [
+   "cars/electrical/ev-hybrid-battery-replacement"
+  ],
+  "source": "NHTSA recall notice",
+  "source_url": "https://www.nhtsa.gov/recalls?nhtsaId=18V684000",
+  "title": "Toyota Prius inverter recalls",
+  "lines": [
+   "The inverter, a different part from the battery, can fail and the car can lose power or stop.",
+   "Recall 18V684, October 2018: 807,329 vehicles.",
+   "Recall 20V369, June 2020: 266,638 vehicles.",
+   "A recall covers cars that could have the defect. It is not a count of cars that failed. Look up your VIN at nhtsa.gov/recalls to see if yours is open."
+  ],
+  "period": "October 2018 to June 2020",
+  "counted": "2026-12-21",
+  "kind": "agency-notice"
  }
 ]

@@ -29,6 +29,11 @@ test("every public record names a real topic, an official source, a date and a c
     assert.ok(r.lines.every((l) => l.length && !/undefined|NaN|\bnull\b|Infinity/.test(l)), r.id);
   }
 });
+test("records taken from official filings name their document numbers and never pose as counts", () => {
+  const f = records.filter((r) => r.kind === "filing");
+  assert.ok(f.length);
+  for (const r of f) { assert.ok(!r.methods, r.id); assert.match(r.note, /numbers?: |^We searched/, r.id); assert.match(r.source, /downloaded from nhtsa\.gov$/, r.id); }
+});
 test("no topic holds more public records than its page can show", () => {
   const n = {};
   for (const r of records) for (const t of r.topics) n[t] = (n[t] ?? 0) + 1;
