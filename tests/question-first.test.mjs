@@ -8,7 +8,22 @@ const bank={topic:"appliances/charger/power-bank-overheated",title:"Power bank o
 const sock={topic:"pets/dogs/sock",title:"Dog swallowed a sock"};
 const ice={topic:"appliances/refrigerator/samsung-ice-maker-freezing-leaking",title:"Samsung French-door ice maker freezing over or leaking"};
 const grape={topic:"pets/dogs/single-grape",title:"Dog ate one or two grapes"};
-const fixture=(rows=[],model)=>{let reads=0,calls=0;const env={CORE:{batch:async()=>[],prepare(sql){return {bind(){return this},first:async()=>null,all:async()=>{if(sql.includes("topics_fts")){reads++;return {results:[...rows]}}return {results:[]}},run:async()=>({success:true})}}},VAULT:{get:async()=>null,put:async()=>{}},AI:{run:async()=>{calls++;return {response:model}}}};return {get:(p)=>worker.fetch(new Request(origin+p),env),find:q=>worker.fetch(new Request(origin+"/find",{method:"POST",headers:{origin},body:new URLSearchParams({q})}),env),counts:()=>[reads,calls]}};
+const fixture=(rows=[],model,records=[])=>{
+  let reads=0,calls=0;
+  const env={CORE:{batch:async()=>[],prepare(sql){
+    let params=[];
+    return {bind(...p){params=p;return this},first:async()=>null,all:async()=>{
+      if(sql.includes("topics_fts")){reads++;return {results:[...rows]}}
+      if(sql.includes("FROM ref_records")&&sql.includes("verdict IN ('supported','partly')")){
+        if(records instanceof Error)throw records;
+        const accepted=records.filter(r=>["supported","partly"].includes(r.verdict));
+        return {results:sql.includes("DISTINCT")?accepted.map(({topic})=>({topic})):accepted.filter(r=>params.includes(r.topic)).slice(0,1)};
+      }
+      return {results:[]};
+    },run:async()=>({success:true})}
+  }},VAULT:{get:async()=>null,put:async()=>{}},AI:{run:async()=>{calls++;return {response:model}}}};
+  return {get:(p)=>worker.fetch(new Request(origin+p),env),find:q=>worker.fetch(new Request(origin+"/find",{method:"POST",headers:{origin},body:new URLSearchParams({q})}),env),counts:()=>[reads,calls]};
+};
 test("home has one question field, a no-JavaScript search alternative, and a visible new-topic option",async()=>{
  const html=await (await fixture().get("/")).text();assert.match(html,/method="post" action="\/find"/);assert.match(html,/for="what-happened">What happened\?/);assert.equal((html.match(/name="q"/g)||[]).length,1);
  assert.match(html,/formmethod="get" formaction="\/search"/);assert.match(html,/Don’t see yours\?/);assert.ok(html.indexOf('class="start-topic-link"') < html.indexOf("Example topics"));assert.match(html,/href="tel:911"/);assert.match(html,/href="tel:\+18884264435"/);
@@ -33,4 +48,26 @@ test("immediate danger bypasses retrieval and AI, and matched grape exposure sho
 test("an explicit ice-maker query still returns the matching model family",async()=>{
  const x=fixture([ice]),h=await (await x.find("My ice maker froze")).text();
  assert.match(h,/1 close match/);assert.match(h,/French-door ice maker/);
+});
+
+test("checked-only evidence appears in question results and the public directory without surfacing unapproved entries", async()=>{
+  const topic="appliances/sump-pump/gfci-tripped";
+  const question="My sump pump stopped when the GFCI tripped";
+  const row={topic,title:"GFCI tripped and sump pump stopped"};
+  const entry={topic,source:"Example checked source",title:"Sample evidence about pump outlets",verdict:"partly"};
+  const pending={...entry,topic:"appliances/sump-pump/frozen-discharge",title:"Unapproved evidence",verdict:"rejected"};
+  const {find,get}=fixture([row],undefined,[entry,entry,pending,{...entry,topic:"missing/topic"}]);
+  const result=await (await find(question)).text();
+  assert.match(result,/Example checked source/);
+  assert.match(result,/Sample evidence about pump outlets/);
+  assert.match(result,/\/t\/appliances\/sump-pump\/gfci-tripped#public-records/);
+  assert.doesNotMatch(result,/Unapproved evidence/);
+  const directory=await (await get("/public-records")).text();
+  assert.equal([...directory.matchAll(/\/t\/appliances\/sump-pump\/gfci-tripped#public-records/g)].length,1);
+  assert.doesNotMatch(directory,/\/t\/appliances\/sump-pump\/frozen-discharge#public-records|missing\/topic/);
+  const down=fixture([row],undefined,new Error("unavailable"));
+  const fallback=await (await down.find(question)).text();
+  assert.match(fallback,/GFCI tripped and sump pump stopped/);
+  assert.doesNotMatch(fallback,/Example checked source/);
+  assert.equal((await down.get("/public-records")).status,200);
 });
