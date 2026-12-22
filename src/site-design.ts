@@ -177,10 +177,16 @@ html.lx .site-design .share-open{font-family:inherit}
 .site-design .share-open .ic{width:18px;height:18px}
 .site-design .share-open.share-main{background:var(--slate);color:#fff;min-height:48px;padding-inline:20px;font-size:1.03rem}
 .site-design .share-open.share-main:hover{background:#22384a}
-.site-design .share-bar{display:flex;justify-content:flex-end;margin:0;padding:10px 0 8px}
-.site-design .share-bar:empty{display:none}
+.site-design .share-open.share-icon{flex:none;justify-content:center;width:44px;height:44px;margin-right:-10px;padding:0;border-color:transparent;background:transparent}
+.site-design .share-open.share-icon:hover{border-color:var(--slate);background:var(--slate-paper)}
+.site-design .share-open.share-icon .ic{width:23px;height:23px}
+.site-design .title-row{display:flex;align-items:flex-start;justify-content:space-between;flex:1;min-width:0}
+.site-design .title-row h1{min-width:0}
+.site-design .ask-line{margin:0 0 14px}
+.site-design .ask-line a{font-weight:750;color:var(--slate);display:inline-block;padding:9px 0}
 .site-design .topic-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
-.site-design .topic-top .topic-tag{margin:0}
+.site-design .topic-top p{margin:0}
+.site-design .guide-top{max-width:760px}
 .site-design .ask-others{margin:18px 0 4px;padding:14px 16px 6px;background:#eaf1ec;border:1px solid var(--line);border-left:4px solid #244c42;border-radius:5px}
 .site-design .ask-others h2{font-size:1.37rem;margin:0 0 4px}
 .site-design .ask-others p{margin:0 0 10px;max-width:60ch}
@@ -190,5 +196,5 @@ html.lx .site-design .share-open{font-family:inherit}
 .site-design .asked-go{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
 .site-design .asked-go .btn{min-height:48px;display:inline-flex;align-items:center}
 .site-design .asked-go .share-open{border-radius:999px;min-height:48px}
-@media print{.share-open,.ask-others,.share-bar{display:none!important}}
+@media print{.share-open,.ask-others,.ask-line{display:none!important}}
 `;

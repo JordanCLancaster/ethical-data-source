@@ -1,4 +1,4 @@
-import { SHARE_SLOT, sharable, topicShareData, pageShareData, shareButton, askOthers, askedBox } from "./share";
+import { SHARE_SLOT, sharable, topicShareData, pageShareData, guideShareData, shareButton, shareIcon, askOthers, askedBox, askLine } from "./share";
 import { FOLLOW_UP_STATUS, PET_DEATH_INTERVALS, PET_TIMELINE_FIELDS, petTimeline } from "./report-timeline";
 import makeQrCode from "qrcode-generator";
 import { accountTotp, FACTOR_SCHEMA } from "./account-totp";
@@ -475,7 +475,7 @@ async function ogUrl(req: Request, res: Response): Promise<Response> {
   const tag = res.status === 200 && !NO_PREVIEW.test(path) ? `<meta property="og:url" content="${ORIGIN}${esc(path)}">` : "";
   // The share button only goes on public pages someone can open from a link (never on private pages or after a form is sent).
   const shareTitle = html.match(/<title>([^<]*?)(?: \| Ed's Ethical Data Source)?<\/title>/)?.[1] ?? "";
-  const share = tag && req.method === "GET" && sharable(path) ? shareButton(pageShareData(ORIGIN, path, unesc(shareTitle))) : "";
+  const share = tag && req.method === "GET" && sharable(path) ? shareIcon(pageShareData(ORIGIN, path, unesc(shareTitle))) : "";
   return new Response(html.replace(OG_URL_SLOT, () => tag).replace(SHARE_SLOT, () => share), { status: res.status, statusText: res.statusText, headers: res.headers });
 }
 function page(title: string, body: string, desc = "Real outcomes from people it already happened to.", head = ""): Response {
@@ -487,7 +487,7 @@ function page(title: string, body: string, desc = "Real outcomes from people it 
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} | Ed's Ethical Data Source</title><link rel="icon" type="image/svg+xml" href="/brand/ed.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0C4A6E"><meta name="apple-mobile-web-app-title" content="Ed's EDS"><meta name="theme-color" content="#0C4A6E"><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ed's Ethical Data Source"><meta property="og:type" content="website"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${imgAlt}">${canonical ? `<meta property="og:url" content="${canonical}">` : OG_URL_SLOT}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}"><meta name="twitter:image:alt" content="${imgAlt}">${head}<style>${CSS}${SITE_DESIGN}</style><script src="/app.js" defer></script></head><body class="site-design"><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><a class="logo" href="/"><span class="logoed">${ED_SVG}</span>Ed's Ethical Data Source</a><nav class="nav" aria-label="Main"><a href="/explore">${icon("search")}<span>Search</span></a><a href="/report">${icon("pen-line")}<span class="lg">Add a report</span><span class="sm">Add report</span></a><a href="/anonymous">${icon("hat-glasses")}<span>Anonymous</span></a><a href="/account">${icon("circle-user")}<span>Account</span></a></nav></div></header>
-<main class="wrap" id="main" tabindex="-1">${body.includes("site-topic") ? "" : `<div class="share-bar">${SHARE_SLOT}</div>`}${body}</main>
+<main class="wrap" id="main" tabindex="-1">${body.includes("share-icon") ? body : body.replace(/<h1\b[\s\S]*?<\/h1>/, (h) => `<div class="title-row">${h}${SHARE_SLOT}</div>`)}</main>
 <footer><div class="wrap"><div style="display:flex;align-items:center;gap:14px;margin-bottom:10px"><span style="font-weight:700;color:#FFFEFA;font-size:20px">Ed's Ethical Data Source</span></div>
 <p class="small" style="color:#B6C2CF">Reports from people it already happened to. We never ask anyone to test anything. This is not medical, veterinary or legal advice. In an emergency, call 911.</p>
 <p class="small" style="color:#FDF3DC">We're new and growing fast, so we may get things wrong. Spot a problem or have an idea? <a href="/feedback">Tell us</a>.</p>
@@ -914,9 +914,9 @@ ${humanBox(env)}<button class="btn" style="width:100%">Show my result</button>`,
   // (MIN_REPORTS_TO_PUBLISH). Empty topic pages stay live and linked from hubs and search, with "noindex, follow".
   const pub = await refRecordsBox(env, topic.t);
   const shared = topicShareData(ORIGIN, topic);
-  const res = page(topic.ti, `<article class="site-topic"><div class="topic-top"><p class="topic-tag"><a href="/${esc(topic.l)}">${esc(LANES[topic.l] ?? topic.l)}</a></p>${shareButton(shared)}</div>
+  const res = page(topic.ti, `<article class="site-topic"><div class="topic-top"><p class="topic-tag"><a href="/${esc(topic.l)}">${esc(LANES[topic.l] ?? topic.l)}</a></p>${shareIcon(shared)}</div>
 <h1>${esc(topic.t === "pets/dogs/single-grape" ? "Dog ate grapes" : topic.ti)}</h1>${topicAnswer(topic)}
-${topicHelp(topic)}${firstSteps(topic)}${url.searchParams.get("from") === "share" ? askedBox(shared) : ""}${pub}${topicEditorial(sum, min, topic.t)}
+${topicHelp(topic)}${firstSteps(topic)}${url.searchParams.get("from") === "share" ? askedBox(shared) : askLine("#survey")}${pub}${topicEditorial(sum, min, topic.t)}
 <details class="report-accordion" id="survey"${url.hash === "#survey" || url.searchParams.has("from") ? " open" : ""}><summary>Answer the topic questions</summary>${answer}</details>
 <p class="small">${topic.t === PORCH_THEFT_TOPIC ? "" : `<a href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a> · `}<a href="/report?new=1&lane=${esc(topic.l)}">Start a different topic</a></p>
 ${askOthers(shared, "Know someone this happened to?", "Ask them to answer too. The more people who do, the more this page can tell everyone.")}${topicShare(topic)}</article>`, topic.q, topicCard(topic) + topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
@@ -1417,15 +1417,17 @@ function accessibilityPage(): Response {
   <p>Something hard to use? <a href="/feedback">Tell us</a>.</p></section></article>`);
 }
 
-async function guidePage(env: Env, slug: string) {
+async function guidePage(env: Env, slug: string, fromShare = false) {
   const a = ARTICLES.find((x) => x.slug === slug);
   if (!a) return notFound();
   const t = TOPIC_MAP.get(a.topic);
   const counts = await reportCounts(env), min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
   const rel = [a.topic, ...(a.related ?? [])].map((x) => TOPIC_MAP.get(x)).filter(Boolean).map((x) => ({ topic: x!.t, title: x!.ti, question: x!.q, lane: x!.l }));
+  const shared = guideShareData(ORIGIN, a.slug, t ?? { t: a.topic, ti: a.title }), answerUrl = `/t/${a.topic}#survey`;
   const html = `${banner(t, a.lane)}
-<p class="small"><a href="/guides">Guides</a> · <a href="/${a.lane}">${esc(LANES[a.lane] ?? a.lane)}</a></p>
+<div class="topic-top guide-top"><p class="small"><a href="/guides">Guides</a> · <a href="/${a.lane}">${esc(LANES[a.lane] ?? a.lane)}</a></p>${shareIcon(shared)}</div>
 <article class="guide"><h1>${esc(a.title)}</h1>
+${fromShare ? askedBox(shared, answerUrl) : askLine(answerUrl)}
 <p class="pub">${icon("shield-check", "ic ic-sm")} ${esc(PUBLISHER_LINE)}</p>
 <div class="quick"><strong>The short answer</strong><p>${esc(a.short)}</p></div>
 ${md(a.body).replace('<div class="md card">', '<div class="md">')}
@@ -1433,7 +1435,7 @@ ${md(a.body).replace('<div class="md card">', '<div class="md">')}
 ${rel.length ? `<h2>Related topics</h2>${topicRows(rel, counts, min)}` : ""}
 <h2>Sources</h2><ul class="list">${(await Promise.all(a.sources.map(async (s) => `<li>${await verifBadge(env, s.url, s.note)} <a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>. <span class="small">${esc(s.note)}</span></li>`))).join("")}</ul>
 <p class="small">Written by the Ed's Ethical Data Source team and checked against the sources above. Not yet reviewed by a veterinarian. Published ${esc(a.published)}, updated ${esc(a.updated)}. This is general information, not veterinary, medical or legal advice.</p></article>${CAVEAT}`;
-  return page(a.title, html, a.description, `<link rel="canonical" href="${ORIGIN}/guides/${a.slug}"><script type="application/ld+json">${JSON.stringify({
+  return page(a.title, html, a.description, `${t ? topicCard(t) : ""}<link rel="canonical" href="${ORIGIN}/guides/${a.slug}"><script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.description, datePublished: a.published, dateModified: a.updated,
     author: { "@type": "Organization", name: "Ed's Ethical Data Source", url: ORIGIN }, publisher: { "@type": "Organization", name: "Global Panopticon LLC", logo: { "@type": "ImageObject", url: `${ORIGIN}/brand/icon-512.png` } },
     mainEntityOfPage: `${ORIGIN}/guides/${a.slug}`, image: `${ORIGIN}/brand/og.png`, citation: a.sources.map((s) => s.url),
@@ -2528,7 +2530,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/how-we-count") return page("How we count", md(HOW_WE_COUNT));
   if (p === "/licenses") return page("Licenses and credits", md(LICENSES));
   if (p === "/guides") return guidesIndex();
-  if (p.startsWith("/guides/")) return guidePage(env, p.slice(8));
+  if (p.startsWith("/guides/")) return guidePage(env, p.slice(8), url.searchParams.get("from") === "share");
   if (p.startsWith("/t/")) {
     const slug = decodeURIComponent(p.slice(3)).toLowerCase();
     if (REDIRECTS[slug]) return Response.redirect(`${ORIGIN}/t/${REDIRECTS[slug]}`, 301);

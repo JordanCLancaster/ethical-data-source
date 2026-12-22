@@ -13,7 +13,7 @@ test("public pages carry one full set of link preview tags in the raw HTML",asyn
     assert.equal(tags(head,"og:url")[0],"https://ethicaldatasource.com"+p);
     const c=head.match(/<link rel="canonical" href="([^"]+)">/);if(c)assert.equal(tags(head,"og:url")[0],c[1],p);
     assert.equal(tags(head,"twitter:title")[0],tags(head,"og:title")[0]);assert.equal(tags(head,"twitter:description")[0],tags(head,"og:description")[0]);
-    const pic="https://ethicaldatasource.com"+(p.startsWith("/t/")?`/og${p}.png`:"/brand/og.png");assert.equal(tags(head,"twitter:image")[0],pic,p);assert.equal(tags(head,"og:image")[0],pic,p);assert.doesNotMatch(h,/<!--card:/);assert.equal(tags(head,"twitter:card")[0],"summary_large_image");
+    const pic="https://ethicaldatasource.com"+(p==="/guides/dog-ate-chocolate"?"/og/t/pets/dogs/dark-chocolate.png":p.startsWith("/t/")?`/og${p}.png`:"/brand/og.png");assert.equal(tags(head,"twitter:image")[0],pic,p);assert.equal(tags(head,"og:image")[0],pic,p);assert.doesNotMatch(h,/<!--card:/);assert.equal(tags(head,"twitter:card")[0],"summary_large_image");
     assert.doesNotMatch(h,/<!--og:url-->/);
   }
 });

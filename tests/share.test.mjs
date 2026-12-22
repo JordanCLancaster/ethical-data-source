@@ -11,10 +11,22 @@ const get=async p=>(await worker.fetch(new Request("https://ethicaldatasource.co
 const topics=JSON.parse(readFileSync("src/topics.json","utf8"));
 const urls=h=>[...h.matchAll(/data-share-url="([^"]*)"/g)].map(m=>m[1]);
 test("public pages have a share button that points at the page itself",async()=>{
-  for(const p of ["/","/explore","/pets","/guides","/guides/dog-ate-chocolate","/public-records","/support","/witness"]){
+  for(const p of ["/","/explore","/pets","/guides","/public-records","/support","/witness"]){
     const h=await get(p);assert.deepEqual(urls(h),["https://ethicaldatasource.com"+p],p);assert.doesNotMatch(h,/<!--share-->/);
   }
   const t=urls(await get("/t/pets/dogs/sock"));assert.ok(t.length>=2);for(const u of t)assert.equal(u,"https://ethicaldatasource.com/t/pets/dogs/sock?from=share");
+});
+test("a guide asks the same question as its topic, and a shared guide link leads to the survey",async()=>{
+  const n=await get("/guides/dog-swallowed-a-sock"),s=await get("/guides/dog-swallowed-a-sock?from=share");
+  assert.deepEqual(urls(n),["https://ethicaldatasource.com/guides/dog-swallowed-a-sock?from=share"]);
+  assert.match(n,/counts how it turned out for real people\. Can you answer a few quick questions/);assert.doesNotMatch(n,/in plain words and shows/);
+  assert.match(n,/Been through this\? <a href="\/t\/pets\/dogs\/sock#survey">/);assert.doesNotMatch(n,/Someone shared this with you/);
+  assert.match(s,/Someone shared this with you/);assert.match(s,/class="btn" href="\/t\/pets\/dogs\/sock#survey">Yes, I'll answer/);
+  assert.match(s,/<link rel="canonical" href="https:\/\/ethicaldatasource\.com\/guides\/dog-swallowed-a-sock">/);
+  assert.ok(existsSync("public"+n.match(/og:image" content="https:\/\/ethicaldatasource\.com([^"]+)"/)[1]));assert.match(n,/og\/t\/pets\/dogs\/sock\.png/);
+});
+test("the share button at the top of a page is a small labelled symbol",async()=>{
+  for(const p of ["/","/pets","/guides/dog-swallowed-a-sock","/t/pets/dogs/sock"]){const h=await get(p);assert.match(h,/<button aria-label="Share this page"[^>]*share-icon[^>]*><svg[\s\S]*?<\/svg><\/button>/,p);}
 });
 test("private and one-person pages have no share button",async()=>{
   for(const p of ["/my","/account","/report","/report?new=1","/search?q=grape","/api/suggest?q=grape","/not-a-page"]){const h=await get(p);assert.equal(urls(h).length,0,p);assert.doesNotMatch(h,/<!--share-->/);}
