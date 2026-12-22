@@ -15814,16 +15814,25 @@
   "source_url": "https://doi.org/10.1186/1475-2891-10-128",
   "title": "Trials: gas in people who ate half a cup of beans a day",
   "lines": [
-   "Fewer than half had more gas in the first week of pinto or baked beans.",
-   "With black-eyed peas it was 19%.",
-   "Between 3% and 11% also said they had more gas on food without beans.",
-   "The trials added beans to normal diets. They weren't about going vegan."
+   "Half a cup of beans a day, in three trials lasting 8 or 12 weeks.",
+   "In the first week, half the pinto bean eaters and 47% of the baked bean eaters said they had more gas.",
+   "With black-eyed peas, which have less fiber, it was 3 of 17 people.",
+   "It faded fast: by week 2 only 1 of 17 pinto bean eaters still reported it, and most people reported no more than one episode in the whole 8 weeks.",
+   "Between 3% and 11% also said they had more gas on the food without beans, carrots or soup.",
+   "Bloating followed the same pattern, and changes in stool were reported by far fewer people.",
+   "The trials added beans to normal diets. They weren't about going vegan, and nobody measured actual gas, only what people said."
   ],
   "period": "2011",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-30385262",
@@ -15834,15 +15843,25 @@
   "source_url": "https://doi.org/10.1016/j.appet.2018.10.032",
   "title": "Study: 25 teens who stopped sugary drinks for 3 days",
   "lines": [
-   "They reported more cravings and headaches.",
-   "They also felt less motivated, less able to focus and less well overall.",
-   "This is a small study of overweight teens who drank 3 or more a day. Some of those drinks have caffeine, which can cause headaches when you stop."
+   "25 overweight teens who drank at least three sugary drinks a day gave them up for 3 days.",
+   "They reported more cravings, more headache, and feeling less motivated, less content and less able to concentrate.",
+   "Those feelings were strongest on the first two days and had eased by the third.",
+   "Once the authors corrected for testing many things at once, only the craving, the drop in motivation and the drop in overall wellbeing still held up.",
+   "Cravings and low mood showed up mostly in the afternoon and evening.",
+   "They did not make up the sugar by eating more of it.",
+   "It was 25 teens, mostly girls, for 3 days, with no comparison group. Caffeine withdrawal could explain some of it, though 19 of the 25 drank little caffeine and their results looked the same."
   ],
   "period": "2019",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-29516533",
