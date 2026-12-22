@@ -22493,15 +22493,24 @@
   "source_url": "https://doi.org/10.1155/2016/1790692",
   "title": "Case report: ringing in both ears after several weeks on sertraline",
   "lines": [
-   "A 50-year-old woman was taking 50 mg a day.",
-   "The ringing went away completely soon after she stopped.",
-   "It is one case. She had also stopped daily aspirin just before she started sertraline. Ask your doctor before you stop."
+   "A 50-year-old woman was taking 50 mg a day. The ringing started about 5 weeks in, high-pitched and in both ears, something she had never had before.",
+   "Her GP and an ear specialist examined her and found nothing.",
+   "She had been on it 9 weeks when she stopped. The ringing began fading within days and was completely gone in about a week.",
+   "She had also stopped years of daily aspirin just before starting sertraline. The author doesn't think the aspirin caused it, since the ringing had never happened while she was on it, but suggests it may have left her more sensitive.",
+   "Sertraline is also used to treat tinnitus, so the relationship isn't simple.",
+   "In the one earlier case report of this, stopping the drug did not fix it.",
+   "It is one case. Ask your doctor before you stop."
   ],
   "period": "2016",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-11105740",
@@ -22613,16 +22622,25 @@
   "source_url": "https://doi.org/10.3803/EnM.2025.2420",
   "title": "Study: 15 people with type 2 diabetes switched from semaglutide to tirzepatide",
   "lines": [
-   "All of them switched because they weren't losing enough weight.",
+   "All of them switched because they weren't losing enough weight: under 3% on semaglutide.",
    "After 3 months, A1C fell by 0.7 points in the 5 people on 10 mg.",
    "In the 10 people on 7.5 mg, nothing changed clearly.",
-   "With only 15 people, the weight results could be chance."
+   "Weight loss didn't reach significance in either group, and the two doses weren't significantly different from each other on either weight or A1C.",
+   "Nobody was randomly assigned: the doctors chose who went up to 10 mg, so those 5 may differ in other ways.",
+   "Nobody reported a stomach side effect during the step-ups, and nobody stopped.",
+   "With only 15 people, treat this as a hint about dosing rather than an answer."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-41399474",
@@ -22636,14 +22654,23 @@
   "lines": [
    "With type 2 diabetes, A1C went back up by 0.65 points and weight by about 4.5 lb.",
    "With obesity, weight went back up by about 12 lb and A1C by 0.25 points.",
-   "Blood pressure rose again too in people with obesity.",
-   "The trials differed a lot from each other. If you have diabetes, stopping needs a plan with your doctor."
+   "Also in people with obesity: waist up 1.5 inches, top blood pressure up 4 points, and cholesterol and triglycerides slightly up.",
+   "Heart rate went the other way, dropping about 3 beats a minute after stopping.",
+   "The rebound was bigger the longer people were followed, and bigger after semaglutide than after liraglutide.",
+   "The trials disagreed with each other enormously, so treat the exact figures as a rough middle rather than what will happen to one person. The A1C figure for diabetes rests on only 4 trials and 219 people.",
+   "If you have diabetes, stopping needs a plan with your doctor."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-39888616",
@@ -22655,15 +22682,24 @@
   "title": "Study: stopping and restarting a GLP-1, 125,474 US adults",
   "lines": [
    "65% of people without diabetes stopped within a year. With type 2 diabetes, 47% did.",
+   "By two years it was 84% without diabetes and 64% with it.",
    "Within a year of stopping, 36% without diabetes and 47% with it had started again.",
-   "The more weight people regained, the more likely they were to restart.",
-   "It doesn't say whether side effects were worse the second time."
+   "The more weight people regained after stopping, the more likely they were to restart. The more they had lost while on it, the less likely they were to stop in the first place.",
+   "People 65 and over were more likely to stop and less likely to restart.",
+   "Among those with diabetes, people earning over $80,000 were about 28% less likely to stop than people earning under $30,000.",
+   "It counts prescription fills in US health records. Only moderate or severe stomach problems were counted, not ordinary nausea, and it doesn't say whether side effects were worse the second time."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-42621629",
@@ -22697,14 +22733,24 @@
   "title": "Study: 5,442 FDA reports of stomach problems on semaglutide",
   "lines": [
    "Burping stood out more than any other stomach problem, compared with reports on other drugs.",
-   "Problems were reported more in the early weeks and less as time went on.",
-   "It counts reports, so it can't say how many people get burps. It doesn't say how long they lasted."
+   "The commonest complaints were nausea (2,369 reports), vomiting (1,338), diarrhea (1,195), constipation (663) and upper belly pain (490).",
+   "Stomach problems were reported about 4 times as often as for drugs in general.",
+   "Most started early: the middle time from first dose to the problem was 6 to 7 days.",
+   "About a third of the stomach reports were classed serious, which in this system includes any hospital stay.",
+   "Six in ten reports came from patients themselves rather than a doctor or nurse.",
+   "It counts reports, so it can't say how many people get burps. It doesn't say how long they lasted, and a report doesn't prove the drug caused it."
   ],
   "period": "2022",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-37392810",
@@ -22775,18 +22821,26 @@
   ],
   "source": "BMC Musculoskelet Disord, 2020, PubMed 32977793",
   "source_url": "https://doi.org/10.1186/s12891-020-03656-w",
-  "title": "Study: 94 people with muscle or joint symptoms on isotretinoin",
+  "title": "Study: 94 isotretinoin patients with muscle or joint symptoms, and 100 controls",
   "lines": [
-   "70% had low back pain.",
-   "53% had sore muscles and 48% had sore joints.",
-   "A higher total dose came with more back pain.",
-   "Only people who already had symptoms were examined, so these aren't the odds for everyone."
+   "Among the 94 on isotretinoin who had symptoms, 70% had low back pain, 53% sore muscles and 48% sore joints.",
+   "12% had sacroiliitis, inflammation where the spine meets the pelvis, confirmed on MRI. Of those with back pain, 38% had the inflammatory kind.",
+   "Symptoms typically showed up around the third month of treatment.",
+   "A higher total dose came with more back pain (median 2,700 mg against 1,800 mg), but dose made no difference to the joint pain, muscle pain, sacroiliitis or tendon problems.",
+   "Only isotretinoin patients who already had symptoms were enrolled, while the 100 comparison subjects were ordinary health workers not picked that way. That makes the paper's comparison between the groups circular, so the gap between them says nothing.",
+   "The percentages here are shares of people who already had a symptom, not the odds for everyone starting the drug."
   ],
   "period": "2020",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "open",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-7918010",
@@ -23115,18 +23169,26 @@
   ],
   "source": "Clin Ophthalmol, 2021, PubMed 34326630",
   "source_url": "https://doi.org/10.2147/OPTH.S320987",
-  "title": "Lab study: 140 eye drop bottles at an eye clinic",
+  "title": "Lab study: 140 shared eye drop bottles at an eye clinic",
   "lines": [
-   "30% had germs on or in them.",
-   "The tip had more germs than the drops inside.",
-   "Most were common skin germs.",
-   "It tested bottles that many patients shared, not one person's bottle."
+   "30% of the bottles had germs on or in them.",
+   "Among contaminated bottles the tip was the site half the time and the liquid inside a third, but that difference wasn't statistically significant.",
+   "Longer use didn't mean more germs. Bottles used 14 days were contaminated more often (37%) than bottles used 30 days (22%), and a UK study of 636 bottles found little link between contamination and how long a bottle had been open.",
+   "Four of the 149 bottles were already contaminated when newly opened.",
+   "89% of what grew was coagulase-negative Staphylococcus, a common skin and eyelid germ.",
+   "It tested bottles that many patients shared in a hospital clinic, not one person's own bottle at home."
   ],
   "period": "2021",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-28552094",
