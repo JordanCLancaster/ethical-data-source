@@ -17973,5 +17973,438 @@
   "methods": "M4",
   "note": "Recalls 24E033, 24E059, 24E081, 24E093 and 25E001. Look up a recall number at nhtsa.gov/recalls.",
   "kind": "export"
+ },
+ {
+  "id": "ora-tv",
+  "topics": [
+   "appliances/tv/repair-vs-replace"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: flat-screen TVs",
+  "lines": [
+   "Since 2013, volunteers at repair cafés logged 4,211 flat-screen TVs where the result is known.",
+   "1,318 were fixed (31%), 1,221 could be fixed but needed more work or a part (29%), and 1,672 were beyond repair (40%).",
+   "Per year: about 611 a year over 2021 to 2025; about 380 a year over 2016 to 2025.",
+   "Share fixed: 32% in 2016 to 2020, 31% in 2021 to 2025 (about the same).",
+   "Where the age was given (1,635), it was typically 8 years; the middle half were 5 to 11 years.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type. Records with an unknown result are left out.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-tv-nopic",
+  "topics": [
+   "appliances/tv/backlight-failure-diy",
+   "appliances/tv/repair-vs-replace"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: TVs with no picture or a bad backlight",
+  "lines": [
+   "Since 2013, volunteers at repair cafés logged 533 flat-screen TVs with no picture, a black screen or a backlight fault where the result is known.",
+   "112 were fixed (21%), 176 could be fixed but needed more work or a part (33%), and 245 were beyond repair (46%).",
+   "Per year: about 77 a year over 2021 to 2025; about 49 a year over 2016 to 2025.",
+   "Share fixed: 18% in 2016 to 2020, 21% in 2021 to 2025 (about the same).",
+   "Where the age was given (264), it was typically 7 years; the middle half were 5 to 10 years.",
+   "In 243 of them the notes name the backlight or its LED strips: 61 were fixed (25%).",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some. We read a random sample of 16 backlight matches; all fit.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-laptop-liquid",
+  "topics": [
+   "appliances/laptop/liquid-spill"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: laptops with a spill or water damage",
+  "lines": [
+   "Since 2013, volunteers at repair cafés logged 123 laptops with a spill or water damage where the result is known.",
+   "38 were fixed (31%), 39 could be fixed but needed more work or a part (32%), and 46 were beyond repair (37%).",
+   "Per year: about 13 a year over 2021 to 2025; about 10 a year over 2016 to 2025.",
+   "Where the age was given (65), it was typically 5 years; the middle half were 4 to 7 years.",
+   "For comparison, 58% of all 16,296 laptops brought in were fixed.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some. We read a random sample of 30 matches; 28 fit.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-phone-water",
+  "topics": [
+   "appliances/phone/water-damage-rice"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: phones that got wet",
+  "lines": [
+   "Since 2014, volunteers at repair cafés logged 89 phones that got wet where the result is known.",
+   "15 were fixed (17%), 35 could be fixed but needed more work or a part (39%), and 39 were beyond repair (44%).",
+   "Per year: about 7 a year over 2021 to 2025; about 8 a year over 2016 to 2025.",
+   "Where the age was given (46), it was typically 3 years; the middle half were 2 to 5 years.",
+   "For comparison, 59% of all 6,061 phones brought in were fixed.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some. We read a random sample of 30 matches; 29 fit.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-phone-screen",
+  "topics": [
+   "appliances/phone/screen-repair-third-party"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: phones with a screen problem",
+  "lines": [
+   "Since 2013, volunteers at repair cafés logged 1,163 phones with a screen problem where the result is known.",
+   "564 were fixed (48%), 447 could be fixed but needed more work or a part (38%), and 152 were beyond repair (13%).",
+   "Per year: about 98 a year over 2021 to 2025; about 106 a year over 2016 to 2025.",
+   "Share fixed: 49% in 2016 to 2020, 47% in 2021 to 2025 (about the same).",
+   "Where the age was given (472), it was typically 3 years; the middle half were 2 to 5 years.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-phone-battery",
+  "topics": [
+   "appliances/phone/battery-health-replacement"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: phones with a battery problem",
+  "lines": [
+   "Since 2013, volunteers at repair cafés logged 550 phones with a battery problem where the result is known.",
+   "255 were fixed (46%), 217 could be fixed but needed more work or a part (39%), and 78 were beyond repair (14%).",
+   "Per year: about 62 a year over 2021 to 2025; about 50 a year over 2016 to 2025.",
+   "Share fixed: 46% in 2016 to 2020, 48% in 2021 to 2025 (about the same).",
+   "Where the age was given (276), it was typically 5 years; the middle half were 3.5 to 7 years.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-swollen",
+  "topics": [
+   "appliances/laptop/swollen-battery-trackpad",
+   "appliances/phone/swollen-battery",
+   "appliances/laptop/swollen-battery-repair-cost"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: devices with a swollen battery",
+  "lines": [
+   "Since 2016, volunteers at repair cafés logged 104 devices with a swollen battery, mostly laptops and phones, where the result is known.",
+   "31 were fixed (30%), 47 could be fixed but needed more work or a part (45%), and 26 were beyond repair (25%).",
+   "Per year: about 14 a year over 2021 to 2025; about 9 a year over 2016 to 2025.",
+   "Where the age was given (67), it was typically 6 years; the middle half were 4 to 10 years.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some. We read a random sample of 24 matches; all fit.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-microwave",
+  "topics": [
+   "appliances/microwave/repair-or-replace",
+   "appliances/microwave/how-long-did-microwave-last"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: microwaves",
+  "lines": [
+   "Since 2014, volunteers at repair cafés logged 2,679 microwaves where the result is known.",
+   "1,255 were fixed (47%), 591 could be fixed but needed more work or a part (22%), and 833 were beyond repair (31%).",
+   "Per year: about 403 a year over 2021 to 2025; about 235 a year over 2016 to 2025.",
+   "Share fixed: 42% in 2016 to 2020, 48% in 2021 to 2025 (about the same).",
+   "Where the age was given (1,123), it was typically 9 years; the middle half were 5 to 14 years.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type. Records with an unknown result are left out.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-fridge",
+  "topics": [
+   "appliances/refrigerator/stopped-cooling-repair-or-replace"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: fridges and freezers",
+  "lines": [
+   "Since 2014, volunteers at repair cafés logged 373 fridges and freezers where the result is known.",
+   "158 were fixed (42%), 96 could be fixed but needed more work or a part (26%), and 119 were beyond repair (32%).",
+   "Per year: about 56 a year over 2021 to 2025; about 31 a year over 2016 to 2025.",
+   "Where the age was given (144), it was typically 7 years; the middle half were 3.8 to 11 years.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type. Records with an unknown result are left out. Most people can't carry a big fridge in, so small ones are likely common.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-dishwasher",
+  "topics": [
+   "appliances/dishwasher/how-long-did-dishwasher-last",
+   "appliances/dishwasher/control-board-failure"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: dishwashers",
+  "lines": [
+   "Since 2015, volunteers at repair cafés logged 153 dishwashers or dishwasher parts where the result is known.",
+   "68 were fixed (44%), 40 could be fixed but needed more work or a part (26%), and 45 were beyond repair (29%).",
+   "Per year: about 25 a year over 2021 to 2025; about 13 a year over 2016 to 2025.",
+   "Where the age was given (72), it was typically 10 years; the middle half were 5.8 to 13 years.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type. Records with an unknown result are left out.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-washer",
+  "topics": [
+   "appliances/washer/bearing-failure",
+   "appliances/washer/control-module-failure"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: washing machines",
+  "lines": [
+   "Since 2015, volunteers at repair cafés logged 154 washing machines or washing machine parts where the result is known.",
+   "75 were fixed (49%), 45 could be fixed but needed more work or a part (29%), and 34 were beyond repair (22%).",
+   "Per year: about 22 a year over 2021 to 2025; about 13 a year over 2016 to 2025.",
+   "Where the age was given (60), it was typically 10 years; the middle half were 5.8 to 15 years.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type. Records with an unknown result are left out. The entry covers every kind of washer fault.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-dryer-heat",
+  "topics": [
+   "appliances/dryer/not-heating"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café results: dryers that stopped heating or drying",
+  "lines": [
+   "Since 2019, volunteers at repair cafés logged 21 clothes dryers that stopped heating or drying where the result is known.",
+   "11 were fixed (52%), 5 could be fixed but needed more work or a part (24%), and 5 were beyond repair (24%).",
+   "Per year: about 4 a year over 2021 to 2025; about 2 a year over 2016 to 2025.",
+   "For all 193 clothes dryers brought in with any fault, 56% were fixed. Typical fixes were a burned-out heating element, a thermostat, a tripped heat cutoff or a dirty sensor.",
+   "Volunteers fix these for free at community events, mostly in Europe, so the results may differ from a paid repair shop."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the notes in English, Dutch, German, French and Danish. Many notes are blank, so this misses some. We read every match.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-age",
+  "topics": [
+   "appliances/general/age-at-first-major-repair",
+   "appliances/warranty/failed-just-after-warranty-ended"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café records: how old home appliances were when they broke",
+  "lines": [
+   "Volunteers at repair cafés logged the age of 57,999 broken home appliances, such as vacuums, coffee makers, toasters and microwaves.",
+   "They were typically 6 years old; the middle half were 3 to 10 years.",
+   "5% were 1 year old, 10% were 2 years old and 11% were 3 years old.",
+   "Being newer made little difference: 49% of those under 3 years old were fixed, against 53% of those 5 to 10 years old.",
+   "Ages are the owner's guess. Items still under warranty usually go back to the store, so few of them show up here."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Most records have no age. Items under 1 year or over 40 years are left out.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "ora-brand-age",
+  "topics": [
+   "appliances/general/high-end-vs-standard-lifespan"
+  ],
+  "source": "Open Repair Alliance, repair records from repair cafés (CC BY-SA 4.0), file from github.com/openrepair/data",
+  "source_url": "https://openrepair.org/open-data/downloads/",
+  "title": "Repair café records: age of pricey and standard brands when they broke",
+  "lines": [
+   "Volunteers at repair cafés log the brand and age of broken appliances. Some pricey brands were older when they came in, and some weren't.",
+   "Vacuums: Miele, typically 8 years old (1,600 machines); all other named brands, 5 years (9,609).",
+   "Toasters: Dualit, 10 years (293); Smeg, 4 years (99); all named brands other than Dualit, about 6 years (2,578).",
+   "Kettles: Smeg, 3 years (59); all other named brands, 5 years (2,328).",
+   "This isn't a lifespan. People are more likely to bring in a pricey item for repair, and newer brands have fewer old machines around."
+  ],
+  "period": "2012 to July 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Ages are the owner's guess, and most records have no age.",
+  "kind": "export",
+  "by": "Open Repair Alliance"
+ },
+ {
+  "id": "nhtsa-shop-days",
+  "topics": [
+   "cars/shop/days-in-shop-major-repair"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: how long cars sat in the shop",
+  "lines": [
+   "1,746 complaints to NHTSA since 2005 say how long the car had been in the shop or how long the owner had been without it.",
+   "Half said 3 weeks or less. The middle half were between 2 weeks and 2 months.",
+   "In complaints from 2021 to 2025 (614), half said 5 weeks or less, up from 3 weeks in 2016 to 2020 (319).",
+   "30 days or longer: 35% in 2016 to 2020, 56% in 2021 to 2025. 90 days or longer: 10%, then 21%.",
+   "Many of these cars were still in the shop when the owner wrote, so the full wait was longer.",
+   "People file these when something has gone badly wrong. NHTSA doesn't confirm each one, and an ordinary repair takes less time."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by words such as \"in the shop for 3 weeks\". We read a random sample of 40 matches; all fit. 17 copies of one identical complaint were removed.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-road-hazard",
+  "topics": [
+   "cars/tires/road-hazard-warranty-claim"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: did the road hazard plan pay for the tire?",
+  "lines": [
+   "We read every complaint to NHTSA since 2005 that names a tire and a road hazard warranty or plan. In 44 of them the owner had a plan and said what happened.",
+   "30 of the 44 got at least one tire replaced under the plan. 14 were refused.",
+   "Reasons for refusing: the plan had run out, the tread was worn, the tire was driven flat, the shop called it a defect instead of road damage, or a different shop would not take the plan.",
+   "3 owners said they still paid part of it, from $35 to about $87 a tire.",
+   "7 more owners were turned down because they had not bought the plan.",
+   "These owners wrote in because a tire failed, so this isn't a fair sample of all claims. NHTSA doesn't confirm each complaint."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Claude read and sorted these by hand. A person has not checked the sorting yet.",
+  "kind": "export"
+ },
+ {
+  "id": "nhtsa-abuse-denial",
+  "topics": [
+   "cars/engine/warranty-denied-track-use"
+  ],
+  "source": "NHTSA vehicle owner complaints, complaint files downloaded from nhtsa.gov",
+  "source_url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "title": "NHTSA complaints: warranty denied for abuse or hard driving",
+  "lines": [
+   "We read the complaints to NHTSA since 2005 that say a warranty claim was refused for abuse, misuse, racing or over-revving. 24 fit.",
+   "1 of the 24 said the maker later fixed the car for free, as goodwill: a 2004 Subaru Impreza with a broken transmission. The other 23 had not won when they wrote.",
+   "Most were about a clutch, transmission, rear axle or engine.",
+   "Bills or quotes ran from $2,200 for a clutch to about $19,600 for the transmission and clutch in a 2023 BMW M2.",
+   "Proof the companies pointed to included a race video on YouTube and a stored code showing 7,675 rpm for 0.6 seconds.",
+   "Owners file these complaints themselves, and we only have their side. NHTSA doesn't confirm each one."
+  ],
+  "period": "2005 to December 17, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Claude read and sorted these by hand. Refusals over oil changes or upkeep are counted on a different page. A person has not checked the sorting yet.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-oven-door-close",
+  "topics": [
+   "appliances/range/oven-door-wont-close"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: oven doors that won't close or come off",
+  "lines": [
+   "30 of the 70,000 reports in CPSC's public file are about an oven door that wouldn't close or seal, or a door or hinge that came loose.",
+   "23 said the door would not close or seal, and 9 of those blamed a hinge or spring.",
+   "10 of the 23 said escaping heat made the knobs, the front or nearby cupboards very hot.",
+   "Per year: about 1 a year over 2021 to 2025; about 1 a year over 2016 to 2025.",
+   "At least 2 owners said new hinges did not fix it for good. One could not get hinge parts at all.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Claude read every match and sorted them by hand. A person has not checked the sorting yet.",
+  "kind": "export"
+ },
+ {
+  "id": "cpsc-floor-leak",
+  "topics": [
+   "appliances/leaks/subfloor-joist-damage",
+   "appliances/washer/leak-without-contents-insurance"
+  ],
+  "source": "CPSC SaferProducts.gov public incident reports, export downloaded from saferproducts.gov",
+  "source_url": "https://www.saferproducts.gov/PublicSearch",
+  "title": "CPSC safety reports: floors damaged by a leaking appliance",
+  "lines": [
+   "65 of the 70,000 reports in CPSC's public file say a leaking or flooding appliance damaged a floor.",
+   "27 were refrigerators, 22 were dishwashers and 16 were washing machines.",
+   "Per year: about 5 a year over 2021 to 2025; about 4 a year over 2016 to 2025.",
+   "Few gave a price. 2 fridge leaks cost $12,000 each.",
+   "A report is one person's account. CPSC doesn't verify it before posting it, and it doesn't show how often this happens to all the products in use."
+  ],
+  "period": "March 2011 to December 1, 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Matched by product type and by words in the report. We read a random sample of 25 matches; 24 fit.",
+  "kind": "export"
  }
 ]
