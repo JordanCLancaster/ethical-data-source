@@ -20857,16 +20857,24 @@
   "title": "Review: 25 people with liver injury after ashwagandha",
   "lines": [
    "It usually started after weeks of use, with yellow skin and itching.",
-   "Most recovered over weeks to months after stopping.",
-   "One needed a liver transplant.",
-   "Three who already had cirrhosis died.",
+   "Most recovered over weeks to months after stopping, typically one to five months.",
+   "The pattern was a blocked-bile picture in 44%, a liver-cell one in 32% and mixed in 20%.",
+   "One needed a liver transplant: a 41-year-old woman whose liver failed after two months of use.",
+   "Three who already had cirrhosis died. Everyone else in that same series, who had no liver disease to start with, recovered.",
+   "There was no clear dose pattern. People were taking ordinary shop doses.",
+   "The authors say people with cirrhosis or advanced liver disease should avoid it.",
    "These are published case reports, so they lean toward the serious ones. They don't show how often it happens."
   ],
   "period": "2026",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-31991029",
@@ -20877,16 +20885,24 @@
   "source_url": "https://doi.org/10.1111/liv.14393",
   "title": "Case reports: 5 people with liver injury after ashwagandha, Iceland and US",
   "lines": [
-   "All five turned yellow, 2 to 12 weeks after starting.",
-   "Itching and yellow skin lasted 5 to 20 weeks.",
-   "Four had normal tests again within 1 to 5 months. The fifth couldn't be followed.",
-   "Four of the five were taking other supplements too."
+   "All five turned yellow. By the paper's own table, symptoms started between 5 days and about 4 months after the first dose.",
+   "Bilirubin stayed high for 5 to 20 weeks. Two of the five also had itching.",
+   "Four got better. The slowest took 9 months from the start of the injury to have normal tests again. The fifth was lost to follow-up.",
+   "One was in hospital. None developed liver failure.",
+   "Daily doses ran from 450 to 1,350 mg, and testing of the products found ashwagandha and no other known toxin.",
+   "Four of the five were taking other supplements too, and in one case another herb was named as a possible cause alongside ashwagandha."
   ],
   "period": "2020",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-43127897",
@@ -20940,14 +20956,22 @@
   "lines": [
    "It helped sleep a little.",
    "It helped more in people with insomnia, at 600 mg a day or more, and after 8 weeks or more.",
-   "People felt more alert when they got up, not less.",
-   "The authors say there isn't enough data on long-term safety."
+   "People felt more alert when they got up, not less, in the three trials that measured it.",
+   "No serious side effects were reported in any of the five trials.",
+   "The authors say there isn't enough data on long-term safety.",
+   "Reading the paper in full, the number of people in its calculations (1,764) doesn't match the 400 in the trials it describes, and the same five trials appear in both the under-8-weeks and the 8-weeks-or-more groups. So treat the size of the effect, and the comparisons between groups, with care."
   ],
   "period": "2021",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "open",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-36252717",
@@ -20961,15 +20985,24 @@
   "lines": [
    "5 of the 10 went to the hospital. One died of liver failure.",
    "6 of the 10 cases came after 2017 began.",
-   "3 of the 7 products tested also had black pepper extract.",
-   "7 of the 10 carried a gene that is uncommon in the general public.",
+   "Turmeric had been taken for a median of 86 days, from 38 days to over a year, before the blood tests went wrong.",
+   "9 of the 10 had symptoms, usually yellow skin, nausea and belly pain. Itching was not prominent.",
+   "3 of the 7 products tested also had black pepper extract, which raises how much turmeric gets into the blood. A fourth listed it on the label but wasn't available to test.",
+   "7 of the 10 carried a gene variant that about 6% of the general public has.",
+   "Nobody needed a transplant, and none of the 9 seen again 5 months or more later had lasting liver damage.",
    "These are the serious cases doctors sent in. They don't show how often it happens."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-9619120",
@@ -20999,16 +21032,25 @@
   "source_url": "https://doi.org/10.1007/s40264-016-0428-7",
   "title": "US liver injury network: 6 women with liver injury after SLIMQUICK",
   "lines": [
-   "Three went to the hospital. One needed a liver transplant.",
-   "All six survived.",
+   "Three went to the hospital. One needed a liver transplant after her liver failed.",
+   "All six survived, and the other five got better within a few weeks of stopping.",
+   "All six were women, aged 22 to 58.",
+   "The trouble showed after 12 to 66 days of use, about a month on average.",
    "Green tea extract was on the label of 5 of the 6 products.",
-   "The products had several ingredients. These cases are from 2007 to 2011."
+   "One of the six had been through the same thing two years earlier after a different green tea weight-loss product.",
+   "The products weren't chemically tested, so which ingredient did it isn't proven. These cases are from 2007 to 2011."
   ],
   "period": "2016",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-20442348",
@@ -21080,19 +21122,27 @@
   ],
   "source": "MMWR Morb Mortal Wkly Rep, 2018, PubMed 30070980",
   "source_url": "https://doi.org/10.15585/mmwr.mm6730a2",
-  "title": "CDC: poison center calls about tianeptine, 2000 to 2017",
+  "title": "CDC: 218 poison center calls about tianeptine, 2000 to 2017",
   "lines": [
-   "Calls went up from 2014 to 2017.",
-   "Most callers were 21 to 40, and most had a moderate outcome.",
-   "Some effects looked like opioids.",
-   "Many calls were about withdrawal.",
-   "It counts calls, not everyone who took it. In 83 calls, other substances were involved too."
+   "218 calls in 18 years, but only 11 of them before 2014. There were 5 in 2014, then 38, 83 and 81.",
+   "Most of the people were 21 to 40, and 82% were male. Nine in ten calls came from a doctor or nurse, not the person.",
+   "Among calls about tianeptine alone, the commonest effects were nervous-system ones (48%: agitation, drowsiness, confusion), heart ones (33%: fast heartbeat, high blood pressure) and stomach ones (11%).",
+   "Of those with a known outcome, 54% were moderate. No deaths were reported. About a quarter of the people whose level of care was recorded went to intensive care.",
+   "29 of the calls were about withdrawal. In those, the commonest symptoms were agitation and nausea (a third each), then vomiting, fast heartbeat, high blood pressure, diarrhea, tremor and sweating.",
+   "Both the effects and the withdrawal looked like opioids, and naloxone has worked in reported cases.",
+   "It counts calls, not everyone who took it. In 83 calls another substance was involved too, most often phenibut."
   ],
   "period": "2018",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-41886310",
@@ -21106,14 +21156,22 @@
   "lines": [
    "There were 3,434 reports in 2025, up from 258 in 2015.",
    "Kratom with another substance led to a serious outcome in 57% to 66% of reports each year. Alone, it was 41% to 49%.",
-   "233 deaths were reported. In 184 of them, another substance was involved too.",
-   "It counts reports to poison centers, not everyone who took kratom. It doesn't compare extract with leaf."
+   "About half of the reports that involved another substance ended in a hospital stay. For kratom alone it was about a quarter.",
+   "The substances reported with it most often were alcohol (22%), opioids (16%), benzodiazepines (15%), antidepressants (14%), cannabis (12%) and stimulants (11%).",
+   "233 deaths were reported. In 184 of them, another substance was involved too, most often an opioid (62% of the deaths).",
+   "Reports rose fastest in people aged 40 to 59, who by 2025 had nearly caught up with the 20 to 39 group.",
+   "It counts reports to poison centers, not everyone who took kratom. It doesn't record whether the product was leaf or a concentrated extract, so it can't compare the two."
   ],
   "period": "2026",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-35220331",
@@ -21125,16 +21183,24 @@
   "source_url": "https://doi.org/10.1097/ADM.0000000000000986",
   "title": "Survey: 129 US adults who used kratom",
   "lines": [
-   "30% met the test for a kratom use problem in the past year.",
-   "Withdrawal was moderate: upset stomach, restlessness, anxiety, low energy and craving.",
-   "9% had cut back on work, social life or hobbies because of it.",
-   "It was a small online survey. It doesn't say how many days withdrawal lasted."
+   "30% met the test for a kratom use problem in the past year. Half the group never met it.",
+   "Withdrawal was moderate: upset stomach, restlessness, anxiety, irritability, fatigue, low energy, craving, and wanting another substance to take the edge off.",
+   "10% said they had given up or cut back on social, work or leisure activities because of kratom, and 9% that it got in the way of work, school or home.",
+   "Of the 104 who had used it more than 4 times a week, that stretch had lasted about 62 weeks on average.",
+   "More than a third had tried to quit at least once.",
+   "It was a small online survey of 129 people. It doesn't say how many days withdrawal lasted. A larger survey found 12% with a past-year kratom problem, not 30%."
   ],
   "period": "2022",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-35114689",
