@@ -4897,7 +4897,8 @@
   "topics": [
    "other/payments/credit-card-chargeback-not-as-described",
    "other/payments/chargeback-item-not-received",
-   "other/payments/chargeback-lost-then-regulator-complaint"
+   "other/payments/chargeback-lost-then-regulator-complaint",
+   "other/payments/withhold-payment-partial-purchase"
   ],
   "source": "CFPB Consumer Complaint Database",
   "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
@@ -5728,7 +5729,8 @@
   "topics": [
    "other/returns/return-refused-outside-window",
    "other/returns/restocking-fee-charged",
-   "other/returns/return-shipped-refund-not-issued"
+   "other/returns/return-shipped-refund-not-issued",
+   "other/delivery/replacement-only-no-refund"
   ],
   "by": "New York City consumer agency",
   "source": "NYC Department of Consumer and Worker Protection, consumer complaints open data",
@@ -9192,7 +9194,8 @@
   "topics": [
    "other/warranty/manufacturer-warranty-repair-vs-replace",
    "appliances/warranty/goodwill-repair-out-of-warranty",
-   "appliances/warranty/discount-on-new-instead-of-repair"
+   "appliances/warranty/discount-on-new-instead-of-repair",
+   "appliances/refrigerator/compressor-warranty-labor-not-covered"
   ],
   "by": "Washington State attorney general",
   "source": "Washington State Attorney General, consumer complaints open data",
@@ -19158,5 +19161,26 @@
   "kind": "report",
   "by": "International Institute of Refrigeration",
   "read": "paper"
+ },
+ {
+  "id": "wa-ag-flooring",
+  "topics": [
+   "diy/floors/lvp-buckling-gaps"
+  ],
+  "by": "Washington State attorney general",
+  "source": "Washington State Attorney General, consumer complaints open data",
+  "source_url": "https://data.wa.gov/d/gpri-47xz",
+  "title": "Washington State complaints: flooring stores and installers",
+  "lines": [
+   "165 complaints to Washington State's attorney general since 2013 are about flooring stores and installers. Empire Today and Lumber Liquidators (now LL Flooring) make up 100 of them.",
+   "In 40 of them (24%), the state recorded the business giving something worth money, such as a refund. The middle amount was about $1,800.",
+   "Per year: about 14 a year over 2021 to 2025; about 13 a year over 2016 to 2025.",
+   "The state asks the business to respond but doesn't judge who is right, and a complaint isn't proof of wrongdoing. The public file doesn't say what each one was about."
+  ],
+  "period": "2013 to December 2026",
+  "counted": "2026-12-21",
+  "methods": "M4",
+  "note": "Counted by company name. \"The middle amount\" is the median among complaints with any money recorded.",
+  "kind": "export"
  }
 ]
