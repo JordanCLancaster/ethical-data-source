@@ -21984,17 +21984,25 @@
   ],
   "source": "Nutrients, 2021, PubMed 33809274",
   "source_url": "https://doi.org/10.3390/nu13030923",
-  "title": "Review: B12 for thinking, mood and tiredness, 16 trials with 6,276 people",
+  "title": "Review: B12 for thinking, mood and tiredness, 16 trials in older adults",
   "lines": [
    "It didn't help thinking or depression.",
-   "Only one trial measured tiredness.",
-   "These people weren't clearly low in B12. People who are low can feel better once it is treated."
+   "Only one trial measured tiredness, and in that one the two groups already differed before anyone took anything, so its result can't be relied on.",
+   "Everyone in these trials was older, average ages from 66 to 82.",
+   "Their starting B12 levels, 186 to 385 pmol/L, were all above the line for deficiency, so these people weren't clearly low in B12.",
+   "People who are genuinely low can feel better once it is treated. The review was about taking B12 when you aren't."
   ],
   "period": "2021",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-37432180",
@@ -22006,14 +22014,23 @@
   "title": "Review: collagen for skin, 26 trials with 1,721 people",
   "lines": [
    "Skin held more water and was stretchier than on a placebo.",
-   "How long people took it made a difference for moisture.",
-   "The authors found bias in the trials. Hair and nails weren't part of it."
+   "Taking it longer than 8 weeks looked a little better than shorter, but the ranges overlap, so that isn't a real difference.",
+   "Most of the trials used fish collagen, and 9 of the 26 didn't say what their collagen came from.",
+   "The trials are small, some under 40 people, and measured skin in different ways and units.",
+   "Reading the paper in full, it says every collagen source significantly improved hydration while its own figure for chicken collagen spans no effect at all, and its discussion calls the elasticity measures self-reported when the methods say they were taken with an instrument.",
+   "Hair and nails weren't part of it."
   ],
   "period": "2023",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "open",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-35639457",
@@ -22022,16 +22039,26 @@
   ],
   "source": "JMIR Form Res, 2022, PubMed 35639457",
   "source_url": "https://doi.org/10.2196/36339",
-  "title": "Small study: 20 g of collagen a day in healthy women",
+  "title": "Small study: 20 g of collagen a day in 14 healthy women",
   "lines": [
-   "13 of the 14 who finished had fewer stomach symptoms, including bloating.",
-   "Only 14 of the 40 finished, and there was no placebo group. People it upset may have quit."
+   "13 of the 14 who finished said they had less bloating, and 13 said their bowel habits improved.",
+   "Their tracked symptom scores improved too, but only a little: the average total score fell 4.8 points, with a spread three times that size, so the change sits inside the noise.",
+   "The bloating subscore went from 3.9 to 2.6 over 8 weeks.",
+   "Only 14 of the 36 who started finished. 20 had dropped out by week 4, half of them without giving a reason.",
+   "There was no placebo group and everyone knew they were taking collagen, so the reported improvements include whatever expecting it does. People it upset may have quit.",
+   "The dose was 20 g a day, split into two."
   ],
   "period": "2022",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-37541528",
@@ -22063,14 +22090,24 @@
   "source_url": "https://doi.org/10.1080/19490976.2022.2122668",
   "title": "Trial: one probiotic strain in 76 healthy adults for 6 weeks",
   "lines": [
-   "47% had less bloating, burping and gas, against 22% on a placebo.",
-   "It tested one strain, Bacillus subtilis BS50. Other probiotics may act differently."
+   "47% improved on the combined score for bloating, burping and gas, against 22% on a placebo.",
+   "Taken apart, only burping clearly improved: 45% against 22%.",
+   "Bloating alone went 32% against 14%, which could be chance. Gas alone was 47% against 44%, no difference at all.",
+   "There was no difference at any single week along the way, only at the end.",
+   "76 healthy adults aged 30 to 65 took it for 6 weeks, and everyone finished.",
+   "It tested one strain, Bacillus subtilis BS50, made by the company that isolated it. Other probiotics may act differently."
   ],
   "period": "2022",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-22566526",
@@ -22137,17 +22174,26 @@
   ],
   "source": "Dermatol Res Pract, 2024, PubMed 38633058",
   "source_url": "https://doi.org/10.1155/2024/2158229",
-  "title": "Study in Jordan: whey protein use in 100 people with acne and 101 without",
+  "title": "Study in Jordan: whey protein use in 100 men with acne and 101 without",
   "lines": [
    "47% of those with acne took whey.",
    "28% of those without acne did.",
+   "Allowing for family history, milk and other supplements, whey users were about three times as likely to have acne.",
+   "Acne was mild in two thirds of the cases, and its severity wasn't linked to supplements at all.",
+   "Everyone was a man aged 14 to 43, recruited at gyms in one Jordanian city.",
    "It shows a link, not a cause. A small trial found no difference."
   ],
   "period": "2024",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-20630022",
@@ -22178,15 +22224,24 @@
   "title": "Review: omega-3 and irregular heartbeat, 35 trials with 114,592 people",
   "lines": [
    "The risk went up only in people at high risk of heart disease who took more than 1,500 mg a day.",
-   "For them, about 8 more people in 1,000 got it (atrial fibrillation).",
-   "Lower doses didn't show a clear rise.",
-   "The 1,500 mg counts EPA plus DHA, not the weight of the capsule."
+   "For them, about 8 more people in 1,000 got it (atrial fibrillation), and the relative risk was about 40% higher.",
+   "Lower doses didn't show a clear rise, even in people at high heart risk.",
+   "Pooled across all 35 trials the risk was 14% higher, but that whole increase traces to the high-risk, high-dose group. Only 2 of the 35 trials found a rise on their own.",
+   "The high-dose group averaged 2,693 mg a day, which is prescription territory.",
+   "The 1,500 mg counts EPA plus DHA, not the weight of the capsule.",
+   "Three of the authors declare omega-3 industry ties, including one who is chief medical officer of a company selling omega-3 products."
   ],
   "period": "2026",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-28427779",
@@ -22240,13 +22295,21 @@
    "About 2,150 people a year were admitted.",
    "Weight-loss and energy products caused 72% of the visits for chest pain or a racing heart.",
    "More than half of those heart visits were by people aged 20 to 34.",
+   "Heart symptoms were the commonest problem from weight-loss (43%) and energy (46%) products, more often than from prescription stimulants (23% in an earlier study of the same records).",
+   "Nine in ten of those people were treated and sent home from the emergency room.",
+   "A fifth of all the visits were young children who got into a supplement unsupervised.",
    "It is an estimate from 3,667 real cases in 2004 to 2013."
   ],
   "period": "2015",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-2556977",
@@ -22343,16 +22406,24 @@
   "source_url": "https://doi.org/10.1001/jamainternmed.2015.2092",
   "title": "Study: memory loss soon after starting a cholesterol drug, UK records",
   "lines": [
-   "People starting a statin were diagnosed with memory loss in the first 30 days more often than people on no drug.",
-   "The same was true for people starting other cholesterol drugs.",
-   "Statins and the other drugs looked the same when compared directly.",
+   "People starting a statin were diagnosed with memory loss in the first 30 days more often than people on no drug: about 4 times as often.",
+   "The same was true for people starting other cholesterol drugs: about 3.5 times as often.",
+   "Statins and the other drugs looked the same when compared directly, in that first month and after.",
+   "The effect faded steadily in each later period.",
+   "It compared 482,543 people starting a statin with the same number taking nothing, from UK GP records.",
    "The researchers say new patients may just be watched more closely. It counts diagnoses, not mild brain fog."
   ],
   "period": "2015",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-12885101",
