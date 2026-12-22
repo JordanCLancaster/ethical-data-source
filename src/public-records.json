@@ -30851,5 +30851,461 @@
   "kind": "report",
   "by": "University of California",
   "read": "paper"
+ },
+ {
+  "id": "report-aspca-macadamia-2002",
+  "topics": [
+   "pets/dogs/macadamia-nuts"
+  ],
+  "source": "ASPCA Animal Poison Control Center, Veterinary Medicine, April 2002",
+  "source_url": "https://www.aspcapro.org/sites/default/files/x-toxbrief_0402.pdf",
+  "title": "Poison line: 48 calls about dogs and macadamia nuts",
+  "lines": [
+   "The calls came in from 1987 to 2001.",
+   "In the later years, 94% of the dogs had at least one sign. The most common was weakness, then low energy, vomiting and wobbly walking.",
+   "In 79% of cases it started within 12 hours.",
+   "Every dog the line helped with got better, usually within a day or two.",
+   "People call when a dog looks sick, so dogs that were fine are mostly missing."
+  ],
+  "period": "1987 to 2001",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA Animal Poison Control Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-glow-jewelry-1999",
+  "topics": [
+   "pets/cats/glow-stick-chewed"
+  ],
+  "source": "ASPCA Animal Poison Control Center, Veterinary Medicine, August 1999",
+  "source_url": "https://www.aspcapro.org/sites/default/files/q-toxbrief_0899.pdf",
+  "title": "Poison line: more than 135 cats that bit glow jewelry",
+  "lines": [
+   "Cats usually started drooling heavily right away. The liquid tastes very bitter.",
+   "Nearly half got hyper or aggressive. Most were better within minutes.",
+   "The line had no reports of deaths or lasting harm.",
+   "It is an old report, and glow products may have changed since."
+  ],
+  "period": "Up to 1999",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA Animal Poison Control Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-onion-2001",
+  "topics": [
+   "pets/cats/onion-or-garlic",
+   "pets/dogs/onion"
+  ],
+  "source": "ASPCA Animal Poison Control Center, Veterinary Technician, August 2001",
+  "source_url": "https://www.aspcapro.org/sites/default/files/x-vettech_0801.pdf",
+  "title": "Poison line: 23 pets that ate onion over two years",
+  "lines": [
+   "20 were dogs and 3 were cats.",
+   "6 of the dogs and 1 of the cats got sick.",
+   "Signs can take days, because the harm is to red blood cells. Watch for pale gums, weakness, fast breathing and dark urine.",
+   "It is a small, old count, and it does not cover garlic."
+  ],
+  "period": "About 1999 to 2001",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA Animal Poison Control Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-tulip-bulbs-2002",
+  "topics": [
+   "pets/cats/tulip-chewed",
+   "pets/cats/lily-of-the-valley"
+  ],
+  "source": "ASPCA Animal Poison Control Center, Veterinary Medicine, August 2002",
+  "source_url": "https://www.aspcapro.org/sites/default/files/toxbrief_0802.pdf",
+  "title": "Poison line vets: what tulips and lily of the valley do to pets",
+  "lines": [
+   "Tulips and hyacinths can cause vomiting and diarrhea. The bulb is the strongest part.",
+   "Lily of the valley is far worse. It can cause an uneven heartbeat, seizures and death.",
+   "Most pets that eat bulb plants do well with care.",
+   "This is what the poison line tells vets and owners, not a count of cases."
+  ],
+  "period": "2002",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA Animal Poison Control Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-holiday-plants-2002",
+  "topics": [
+   "pets/cats/holiday-cactus-eaten",
+   "pets/cats/poinsettia-chewed"
+  ],
+  "source": "ASPCA Animal Poison Control Center, Veterinary Medicine, December 2002",
+  "source_url": "https://www.aspcapro.org/sites/default/files/toxbrief_1202.pdf",
+  "title": "Poison line vets: Christmas cactus and other holiday plants",
+  "lines": [
+   "Christmas cactus is not thought to be poisonous. Some pets vomit, have diarrhea or go off food.",
+   "Poinsettia signs are mild and pass on their own.",
+   "True lilies are the holiday plant to fear with cats. The line took about 60 calls on them in one month.",
+   "This is what the poison line tells vets and owners, not a count of cases."
+  ],
+  "period": "2002",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA Animal Poison Control Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-kalanchoe-jade",
+  "topics": [
+   "pets/dogs/kalanchoe-jade-succulents"
+  ],
+  "source": "ASPCA Animal Poison Control Center, Veterinary Medicine, November 2004",
+  "source_url": "https://www.aspcapro.org/sites/default/files/v-vetm1104_933-936.pdf",
+  "title": "Poison line vets: kalanchoe and pets",
+  "lines": [
+   "Kalanchoe can harm the heart. Drooling, vomiting and low energy usually come first, within a few hours.",
+   "A bad case moves fast, over 12 to 24 hours, and can kill.",
+   "Reports in dogs and cats are rare.",
+   "It does not cover jade plants. This is what the poison line tells vets and owners, not a count of cases."
+  ],
+  "period": "2004",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA Animal Poison Control Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-antacids-silica-2004",
+  "topics": [
+   "pets/dogs/antacid-digestive",
+   "pets/dogs/silica-gel"
+  ],
+  "source": "ASPCA Animal Poison Control Center, Veterinary Technician, February 2004",
+  "source_url": "https://www.aspcapro.org/sites/default/files/w-vettech__0204.pdf",
+  "title": "Poison line vets: dogs that eat antacids or silica gel packets",
+  "lines": [
+   "Antacids: a 30-pound dog that eats fewer than 25 tablets will most likely have a mild upset stomach at worst.",
+   "25 to 75 tablets can bring vomiting, diarrhea or constipation. More than 75 may need a vet.",
+   "Silica gel: serious trouble is unlikely. Check if the packet came from a pill bottle, since it can hold bits of the medicine.",
+   "It covers plain calcium, magnesium or aluminum tablets. Some chewables contain xylitol, which is dangerous. This is what the poison line tells vets and owners, not a count of cases."
+  ],
+  "period": "2004",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA Animal Poison Control Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-five-items-2024",
+  "topics": [
+   "pets/dogs/ant-bait",
+   "pets/dogs/silica-gel",
+   "pets/cats/glow-stick-chewed"
+  ],
+  "source": "ASPCA, August 2024",
+  "source_url": "https://www.aspca.org/news/5-items-pet-parents-shouldnt-panic-about",
+  "title": "Poison line: five things pets eat that are rarely an emergency",
+  "lines": [
+   "Ant and roach baits, silica gel and glow jewelry are three of the five.",
+   "Ant bait mostly causes an upset stomach. The bigger worry is a dog swallowing the plastic case whole.",
+   "Glow jewelry makes pets drool, gag or shake their heads because it tastes so bitter.",
+   "This is what the poison line tells vets and owners, not a count of cases. It says to call a vet or the line if you are not sure."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-batteries",
+  "topics": [
+   "pets/dogs/battery-alkaline"
+  ],
+  "source": "ASPCA Animal Poison Control Center, for vets",
+  "source_url": "https://www.aspcapro.org/resource/dangers-and-veterinary-treatments-household-battery-ingestion",
+  "title": "Poison line vets: a pet that chews a household battery",
+  "lines": [
+   "The liquid inside an alkaline battery burns. Sores can show up in the mouth within 1 to 2 hours, and it can take up to 24 hours to see all of the damage.",
+   "Black stuff or liquid around the battery means it was punctured.",
+   "A battery swallowed whole can get stuck, so vets often take an X-ray.",
+   "It gives no count of how many pets got burns. This is what the poison line tells vets and owners, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA Animal Poison Control Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-essential-oils",
+  "topics": [
+   "pets/cats/essential-oil-diffuser-in-room",
+   "pets/cats/essential-oil-licked-or-spilled",
+   "pets/cats/plug-in-air-freshener"
+  ],
+  "source": "ASPCA Animal Poison Control Center, for vets",
+  "source_url": "https://www.aspcapro.org/resource/are-essential-oils-dangerous-pets",
+  "title": "Poison line vets: essential oils and pets",
+  "lines": [
+   "Oil that is licked up or gets on the skin is the bigger worry. Breathing it from a diffuser is less so.",
+   "Pets with breathing trouble are at more risk from a diffuser. So are birds.",
+   "On the skin it can cause wobbly walking, weakness and low energy. Swallowed, it can cause vomiting and diarrhea.",
+   "Cats lick themselves clean, so oil on the fur often gets swallowed.",
+   "It does not cover plug-in air fresheners by name. This is what the poison line tells vets and owners, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA Animal Poison Control Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-trazodone",
+  "topics": [
+   "pets/dogs/trazodone-sleep-meds"
+  ],
+  "source": "ASPCA Animal Poison Control Center, for vets",
+  "source_url": "https://www.aspcapro.org/resource/understanding-trazodone-toxicosis",
+  "title": "Poison line vets: dogs that get too much trazodone",
+  "lines": [
+   "Signs usually start within 30 to 60 minutes.",
+   "Common ones are sleepiness, wobbly walking, confusion, leaking urine and a heartbeat that is too slow or too fast. Shaking and seizures can happen.",
+   "It usually lasts 10 to 12 hours, but can go past 24.",
+   "Vets do give trazodone to dogs, so the amount is what matters. This is what the poison line tells vets and owners, not a count of cases."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA Animal Poison Control Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-firefly",
+  "topics": [
+   "pets/reptiles/bearded-dragon-firefly",
+   "pets/reptiles/other-lizard-firefly"
+  ],
+  "source": "ASPCA Animal Poison Control Center, for vets",
+  "source_url": "https://www.aspcapro.org/node/95431",
+  "title": "Poison line vets: lizards that eat fireflies",
+  "lines": [
+   "Half of one firefly can kill a full-grown bearded dragon.",
+   "Signs start 15 minutes to 2 hours later: head shaking, gaping, retching, trouble breathing and a change in color.",
+   "Death comes within 2 hours. The line had no report of a lizard that lived long enough to be treated.",
+   "Deaths have been reported in bearded dragons and chameleons. Other lizards are likely at risk too.",
+   "It does not say how many cases it is based on."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA Animal Poison Control Center",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-oxalate-plants",
+  "topics": [
+   "pets/dogs/zz-plant",
+   "pets/rabbits/pothos"
+  ],
+  "source": "ASPCA, These Houseplants Can Cause Trouble for Your Pets",
+  "source_url": "https://www.aspca.org/news/these-houseplants-can-cause-trouble-your-pets",
+  "title": "Poison line: ZZ plant, pothos and other plants with tiny crystals",
+  "lines": [
+   "ZZ plant and pothos are on its list of common plants that hold needle-like crystals.",
+   "The crystals poke the mouth when a pet chews. That can mean drooling, pawing at the mouth and vomiting.",
+   "It is painful but usually mild, and many pets can be looked after at home. Rarely, the throat swells.",
+   "This is what the poison line tells vets and owners, not a count of cases. It does not cover rabbits by name."
+  ],
+  "period": "2025",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-snake-plant",
+  "topics": [
+   "pets/dogs/snake-plant"
+  ],
+  "source": "ASPCA plant list, Snake Plant",
+  "source_url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/snake-plant",
+  "title": "Poison line plant list: snake plant",
+  "lines": [
+   "It is listed as toxic to dogs and cats.",
+   "The signs to watch for are nausea, vomiting and diarrhea.",
+   "The list does not say how much it takes or how often a dog gets sick."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-lantana-milkweed",
+  "topics": [
+   "pets/dogs/milkweed-lantana-garden"
+  ],
+  "source": "ASPCA, Top 10 Toxic Plants for Pets, January 2021",
+  "source_url": "https://www.aspca.org/news/top-10-toxic-plants-pets-what-look-out",
+  "title": "Poison line: the 10 plants it got the most calls about in 2020",
+  "lines": [
+   "Lantana made the list.",
+   "In rare cases it can cause liver failure. That is very unlikely unless a pet eats a lot, or eats it over a long time.",
+   "Its plant list says milkweed is worse. Some kinds harm the heart, and it can kill.",
+   "It gives no number of calls for each plant."
+  ],
+  "period": "2020",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA",
+  "read": "paper"
+ },
+ {
+  "id": "report-aspca-peruvian-lily",
+  "topics": [
+   "pets/cats/peruvian-lily-alstroemeria"
+  ],
+  "source": "ASPCA, Which Lilies Are Toxic to Pets?",
+  "source_url": "https://www.aspca.org/news/which-lilies-are-toxic-pets",
+  "title": "Poison line: Peruvian lily is not the kind that harms cat kidneys",
+  "lines": [
+   "Peruvian lily can cause vomiting or diarrhea. It is not expected to harm any organ in a way that threatens life.",
+   "Easter, Asiatic, stargazer and day lilies are the ones that can shut down a cat's kidneys.",
+   "The two are often in the same bouquet, so check every flower.",
+   "This is what the poison line tells vets and owners, not a count of cases."
+  ],
+  "period": "2022",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "ASPCA",
+  "read": "paper"
+ },
+ {
+  "id": "report-pph-christmas-tree",
+  "topics": [
+   "pets/cats/christmas-tree-chewed"
+  ],
+  "source": "Pet Poison Helpline, Holiday Toxins",
+  "source_url": "https://www.petpoisonhelpline.com/pet-owner-blog/holiday-toxins/",
+  "title": "Poison line: pets that chew the Christmas tree",
+  "lines": [
+   "Tree sap, sharp needles and cones can bother the mouth and stomach and cause vomiting.",
+   "The tree has plant oils in it, but so little that serious poisoning is not expected.",
+   "This is what the poison line tells owners, not a count of cases. It does not cover fake trees, tinsel or the water in the stand."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Pet Poison Helpline",
+  "read": "paper"
+ },
+ {
+  "id": "report-pph-caffeine",
+  "topics": [
+   "pets/cats/caffeine-coffee-energy-drink",
+   "pets/birds/caffeine"
+  ],
+  "source": "Pet Poison Helpline, Caffeine",
+  "source_url": "https://www.petpoisonhelpline.com/poison/caffeine/",
+  "title": "Poison line: pets and coffee, tea, soda or caffeine pills",
+  "lines": [
+   "A lick or two of coffee, tea or soda is unlikely to poison most pets.",
+   "Coffee grounds, beans, tea bags and caffeine pills are the real danger to dogs and cats.",
+   "Signs include restlessness, a racing heart, vomiting, shaking and seizures.",
+   "This is what the poison line tells owners, not a count of cases. It covers dogs and cats, not birds."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Pet Poison Helpline",
+  "read": "paper"
+ },
+ {
+  "id": "report-merck-black-widow",
+  "topics": [
+   "pets/dogs/black-widow-bite"
+  ],
+  "source": "Merck Veterinary Manual, Spider and Scorpion Bites",
+  "source_url": "https://www.merckvetmanual.com/toxicology/bites-and-stings-from-spiders-scorpions-and-insects/spider-and-scorpion-bites-and-stings-to-animals",
+  "title": "Vet manual: black widow bites in dogs and cats",
+  "lines": [
+   "The outlook for dogs is good. Many need no medical care.",
+   "Signs are muscle cramps, pain, shaking, vomiting and being restless. The worst of it comes within 8 hours.",
+   "It can come and go for a couple of days.",
+   "Cats do much worse, and often die.",
+   "This is a vet textbook, not a count of cases."
+  ],
+  "period": "2026",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Merck Veterinary Manual",
+  "read": "paper"
+ },
+ {
+  "id": "report-merck-salt-water",
+  "topics": [
+   "pets/dogs/drank-salt-water-at-beach"
+  ],
+  "source": "Merck Veterinary Manual, Salt Toxicosis",
+  "source_url": "https://www.merckvetmanual.com/toxicology/salt-toxicosis/salt-toxicosis-in-animals",
+  "title": "Vet manual: dogs that swallow too much salt or sea water",
+  "lines": [
+   "Dogs have been poisoned after swimming or playing in the ocean with no fresh water to drink.",
+   "Vomiting and diarrhea come first, within hours. Shaking and seizures mean it is severe.",
+   "Bringing the salt level down too fast can swell the brain, so vets do it over 2 to 3 days.",
+   "This is a vet textbook, not a count. It does not say how often a beach trip ends this way."
+  ],
+  "period": "2024",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Merck Veterinary Manual",
+  "read": "paper"
+ },
+ {
+  "id": "report-merck-avocado",
+  "topics": [
+   "pets/horses/avocado",
+   "pets/chickens/avocado",
+   "pets/birds/avocado-leaves"
+  ],
+  "source": "Merck Veterinary Manual, Avocado Toxicosis",
+  "source_url": "https://www.merckvetmanual.com/toxicology/food-hazards/avocado",
+  "title": "Vet manual: which animals avocado can poison",
+  "lines": [
+   "Horses, chickens, turkeys, parakeets, canaries, cockatiels, rabbits and guinea pigs are all on the list.",
+   "It can damage the heart muscle. Birds get weak, have trouble breathing, swell at the neck and chest, and can die.",
+   "The fruit, leaves, stems and seeds can all do it. The leaves are the strongest.",
+   "This is a vet textbook, not a count. It does not say how many animals eat avocado and stay well."
+  ],
+  "period": "Undated",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "report",
+  "by": "Merck Veterinary Manual",
+  "read": "paper"
  }
 ]
