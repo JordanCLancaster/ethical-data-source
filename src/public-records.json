@@ -14796,15 +14796,24 @@
   "source_url": "https://doi.org/10.1177/2055116917743613",
   "title": "Case report: three cats fed kitten food with too much vitamin D",
   "lines": [
-   "All three had too much calcium in their blood.",
-   "It went away when the food was stopped and they were treated.",
+   "All three kittens had far too much calcium in their blood, and one had calcium deposits in its lungs, stomach wall and the wall of its aorta.",
+   "The tinned kitten food they all ate tested at 11 to 13.5 times the recommended ceiling for vitamin D, though its label said it had no added vitamins.",
+   "They were lethargic or off their food. One was coughing and retching, one pair was drinking and peeing heavily.",
+   "Their blood calcium came back to normal 5, 18 and 19 days after the food was stopped, with fluids, a steroid and a water pill, and one needed a drug that pulls calcium back into bone.",
+   "A later scan on the worst-affected kitten showed the lung and artery deposits clearing up.",
    "The vitamin D came from food, not from a bottle of pills. This is only three cats, so it can't show how often this happens."
   ],
   "period": "2017",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-34490396",
@@ -14815,15 +14824,24 @@
   "source_url": "https://doi.org/10.3389/fvets.2021.707741",
   "title": "Case report: five cats that ate food with far too much vitamin D",
   "lines": [
-   "All five got better once the food was stopped and they were treated.",
-   "Two of them were left with long-term kidney disease.",
+   "The tinned kitten food tested at 273,000 units of vitamin D3 per kilogram. For these cats that was 8 to 39 times the safe daily limit for their size.",
+   "All five had far too much calcium in their blood. One had calcium deposits in its lungs, aorta, spine and stomach wall, and came in coughing and short of breath.",
+   "The two fed it as their only food were worst off, and both were left with lasting kidney disease.",
+   "The other three recovered quickly once the food stopped, but the two sickest still had high calcium a month later.",
+   "The maker recalled every batch. The label said the food had no additives, and the fish in it can't explain that much vitamin D.",
    "The vitamin D came from food, not from a bottle of pills. This is only five cats, so it can't show how often this happens."
   ],
   "period": "2021",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-4062739",
@@ -14855,16 +14873,24 @@
   "source_url": "https://doi.org/10.1177/2055116920940177",
   "title": "Case report: a cat poisoned by slug bait",
   "lines": [
-   "The cat came in shaking and barely awake.",
-   "It was kept under anesthesia for 28 hours.",
-   "It went home after 8 days, fully recovered.",
-   "This is only one cat, so it can't show how often this happens."
+   "The cat came in shaking all over, barely awake, with jerking eyes and uneven pupils.",
+   "Washing out its stomach brought up dark green material, which is what these baits are dyed.",
+   "It took full anesthesia for 28 hours to stop the tremors, and the breathing tube came out at 44 hours.",
+   "Its muscle enzymes were 13 times the top of normal from the shaking.",
+   "It was eating on its own and fully recovered 8 days later.",
+   "In dogs this bait kills about 16 of every 100 poisoned. This is only one cat, so it can't show how often this happens."
   ],
   "period": "2020",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-9569166",
@@ -14964,15 +14990,24 @@
   "source_url": "https://doi.org/10.1177/2055116920962431",
   "title": "Case report: a cat stung on the eye by a bee",
   "lines": [
-   "The stinger was stuck in the clear front of the eye and was taken out under anesthesia.",
-   "The cat healed well with eye drops and other medicine.",
-   "Most stings are on the paw or face, not the eye. This is only one cat, so it can't show how often this happens."
+   "The sting was in the clear front of the eye, and the stinger had been there 2 to 3 days.",
+   "Under the microscope the barbs on it identified it as a honeybee's, not a wasp's.",
+   "A needle couldn't pull it out and pushed it deeper, so the vet had to cut into the eye to get it, and closed that with stitches.",
+   "There was only a small white patch of inflammation, probably because the venom sac had come off the stinger.",
+   "The eye had healed by 3 months, with a small scar from the surgery.",
+   "When the venom sac is still attached, people have lost sight from this. This is only one cat, so it can't show how often this happens."
   ],
   "period": "2020",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-34206345",
@@ -14983,15 +15018,25 @@
   "source_url": "https://doi.org/10.3390/ani11071853",
   "title": "Owner surveys: cats that eat plants",
   "lines": [
-   "Very few cats seemed sick before they ate plants.",
+   "Across two owner surveys, 65% of cats ate plants at least weekly, and only 11% were never seen eating them.",
+   "Very few cats seemed sick before they ate plants: 6% in one survey, 9% in the other.",
    "27% of the cats in one survey and 37% in the other often vomited after eating plants.",
+   "Younger cats ate plants more often, and older cats vomited after far more often: 3% of cats under a year against 57% of cats over nine.",
+   "Long-haired cats were no more likely to eat plants than short-haired ones, so it isn't about hairballs.",
+   "The authors think it's a normal instinct, which in wild cats helps push out intestinal worms.",
    "The surveys were about any plant, mostly harmless ones such as grass. They don't show what a toxic plant does."
   ],
   "period": "2021",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-26397735",
