@@ -28920,5 +28920,103 @@
   "counted": "2026-12-21",
   "kind": "filing",
   "note": "NHTSA bulletin numbers: 10054527, 10192639."
+ },
+ {
+  "id": "study-pubmed-18923383",
+  "topics": [
+   "diy/exposure/bug-bomb-reentered-early"
+  ],
+  "source": "MMWR Morb Mortal Wkly Rep, 2008, PubMed 18923383",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/18923383/",
+  "title": "CDC report: 466 people hurt or sick from bug bombs in eight states",
+  "lines": [
+   "Health departments found 466 cases from 2001 to 2006.",
+   "Common reasons were not getting out before it went off, going back in too soon, using too many for the space, and not warning people nearby.",
+   "The effects were usually temporary.",
+   "It counts only cases that states found and looked into. The summary doesn't say how many came from going back in early."
+  ],
+  "period": "2008",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25695323",
+  "topics": [
+   "diy/exposure/mycotoxin-test-mold-illness"
+  ],
+  "source": "MMWR Morb Mortal Wkly Rep, 2015, PubMed 25695323",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/25695323/",
+  "title": "CDC report: a \"toxic mold\" urine test bought online",
+  "lines": [
+   "An office worker in the U.S. felt sick and mailed urine to a lab she found on the internet.",
+   "The lab called two mold toxins \"positive,\" at levels just over its own cutoffs.",
+   "Her office had no musty smell or signs of mold.",
+   "CDC calls these tests \"unvalidated,\" which means nobody has shown they can diagnose an illness.",
+   "It is one person's test. It doesn't say what made her sick."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-25890605",
+  "topics": [
+   "diy/exposure/new-asphalt-driveway-fumes"
+  ],
+  "source": "Int J Occup Environ Med, 2015, PubMed 25890605",
+  "source_url": "https://doi.org/10.15171/ijoem.2015.473",
+  "title": "Study: breathing symptoms in asphalt paving workers",
+  "lines": [
+   "41% of the paving workers had a cough and 42% wheezed. Among similar workers not around asphalt, it was 10% and 4%.",
+   "Their lungs also did a little worse on breathing tests, before and after a shift.",
+   "These workers breathed the fumes at work, day after day. A new driveway is a much shorter exposure."
+  ],
+  "period": "2015",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-15054004",
+  "topics": [
+   "diy/exposure/new-carpet-offgassing"
+  ],
+  "source": "Am J Public Health, 2004, PubMed 15054004",
+  "source_url": "https://doi.org/10.2105/ajph.94.4.560",
+  "title": "Survey: new flooring and breathing trouble in 5,951 Russian schoolchildren",
+  "lines": [
+   "Asthma, wheezing or allergies were more common in homes with new synthetic carpet, linoleum, particleboard, wall coverings, furniture or paint.",
+   "It shows a link, not a cause. The summary doesn't say how big the difference was for carpet."
+  ],
+  "period": "2004",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
+ },
+ {
+  "id": "study-pubmed-8972880",
+  "topics": [
+   "diy/exposure/new-carpet-offgassing"
+  ],
+  "source": "Food Chem Toxicol, 1996, PubMed 8972880",
+  "source_url": "https://doi.org/10.1016/s0278-6915(96)80368-1",
+  "title": "Lab study: the chemical behind new carpet smell, tested in mice",
+  "lines": [
+   "The mice breathed 4-PCH, which comes from carpet backing, for 6 hours a day over 9 days.",
+   "They all survived, and the authors saw no effects from it, even at the highest level.",
+   "The authors say this does not support a direct link between low levels of 4-PCH and the symptoms people report.",
+   "It tested one chemical in mice. New carpet gives off others too. We didn't check who paid for the study."
+  ],
+  "period": "1996",
+  "counted": "2026-12-21",
+  "methods": "M4 M8 M9",
+  "kind": "study",
+  "read": "abstract"
  }
 ]
