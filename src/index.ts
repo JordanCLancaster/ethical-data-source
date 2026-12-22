@@ -461,7 +461,7 @@ main h1{font-size:clamp(1.5rem,5.5vw,2rem);margin:4px 0}
 `;
 
 const ORIGIN = "https://ethicaldatasource.com";
-const SITE_UPDATED = "2026-12-19"; // bump when page content changes (sitemap lastmod)
+const SITE_UPDATED = "2026-12-21"; // bump when page content changes (sitemap lastmod)
 function page(title: string, body: string, desc = "Real outcomes from people it already happened to.", head = ""): Response {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} | Ed's Ethical Data Source</title><link rel="icon" type="image/svg+xml" href="/brand/ed.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0C4A6E"><meta name="apple-mobile-web-app-title" content="Ed's EDS"><meta name="theme-color" content="#0C4A6E"><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:site_name" content="Ed's Ethical Data Source"><meta property="og:type" content="website"><meta property="og:image" content="${ORIGIN}/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">${head}<style>${CSS}${SITE_DESIGN}</style><script src="/app.js" defer></script></head><body class="site-design"><a class="skip" href="#main">Skip to content</a>
