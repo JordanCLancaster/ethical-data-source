@@ -609,16 +609,32 @@ async function findEvidence(req: Request, env: Env): Promise<Response> {
     } catch { /* A source-independent fallback already exists. */ }
     finally { if (timer!==undefined) clearTimeout(timer); }
   }
-  const evidence = await Promise.all(close.map(async match => {
+  // The bundled evidence keeps its existing presentation. Look up checked sources for the
+  // remaining matches in one bounded read; urgent help never waits on it.
+  const unbundled = urgentTopic ? [] : close.map(m => m.topic).filter(id => TOPIC_MAP.has(id) && !REDIRECTS[id] && !DROPPED[id] && !SEED_BY_TOPIC.get(id)?.length);
+  const checkedByTopic = new Map<string, { source: string; title: string }>();
+  if (unbundled.length) {
+    try {
+      const placeholders = unbundled.map(() => "?").join(",");
+      const rows = await env.CORE.prepare(`SELECT topic,source,title FROM (
+        SELECT topic,source,title,ROW_NUMBER() OVER (PARTITION BY topic ORDER BY imported_at DESC,id) AS newest
+        FROM ref_records WHERE verdict IN ('supported','partly') AND topic IN (${placeholders})
+      ) WHERE newest=1`).bind(...unbundled).all<{ topic: string; source: string; title: string }>();
+      for (const item of rows.results ?? []) checkedByTopic.set(item.topic, item);
+    } catch { /* Topic links work even when the evidence database cannot be reached. */ }
+  }
+  const evidence = close.map(match => {
     const topic = TOPIC_MAP.get(match.topic);
     const official = (SEED_BY_TOPIC.get(match.topic) ?? [])[0];
+    const checked = checkedByTopic.get(match.topic);
     const href = "/t/" + match.topic.split("/").map(encodeURIComponent).join("/");
-    const source = official ? `<div class="match-source"><span class="kicker">${official.kind === "study" || official.kind === "report" ? "" : "Official source · "}${esc(agencyName(official))}</span>
+    const source = checked ? `<div class="match-source"><span class="kicker">Published source · ${esc(checked.source)}</span>
+<p>${esc(checked.title)}</p><a href="${href}#public-records">See public records and source</a></div>` : official ? `<div class="match-source"><span class="kicker">${official.kind === "study" || official.kind === "report" ? "" : "Official source · "}${esc(agencyName(official))}</span>
 <p>${esc(official.kind === "agency-notice" ? "Official recall notice. Check the original notice to see which models it covers." : official.title)}</p>
 <a href="${href}#public-records">See public records and source</a></div>` :
       `<p class="small">${esc(topic?.q ?? "Open this topic to see what’s available.")}</p>`;
     return `<article class="evidence-match"><span class="kicker">${esc(LANES[topic?.l ?? match.topic.split("/")[0]] ?? "Topic")}</span><h3><a href="${href}">${esc(match.title)}</a></h3>${source}</article>`;
-  }));
+  });
   const actions = `<button class="find-refine" type="button" data-ed-refine>Refine with Ed</button>`;
   const unmatched = !immediate && !close.length;
   const body = `<div class="evidence-finder-page" data-home-results><h1>Find out what happened to others.</h1>
@@ -1329,13 +1345,21 @@ function publicEvidenceTopics(): Topic[] {
     .flatMap(id => { const t = TOPIC_MAP.get(id); return t ? [t] : []; });
 }
 function publicEvidenceIntro(): string {
-  const total = publicEvidenceTopics().length;
+  const bundledCount = publicEvidenceTopics().length;
   return `<section class="evidence-intro" aria-label="Public records"><div><h2>Start with public records</h2>
-  <p>Browse ${total} topics with summaries from government sources and published studies. These are separate from reports people submit here.</p></div>
+  <p>Browse ${bundledCount} topics with summaries from government sources and published studies, plus newly checked records in the directory. These are separate from reports people submit here.</p></div>
   <a href="/public-records">Explore published data ${icon("arrow-right")}</a></section>`;
 }
-function publicEvidencePage(url: URL): Response {
-  const all = publicEvidenceTopics();
+async function publicEvidencePage(url: URL, env: Env): Promise<Response> {
+  const topics = new Map(publicEvidenceTopics().map(topic => [topic.t, topic]));
+  try {
+    const rows = await env.CORE.prepare("SELECT DISTINCT topic FROM ref_records WHERE verdict IN ('supported','partly')").all<{ topic: string }>();
+    for (const { topic: id } of rows.results ?? []) {
+      const topic = TOPIC_MAP.get(id);
+      if (topic && !REDIRECTS[id] && !DROPPED[id]) topics.set(id, topic);
+    }
+  } catch { /* Keep the bundled directory usable if the checked records are unavailable. */ }
+  const all = [...topics.values()];
   const q = (url.searchParams.get("q") ?? "").trim().slice(0, 100);
   const terms = q.toLowerCase().match(/[a-z0-9]{2,}/g)?.slice(0, 8) ?? [];
   const list = all.filter(t => !terms.length || terms.every(w => `${t.t} ${t.ti} ${t.q}`.toLowerCase().includes(w)));
@@ -2435,7 +2459,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (p === "/") return home();
   if (p === "/find") return req.method === "POST" ? withNoindex(await findEvidence(req, env)) : redirect("/");
   if (p === "/explore") return explore();
-  if (p === "/public-records") return publicEvidencePage(url);
+  if (p === "/public-records") return publicEvidencePage(url, env);
   if (p === "/accessibility") return accessibilityPage();
   if (p === "/search") { const rl = await overLimit(env.RL_READ, req, "search"); if (rl) return rl; return withNoindex(await search(env, url.searchParams.get("q") ?? "")); }
   if (p === "/report/search") {
