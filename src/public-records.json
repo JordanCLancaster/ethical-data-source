@@ -21635,15 +21635,22 @@
   "source_url": "https://doi.org/10.1080/15502783.2025.2495229",
   "title": "Trial: creatine and hair loss, 12 weeks",
   "lines": [
-   "Hair growth was the same on creatine as on a placebo.",
-   "DHT, the hormone linked to hair loss, didn't change.",
-   "Only 38 people finished. Hair loss over years wasn't tested."
+   "Hair growth was the same on creatine as on a placebo, across eight separate measures: count, density, density per square centimetre, share growing, share resting, follicle groups, share of thick hairs and total thickness.",
+   "DHT, the hormone linked to hair loss, didn't change. Neither did creatinine or estimated kidney function.",
+   "19 men took 5 g a day for 12 weeks with no loading phase, and 19 took a placebo. Nobody reported a side effect.",
+   "The hair-loss worry traces back to one 2009 study of 20 rugby players, which used a 25 g loading week and found DHT up 56%. Every reading in that study still sat inside the normal range.",
+   "Only 38 people finished, and 12 weeks is too short to see hair loss that takes years."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok"
+  }
  },
  {
   "id": "study-pubmed-41199218",
@@ -21654,16 +21661,24 @@
   "source_url": "https://doi.org/10.1186/s12882-025-04558-6",
   "title": "Review of 21 studies: creatine and kidney tests",
   "lines": [
-   "Creatinine in the blood went up slightly.",
+   "Creatinine in the blood went up slightly: 0.07 mg/dL on average.",
    "Kidney function (GFR) didn't change enough to rule out chance.",
-   "The authors think the rise comes from using creatine, not from kidney harm.",
-   "It pools small studies. If you have kidney disease, ask your doctor first."
+   "The authors think the rise comes from using creatine, not from kidney harm. Creatinine is a breakdown product of creatine, so taking more of it raises the number a kidney test reads.",
+   "The GFR part rests on 5 studies and 143 people in all, which is thin. The paper also says creatinine-based kidney estimates are misleading in people taking creatine, without saying which of those 5 used a direct measurement instead.",
+   "Reading the paper in full, its own study counts don't line up: it says 12 studies went into the analysis in one place and 14 in another, and the control groups hold more people than the creatine groups.",
+   "If you have kidney disease, ask your doctor first."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "open",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-40198156",
@@ -21675,17 +21690,25 @@
   "source_url": "https://doi.org/10.1080/15502783.2025.2488937",
   "title": "Review of 685 creatine trials with 12,839 people on creatine",
   "lines": [
-   "4.6% reported side effects on creatine, against 4.2% on placebo.",
-   "5.5% had stomach or gut trouble, against 4.1%.",
-   "0.5% had muscle cramps or pain, against 0.1%.",
+   "4.6% of people on creatine reported a side effect, against 4.2% on placebo.",
+   "5.5% had stomach or gut trouble, against 4.1%. 0.5% had muscle cramps or pain, against 0.1%.",
    "All of these differences are small enough to be chance.",
+   "But more trials mentioned these problems in their creatine group than in their placebo group: 9% of trials versus 4% for gut trouble, and 3% versus 1% for cramps. So the complaints are real in some people, just not more common overall than on a dummy pill.",
+   "Most of the side effects in the whole pile came from one trial that gave 10 g a day to Parkinson's patients for up to 8 years: that trial alone accounts for about four fifths of the reports on both sides.",
+   "Across 685 trials, the average study had about 20 people taking about 12.5 g a day for about 2 months.",
    "Trials often use healthy, active people. The review doesn't give a separate number for bloating."
   ],
   "period": "2025",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-18373286",
@@ -21796,15 +21819,25 @@
   "source_url": "https://doi.org/10.3164/jcbn.18-117",
   "title": "Study: magnesium blood levels in 193 people taking magnesium oxide every day",
   "lines": [
-   "10 of them had too much magnesium in the blood (5%).",
-   "Severe kidney disease and higher doses made it more likely. Age didn't.",
-   "Only 193 of 2,176 patients had the blood test, so they were probably the ones doctors worried about."
+   "10 of them had too much magnesium in the blood (5%), and 32 (17%) had a moderately raised level.",
+   "None of them had any symptom of it. The highest level seen was 4.5 mg/dl, and symptoms usually start above 5.",
+   "Severe kidney disease and doses above 1,000 mg a day made it more likely. Age didn't, once kidney function was accounted for.",
+   "Among the 21 people with stage 4 or 5 kidney disease, about 1 in 5 had too much magnesium.",
+   "How long they had been taking it, and how much in total, made no difference.",
+   "Taking a stimulant laxative alongside it went with higher levels.",
+   "Only 193 of 2,176 patients had the blood test, so they were probably the ones doctors worried about. This is Japan, where magnesium oxide is a very common prescription laxative."
   ],
   "period": "2019",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-27855744",
@@ -21858,16 +21891,24 @@
   "source_url": "https://doi.org/10.2147/TCRM.S23036",
   "title": "Study: 244 people took slow-release melatonin for 6 to 12 months, then stopped",
   "lines": [
-   "Stopping didn't bring insomnia back worse than before.",
-   "They had no withdrawal symptoms.",
-   "Some of the benefit stayed.",
-   "There was no placebo group. It tested one slow-release version."
+   "Good or very good nights went from 26% of nights before treatment to 54-56% by month 3, and stayed there.",
+   "Two weeks after stopping, good nights were down to 44% but still well above where they started, so insomnia didn't come back worse than before.",
+   "In the two weeks after stopping, 20% of those who had taken it for 6 months and 13% of those who had taken it for a year reported some symptom. The commonest were infections, not sleep problems. Two people reported insomnia.",
+   "Nothing in their blood tests changed over the year.",
+   "Only 7% had any side effect the investigators thought was related to the medicine, mostly dizziness or headache.",
+   "There was no placebo group in the long part of this study, and everyone knew they were taking it. It tested one slow-release 2 mg version."
   ],
   "period": "2011",
-  "counted": "2026-12-21",
-  "methods": "M4 M8 M9",
+  "counted": "2026-12-22",
+  "methods": "M3 M4 M5 M8 M9 M10 M13",
   "kind": "study",
-  "read": "abstract"
+  "read": "paper",
+  "check": {
+   "by": "Claude Opus 5.6",
+   "on": "2026-12-22",
+   "result": "ok",
+   "slips": true
+  }
  },
  {
   "id": "study-pubmed-41310257",
