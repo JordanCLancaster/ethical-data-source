@@ -1551,7 +1551,8 @@ async function guidePage(env: Env, slug: string, fromShare = false) {
   const t = TOPIC_MAP.get(a.topic);
   const counts = await reportCounts(env), min = Number(env.MIN_REPORTS_TO_PUBLISH ?? "10");
   const rel = [a.topic, ...(a.related ?? [])].map((x) => TOPIC_MAP.get(x)).filter(Boolean).map((x) => ({ topic: x!.t, title: x!.ti, question: x!.q, lane: x!.l }));
-  const pets = a.topic.startsWith("pets/cats/") ? "cats" : "dogs";
+  const person = a.lane !== "pets", pets = a.topic.startsWith("pets/cats/") ? "cats" : "dogs"; // guides cover people too (Dec 2026)
+  const like = person ? "people like you" : `${pets} like yours`, forYour = person ? "you" : `your ${pets.slice(0, -1)}`;
   const shared = guideShareData(ORIGIN, a.slug, t ?? { t: a.topic, ti: a.title }), answerUrl = `/t/${a.topic}#survey`;
   const html = `${banner(t, a.lane)}
 <div class="topic-top guide-top"><p class="small"><a href="/guides">Guides</a> · <a href="/${a.lane}">${esc(LANES[a.lane] ?? a.lane)}</a></p>${shareIcon(shared)}</div>
@@ -1561,11 +1562,11 @@ ${fromShare ? askedBox(shared, answerUrl) : askLine(answerUrl)}
 <div class="quick"><strong>The short answer</strong><p>${esc(a.short)}</p></div>
 ${md(a.body).replace('<div class="md card">', '<div class="md">')}
 ${(counts[a.topic] ?? 0) >= min
-    ? `<div class="card cta"><h2 style="margin-top:0">See what happened to ${pets} like yours</h2><p>Answer a few quick questions. Your answers decide which result you see, and they help the next person.</p>`
-    : `<div class="card cta"><h2 style="margin-top:0">Has this happened to you?</h2><p>We don't have enough reports to show results for this yet. Tell us how it went for your ${pets.slice(0, -1)}, and you'll help the next person who looks this up.</p>`}<a class="btn" href="/t/${a.topic}#survey">Answer the questions</a></div>
+    ? `<div class="card cta"><h2 style="margin-top:0">See what happened to ${like}</h2><p>Answer a few quick questions. Your answers decide which result you see, and they help the next person.</p>`
+    : `<div class="card cta"><h2 style="margin-top:0">Has this happened to you?</h2><p>We don't have enough reports to show results for this yet. Tell us how it went for ${forYour}, and you'll help the next person who looks this up.</p>`}<a class="btn" href="/t/${a.topic}#survey">Answer the questions</a></div>
 ${rel.length ? `<h2>Related topics</h2>${topicRows(rel, counts, min)}` : ""}
 <h2>Sources</h2><ul class="list">${(await Promise.all(a.sources.map(async (s) => `<li>${await verifBadge(env, s.url, s.note)} <a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>. <span class="small">${esc(s.note)}</span></li>`))).join("")}</ul>
-<p class="small">Written by the Ed's Ethical Data Source team and checked against the sources above. Not yet reviewed by a veterinarian. Published ${esc(a.published)}, updated ${esc(a.updated)}. This is general information, not veterinary, medical or legal advice.</p></article>${CAVEAT}`;
+<p class="small">Written by the Ed's Ethical Data Source team and checked against the sources above. Not yet reviewed by a ${person ? "doctor" : "veterinarian"}. Published ${esc(a.published)}, updated ${esc(a.updated)}. This is general information, not veterinary, medical or legal advice.</p></article>${CAVEAT}`;
   return page(a.title, html, a.description, `${t ? topicCard(t) : ""}<link rel="canonical" href="${ORIGIN}/guides/${a.slug}"><script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.description, datePublished: a.published, dateModified: a.updated,
     author: { "@type": "Organization", name: "Ed's Ethical Data Source", url: ORIGIN }, publisher: { "@type": "Organization", name: "Global Panopticon LLC", logo: { "@type": "ImageObject", url: `${ORIGIN}/brand/icon-512.png` } },

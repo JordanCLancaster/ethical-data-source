@@ -14,8 +14,8 @@ test("every guide points at real topics, cites its sources, and gives no dose", 
     assert.doesNotMatch(a.body+a.short,/\b\d+(\.\d+)?\s?(mg|ml|mcg|g)\b/i,a.slug);
     const r=await get("/guides/"+a.slug);assert.equal(r.status,200);const html=await r.text();
     for(const s of a.sources)assert.ok(html.includes(s.url.replace(/&/g,"&amp;")),s.url);
-    assert.match(html,new RegExp(`how it went for your ${a.topic.startsWith("pets/cats/")?"cat":"dog"},`));assert.doesNotMatch(html,/which result you see/);
-    assert.match(html,/Not yet reviewed by a veterinarian/);
+    const person=a.lane!=="pets";assert.match(html,new RegExp(`how it went for ${person?"you":"your "+(a.topic.startsWith("pets/cats/")?"cat":"dog")},`));assert.doesNotMatch(html,/which result you see/);
+    assert.match(html,person?/Not yet reviewed by a doctor/:/Not yet reviewed by a veterinarian/);if(person)assert.doesNotMatch(html,/\b(dogs?|cats?) like yours|your dog|24-hour vet/);
   }
 });
 test("no topic shows an internal note, even when the database copy is old", async()=>{
@@ -38,4 +38,8 @@ test("the survey only promises a result when the topic has enough reports", asyn
   const page=async n=>(await worker.fetch(new Request("https://ethicaldatasource.com/t/pets/dogs/raisins"),at(n))).text();
   const few=await page(3);assert.match(few,/Send my answers/);assert.doesNotMatch(few,/Show my result|see your result/);assert.match(few,/once a topic has 10 reports/);
   const many=await page(10);assert.match(many,/Show my result/);assert.doesNotMatch(many,/Send my answers|once a topic has 10 reports/);
+});
+test("the vitamin D guide puts emergency signs first and doesn't claim a cause", ()=>{
+  const g=ARTICLES.find(a=>a.slug==="vitamin-d-heart-palpitations");
+  assert.match(g.short,/Call 911/);assert.ok(g.body.indexOf("Call 911")<g.body.indexOf("Can vitamin D cause it"));assert.match(g.body,/small enough to be chance/);assert.match(g.body,/call them before you stop/);assert.doesNotMatch(g.short+g.body,/\bIU\b/);
 });
