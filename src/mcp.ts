@@ -28,7 +28,8 @@ export type McpDeps = {
 };
 
 const ORIGIN = "https://ethicaldatasource.com";
-const WIDGET_URI = "ui://widget/eds-card-v2.html";
+const WIDGET_URI = "ui://widget/eds-card-v4.html"; // a new number each time the card changes, so apps don't keep showing a saved copy
+const OLD_WIDGET_URI = "ui://widget/eds-card-v2.html"; // still answers, for apps that saved the older tool list
 const FORM_WIDGET_URI = "ui://widget/eds-card-v3.html"; // the card with the report form; a new address so apps don't show a saved copy of the old one
 const UI_MIME = "text/html;profile=mcp-app";
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
@@ -68,7 +69,7 @@ const TOOLS = [
     description: "Find topics on Ed's Ethical Data Source that match what happened, for example 'dog swallowed a sock' or 'dryer caught fire'. Use this first when you don't know the exact topic.",
     inputSchema: { type: "object", properties: { query: { type: "string", description: "A short, non-identifying topic, not the person's story or contact details", maxLength: 120 } }, required: ["query"], additionalProperties: false },
     annotations: { ...READ_ONLY, title: "Search topics" },
-    _meta: CARD_META,
+    // No card here (Jordan, 23 Dec: "that should not show its own card"). People only see the topic they asked about.
   },
   {
     name: "get_topic_result",
@@ -106,7 +107,7 @@ const SUBMIT_TOOL = {
   _meta: { ui: { resourceUri: FORM_WIDGET_URI, visibility: ["app"] }, "openai/visibility": "private", "openai/widgetAccessible": true },
 };
 const toolsFor = (d: McpDeps) => !d.card ? TOOLS : [
-  ...TOOLS.map((t) => ({ ...t, _meta: { ...t._meta, ui: { resourceUri: FORM_WIDGET_URI }, "openai/outputTemplate": FORM_WIDGET_URI } })).map((t) => t.name === "start_report" ? { ...t, description: "Show the person a way to report what happened to them. With a topic, the card has a short form they fill in and send themselves. Without one, it gives a link to the website." } : t),
+  ...TOOLS.map((t) => ({ ...t, ...("_meta" in t ? { _meta: { ...t._meta, ui: { resourceUri: FORM_WIDGET_URI }, "openai/outputTemplate": FORM_WIDGET_URI } } : {}) })).map((t) => t.name === "start_report" ? { ...t, description: "Show the person a way to report what happened to them. With a topic, the card has a short form they fill in and send themselves. Without one, it gives a link to the website." } : t),
   SUBMIT_TOOL,
 ];
 
@@ -148,7 +149,7 @@ async function callTool(name: string, args: any, d: McpDeps, via: string) {
       results.push({ id: h.topic, title: h.title, area: d.areaOf(h.topic), url: topicUrl(h.topic) });
     }
     const text = results.length
-      ? `Matching topics:\n${results.map((r) => `- ${r.title} (id: ${r.id}) ${r.url}`).join("\n")}\nIf none fit, start a new topic on the website: ${NEW_REPORT_URL}`
+      ? `Matching topics:\n${results.map((r) => `- ${r.title} (id: ${r.id}) ${r.url}`).join("\n")}\nThe person can't see this list. If one fits, open it with get_topic_result. If none fit, start a new topic on the website: ${NEW_REPORT_URL}`
       : `No matching topic yet. Start a new topic on the website: ${NEW_REPORT_URL}`;
     return { content: [{ type: "text", text }], structuredContent: { kind: "search", results, newTopicUrl: NEW_REPORT_URL, anonNote: ANON_NOTE } };
   }
@@ -239,7 +240,7 @@ async function handle(msg: any, d: McpDeps, req: Request): Promise<object | null
     case "resources/list": return ok(msg.id, { resources: [{ uri: d.card ? FORM_WIDGET_URI : WIDGET_URI, name: "eds-card", title: "Ed's result card", mimeType: UI_MIME }] });
     case "resources/templates/list": return ok(msg.id, { resourceTemplates: [] });
     case "resources/read":
-      if (p.uri !== WIDGET_URI && p.uri !== FORM_WIDGET_URI) return err(msg.id, -32002, "Resource not found");
+      if (![WIDGET_URI, OLD_WIDGET_URI, FORM_WIDGET_URI].includes(p.uri)) return err(msg.id, -32002, "Resource not found");
       return ok(msg.id, { contents: [{ uri: p.uri, mimeType: UI_MIME, text: widgetHtml(d.edSvg, !!d.card), _meta: d.card ? cardResourceMeta(req.url) : RESOURCE_META }] });
     case "prompts/list": return ok(msg.id, { prompts: [] });
     default:
@@ -314,6 +315,7 @@ a.b{display:inline-block;text-decoration:none;font-weight:700;border-radius:999p
 a.b.red{background:var(--red);border-color:var(--red);color:#fff}a.b.pri{background:var(--navy);border-color:var(--navy);color:var(--card)}
 .tease{font-size:16px;font-weight:700;margin:12px 0 4px;padding:10px 12px;background:var(--soft);border-radius:10px}
 h2{font-size:15px;margin:14px 0 2px;color:var(--navy)}.rec{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}.rec summary{font-weight:700;cursor:pointer}.rec summary span{font-weight:400;color:var(--mut)}.rec ul{list-style:disc;padding-left:18px;margin:6px 0}.rec li{border:0;margin:3px 0;font-size:14px}
+.em .row a.b{font-size:14px;white-space:nowrap}.more{margin:12px 0 6px}.more a{color:var(--navy);font-weight:600;display:inline-block;padding:4px 0}
 .small{font-size:13px;color:var(--mut);margin:6px 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
 ul{list-style:none;padding:0;margin:10px 0}li{border-top:1px dashed var(--line)}li:first-child{border-top:0}
@@ -336,6 +338,7 @@ var app=document.getElementById("app"),ed=app.querySelector(".ed").outerHTML,nex
 function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function safe(u){u=String(u||"");return /^(https:\\/\\/(www\\.)?(ethicaldatasource\\.com|google\\.com)\\/|tel:\\+?[0-9]+$)/.test(u)?u:"#"}
 function a(href,label,cls){return '<a class="b '+(cls||"")+'" href="'+e(safe(href))+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a>'}
+function link(href,label){return '<a href="'+e(safe(href))+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a>'}
 function send(m){try{window.parent.postMessage(m,"*")}catch(x){}}
 function req(method,params,ms){var id=nextId++;send({jsonrpc:"2.0",id:id,method:method,params:params});return new Promise(function(r){pending[id]=r;setTimeout(function(){if(pending[id]){delete pending[id];r(null)}},ms||4000)})}
 function head(title,sub){return '<div class="top">'+ed+'<div><div class="brand">Ed\\'s Ethical Data Source'+(sub?' · '+e(sub):'')+'</div><h1>'+e(title)+'</h1></div></div>'}
@@ -400,15 +403,14 @@ function render(d,meta){
   h+='<p class="small">'+e(d.anonNote)+'</p>';
   h+='<div class="acts">'+a(d.reportUrl,f?"Write a longer report on our website":"Continue on Ethical Data Source",f?"":"pri")+'</div>';
  } else if(d.kind==="topic"){
-  h=head(d.title,d.area)+'<p class="q">'+e(d.question)+'</p>';
-  h+=em(d);
+  h=head(d.title)+em(d);
   if(f)h+=formHtml(f);
+  h+='<h2>What people told us</h2>'+(d.enough?'<div class="tease">'+e(d.teaser)+'</div><p class="small">'+e(d.warning)+'</p>':'<p class="q">Not enough reports yet.'+(f?'':' Did this happen to you?')+'</p>');
+  if(!f||d.enough)h+='<div class="acts">'+a(d.answerUrl,d.enough?"See the full result":"Tell us what happened","pri")+'</div>';
   var rs=d.records||[];
-  if(rs.length){h+='<h2>What published records say</h2><p class="small">From studies and government sources, not from our reporters.</p>'+rs.map(function(x,i){return '<details class="rec"'+(i===0&&!f?" open":"")+'><summary>'+e(x.title)+(x.period?' <span>('+e(x.period)+')</span>':'')+'</summary><ul>'+x.lines.map(function(l){return '<li>'+e(l)+'</li>'}).join("")+'</ul><p class="small">Source: '+e(x.source)+'</p></details>'}).join("")}
-  h+='<h2>What people told us</h2>'+(d.enough?'<div class="tease">'+e(d.teaser)+'</div><p class="small">'+e(d.warning)+'</p>':'<p class="q">'+e(d.notEnough)+'</p>');
-  h+='<div class="acts">'+(d.enough?a(d.answerUrl,"Answer the questions for the full result","pri"):f?a(d.answerUrl,"Answer all the questions on our website"):a(d.answerUrl,"Tell us what happened to you","pri"))+(d.guide?a(d.guide.url,"Read our guide"):"")+(d.moreRecords>0?a(d.url,"More records and sources"):a(d.url,"Topic page and sources"))+'</div>';
-  h+='<p class="small">'+e(d.notAdvice)+'</p>';
-  h+='<p class="small anon">'+e(d.anonNote)+'</p>';
+  if(rs.length)h+='<h2>What studies and records say</h2>'+rs.map(function(x){return '<details class="rec"><summary>'+e(x.title)+(x.period?' <span>('+e(x.period)+')</span>':'')+'</summary><ul>'+x.lines.map(function(l){return '<li>'+e(l)+'</li>'}).join("")+'</ul><p class="small">Source: '+e(x.source)+'</p></details>'}).join("");
+  h+='<p class="more">'+(d.guide?link(d.guide.url,"Read our guide")+' · ':'')+link(d.url,"All sources")+(f?' · '+link(d.answerUrl,"Longer report"):'')+'</p>';
+  h+='<p class="small anon">Not veterinary, medical or legal advice. This AI app can see what you share here.</p>';
  }
  app.innerHTML=h;[].forEach.call(app.querySelectorAll("details"),function(x){x.addEventListener("toggle",size)});size();
 }
@@ -419,9 +421,10 @@ function size(){send({jsonrpc:"2.0",method:"ui/notifications/size-changed",param
 window.addEventListener("message",function(ev){
  if(ev.source!==window.parent)return;var m=ev.data;if(!m||m.jsonrpc!=="2.0")return;
  if(m.id!=null&&pending[m.id]&&!m.method){var r=pending[m.id];delete pending[m.id];r(m.error?null:(m.result||{}));return}
- if(m.method==="ui/notifications/tool-result"&&m.params)render(m.params.structuredContent,m.params._meta);
+ if(m.method==="ui/notifications/tool-result"&&m.params){if(m.params.structuredContent)render(m.params.structuredContent,m.params._meta);else if(m.params.isError)missing()}
  if(m.method==="ui/notifications/host-context-changed"&&m.params)theme(m.params);
 });
+function missing(){app.innerHTML=head("We couldn\\'t find that topic")+'<div class="acts">'+a("https://ethicaldatasource.com/","Search on our website","pri")+'</div>';size()}
 function theme(c){if(c&&c.theme)document.documentElement.className=c.theme==="dark"?"dark":""}
 req("ui/initialize",{protocolVersion:"2026-01-26",appInfo:{name:"eds-card",version:"1.0.0"},appCapabilities:{}}).then(function(r){
  if(r){theme(r.hostContext);send({jsonrpc:"2.0",method:"ui/notifications/initialized",params:{}})}
