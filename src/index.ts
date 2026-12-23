@@ -33,6 +33,7 @@ import { mcpEndpoint } from "./mcp";
 import { edChat, ED_MODELS, edNeedsUrgentHelp, edSearchWords } from "./edchat";
 import { adminIdentity } from "./admin";
 import { VIA, viaField, viaOf, viaPage } from "./via";
+import { CARD_CONSENT_VERSION, CARD_TEXT_MAX, cardConsent, cardKey, cardQuestions, checkCard, makeTicket } from "./card";
 import { ARTICLES } from "./articles";
 import { SUPPORT_OPTIONS, isSupportOption, createSupportCheckout } from "./support";
 import { PORCH_THEFT_TOPIC, questionsFor, labelOf, CARE, aboutThing, careFor, careQuestion, lastingQuestion, storyHint, LASTING, WRITE_IN, OTHER_LABEL, type QSet } from "./survey";
@@ -60,6 +61,7 @@ export interface Env {
   RL_WRITE?: RateLimit; RL_ED?: RateLimit; RL_READ?: RateLimit; // rate limits (wrangler.toml [[ratelimits]])
   ACCESS_TEAM_DOMAIN?: string; ACCESS_AUD?: string; ADMIN_EMAILS?: string; // admin dashboard (Cloudflare Access)
   TURNSTILE_SITE_KEY?: string; TURNSTILE_SECRET_KEY?: string; // human check (Jordan said yes 19 Dec)
+  CARD_REPORTS?: string; // the apps whose card can send a short report, like "claude" (src/card.ts); empty keeps the connector read-only. Not chatgpt: OpenAI's rules bar health information and 18+ apps
   PRIVATE?: PrivateRpc; // Service Binding to the private Worker (repo ethical-data-source-private), once deployed
 }
 // RPC surface of the private Worker (fraud checks, Willing Witness, restricted topics). Optional: until the binding
@@ -259,6 +261,7 @@ async function ensure(env: Env) {
     try { await env.CORE.prepare(`ALTER TABLE topics ADD COLUMN ${col}`).run(); } catch { /* already there */ }
   }
   try { await env.CORE.prepare("ALTER TABLE reports ADD COLUMN created_at INTEGER").run(); } catch { /* already there */ }
+  if (env.CARD_REPORTS) try { await env.CORE.prepare("CREATE INDEX IF NOT EXISTS idx_reports_source ON reports(source, created_at)").run(); } catch { /* the daily count just reads more rows */ }
   for (const t of ["verifications", "ref_records"]) { try { await env.CORE.prepare(`ALTER TABLE ${t} ADD COLUMN methods TEXT`).run(); } catch { /* already there */ } } // check-mark card: which methods ran
   await migrateTopics(env);
   const c = await env.CORE.prepare("SELECT COUNT(*) AS n FROM topics").first<{ n: number }>();
@@ -1332,7 +1335,9 @@ async function adminPage(env: Env, who: string, msg = "") {
     n("SELECT COUNT(*) AS n FROM topic_candidates WHERE status='queued'"), n("SELECT COUNT(*) AS n FROM ref_records"),
   ]);
   const viaRows = (await env.CORE.prepare("SELECT json_extract(extra_json,'$.via') AS via, COUNT(*) AS n FROM reports WHERE json_extract(extra_json,'$.via') IS NOT NULL AND status IN ('live','held','pending') GROUP BY 1 ORDER BY n DESC").all<{ via: string; n: number }>()).results ?? [];
-  const heldRows = (await env.CORE.prepare("SELECT report_id,topic,period_month,trust_weight,free_text_scrub, CASE WHEN topic=? THEN subject_json ELSE NULL END AS closed_answers FROM reports WHERE status='held' ORDER BY rowid DESC LIMIT 25").bind(PORCH_THEFT_TOPIC).all<any>()).results ?? [];
+  const heldRows = (await env.CORE.prepare("SELECT report_id,topic,lane,period_month,trust_weight,free_text_scrub, source, outcome, CASE WHEN topic=? THEN subject_json ELSE NULL END AS closed_answers FROM reports WHERE status='held' AND source<>'card' ORDER BY rowid DESC LIMIT 25").bind(PORCH_THEFT_TOPIC).all<any>()).results ?? [];
+  // Card reports get their own list, so a pile of them can't push website reports out of sight.
+  const cardRows = (await env.CORE.prepare("SELECT report_id,topic,lane,period_month,trust_weight,free_text_scrub,source,outcome,subject_json AS closed_answers,json_extract(extra_json,'$.via') AS via,json_extract(extra_json,'$.flag') AS flag FROM reports WHERE status='held' AND source='card' ORDER BY rowid DESC LIMIT 25").all<any>()).results ?? [];
   const candRows = (await env.CORE.prepare("SELECT candidate_id,proposed_topic,lane,draft_json,demand FROM topic_candidates WHERE status='queued' ORDER BY created_at DESC LIMIT 25").all<any>()).results ?? [];
   const misses = (await env.CORE.prepare("SELECT phrase_norm,hits FROM search_misses ORDER BY hits DESC, last_seen DESC LIMIT 20").all<any>()).results ?? [];
   const claims = ARTICLES.flatMap((a) => a.sources.map((s) => ({ guide: a.slug, name: s.name, url: s.url, claim: s.note })));
@@ -1340,6 +1345,11 @@ async function adminPage(env: Env, who: string, msg = "") {
   const claimRows = await Promise.all(claims.map(async (c) => ({ ...c, v: vrows.get(await verifKey(c.url, c.claim)) as any })));
   const btn = (action: string, id: string, label: string, cls = "out") => `<form method="post" action="/admin" style="display:inline"><input type="hidden" name="action" value="${action}"><input type="hidden" name="id" value="${esc(id)}"><button class="btn ${cls}" style="padding:6px 12px;font-size:15px">${label}</button></form>`;
   const heldContent = (r: any) => {
+    if (r.source === "card") {
+      let a: Record<string, string> = {}; try { a = JSON.parse(r.closed_answers ?? "{}"); } catch { /* shown without answers */ }
+      const set = questionsFor(r.topic, r.lane), out = outcomeChoices(r.topic).find(([k]) => k === r.outcome)?.[1] ?? r.outcome;
+      return `<p class="small" style="margin:6px 0">Sent from ${esc(VIA[r.via] ?? "an AI app")}. <strong>${esc(out)}</strong>${set.qs.filter((q) => a[q.id]).map((q) => ` · ${esc(q.q)} <strong>${esc(q.opts.find(([k]) => k === a[q.id])?.[1] ?? a[q.id])}</strong>`).join("")}</p>${r.free_text_scrub ? `<p class="small" style="margin:6px 0">${esc(r.free_text_scrub)}</p>` : ""}${r.flag ? `<p class="warn">${r.flag === "restricted" ? "The words may be about a restricted subject." : "The restricted-subject check didn't run on the words."} Read it before you count it.</p>` : ""}`;
+    }
     if (r.topic !== PORCH_THEFT_TOPIC || !r.closed_answers) return `<p class="small" style="margin:6px 0">${esc(String(r.free_text_scrub ?? "").slice(0, 300)) || "<em>No written story.</em>"}</p>`;
     let a: Record<string,string> = {};
     try { a = JSON.parse(r.closed_answers); } catch { return "<p>Structured answers unavailable.</p>"; }
@@ -1352,6 +1362,7 @@ async function adminPage(env: Env, who: string, msg = "") {
 <h2>Reports from AI apps</h2>${viaRows.length ? `<ul class="list">${viaRows.map((r) => `<li>${esc(VIA[r.via] ?? r.via)}: <strong>${r.n}</strong></li>`).join("")}</ul>` : `<p>None yet.</p>`}
 <h2>Held reports</h2><p class="small">Held by the automatic checks (repeats, bursts, spam, restricted subjects) or because they're on a new topic. Restricted subjects (kids, self-harm, overdose) stay out of public numbers even if kept.</p>
 ${heldRows.length ? `<ul class="trows">${heldRows.map((r: any) => `<li><div class="trow" style="display:block"><strong>${esc(r.topic)}</strong> <span class="small">${esc(r.period_month)} · weight ${esc(r.trust_weight)}</span>${heldContent(r)}${btn("report_live", r.report_id, "Count it", "")} ${btn("report_remove", r.report_id, "Remove")}</div></li>`).join("")}</ul>` : `<p>Nothing held.</p>`}
+${cardRows.length ? `<h2>Sent from AI app cards</h2><p class="small">These had no "are you a person" check. None of them count until you say so.</p><ul class="trows">${cardRows.map((r: any) => `<li><div class="trow" style="display:block"><strong>${esc(r.topic)}</strong> <span class="small">${esc(r.period_month)} · weight ${esc(r.trust_weight)}</span>${heldContent(r)}${btn("report_live", r.report_id, "Count it", "")} ${btn("report_remove", r.report_id, "Remove")}</div></li>`).join("")}</ul><p>${btn("cards_live", cardRows.filter((r: any) => !r.flag).map((r: any) => r.report_id).join(","), "Count all shown", "")} ${btn("cards_remove", cardRows.map((r: any) => r.report_id).join(","), "Remove all shown")}</p>` : ""}
 <h2>New topic requests</h2>${candRows.length ? `<ul class="trows">${candRows.map((c: any) => { let t = ""; try { t = JSON.parse(c.draft_json ?? "{}").title ?? ""; } catch {} return `<li><div class="trow" style="display:block"><strong>${esc(t || c.proposed_topic)}</strong> <span class="small">${esc(LANES[c.lane] ?? c.lane)} · asked ${esc(c.demand)}×</span><p class="small" style="margin:6px 0">${esc(c.proposed_topic)}</p>${btn("cand_approve", c.candidate_id, "Approve topic", "")} ${btn("cand_reject", c.candidate_id, "Reject")}</div></li>`; }).join("")}</ul>` : `<p>No requests waiting.</p>`}
 <h2>Searches with no topic</h2>${misses.length ? `<ul class="list">${misses.map((m: any) => `<li>${esc(m.phrase_norm)} <span class="small">(${esc(m.hits)})</span></li>`).join("")}</ul>` : `<p>None yet.</p>`}
 <h2>Source checks</h2><p class="small">Set here, or load in bulk from the back-end checker through <code>POST /admin/api/verifications</code>.</p>
@@ -1365,6 +1376,10 @@ async function adminAction(req: Request, env: Env, who: string): Promise<Respons
   if (action === "report_live" || action === "report_remove") {
     await env.CORE.prepare("UPDATE reports SET status=? WHERE report_id=? AND status='held'").bind(action === "report_live" ? "live" : "removed", id).run();
     msg = action === "report_live" ? "Report counted." : "Report removed.";
+  } else if (action === "cards_live" || action === "cards_remove") { // only the reports that were on the page, never ones that arrived since
+    const ids = id.split(",").filter((x) => /^C[0-9A-F]{25}$/.test(x)).slice(0, 25);
+    if (ids.length) await env.CORE.batch(ids.map((x) => env.CORE.prepare("UPDATE reports SET status=? WHERE report_id=? AND source='card' AND status='held'").bind(action === "cards_live" ? "live" : "removed", x)));
+    msg = `${ids.length} card report${ids.length === 1 ? "" : "s"} ${action === "cards_live" ? "counted" : "removed"}.`;
   } else if (action === "cand_approve" || action === "cand_reject") {
     const c = await env.CORE.prepare("SELECT * FROM topic_candidates WHERE candidate_id=? AND status='queued'").bind(id).first<any>();
     if (c && action === "cand_approve") {
@@ -1375,7 +1390,7 @@ async function adminAction(req: Request, env: Env, who: string): Promise<Respons
           env.CORE.prepare("INSERT OR IGNORE INTO topics (topic,lane,title,question,status,approved_by,approved_at) VALUES (?,?,?,?,'live',?,?)").bind(c.proposed_topic, c.lane ?? "other", title, title, `admin:${await sha(who)}`, Date.now()),
           env.CORE.prepare("INSERT INTO topics_fts (topic,title,question,synonyms) VALUES (?,?,?,?)").bind(c.proposed_topic, title, title, c.proposed_topic.replace(/[\/-]/g, " ")),
           env.CORE.prepare("UPDATE topic_candidates SET status='approved', decided_by=?, decided_at=? WHERE candidate_id=?").bind(`admin:${await sha(who)}`, Date.now(), id),
-          env.CORE.prepare("UPDATE reports SET status='live' WHERE topic=? AND status='held'").bind(c.proposed_topic),
+          env.CORE.prepare("UPDATE reports SET status='live' WHERE topic=? AND status='held' AND source<>'card'").bind(c.proposed_topic),
         ]);
         msg = "Topic approved and live.";
       }
@@ -1910,6 +1925,53 @@ async function witnessSubmit(req: Request, env: Env) {
 async function restrictedHold(env: Env, topic: string, lane: string, text: string): Promise<boolean> {
   if (!env.PRIVATE) return false;
   try { return !(await env.PRIVATE.evaluateRestrictedTopic({ topic, lane, text })).publicSummary; } catch { return false; }
+}
+// ---------------- short reports sent from the card in an AI app (src/card.ts) ----------------
+const CARD_DAILY_MAX = 300; // a flood stops here and people are sent to the website, which has the person check
+async function cardDeps(env: Env, req: Request): Promise<Parameters<typeof mcpEndpoint>[1]["card"]> {
+  // Each app is switched on by name, and only on its own connector address, because each has its own rules.
+  const app = viaOf(new URL(req.url).pathname.toLowerCase().split("/")[2]);
+  if (!app || !String(env.CARD_REPORTS ?? "").split(",").map((x) => x.trim()).includes(app) || !env.TURNSTILE_SECRET_KEY || !env.PRIVATE) return undefined; // no private checks, no card reports
+  const secret = await cardKey(env.TURNSTILE_SECRET_KEY);
+  const open = async (topic: { t: string; l: string; ti: string }) => {
+    if (topic.t === PORCH_THEFT_TOPIC) return false; // has its own structured form
+    try { return !(await env.PRIVATE!.evaluateRestrictedTopic({ topic: topic.t, lane: topic.l, title: topic.ti, text: "" })).restricted; } catch { return false; }
+  };
+  return {
+    form: async (topic, via) => await open(topic) ? {
+      ticket: await makeTicket(secret, topic.t, via), outcomes: outcomeChoices(topic.t), textMax: CARD_TEXT_MAX,
+      questions: cardQuestions(topic.t, topic.l).map((q) => ({ id: q.id, q: q.q, opts: q.opts })), consent: cardConsent(via, graceDays(env), ORIGIN),
+    } : null,
+    submit: async (args) => {
+      const m = month(), sorry = (error: string) => ({ ok: false as const, error });
+      // Cards reach us through the AI company's servers, which send no Origin. A web page would, and mustn't send reports through its visitors.
+      if (req.headers.get("origin")) return sorry(`This form only works inside an AI app. Please use ${ORIGIN}. Nothing was saved.`);
+      let topic: Topic | undefined;
+      const c = await checkCard(secret, args, async (slug) => { topic = await findTopicAny(env, slug); return topic && await open(topic) ? topic.l : null; }, OUTCOMES.map(([k]) => k), m);
+      if (!c.ok || !topic) return sorry(c.ok ? "That topic isn't available any more. Nothing was saved." : c.error);
+      const receipt = c.receipt, code = c.code, repeat = { ok: true as const, repeat: true, code, receipt };
+      if (await env.CORE.prepare("SELECT 1 AS x FROM reports WHERE report_id=?").bind(c.id).first()) return repeat;
+      const today = await env.CORE.prepare("SELECT COUNT(*) AS n FROM reports WHERE source='card' AND created_at>?").bind(Date.now() - 86_400_000).first<{ n: number }>();
+      if ((today?.n ?? 0) >= CARD_DAILY_MAX) return sorry(`We can't take more reports here today. Nothing was saved. You can still send yours at ${ORIGIN}/t/${topic.t}`);
+      // The shared fraud checks aren't called here: they look at the caller's address, which is the AI company's, so card reports could get other people's website reports held.
+      const weight = 0.5; // no person check inside a card, so it never counts in full
+      let flag: string | undefined; // the words may touch a restricted subject even when the topic doesn't
+      if (c.text) try { if ((await env.PRIVATE!.evaluateRestrictedTopic({ topic: topic.t, lane: topic.l, title: topic.ti, text: c.text })).restricted) flag = "restricted"; } catch { flag = "unchecked"; }
+      const text = scrub(c.text), rawKey = `reports/${m}/${c.id}.json`, set = questionsFor(topic.t, topic.l), via = viaOf(c.via) || undefined;
+      const put = await env.CORE.prepare(`INSERT OR IGNORE INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,subject_json,outcome,extra_json,free_text_scrub,trust_weight,status,created_at) VALUES (?,?,?,?,?,1,'card',1,1,?,?,?,?,?,?,'held',?)`)
+        .bind(c.id, rawKey, topic.l, topic.t, set.id, m, JSON.stringify(c.answers), c.outcome, JSON.stringify({ via, card: true, flag }), text || null, weight, Date.now()).run();
+      if (put.meta?.changes === 0) return repeat;
+      try {
+        await env.AUDIT.put(`consents/${m}/${c.id}.json`, JSON.stringify({ report_id: c.id, month: m, consent_text_version: CARD_CONSENT_VERSION, age_ok: true, consent_ok: true, given: c.consent === "given" ? "with this report" : "on an earlier card report", consent_id: c.consentId, consent_month: c.consentMonth }));
+        await env.RAW.put(rawKey, JSON.stringify({ report_id: c.id, topic: topic.t, lane: topic.l, mode: "card", answers: c.answers, outcome: c.outcome, story: text, month: m, template: set.id, via }));
+        await tokPut(env, `code:${await sha(code)}`, c.id);
+        return { ok: true as const, repeat: false, code, receipt };
+      } catch {
+        await env.CORE.prepare("DELETE FROM reports WHERE report_id=?").bind(c.id).run(); // so pressing Submit again works
+        return sorry("Something went wrong on our side. Nothing was saved. Please press Submit again.");
+      }
+    },
+  };
 }
 async function submitReport(req: Request, env: Env) {
   const f = await req.formData();
@@ -2527,6 +2589,9 @@ function secure(res: Response): Response {
 
 async function route(req: Request, env: Env): Promise<Response> {
   const url = new URL(req.url);
+  // A connector sends POSTs, and a redirect breaks those, so /mcp answers on www and in any letter case (Jordan hit this on 23 Dec).
+  const mcpPath = /^\/mcp(\/[a-z-]+)?\/*$/i.test(url.pathname);
+  if (mcpPath) { url.hostname = url.hostname.replace(/^www\./, ""); url.pathname = url.pathname.toLowerCase(); }
   if (url.hostname.startsWith("www.")) { url.hostname = url.hostname.slice(4); return Response.redirect(url.toString(), 301); }
   const p = url.pathname.replace(/\/+$/, "") || "/";
   if (p === "/mcp" || (p.startsWith("/mcp/") && viaOf(p.slice(5)))) {
@@ -2551,6 +2616,7 @@ async function route(req: Request, env: Env): Promise<Response> {
       records: (t) => seedsFor(t).map((s) => ({ title: s.title, period: s.period ?? "", lines: s.lines, source: s.source, url: s.source_url })),
       guide: (t) => { const g = guideFor(t); return g ? { title: g.title, url: `${ORIGIN}/guides/${g.slug}` } : null; },
       areaOf: (t) => placeName(placeOf(t)),
+      card: await cardDeps(env, req),
     });
   }
   if (req.method === "POST") {

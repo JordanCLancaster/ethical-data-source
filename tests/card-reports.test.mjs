@@ -1,0 +1,119 @@
+import assert from "node:assert/strict";
+import { build } from "esbuild";
+import { DatabaseSync } from "node:sqlite";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+const source=async(entry)=>{const {outputFiles:[f]}=await build({entryPoints:[entry],external:["node:crypto"],bundle:true,format:"esm",loader:{".md":"text"},write:false});return f.text;};
+const run=(text)=>import("data:text/javascript;base64,"+Buffer.from(text).toString("base64"));
+const site=await source("src/index.ts"),card=await run(await source("src/card.ts"));let made=0;
+const WORKERS=new WeakMap();
+const bucket=()=>{const m=new Map();return {m,put:async(k,v)=>{m.set(k,v)},get:async k=>m.has(k)?{text:async()=>m.get(k)}:null,delete:async k=>{m.delete(k)}}};
+// The site sets its tables up once per copy, so every test world gets its own copy.
+async function world(over={}){
+  const {default:worker}=await run(`${site}\n//${made++}`);
+  const db=new DatabaseSync(":memory:"),kv=new Map();
+  const stmt=(sql,b=[])=>({bind:(...x)=>stmt(sql,x),first:async()=>db.prepare(sql).get(...b)??null,all:async()=>({results:db.prepare(sql).all(...b)}),run:async()=>{const r=db.prepare(sql).run(...b);return {success:true,meta:{changes:Number(r.changes)}}}});
+  const env={CORE:{prepare:s=>stmt(s),batch:async l=>{const o=[];for(const s of l)o.push(await s.run());return o}},VAULT:{get:async k=>k.startsWith("mig:")?"done":kv.get(k)??null,put:async(k,v)=>{kv.set(k,v)},delete:async k=>{kv.delete(k)}},
+    RAW:bucket(),AUDIT:bucket(),TURNSTILE_SECRET_KEY:"test-secret",CARD_REPORTS:"claude",PRIVATE:{evaluateRestrictedTopic:async i=>({restricted:/fentanyl/.test(`${i.title} ${i.text}`),publicSummary:true}),checkSubmissionIntegrity:async()=>{throw new Error("card reports must not use the shared address checks")}},...over};
+  WORKERS.set(env,worker);return {db,env};
+}
+const post=(env,body,headers={},url="https://ethicaldatasource.com/mcp/claude")=>WORKERS.get(env).fetch(new Request(url,{method:"POST",headers:{"content-type":"application/json",...headers},body:JSON.stringify(body)}),env,{waitUntil(){}});
+const rpc=async(env,method,params,headers)=>(await (await post(env,{jsonrpc:"2.0",id:1,method,params},headers)).json()).result;
+const tool=(env,name,args,headers)=>rpc(env,"tools/call",{name,arguments:args},headers);
+const formOf=async(env,topic="pets/dogs/raisins")=>(await tool(env,"get_topic_result",{topic}))._meta["eds/form"];
+const yes={age_ok:true,consent_ok:true};
+const count=db=>db.prepare("SELECT COUNT(*) n FROM reports").get().n;
+
+test("switched off, the connector is the read-only one that was listed", async()=>{
+  for(const over of [{CARD_REPORTS:undefined},{CARD_REPORTS:"chatgpt"},{CARD_REPORTS:"on"},{PRIVATE:undefined},{TURNSTILE_SECRET_KEY:undefined}]){
+    const {db,env}=await world(over);
+    const {tools}=await rpc(env,"tools/list",{});assert.deepEqual(tools.map(t=>t.name),["search_topics","get_topic_result","start_report"]);assert.ok(tools.every(t=>t.annotations.readOnlyHint));
+    assert.equal((await tool(env,"get_topic_result",{topic:"pets/dogs/raisins"}))._meta,undefined);
+    const r=await (await post(env,{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"submit_report",arguments:{}}})).json();assert.match(r.error.message,/Unknown tool/);
+    const html=(await rpc(env,"resources/read",{uri:"ui://widget/eds-card-v2.html"})).contents[0].text;assert.doesNotMatch(html,/submit_report|<form|textarea/);
+    assert.equal(count(db),0);
+  }
+});
+test("only the card can see the send tool, it is marked as a write, and the ticket never reaches the model", async()=>{
+  const {db,env}=await world(),{tools}=await rpc(env,"tools/list",{}),s=tools.find(t=>t.name==="submit_report");
+  assert.deepEqual(s._meta.ui.visibility,["app"]);assert.equal(s._meta["openai/visibility"],"private");assert.equal(s.annotations.readOnlyHint,false);assert.equal(s.annotations.destructiveHint,false);
+  const r=await tool(env,"get_topic_result",{topic:"pets/dogs/raisins"}),f=r._meta["eds/form"];
+  assert.ok(!JSON.stringify([r.content,r.structuredContent]).includes(f.ticket));assert.ok(f.questions.length<=2);assert.equal(f.outcomes.length,5);
+  assert.match(JSON.stringify(f.consent),/Claude, so the company that runs it can see it too/);
+  assert.equal(count(db),0,"looking something up saves nothing");
+});
+test("a first report is saved for review with its consent, app and private code, and the code stays out of the model's text", async()=>{
+  const {db,env}=await world(),f=await formOf(env),q=f.questions[0];
+  const r=await tool(env,"submit_report",{ticket:f.ticket,outcome:"vet",answers:{[q.id]:q.opts[0][0]},text:"Call me at 555-123-4567, he ate six",...yes});
+  assert.ok(!r.isError,r.content[0].text);const {code,receipt}=r._meta["eds/sent"];assert.match(code,/^[A-Z2-9]{20}$/);
+  assert.ok(!JSON.stringify([r.content,r.structuredContent]).includes(code));
+  const row=db.prepare("SELECT * FROM reports").get();
+  assert.equal(row.status,"held");assert.equal(row.source,"card");assert.equal(row.outcome,"vet");assert.equal(row.topic,"pets/dogs/raisins");assert.equal(JSON.parse(row.extra_json).via,"claude");assert.match(row.free_text_scrub,/phone removed/);
+  const audit=JSON.parse([...env.AUDIT.m.values()][0]);assert.equal(audit.consent_text_version,card.CARD_CONSENT_VERSION);assert.equal(audit.given,"with this report");
+  assert.equal(JSON.parse(env.RAW.m.get(row.raw_key)).report_id,row.report_id);
+  // the next report only needs the receipt, and its consent record points back to the first yes
+  const f2=await formOf(env,"pets/dogs/sock"),r2=await tool(env,"submit_report",{ticket:f2.ticket,outcome:"fine",receipt});
+  assert.ok(!r2.isError,r2.content[0].text);const a2=[...env.AUDIT.m.values()].map(JSON.parse)[1];assert.equal(a2.given,"on an earlier card report");assert.equal(a2.consent_id,audit.consent_id);
+});
+test("no report without both yeses, a real answer and a real ticket", async()=>{
+  const {db,env}=await world(),f=await formOf(env),base={ticket:f.ticket,outcome:"fine"};
+  const bad=[{...base},{...base,age_ok:true},{...base,consent_ok:true},{...base,age_ok:"true",consent_ok:"true"},{...base,receipt:"card-consent-v1.2026-12."+"0".repeat(32)+"."+"0".repeat(64)},{...base,...yes,outcome:"made-up"},{...base,...yes,outcome:"__proto__"},
+    {...base,...yes,answers:{[f.questions[0].id]:"nonsense"}},{...base,...yes,ticket:f.ticket.replace("raisins","chocolate")},{...base,...yes,ticket:f.ticket.replace("|claude|","|chatgpt|")},{...base,...yes,ticket:""},{...yes}];
+  for(const b of bad){const r=await tool(env,"submit_report",b);assert.equal(r.isError,true,JSON.stringify(b));assert.match(r.content[0].text,/Nothing was saved/);}
+  assert.equal(count(db),0);assert.equal(env.RAW.m.size,0);
+  const key=await card.cardKey("test-secret"),old=await card.makeTicket(key,"pets/dogs/raisins","claude",Date.now()-25*3600e3);
+  assert.match((await tool(env,"submit_report",{...base,...yes,ticket:old})).content[0].text,/expired/);
+  assert.equal(await card.readReceipt(key,(await card.makeReceipt(key,"2026-12")).replace("card-consent-v1","card-consent-v0")),null,"old wording needs a new yes");
+});
+test("pressing Submit twice makes one report and leaves the first one alone", async()=>{
+  const {db,env}=await world(),f=await formOf(env);
+  const one=await tool(env,"submit_report",{ticket:f.ticket,outcome:"vet",text:"first",...yes});
+  const r=await tool(env,"submit_report",{ticket:f.ticket,outcome:"fine",text:"second",...yes});
+  assert.equal(r.structuredContent.repeat,true);assert.equal(r._meta["eds/sent"].code,one._meta["eds/sent"].code);assert.equal(count(db),1);assert.equal(JSON.parse([...env.RAW.m.values()][0]).story,"first");
+});
+test("if saving fails partway nothing is left behind and trying again works", async()=>{
+  const {db,env}=await world(),f=await formOf(env),put=env.RAW.put;env.RAW.put=async()=>{throw new Error("down")};
+  assert.equal((await tool(env,"submit_report",{ticket:f.ticket,outcome:"vet",...yes})).isError,true);assert.equal(count(db),0);
+  env.RAW.put=put;assert.ok(!(await tool(env,"submit_report",{ticket:f.ticket,outcome:"vet",...yes})).isError);assert.equal(count(db),1);
+});
+test("web pages, batches and floods can't send card reports", async()=>{
+  const {db,env}=await world(),f=await formOf(env),args={ticket:f.ticket,outcome:"vet",...yes};
+  assert.equal((await tool(env,"submit_report",args,{origin:"https://evil.example"})).isError,true);
+  const b=await (await post(env,[{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"submit_report",arguments:args}}])).json();assert.match(b[0].error.message,/Unknown tool/);assert.equal(count(db),0);
+  const ins=db.prepare("INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,age_ok,status,created_at) VALUES (?,'k','pets','x','t',1,'card',1,'held',?)");for(let i=0;i<300;i++)ins.run("x"+i,Date.now());
+  assert.match((await tool(env,"submit_report",args)).content[0].text,/can't take more reports here today/);assert.equal(count(db),300);
+});
+test("restricted subjects and package theft get no card form, and a failed check means no form", async()=>{
+  const {env}=await world({PRIVATE:{evaluateRestrictedTopic:async()=>({restricted:true})}});assert.equal((await tool(env,"get_topic_result",{topic:"pets/dogs/raisins"}))._meta,undefined);
+  const {env:e2}=await world({PRIVATE:{evaluateRestrictedTopic:async()=>{throw new Error("down")}}});assert.equal((await tool(e2,"get_topic_result",{topic:"pets/dogs/raisins"}))._meta,undefined);
+  const {env:e3}=await world();assert.equal((await tool(e3,"start_report",{topic:"other/delivery/porch-theft-camera-evidence"}))._meta,undefined);
+  const {db,env:e4}=await world(),f=await formOf(e4);await tool(e4,"submit_report",{ticket:f.ticket,outcome:"vet",text:"fentanyl",...yes});assert.equal(JSON.parse(db.prepare("SELECT extra_json x FROM reports").get().x).flag,"restricted");
+});
+test("every topic that offers a form offers one that can be sent", async()=>{
+  const {env}=await world();let n=0;
+  for(const t of JSON.parse(readFileSync("src/topics.json","utf8"))){const m=(await tool(env,"start_report",{topic:t.t}))._meta;if(!m)continue;n++;const f=m["eds/form"];assert.ok(f.outcomes.length>=4&&f.questions.length<=2,t.t);for(const q of f.questions)assert.ok(q.opts.length>=2&&q.opts.length<=7,t.t);}
+  assert.ok(n>100,String(n));
+});
+test("the private code deletes a card report the normal way", async()=>{
+  const {db,env}=await world(),f=await formOf(env),r=await tool(env,"submit_report",{ticket:f.ticket,outcome:"vet",...yes}),code=r._meta["eds/sent"].code;
+  const h=Buffer.from(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(code))).toString("hex");
+  assert.equal(db.prepare("SELECT val FROM tokens WHERE h=?").get(`code:${h}`).val,db.prepare("SELECT report_id FROM reports").get().report_id);
+});
+test("the connector address works with www and capital letters, and other www pages still redirect", async()=>{
+  const {env}=await world();
+  for(const u of ["https://www.ethicaldatasource.com/mcp/claude","https://www.ethicaldatasource.com/MCP/Claude","https://ethicaldatasource.com/MCP/Claude/"]){const r=await post(env,{jsonrpc:"2.0",id:1,method:"tools/list"},{},u);assert.equal(r.status,200,u);}
+  assert.equal((await WORKERS.get(env).fetch(new Request("https://www.ethicaldatasource.com/connect"),env)).status,301);
+});
+test("each app is switched on by itself, and Claude gets the card address it expects", async()=>{
+  const {env}=await world(),names=async(p)=>(await (await post(env,{jsonrpc:"2.0",id:1,method:"tools/list"},{},`https://ethicaldatasource.com${p}`)).json()).result.tools.length;
+  assert.equal(await names("/mcp/claude"),4);for(const p of ["/mcp","/mcp/chatgpt","/mcp/grok"])assert.equal(await names(p),3,p);
+  const {createHash}=await import("node:crypto"),want=createHash("sha256").update("https://ethicaldatasource.com/mcp/claude").digest("hex").slice(0,32)+".claudemcpcontent.com";
+  assert.equal((await rpc(env,"resources/read",{uri:"ui://widget/eds-card-v3.html"})).contents[0]._meta.ui.domain,want);
+  const odd=await (await post(env,{jsonrpc:"2.0",id:1,method:"resources/read",params:{uri:"ui://widget/eds-card-v3.html"}},{},"https://ethicaldatasource.com/mcp/claude/")).json();assert.equal(odd.result.contents[0]._meta.ui.domain,undefined);
+});
+test("the card's script is valid with the form on and off", async()=>{
+  for(const [on,uri] of [["claude","ui://widget/eds-card-v3.html"],["","ui://widget/eds-card-v2.html"]]){
+    const {env}=await world({CARD_REPORTS:on}),html=(await rpc(env,"resources/read",{uri})).contents[0].text;
+    assert.doesNotThrow(()=>new Function(html.slice(html.indexOf("<script>")+8,html.lastIndexOf("</script>"))));assert.equal(/submit_report/.test(html),!!on);
+  }
+});
