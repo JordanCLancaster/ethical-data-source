@@ -26,7 +26,7 @@ It has three tools that only read. In Claude, the card can also send a short rep
 - **Get a topic result:** shows emergency numbers, what published records say, our guide if there is one, and what people reported once a topic has 10 reports.
 - **Start a report:** gives you a link to our website. In Claude, most topics also show a short form in the card. Tap how it turned out, add anything you like and press Submit. The AI can't fill it in or send it for you.
 - **Your first report from a card** asks you to confirm you're 18 or older and agree to a short statement. After that you just tap and submit. It may ask again on a new device, or if we change the wording.
-- **After you send one,** you get a private code to change or delete it. Someone checks each card report before it counts.
+- **After you send one,** you get a private code to check on it or delete it. Someone checks each card report before it counts.
 
 ## Your privacy
 - Claude sends us a few search words or a topic name, not your whole chat. We use them to answer and don't save them. We only save a report if you press Submit.
