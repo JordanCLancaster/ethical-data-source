@@ -36,19 +36,19 @@ export async function makeTicket(secret: string, topic: string, via: string, now
 // The private code comes from the ticket and our key, so if the answer gets lost on the way back, pressing Submit again can still show it.
 const codeFrom = (hex: string) => (hex.match(/../g) ?? []).slice(0, 20).map((x) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[parseInt(x, 16) % 32]).join("");
 export async function readTicket(secret: string, ticket: unknown, now = Date.now()) {
-  const p = String(ticket ?? "").slice(0, 400).split("|");
+  const p = (typeof ticket === "string" ? ticket : "").slice(0, 400).split("|");
   if (p.length !== 5) return null;
   const [topic, via, at, n, sig] = p;
   if (!same(await mac(secret, `card-ticket:${topic}|${via}|${at}|${n}`), sig)) return null;
   if (now - Number(at) > TICKET_MS || Number(at) > now + 60_000) return null;
-  return { topic, via, at: Number(at), code: codeFrom(await mac(secret, `card-code:${n}`)), id: `C${(await mac(secret, `card-report:${n}`)).slice(0, 25).toUpperCase()}` };
+  return { topic, via, at: Number(at), code: codeFrom(await mac(secret, `card-code:${n}`)), consentId: (await mac(secret, `card-consent-id:${n}`)).slice(0, 32), id: `C${(await mac(secret, `card-report:${n}`)).slice(0, 25).toUpperCase()}` };
 }
 export async function makeReceipt(secret: string, month: string, id = nonce()): Promise<string> {
   const body = `${CARD_CONSENT_VERSION}.${month}.${id}`;
   return `${body}.${await mac(secret, `card-consent:${body}`)}`;
 }
 export async function readReceipt(secret: string, receipt: unknown): Promise<{ month: string; id: string } | null> {
-  const [v, month, id, sig] = String(receipt ?? "").slice(0, 200).split(".");
+  const [v, month, id, sig] = (typeof receipt === "string" ? receipt : "").slice(0, 200).split(".");
   if (v !== CARD_CONSENT_VERSION || !/^\d{4}-\d{2}$/.test(month ?? "") || !/^[0-9a-f]{32}$/.test(id ?? "")) return null;
   return same(await mac(secret, `card-consent:${v}.${month}.${id}`), sig ?? "") ? { month, id } : null;
 }
@@ -67,16 +67,15 @@ export function cardConsent(via: string, days: number, origin: string): CardForm
       { b: "Dangerous drugs:", t: "if one is reported, such as street fentanyl, we may tell public health and safety agencies the drug, area and outcome. We never say who you are." },
       { b: "If you change your mind:", t: `delete it any time with the private code you get after sending. It's hidden straight away and erased after ${days} days. Backup copies can take up to six months to clear. Summaries already published stay up.` },
       { b: "Not advice:", t: "reports come from the public and may be wrong. This isn't medical, veterinary or legal advice." },
-      { b: "Next time:", t: "this yes also covers reports you send from this card later, until we change this wording." },
+      { b: "Next time:", t: "this yes also covers reports you send from this card later, until we change this wording. To remember it, the card keeps a random number that is saved with each report you send from it." },
     ],
     links: [{ label: "Terms", url: `${origin}/terms` }, { label: "Privacy Policy", url: `${origin}/privacy` }, { label: "Consent and your data", url: `${origin}/consent` }],
     age: "I'm 18 or older.", agree: "I agree to the statement above.",
   };
 }
 
-async function consentOf(secret: string, sent: unknown, old: { month: string; id: string } | null, month: string) {
+async function consentOf(secret: string, sent: unknown, old: { month: string; id: string } | null, month: string, id: string) {
   if (old) return { consent: "receipt" as const, receipt: String(sent), consentMonth: old.month, consentId: old.id };
-  const id = nonce();
   return { consent: "given" as const, receipt: await makeReceipt(secret, month, id), consentMonth: month, consentId: id };
 }
 export type CardCheck = { ok: false; error: string } | { ok: true; topic: string; via: string; id: string; code: string; outcome: string; answers: Record<string, string>; text: string; consent: "given" | "receipt"; receipt: string; consentMonth: string; consentId: string };
@@ -99,5 +98,5 @@ export async function checkCard(secret: string, args: CardArgs, lane: (topic: st
   }
   const old = await readReceipt(secret, args.receipt);
   if (!old && (args.age_ok !== true || args.consent_ok !== true)) return no("Please tick both boxes: that you're 18 or older, and that you agree to the statement. Nothing was saved.");
-  return { ok: true, topic: t.topic, via: t.via, id: t.id, code: t.code, outcome, answers, text: typeof args.text === "string" ? args.text.slice(0, CARD_TEXT_MAX).trim() : "", ...await consentOf(secret, args.receipt, old, month) };
+  return { ok: true, topic: t.topic, via: t.via, id: t.id, code: t.code, outcome, answers, text: typeof args.text === "string" ? args.text.slice(0, CARD_TEXT_MAX).trim() : "", ...await consentOf(secret, args.receipt, old, month, t.consentId) };
 }

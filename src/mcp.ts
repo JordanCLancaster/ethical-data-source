@@ -233,13 +233,13 @@ async function handle(msg: any, d: McpDeps, req: Request): Promise<object | null
     case "ping": return isNote ? null : ok(msg.id, {});
     case "tools/list": return ok(msg.id, { tools: toolsFor(d) });
     case "tools/call": {
-      const r = await callTool(String(p.name ?? ""), p.arguments ?? {}, d, viaFromCall(new URL(req.url).pathname, req.headers.get("user-agent") ?? "", p._meta));
+      const r = await callTool(String(p.name ?? ""), p.arguments ?? {}, d, viaFromCall(new URL(req.url).pathname.toLowerCase(), req.headers.get("user-agent") ?? "", p._meta));
       return r ? ok(msg.id, r) : err(msg.id, -32602, `Unknown tool: ${p.name}`);
     }
     case "resources/list": return ok(msg.id, { resources: [{ uri: d.card ? FORM_WIDGET_URI : WIDGET_URI, name: "eds-card", title: "Ed's result card", mimeType: UI_MIME }] });
     case "resources/templates/list": return ok(msg.id, { resourceTemplates: [] });
     case "resources/read":
-      if (p.uri !== WIDGET_URI && !(d.card && p.uri === FORM_WIDGET_URI)) return err(msg.id, -32002, "Resource not found");
+      if (p.uri !== WIDGET_URI && p.uri !== FORM_WIDGET_URI) return err(msg.id, -32002, "Resource not found");
       return ok(msg.id, { contents: [{ uri: p.uri, mimeType: UI_MIME, text: widgetHtml(d.edSvg, !!d.card), _meta: d.card ? cardResourceMeta(req.url) : RESOURCE_META }] });
     case "prompts/list": return ok(msg.id, { prompts: [] });
     default:
@@ -346,21 +346,22 @@ function setReceipt(v){memo=v;try{v?localStorage.setItem(KEY,v):localStorage.rem
 function agreed(f){var r=getReceipt();return !!r&&r.indexOf(f.consent.version+".")===0}
 function pick(name,q,opts,need){return '<fieldset><legend>'+e(q)+(need?'':' <span class="small">(optional)</span>')+'</legend><div class="opts">'+opts.map(function(o){return '<label><input type="radio" name="'+e(name)+'" value="'+e(o[0])+'">'+e(o[1])+'</label>'}).join("")+'</div></fieldset>'}
 function formHtml(f){
- var h='<form class="form" id="rf"><h2>Did this happen to you? Add yours</h2>'+pick("outcome","How did it turn out?",f.outcomes,true);
+ var h='<div class="form" id="rf"><h2>Did this happen to you? Add yours</h2>'+pick("outcome","How did it turn out?",f.outcomes,true);
  h+='<div id="more" hidden>'+f.questions.map(function(q){return pick("a_"+q.id,q.q,q.opts)}).join("");
  h+='<fieldset><legend><label for="rt">Anything to add?</label> <span class="small">(optional)</span></legend><textarea id="rt" maxlength="'+f.textMax+'" placeholder="No names, phone numbers or addresses, please"></textarea></fieldset>';
  if(!agreed(f))h+=agreeHtml(f);
- return h+'<p class="err" id="rerr" role="alert" hidden></p><div class="acts"><button class="b" type="submit">Submit</button></div></div></form>';
+ return h+'<p class="err" id="rerr" role="alert" hidden></p><div class="acts"><button class="b" type="button" id="go">Submit</button></div></div></div>';
 }
 function agreeHtml(f){var c=f.consent;return '<div class="agree" id="agree"><strong>Just this once: what you\\'re agreeing to</strong><ul>'+c.lines.map(function(l){return '<li><strong>'+e(l.b)+'</strong> '+e(l.t)+'</li>'}).join("")+'</ul><p class="small">Full version: '+c.links.map(function(l){return '<a href="'+e(safe(l.url))+'">'+e(l.label)+'</a>'}).join(", ")+'</p><label class="tick"><input type="checkbox" id="age"><span>'+e(c.age)+'</span></label><label class="tick"><input type="checkbox" id="yes"><span>'+e(c.agree)+'</span></label></div>'}
-function fail(t){var x=document.getElementById("rerr");x.textContent=t;x.hidden=false;size()}
+function fail(t){var x=document.getElementById("rerr");x.textContent=t;x.hidden=false;document.getElementById("go").focus();size()}
 function callTool(name,args){
  if(window.openai&&window.openai.callTool)return window.openai.callTool(name,args).then(function(r){return r||null},function(){return null});
  return req("tools/call",{name:name,arguments:args},60000);
 }
 app.addEventListener("change",function(ev){var m=document.getElementById("more");if(ev.target.name==="outcome"&&m&&m.hidden){m.hidden=false;size()}}); // one question first; the rest opens after the first tap
-app.addEventListener("submit",function(ev){
- ev.preventDefault();var f=F,form=ev.target,btn=form.querySelector("button");if(!f||btn.disabled)return;
+// A plain button, not a web form: some apps block forms inside cards, and then Submit would do nothing.
+app.addEventListener("click",function(ev){
+ var btn=ev.target;if(btn.id!=="go")return;var f=F,form=document.getElementById("rf");if(!f||btn.disabled)return;
  var v=function(n){var i=form.querySelector('input[name="'+n+'"]:checked');return i?i.value:""},out=v("outcome");
  if(!out)return fail("Please say how it turned out.");
  var args={ticket:f.ticket,outcome:out,answers:{},text:document.getElementById("rt").value};
@@ -378,13 +379,15 @@ app.addEventListener("submit",function(ev){
  });
 });
 function done(repeat,code){
- document.getElementById("rf").outerHTML='<div class="form" id="sent" tabindex="-1"><h2>'+(repeat?"We already have this one":"Thank you. We got your report")+'</h2><p class="q">'+(repeat?"It won't be counted twice.":"Someone checks it before it counts.")+'</p>'+(code?'<p class="q">This is your private code. Save it now, because we can\\'t show it again. You can use it to change or delete your report.</p><div class="code">'+e(code)+'</div><div class="acts">'+a("https://ethicaldatasource.com/my","Change or delete a report")+'</div>':'')+'</div>';
+ document.getElementById("rf").outerHTML='<div class="form" id="sent" tabindex="-1"><h2>'+(repeat?"We already have this one":"Thank you. We got your report")+'</h2><p class="q">'+(repeat?"It won't be counted twice.":"Someone checks it before it counts.")+'</p>'+(code?'<p class="q">This is your private code. Save it now, because we can\\'t show it again. You can use it to check on your report or delete it.</p><div class="code">'+e(code)+'</div><div class="acts">'+a("https://ethicaldatasource.com/my","Check or delete a report")+'</div>':'')+'</div>';
  var x=document.getElementById("sent");x.focus();size();
 }
 /*endform*/
 function em(d){return d.emergency?'<div class="em"><strong>'+e(d.emergency.heading)+'</strong><div class="row">'+d.emergency.lines.map(function(l,i){return a(l.href,l.label,i===0?"red":"")}).join("")+'</div>'+(d.emergency.note?'<p class="small">'+e(d.emergency.note)+'</p>':'')+'</div>':''}
 function render(d,meta){
  if(!d||!d.kind||d.kind==="sent")return;
+ if(F&&d.id&&d.id===app.getAttribute("data-t"))return; // the app sent the same result again: keep what the person typed
+ app.setAttribute("data-t",d.id||"");app.removeAttribute("aria-live");
  var h="",f=F=(meta&&meta["eds/form"])||null;
  if(d.kind==="search"){
   h=head(d.results.length?"Matching topics":"No matching topic yet");

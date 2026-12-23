@@ -1335,7 +1335,7 @@ async function adminPage(env: Env, who: string, msg = "") {
     n("SELECT COUNT(*) AS n FROM topic_candidates WHERE status='queued'"), n("SELECT COUNT(*) AS n FROM ref_records"),
   ]);
   const viaRows = (await env.CORE.prepare("SELECT json_extract(extra_json,'$.via') AS via, COUNT(*) AS n FROM reports WHERE json_extract(extra_json,'$.via') IS NOT NULL AND status IN ('live','held','pending') GROUP BY 1 ORDER BY n DESC").all<{ via: string; n: number }>()).results ?? [];
-  const heldRows = (await env.CORE.prepare("SELECT report_id,topic,lane,period_month,trust_weight,free_text_scrub, source, outcome, CASE WHEN topic=? THEN subject_json ELSE NULL END AS closed_answers FROM reports WHERE status='held' AND source<>'card' ORDER BY rowid DESC LIMIT 25").bind(PORCH_THEFT_TOPIC).all<any>()).results ?? [];
+  const heldRows = (await env.CORE.prepare("SELECT report_id,topic,lane,period_month,trust_weight,free_text_scrub, source, outcome, CASE WHEN topic=? THEN subject_json ELSE NULL END AS closed_answers FROM reports WHERE status='held' AND source IS NOT 'card' ORDER BY rowid DESC LIMIT 25").bind(PORCH_THEFT_TOPIC).all<any>()).results ?? [];
   // Card reports get their own list, so a pile of them can't push website reports out of sight.
   const cardRows = (await env.CORE.prepare("SELECT report_id,topic,lane,period_month,trust_weight,free_text_scrub,source,outcome,subject_json AS closed_answers,json_extract(extra_json,'$.via') AS via,json_extract(extra_json,'$.flag') AS flag FROM reports WHERE status='held' AND source='card' ORDER BY rowid DESC LIMIT 25").all<any>()).results ?? [];
   const candRows = (await env.CORE.prepare("SELECT candidate_id,proposed_topic,lane,draft_json,demand FROM topic_candidates WHERE status='queued' ORDER BY created_at DESC LIMIT 25").all<any>()).results ?? [];
@@ -1390,7 +1390,7 @@ async function adminAction(req: Request, env: Env, who: string): Promise<Respons
           env.CORE.prepare("INSERT OR IGNORE INTO topics (topic,lane,title,question,status,approved_by,approved_at) VALUES (?,?,?,?,'live',?,?)").bind(c.proposed_topic, c.lane ?? "other", title, title, `admin:${await sha(who)}`, Date.now()),
           env.CORE.prepare("INSERT INTO topics_fts (topic,title,question,synonyms) VALUES (?,?,?,?)").bind(c.proposed_topic, title, title, c.proposed_topic.replace(/[\/-]/g, " ")),
           env.CORE.prepare("UPDATE topic_candidates SET status='approved', decided_by=?, decided_at=? WHERE candidate_id=?").bind(`admin:${await sha(who)}`, Date.now(), id),
-          env.CORE.prepare("UPDATE reports SET status='live' WHERE topic=? AND status='held' AND source<>'card'").bind(c.proposed_topic),
+          env.CORE.prepare("UPDATE reports SET status='live' WHERE topic=? AND status='held' AND source IS NOT 'card'").bind(c.proposed_topic),
         ]);
         msg = "Topic approved and live.";
       }
@@ -1950,24 +1950,31 @@ async function cardDeps(env: Env, req: Request): Promise<Parameters<typeof mcpEn
       const c = await checkCard(secret, args, async (slug) => { topic = await findTopicAny(env, slug); return topic && await open(topic) ? topic.l : null; }, OUTCOMES.map(([k]) => k), m);
       if (!c.ok || !topic) return sorry(c.ok ? "That topic isn't available any more. Nothing was saved." : c.error);
       const receipt = c.receipt, code = c.code, repeat = { ok: true as const, repeat: true, code, receipt };
-      if (await env.CORE.prepare("SELECT 1 AS x FROM reports WHERE report_id=?").bind(c.id).first()) return repeat;
+      const auditKey = `consents/${m}/${c.id}.json`, tokenKey = `code:${await sha(code)}`;
+      const undo = () => env.CORE.batch([env.CORE.prepare("DELETE FROM reports WHERE report_id=? AND source='card'").bind(c.id), env.CORE.prepare("DELETE FROM tokens WHERE h=?").bind(tokenKey)]);
+      const had = await env.CORE.prepare("SELECT created_at FROM reports WHERE report_id=?").bind(c.id).first<{ created_at: number }>();
+      if (had) {
+        if (Date.now() - had.created_at < 60_000 || (await env.AUDIT.get(auditKey))) return repeat;
+        await undo(); // an earlier try stopped before its consent record was saved, so save it all again
+      }
       const today = await env.CORE.prepare("SELECT COUNT(*) AS n FROM reports WHERE source='card' AND created_at>?").bind(Date.now() - 86_400_000).first<{ n: number }>();
       if ((today?.n ?? 0) >= CARD_DAILY_MAX) return sorry(`We can't take more reports here today. Nothing was saved. You can still send yours at ${ORIGIN}/t/${topic.t}`);
       // The shared fraud checks aren't called here: they look at the caller's address, which is the AI company's, so card reports could get other people's website reports held.
-      const weight = 0.5; // no person check inside a card, so it never counts in full
+      const weight = 0.5; // no person check inside a card, so it weighs half when results are matched; the public count is one report each, once someone approves it
       let flag: string | undefined; // the words may touch a restricted subject even when the topic doesn't
       if (c.text) try { if ((await env.PRIVATE!.evaluateRestrictedTopic({ topic: topic.t, lane: topic.l, title: topic.ti, text: c.text })).restricted) flag = "restricted"; } catch { flag = "unchecked"; }
       const text = scrub(c.text), rawKey = `reports/${m}/${c.id}.json`, set = questionsFor(topic.t, topic.l), via = viaOf(c.via) || undefined;
-      const put = await env.CORE.prepare(`INSERT OR IGNORE INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,subject_json,outcome,extra_json,free_text_scrub,trust_weight,status,created_at) VALUES (?,?,?,?,?,1,'card',1,1,?,?,?,?,?,?,'held',?)`)
-        .bind(c.id, rawKey, topic.l, topic.t, set.id, m, JSON.stringify(c.answers), c.outcome, JSON.stringify({ via, card: true, flag }), text || null, weight, Date.now()).run();
-      if (put.meta?.changes === 0) return repeat;
+      // The report and its private code go in together, so there is never a report without a code that can delete it.
+      const put = await env.CORE.batch([env.CORE.prepare(`INSERT OR IGNORE INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,subject_json,outcome,extra_json,free_text_scrub,trust_weight,status,created_at) VALUES (?,?,?,?,?,1,'card',1,1,?,?,?,?,?,?,'held',?)`)
+        .bind(c.id, rawKey, topic.l, topic.t, set.id, m, JSON.stringify(c.answers), c.outcome, JSON.stringify({ via, card: true, flag }), text || null, weight, Date.now()),
+        env.CORE.prepare("INSERT OR REPLACE INTO tokens (h,val) VALUES (?,?)").bind(tokenKey, c.id)]);
+      if (put[0].meta?.changes === 0) return repeat;
       try {
-        await env.AUDIT.put(`consents/${m}/${c.id}.json`, JSON.stringify({ report_id: c.id, month: m, consent_text_version: CARD_CONSENT_VERSION, age_ok: true, consent_ok: true, given: c.consent === "given" ? "with this report" : "on an earlier card report", consent_id: c.consentId, consent_month: c.consentMonth }));
+        await env.AUDIT.put(auditKey, JSON.stringify({ report_id: c.id, month: m, consent_text_version: CARD_CONSENT_VERSION, age_ok: true, consent_ok: true, given: c.consent === "given" ? "with this report" : "on an earlier card report", consent_id: c.consentId, consent_month: c.consentMonth }));
         await env.RAW.put(rawKey, JSON.stringify({ report_id: c.id, topic: topic.t, lane: topic.l, mode: "card", answers: c.answers, outcome: c.outcome, story: text, month: m, template: set.id, via }));
-        await tokPut(env, `code:${await sha(code)}`, c.id);
         return { ok: true as const, repeat: false, code, receipt };
       } catch {
-        await env.CORE.prepare("DELETE FROM reports WHERE report_id=?").bind(c.id).run(); // so pressing Submit again works
+        await undo(); await Promise.allSettled([env.RAW.delete(rawKey), env.AUDIT.delete(auditKey)]); // leave nothing behind, and pressing Submit again works
         return sorry("Something went wrong on our side. Nothing was saved. Please press Submit again.");
       }
     },
