@@ -21,16 +21,18 @@ If your app lets you add a custom connector, also called an MCP server, use its 
 - "I want to report what happened when my cat chewed a lily."
 
 ## What it does
-It has three tools. All of them only read. None can send, change or delete anything.
+It has three tools that only read. In Claude, the card can also send a short report, and only when you press Submit.
 - **Search topics:** finds the topic that matches what happened.
 - **Get a topic result:** shows emergency numbers, what published records say, our guide if there is one, and what people reported once a topic has 10 reports.
-- **Start a report:** gives you a link to our website. Reports are only made here, never inside the chat.
+- **Start a report:** gives you a link to our website. In Claude, most topics also show a short form in the card. Tap how it turned out, add anything you like and press Submit. The AI can't fill it in or send it for you.
+- **Your first report from a card** asks you to confirm you're 18 or older and agree to a short statement. After that you just tap and submit. It may ask again on a new device, or if we change the wording.
+- **After you send one,** you get a private code to change or delete it. Someone checks each card report before it counts.
 
 ## Your privacy
-- Claude sends us a few search words or a topic name, not your whole chat. We use them to answer and don't save them.
-- If you follow a link from the app to our form, we save which app it was with your report. The form tells you, and you can leave it out.
+- Claude sends us a few search words or a topic name, not your whole chat. We use them to answer and don't save them. We only save a report if you press Submit.
+- If you follow a link from the app to our form, we save which app it was with your report. The form tells you, and you can leave it out. A report sent from a card always includes the app's name.
 - We use your connection's address for a moment to stop overuse.
-- What you type into an AI app is handled by the company that runs it, under its own rules, so it isn't anonymous. For the most private report, use this website directly. See [how to stay anonymous](/anonymous).
+- What you type into an AI app is handled by the company that runs it, under its own rules, so it isn't anonymous. That includes a report you send from a card and the private code you get back. For the most private report, use this website directly. See [how to stay anonymous](/anonymous).
 - Everything else is in our [Privacy Policy](/privacy).
 
 ## If something goes wrong

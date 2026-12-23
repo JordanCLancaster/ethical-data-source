@@ -2,7 +2,7 @@
 
 # PART A: TERMS OF USE
 
-**Effective date:** December 19, 2026 (research line in section 9 clarified, and AI app line added to Part B, December 22, 2026)
+**Effective date:** December 19, 2026 (research line in section 9 clarified, and AI app line added to Part B, December 22, 2026; reports from AI app cards added [DATE IT GOES LIVE])
 **Operator:** Global Panopticon LLC, an Arizona limited liability company ("Global Panopticon," "we," "us," "our"), operator of ethicaldatasource.com and ethicaldatasource.org (the "Site").
 
 By accessing the Site or submitting a report, you agree to these Terms of Use and to the Privacy Policy in Part B. If you do not agree, do not use the Site.
@@ -34,7 +34,7 @@ TO THE FULLEST EXTENT PERMITTED BY LAW, GLOBAL PANOPTICON LLC AND ITS MEMBERS, M
 You agree to defend, indemnify, and hold harmless Global Panopticon LLC and its members, managers, employees, contractors, and agents from any claim, loss, or expense (including reasonable attorneys' fees) arising from your submissions, your use of the Site or its data, or your breach of these Terms.
 
 ## 7. Who may submit
-You must be at least 18 years old to submit a report or create an account. Before submitting, you confirm that you are 18 or older. We do not ask for or store your age or date of birth. If we learn that a report came from someone under 18, we delete it.
+You must be at least 18 years old to submit a report or create an account. Before submitting, you confirm that you are 18 or older. If you report from a card in an AI app, you confirm it the first time, and that covers later reports from the same card. We do not ask for or store your age or date of birth. If we learn that a report came from someone under 18, we delete it.
 
 ## 8. Contributor promises
 By submitting a report, you confirm that:
@@ -91,14 +91,14 @@ Global Panopticon LLC. Email: hello@ethicaldatasource.com. A postal address for 
 2. **Optional photo.** If you add a photo, we strip all EXIF and GPS location data when it is uploaded. We then use it to verify the report and to suggest details such as a likely breed, which you confirm. We keep a one-way fingerprint of the photo (an exact-match hash and a near-match perceptual hash) so that reused photos can be detected, and we **permanently delete the photo immediately after the check.**
 3. **Optional wearable or device data.** We remove GPS routes, exact dates, and exact times before storage. We keep only the time between events (for example, "day 3" or "two hours after"). We publish only summary figures (for example, average and peak heart rate), never minute-by-minute readings.
 4. **Optional email or phone for a follow-up.** You give us this only if you ask us to check back in. See section 5.
-5. **Which AI app sent you, if one did.** If you open our form from a link in an app such as Claude or ChatGPT, we save the app's name with your report so we can count where reports come from. The form tells you, and you can leave it out. We never receive your chat through that link.
+5. **Which AI app sent you, if one did.** If you open our form from a link in an app such as Claude or ChatGPT, we save the app's name with your report so we can count where reports come from. The form tells you, and you can leave it out. We never receive your chat through that link. If you send a report from a card inside the app, the app's name is always saved with it.
 6. **Basic security logs.** These are kept for a short period to stop abuse and attacks.
 
 ## 3. How we protect the timing of reports
 We do not show when any report was submitted. Public summaries are released in batches at varying, randomized times, so that no single report can be matched to the moment it was sent.
 
 ## 4. How reports are checked
-Reports go live after automated checks. Reports that look unusual are held back or can be flagged by users. AI reviews flagged reports first, and only those that remain unresolved go to a person.
+Reports go live after automated checks. Reports sent from a card in an AI app are different: a person checks each one before it counts. Reports that look unusual are held back or can be flagged by users. AI reviews flagged reports first, and only those that remain unresolved go to a person.
 
 ## 5. Report accounts, follow-up, and recovery
 Signed-out reports are not linked to an account. If you’re signed in, your account preference sets the starting choice for saving a new report privately to your profile. You can change that choice on each report. This does not change what’s public or import anything from your chat history. Unlinked reports are managed using their private code.
@@ -111,7 +111,7 @@ If you lose your code, you can use "Lost my code." You enter your email and the 
 
 
 ## 5a. Consent
-We ask for your consent separately for each use. We don’t tick consent boxes for you. If you switch to a suggested topic, the form keeps choices you already made, and you still decide whether to send it.
+We ask for your consent separately for each use. In a card inside an AI app, we ask the first time you send a report. That yes covers later reports from the same card until we change the wording, and then we ask again. We don’t tick consent boxes for you. If you switch to a suggested topic, the form keeps choices you already made, and you still decide whether to send it.
 - **To collect** your report, including any health information in it (required to submit).
 - **To share** your report, with personal details removed, with approved researchers (optional, and off unless you turn it on).
 - **Optional profile questions** (such as religion or prayer): a separate optional consent. Answers are stored encrypted and separately, and never shown publicly in groups under 10.
@@ -130,6 +130,7 @@ We keep a record of which consent you gave and which version of the wording you 
 - The public receives summaries under CC BY 4.0.
 - Approved researchers receive de-identified, report-level data, for a fee, under a signed agreement that bans re-identification. We may refuse anyone, including insurers.
 - Service providers that host and secure the Site (for example, Cloudflare) process data only on our instructions.
+- If you send a report from a card inside an AI app, the company that runs the app can see it, along with the private code we give you. It handles them under its own rules.
 - We disclose data when the law requires it.
 
 ## 8. Outside reference data
@@ -140,7 +141,7 @@ AI assists with intake questions, extracting details from reports, photo-based s
 
 **Ed, our site helper.** Ed runs on Cloudflare's AI service inside our own account, not an outside AI company. Chats are not saved on our side; they stay in your browser tab until you close it.
 
-**Using us through AI apps.** You can look up topics through AI assistants such as ChatGPT or Claude. Anything you type into those apps goes through the company that runs them and is handled under that company's own privacy rules, so it is not anonymous. Our tools inside those apps only search topics and show summaries; to report, they send you to our website. For the most anonymous report, use ethicaldatasource.com directly, in a private window, without signing in.
+**Using us through AI apps.** You can look up topics through AI assistants such as ChatGPT or Claude. Anything you type into those apps goes through the company that runs them and is handled under that company's own privacy rules, so it is not anonymous. Our tools inside those apps search topics, show summaries and link to our website. In some apps you can also send a short report from our card, and it is sent only when you press Submit. For the most anonymous report, use ethicaldatasource.com directly, in a private window, without signing in.
 
 ## 9a. Human check
 Some forms use Cloudflare Turnstile to tell people from bots. Cloudflare may process a limited amount of technical information from your browser to run that check. We don't send it your IP address, and we don't receive anything that identifies you from it.
