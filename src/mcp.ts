@@ -198,8 +198,10 @@ async function handle(msg: any, d: McpDeps, req: Request): Promise<object | null
   }
 }
 
+// No ui.domain here: Claude only accepts its own format for it (a hash of the connector address) and shows an error in
+// place of the card for anything else (claude.com/docs, "Troubleshoot MCP Apps", read 23 Dec 2026). ChatGPT reads openai/widgetDomain.
 const RESOURCE_META = {
-  ui: { prefersBorder: true, domain: ORIGIN, csp: { connectDomains: [], resourceDomains: [] } },
+  ui: { prefersBorder: true, csp: { connectDomains: [], resourceDomains: [] } },
   "openai/widgetDomain": ORIGIN,
   "openai/widgetCSP": { connect_domains: [], resource_domains: [], redirect_domains: [ORIGIN] },
   "openai/widgetDescription": "Shows matching topics, an individual topic result, or a handoff to the Ethical Data Source report form. The card does not collect or submit reports.",
