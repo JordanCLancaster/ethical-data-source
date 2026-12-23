@@ -37,6 +37,7 @@ const SERVER_INFO = { name: "ethical-data-source", title: "Ed's Ethical Data Sou
 
 const INSTRUCTIONS = `Ed's Ethical Data Source counts what people reported after something already happened to them or their animal: a pet that swallowed something, a supplement or medicine reaction, a car or appliance failure, a home project gone wrong.
 Rules for answering with these tools:
+- search_topics gives the topic id that the other tools take.
 - If anyone may be in danger now, give the emergency numbers in the result before anything else.
 - The counts come from people who chose to report. They are not a random sample and are not veterinary, medical or legal advice. Say so.
 - Published records in a result come from studies and government files, not from our reporters. Keep the two apart, name the source, and keep the limits stated with each record. Do not turn them into a risk for this person's case.
@@ -66,7 +67,7 @@ const TOOLS = [
   {
     name: "search_topics",
     title: "Search topics",
-    description: "Find topics on Ed's Ethical Data Source that match what happened, for example 'dog swallowed a sock' or 'dryer caught fire'. Use this first when you don't know the exact topic.",
+    description: "Find topics on Ed's Ethical Data Source that match what happened, for example 'dog swallowed a sock' or 'dryer caught fire'. Returns each topic's title, id and link.",
     inputSchema: { type: "object", properties: { query: { type: "string", description: "A short, non-identifying topic, not the person's story or contact details", maxLength: 120 } }, required: ["query"], additionalProperties: false },
     annotations: { ...READ_ONLY, title: "Search topics" },
     // No card here (Jordan, 23 Dec: "that should not show its own card"). People only see the topic they asked about.
@@ -74,7 +75,7 @@ const TOOLS = [
   {
     name: "get_topic_result",
     title: "Get a topic result",
-    description: "Get one topic: emergency numbers, up to two published records about it (studies or government data, with sources), our guide if there is one, what people reported once there are enough reports, and a link to add a report. Pass the topic id from search_topics.",
+    description: "Get one topic: emergency numbers, up to two published records about it (studies or government data, with sources), our guide if there is one, what people reported once there are enough reports, and a link to add a report.",
     inputSchema: { type: "object", properties: { topic: { type: "string", description: "Topic id from search_topics, for example 'pets/dogs/sock'", maxLength: 120 } }, required: ["topic"], additionalProperties: false },
     annotations: { ...READ_ONLY, title: "Get a topic result" },
     _meta: CARD_META,
@@ -93,7 +94,7 @@ const TOOLS = [
 const SUBMIT_TOOL = {
   name: "submit_report",
   title: "Send my report",
-  description: "Used by the card only, when the person presses Submit on the short report form. It needs a form ticket that only the card receives. Do not call it from the chat.",
+  description: "Sends the short report form in the card after the person presses Submit. Works only with the form ticket that the card receives.",
   inputSchema: {
     type: "object",
     properties: {
