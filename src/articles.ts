@@ -14,6 +14,78 @@ export type Article = {
 
 export const ARTICLES: Article[] = [
   {
+    slug: "vitamin-d-heart-palpitations",
+    title: "Heart palpitations after starting vitamin D: what the studies show, and what to do",
+    description: "Can vitamin D cause heart palpitations? What two big trials and the poisoning cases show, when to get help, and what to ask your doctor to check.",
+    topic: "supplements/vitamin-d/heart-palpitations", lane: "supplements", related: ["supplements/vitamin-d/high-calcium-toxicity", "supplements/vitamin-d/anxiety-after-starting", "supplements/vitamin-d/with-k2", "supplements/vitamin-d/insomnia"],
+    published: "2026-12-23", updated: "2026-12-23",
+    short: "This hasn't been properly tested. We found no study that checked whether normal amounts of vitamin D cause palpitations. Far too much of it can upset the heart's rhythm by pushing calcium too high, but that is rare. Call 911 if you also have chest pain, trouble breathing, unusual sweating, dizziness, or you pass out.",
+    body: `## When to get help
+**Call 911 if your heart is pounding or racing and you have:**
+- chest pain
+- shortness of breath
+- unusual sweating
+- dizziness or lightheadedness
+- fainting, or you can't stay alert
+
+**Call your doctor right away if:**
+- the palpitations are new or different
+- your pulse is over 100 while you're resting, and you aren't anxious or feverish
+- you often feel extra beats
+- you have heart disease, diabetes, high blood pressure or high cholesterol
+
+Most palpitations aren't serious, but a new one is worth a call.
+
+## Can vitamin D cause it?
+**At normal amounts, nobody knows for sure.** We searched PubMed and found no study that tested whether vitamin D causes palpitations. If yours began soon after you started it, that's worth telling your doctor. But the timing alone can't show whether the vitamin did it, or something else that changed around then.
+
+**At very high amounts, yes, it can affect the heart.** Too much vitamin D pushes up the calcium in your blood. In extreme cases that can disturb the heart's rhythm, damage the kidneys, and even kill. A 2018 medical review lists a **slow** heartbeat and high blood pressure as the heart signs of poisoning. It doesn't list a racing heart.
+
+**Very low vitamin D can do it too, but rarely.** In one published case, a 40-year-old woman had palpitations and nearly fainted. Her vitamin D was so low that her calcium had dropped. With calcium and vitamin D treatment, the palpitations stopped.
+
+## What the big studies found
+These trials looked at **atrial fibrillation,** an uneven heartbeat that a doctor can confirm. Their results are about that, not about palpitations.
+- **25,119 adults aged 50 and over, about 5 years:** 3.7% of those taking vitamin D got atrial fibrillation, and 3.4% of those taking a dummy pill. That gap is small enough to be chance.
+- **16,801 women past menopause, about 4 and a half years:** no difference between vitamin D with calcium and a dummy pill.
+- **One thing to watch:** a later look at the first trial linked vitamin D to the longer-lasting kind of atrial fibrillation. It wasn't the main question, so it needs checking in another study.
+
+## Signs that your vitamin D may be too high
+Look for these along with the palpitations:
+- feeling sick, vomiting or not wanting to eat
+- being very thirsty and peeing a lot
+- constipation or belly pain
+- weakness, tiredness or confusion
+
+Poisoning almost always comes from supplements, not food or sun. Sometimes the label is wrong. In one case, seven young children got sick from a fish oil that held about 4,000 times the vitamin D on its label.
+
+## What to do next
+- **Stop and ask.** If you have signs of high calcium, stop the supplement and call your doctor. If a doctor prescribed it, call them before you stop.
+- **Ask about blood tests** for calcium and vitamin D. They can show if your level is too high.
+- **Bring every bottle.** Add up the vitamin D in all of them, including multivitamins, calcium pills and fish oil.
+- **Say what else you take.** Calcium pills can add to the risk. Vitamin D can also interact with some water pills (thiazides), steroids, statins and the weight-loss drug orlistat.
+- **Look for other causes.** Caffeine, nicotine, alcohol, cold medicines, stress, fever and an overactive thyroid can all cause palpitations.
+- **Write down the timing:** when you took it, when it started, how long it lasted, and whether it came back.
+
+If your level really is too high, it can take weeks or months to come down after you stop. In the seven children, it took 2 to 3 months.
+
+## What other people reported
+The FDA has 3,550 reports that name a vitamin D product, back to 2004. Palpitations aren't among the five problems listed most. Those reports can't show what caused a problem or how common it is.
+
+Our own counts come only from people who tell us what happened to them. If this happened to you, say whether it stopped when you quit. We didn't find that counted anywhere.`,
+    sources: [
+      { name: "MedlinePlus: Heart palpitations (reviewed June 2026)", url: "https://medlineplus.gov/ency/article/003081.htm", note: "When to call 911 or a provider; most palpitations aren't serious; other causes." },
+      { name: "NIH Office of Dietary Supplements: Vitamin D (updated June 2025)", url: "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/", note: "Too much can raise calcium and, in extreme cases, disturb the heart's rhythm; almost always from supplements; calcium pills and medicines that interact." },
+      { name: "Vitamin D and atrial fibrillation, 25,119 adults (JAMA, 2021)", url: "https://doi.org/10.1001/jama.2021.1489", note: "469 on vitamin D (3.7%) and 431 on placebo (3.4%) got atrial fibrillation; not a significant difference. Read as a summary." },
+      { name: "Vitamin D with calcium, 16,801 women (Am Heart J, 2019)", url: "https://doi.org/10.1016/j.ahj.2018.12.006", note: "No significant difference in atrial fibrillation over an average of 4.5 years. Read as a summary." },
+      { name: "Later look at the 25,119-person trial (Circ Arrhythm Electrophysiol, 2023)", url: "https://doi.org/10.1161/CIRCEP.123.012334", note: "Vitamin D was linked with new, persistent atrial fibrillation. Read as a summary." },
+      { name: "Vitamin D toxicity: a clinical perspective (Front Endocrinol, 2018)", url: "https://doi.org/10.3389/fendo.2018.00550", note: "Signs of poisoning; the heart signs listed are high blood pressure, a slow heartbeat and changes on a heart tracing; rare." },
+      { name: "Review of vitamin D poisoning cases (Nutrients, 2018)", url: "https://doi.org/10.3390/nu10080953", note: "Signs in reported cases; label errors; stop and have calcium and vitamin D tested if signs appear." },
+      { name: "Seven children and a wrongly made fish oil (Pediatrics, 2014)", url: "https://doi.org/10.1542/peds.2013-0711", note: "About 4,000 times the labeled vitamin D; levels came back to normal in 2 to 3 months. Read as a summary." },
+      { name: "Palpitations from very low vitamin D, one case (BMJ Case Rep, 2020)", url: "https://doi.org/10.1136/bcr-2020-237157", note: "A 40-year-old woman with very low calcium; palpitations stopped after treatment. Read as a summary." },
+      { name: "FDA reports that name a vitamin D product (openFDA, counted 19 Dec 2026)", url: "https://api.fda.gov/food/event.json?search=products.name_brand:%22vitamin+d%22&limit=1", note: "3,550 reports since 2004; most listed: choking, diarrhea, nausea, vomiting, trouble breathing." },
+    ],
+  },
+  {
     slug: "dog-ate-ibuprofen",
     title: "My dog ate ibuprofen (Advil, Motrin): what happens and what to do",
     description: "Why ibuprofen is dangerous for dogs, the signs to watch for, what a vet usually does, and what other owners reported.",
