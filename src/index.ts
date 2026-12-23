@@ -58,7 +58,7 @@ export interface Env {
   ACCOUNT_TOTP_ENROLL?: string;
   ACCOUNT_OTP_KEY?: string; // dedicated Worker secret for private account challenge verification
   PASSWORD_AUTH?: string; // explicit 0 pauses password UI; keep enrolled factors enforced
-  RL_WRITE?: RateLimit; RL_ED?: RateLimit; RL_READ?: RateLimit; // rate limits (wrangler.toml [[ratelimits]])
+  RL_WRITE?: RateLimit; RL_ED?: RateLimit; RL_READ?: RateLimit; RL_MCP?: RateLimit; // rate limits (wrangler.toml [[ratelimits]])
   ACCESS_TEAM_DOMAIN?: string; ACCESS_AUD?: string; ADMIN_EMAILS?: string; // admin dashboard (Cloudflare Access)
   TURNSTILE_SITE_KEY?: string; TURNSTILE_SECRET_KEY?: string; // human check (Jordan said yes 19 Dec)
   CARD_REPORTS?: string; // the apps whose card can send a short report, like "claude" (src/card.ts); empty keeps the connector read-only. Not chatgpt: OpenAI's rules bar health information and 18+ apps
@@ -2602,7 +2602,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (url.hostname.startsWith("www.")) { url.hostname = url.hostname.slice(4); return Response.redirect(url.toString(), 301); }
   const p = url.pathname.replace(/\/+$/, "") || "/";
   if (p === "/mcp" || (p.startsWith("/mcp/") && viaOf(p.slice(5)))) {
-    const rl = await overLimit(env.RL_READ, req, "mcp"); if (rl) return rl;
+    const rl = await overLimit(env.RL_MCP ?? env.RL_READ, req, "mcp"); if (rl) return rl;
     await ensure(env);
     return mcpEndpoint(req, {
       findTopic: async (slug) => {

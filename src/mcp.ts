@@ -28,9 +28,9 @@ export type McpDeps = {
 };
 
 const ORIGIN = "https://ethicaldatasource.com";
-const WIDGET_URI = "ui://widget/eds-card-v4.html"; // a new number each time the card changes, so apps don't keep showing a saved copy
-const OLD_WIDGET_URI = "ui://widget/eds-card-v2.html"; // still answers, for apps that saved the older tool list
-const FORM_WIDGET_URI = "ui://widget/eds-card-v3.html"; // the card with the report form; a new address so apps don't show a saved copy of the old one
+const WIDGET_URI = "ui://widget/eds-card-v5.html"; // a new number each time the card changes, so apps don't keep showing a saved copy
+const OLD_WIDGET_URIS = ["ui://widget/eds-card-v2.html", "ui://widget/eds-card-v3.html", "ui://widget/eds-card-v4.html"]; // still answer, for apps that saved an older tool list
+const FORM_WIDGET_URI = "ui://widget/eds-card-v6.html"; // the card with the report form; a new address so apps don't show a saved copy of the old one
 const UI_MIME = "text/html;profile=mcp-app";
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const SERVER_INFO = { name: "ethical-data-source", title: "Ed's Ethical Data Source", version: "1.1.0" };
@@ -119,11 +119,13 @@ function emergency(t: McpTopic | undefined, lane: string) {
       { label: "ASPCA Poison Control (888) 426-4435", href: "tel:+18884264435" },
       { label: "Pet Poison Helpline (855) 764-7661", href: "tel:+18557647661" },
     ],
+    brief: [{ label: "24-hour vet", href: "https://www.google.com/maps/search/24+hour+emergency+vet+near+me" }, { label: "Poison line (888) 426-4435", href: "tel:+18884264435" }],
     note: "The poison lines may charge a fee.",
   };
   if (["supplements", "prescriptions", "other", "diy"].includes(lane) || (t?.f ?? []).includes("emergency")) return {
     heading: "Is someone in danger right now?",
     lines: [{ label: "Call 911", href: "tel:911" }, { label: "Poison Control 1-800-222-1222", href: "tel:+18002221222" }],
+    brief: [{ label: "Call 911", href: "tel:911" }, { label: "Poison line 1-800-222-1222", href: "tel:+18002221222" }],
     note: "Don't wait to read or report anything here.",
   };
   return null;
@@ -173,7 +175,7 @@ async function callTool(name: string, args: any, d: McpDeps, via: string) {
       answerUrl: topicUrl(t.t), reportUrl: reportOn(t.t), anonNote: ANON_NOTE,
     };
     const lines = [
-      em ? `${em.heading} ${em.lines.map((l) => l.label).join(" · ")}` : "",
+      em ? `${em.heading} ${em.lines.map((l) => l.label).join(" · ")}. ${em.note}` : "",
       `${t.ti}: ${t.q}`,
       ...records.map((x) => `Published record (not from our reporters): ${x.title}${x.period ? ` (${x.period})` : ""}\n${x.lines.map((l) => `- ${l}`).join("\n")}\nSource: ${x.source} ${x.url}`),
       sc.moreRecords > 0 ? `${sc.moreRecords} more published record${sc.moreRecords === 1 ? "" : "s"} on the topic page: ${sc.url}` : "",
@@ -240,7 +242,7 @@ async function handle(msg: any, d: McpDeps, req: Request): Promise<object | null
     case "resources/list": return ok(msg.id, { resources: [{ uri: d.card ? FORM_WIDGET_URI : WIDGET_URI, name: "eds-card", title: "Ed's result card", mimeType: UI_MIME }] });
     case "resources/templates/list": return ok(msg.id, { resourceTemplates: [] });
     case "resources/read":
-      if (![WIDGET_URI, OLD_WIDGET_URI, FORM_WIDGET_URI].includes(p.uri)) return err(msg.id, -32002, "Resource not found");
+      if (![WIDGET_URI, FORM_WIDGET_URI, ...OLD_WIDGET_URIS].includes(p.uri)) return err(msg.id, -32002, "Resource not found");
       return ok(msg.id, { contents: [{ uri: p.uri, mimeType: UI_MIME, text: widgetHtml(d.edSvg, !!d.card), _meta: d.card ? cardResourceMeta(req.url) : RESOURCE_META }] });
     case "prompts/list": return ok(msg.id, { prompts: [] });
     default:
@@ -309,28 +311,30 @@ body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:va
 .top{display:flex;gap:10px;align-items:center}.ed{width:46px;height:50px;flex:none}
 .brand{font-size:12px;color:var(--mut);letter-spacing:.02em}h1{font-size:18px;margin:0;line-height:1.25;color:var(--navy)}
 .q{color:var(--mut);margin:6px 0 0}
-.em{border:2px solid var(--red);border-radius:10px;padding:10px 12px;margin:12px 0;background:rgba(185,28,28,.06)}
-.em strong{color:var(--red)}.em .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.em{font-size:12px;line-height:20px;margin:4px 0 -6px;color:var(--mut)}.em strong{color:var(--red)}.em a{display:inline-block;color:var(--red);font-weight:600;padding:11px 3px;margin:-9px 0}.dark .em a{color:#FCA5A5}
 a.b{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:7px 12px;border:2px solid var(--ink);color:var(--ink);background:var(--card)}
 a.b.red{background:var(--red);border-color:var(--red);color:#fff}a.b.pri{background:var(--navy);border-color:var(--navy);color:var(--card)}
 .tease{font-size:16px;font-weight:700;margin:12px 0 4px;padding:10px 12px;background:var(--soft);border-radius:10px}
 h2{font-size:15px;margin:14px 0 2px;color:var(--navy)}.rec{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}.rec summary{font-weight:700;cursor:pointer}.rec summary span{font-weight:400;color:var(--mut)}.rec ul{list-style:disc;padding-left:18px;margin:6px 0}.rec li{border:0;margin:3px 0;font-size:14px}
-.em .row a.b{font-size:14px;white-space:nowrap}.more{margin:12px 0 6px}.more a{color:var(--navy);font-weight:600;display:inline-block;padding:4px 0}
+.more{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin:4px 0 0}.more a{color:var(--navy);font-weight:600;display:inline-block;padding:10px 0;min-height:44px;line-height:24px}
 .small{font-size:13px;color:var(--mut);margin:6px 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
 ul{list-style:none;padding:0;margin:10px 0}li{border-top:1px dashed var(--line)}li:first-child{border-top:0}
 li a{display:block;padding:9px 2px;color:var(--navy);font-weight:600;text-decoration:none}li span{display:block;font-size:12px;color:var(--mut);font-weight:400}
-/*form*/fieldset{border:0;padding:0;margin:12px 0}legend{font-weight:700;padding:0;margin-bottom:6px}.opts{display:flex;flex-wrap:wrap;gap:6px}
-.opts label{position:relative;display:inline-flex;align-items:center;min-height:40px;border:2px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
-.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opts label:has(input:checked){border-color:var(--navy);background:var(--navy);color:var(--card);font-weight:700}
-.opts label:has(input:focus-visible),button:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.form{border:2px solid var(--navy);border-radius:12px;margin:14px 0;padding:4px 12px 10px}[hidden]{display:none!important}textarea{width:100%;min-height:64px;font:inherit;color:inherit;background:transparent;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
-button.b{font:inherit;font-weight:700;border-radius:999px;padding:9px 18px;min-height:44px;border:2px solid var(--navy);background:var(--navy);color:var(--card);cursor:pointer}button.b[disabled]{opacity:.6;cursor:default}
-.agree{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:12px 0}.agree ul{list-style:disc;padding-left:18px;margin:6px 0}.agree li{border:0;margin:4px 0;font-size:14px}.agree a{color:var(--navy)}
-.tick{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}.tick input{width:20px;height:20px;margin:2px 0 0;flex:none}
+button.b{font:inherit;font-weight:700;border-radius:999px;padding:9px 16px;min-height:44px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.b.pri{background:var(--navy);border-color:var(--navy);color:var(--card)}button.b[disabled]{opacity:.6;cursor:default}
+button.t{font:inherit;font-weight:600;background:none;border:0;padding:10px 0;min-height:44px;color:var(--navy);text-decoration:underline;cursor:pointer}
+button:focus-visible,textarea:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}h2:focus{outline:0}
+.small-top .ed{width:30px;height:32px}.small-top .brand{display:none}.small-top h1{font-size:15px}
+.study ul{list-style:disc;padding-left:18px;margin:6px 0}.study li{border:0;margin:4px 0;font-size:14px}[hidden]{display:none!important}
+/*form*/.opts{display:grid;gap:8px;margin:8px 0}.opts.two{grid-template-columns:1fr 1fr}
+.opts button{font:inherit;font-size:14px;line-height:1.3;text-align:left;min-height:46px;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:transparent;color:inherit;cursor:pointer}
+.opts button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:var(--card);font-weight:700}
+textarea{width:100%;min-height:84px;font:inherit;font-size:16px;color:inherit;background:transparent;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.agree ul{list-style:disc;padding-left:18px;margin:6px 0}.agree li{border:0;margin:4px 0;font-size:14px}.agree a{color:var(--navy)}
+.tick{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.tick input{width:22px;height:22px;margin:0;flex:none}
 .err{color:var(--red);font-weight:700}.dark .err{color:#FCA5A5}.code{font:700 17px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0;user-select:all}/*endform*/
-.anon{border-top:2px dotted var(--line);margin-top:10px;padding-top:8px}
+.anon{border-top:2px dotted var(--line);margin:4px 0 0;padding-top:6px;font-size:12px}
 </style></head><body><div id="app" class="wrap" aria-live="polite"><div class="top"><span class="ed">${edSvg.replace(/id="/g, 'id="w').replace(/url\(#/g, "url(#w").replace(/href="#/g, 'href="#w')}</span><div><div class="brand">Ed's Ethical Data Source</div><h1>Checking the reports…</h1></div></div></div>
 <script>
 (function(){
@@ -342,77 +346,92 @@ function link(href,label){return '<a href="'+e(safe(href))+'" target="_blank" re
 function send(m){try{window.parent.postMessage(m,"*")}catch(x){}}
 function req(method,params,ms){var id=nextId++;send({jsonrpc:"2.0",id:id,method:method,params:params});return new Promise(function(r){pending[id]=r;setTimeout(function(){if(pending[id]){delete pending[id];r(null)}},ms||4000)})}
 function head(title,sub){return '<div class="top">'+ed+'<div><div class="brand">Ed\\'s Ethical Data Source'+(sub?' · '+e(sub):'')+'</div><h1>'+e(title)+'</h1></div></div>'}
-var F=null;
+// One thing on the screen at a time (Jordan, 23 Dec): Claude cuts off a card that is too tall on a phone, and a card can't scroll.
+var F=null,S=null;
+function btn(act,label,cls){return '<button type="button" class="'+(cls||"b")+'" data-act="'+act+'">'+e(label)+'</button>'}
+// Emergency help is one tiny line at the top (Jordan, 23 Dec). The app's own answer still gives every number in full.
+function em(d){var m=d.emergency;return m?'<p class="em"><strong>Emergency?</strong> '+(m.brief||m.lines.slice(0,2)).map(function(l){return link(l.href,l.label)}).join(" ")+'</p>':""}
+// Studies: short pages, so each one fits.
+function pages(d){var out=[];(d.records||[]).forEach(function(x){var pg=[],len=0;x.lines.forEach(function(l){if(pg.length&&len+l.length>250){out.push({x:x,l:pg});pg=[];len=0}pg.push(l);len+=l.length});if(pg.length)out.push({x:x,l:pg})});return out}
+function study(d){var p=pages(d),i=S.page,x=p[i].x;
+ return '<div class="study"><h2 tabindex="-1" id="qh">'+e(x.title)+(x.period?" ("+e(x.period)+")":"")+'</h2><p class="small">Page '+(i+1)+' of '+p.length+'. From published records, not our reporters. It can\\'t tell you what will happen in your case.</p><ul>'+p[i].l.map(function(l){return '<li>'+e(l)+'</li>'}).join("")+'</ul><p class="small">Source: '+e(x.source)+'</p><div class="acts">'+btn("back","Back")+(i<p.length-1?btn("page","Next","b pri"):"")+'</div></div>'}
+function foot(d,studies){return '<div class="more">'+(studies&&(d.records||[]).length?btn("study","What studies say","t"):"")+(d.guide?link(d.guide.url,"Our guide"):"")+link(d.url||d.reportUrl,d.url?"All sources":"Use our website")+'</div><p class="small anon">Not veterinary, medical or legal advice. This AI app can see what you share here.</p>'}
+function home(d){
+ var h=d.enough?'<div class="tease">'+e(d.teaser)+'</div>':"";
+ if(F)return h+step()+foot(d,true);
+ if(d.kind==="report")return h+'<p class="q">No account needed. Nothing has been submitted.</p><div class="acts">'+a(d.reportUrl,"Continue on Ethical Data Source","pri")+'</div><p class="small anon">'+e(d.anonNote)+'</p>';
+ return h+(d.enough?'<p class="small">Your case may differ. Answer the questions for cases like yours.</p>':'<p class="q">Not enough reports yet. Did this happen to you?</p>')+'<div class="acts">'+a(d.answerUrl,d.enough?"See the full result":"Tell us what happened","pri")+((d.records||[]).length?btn("study","What studies say"):"")+'</div>'+foot(d);
+}
+function draw(focus){
+ var d=S.d;app.className="wrap"+(S.at?" small-top":"");app.innerHTML=head(d.title)+em(d)+(S.at==="study"?study(d):S.at?step():home(d));
+ var q=document.getElementById("qh");if(focus&&q)q.focus({preventScroll:true});size();
+}
+app.addEventListener("click",function(ev){
+ var b=ev.target.closest&&ev.target.closest("[data-act]");if(!b||!S||b.disabled)return;var k=b.getAttribute("data-act");
+ if(k==="study"){S.at="study";S.page=0;draw(true);return}
+ if(k==="page"){S.page++;draw(true);return}
+ if(k==="back"&&S.at==="study"){if(S.page)S.page--;else S.at="";draw(true);return}
+ if(F)act(k,b);
+});
 /*form*/var KEY="eds-card-receipt",memo=null;
 function getReceipt(){if(memo)return memo;try{memo=localStorage.getItem(KEY)}catch(x){}return memo}
 function setReceipt(v){memo=v;try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(x){}}
 function agreed(f){var r=getReceipt();return !!r&&r.indexOf(f.consent.version+".")===0}
-function pick(name,q,opts,need){return '<fieldset><legend>'+e(q)+(need?'':' <span class="small">(optional)</span>')+'</legend><div class="opts">'+opts.map(function(o){return '<label><input type="radio" name="'+e(name)+'" value="'+e(o[0])+'">'+e(o[1])+'</label>'}).join("")+'</div></fieldset>'}
-function formHtml(f){
- var h='<div class="form" id="rf"><h2>Did this happen to you? Add yours</h2>'+pick("outcome","How did it turn out?",f.outcomes,true);
- h+='<div id="more" hidden>'+f.questions.map(function(q){return pick("a_"+q.id,q.q,q.opts)}).join("");
- h+='<fieldset><legend><label for="rt">Anything to add?</label> <span class="small">(optional)</span></legend><textarea id="rt" maxlength="'+f.textMax+'" placeholder="No names, phone numbers or addresses, please"></textarea></fieldset>';
- if(!agreed(f))h+=agreeHtml(f);
- return h+'<p class="err" id="rerr" role="alert" hidden></p><div class="acts"><button class="b" type="button" id="go">Submit</button></div></div></div>';
+function steps(){return ["outcome"].concat(F.questions.map(function(q){return q.id}),["text"],S.ask?["terms1","terms2","terms3"]:[])}
+function opts(list,cur){var most=Math.max.apply(null,list.map(function(o){return o[1].length})),two=most<=30||(list.length>5&&most<=50);return '<div class="opts'+(two?" two":"")+'">'+list.map(function(o){return '<button type="button" data-act="pick" data-v="'+e(o[0])+'" aria-pressed="'+(cur===o[0])+'">'+e(o[1])+'</button>'}).join("")+'</div>'}
+function terms(from,to){return '<ul>'+F.consent.lines.slice(from,to).map(function(l){return '<li><strong>'+e(l.b)+'</strong> '+e(l.t)+'</li>'}).join("")+'</ul>'}
+function step(){
+ if(S.sent)return sentHtml();
+ var st=steps(),k=st[S.i],last=S.i===st.length-1,c=F.consent,h='<div id="rf"><p class="small">'+(S.i?"Step "+(S.i+1)+" of "+st.length:"")+'</p>',H=function(t){return '<h2 tabindex="-1" id="qh">'+e(t)+'</h2>'};
+ if(k==="outcome")h+=H("Did this happen to you? How did it turn out?")+opts(F.outcomes,S.a.outcome);
+ else if(k==="text")h+='<h2 tabindex="-1" id="qh"><label for="rt">Anything to add? (optional)</label></h2><textarea id="rt" maxlength="'+F.textMax+'" placeholder="No names, phone numbers or addresses, please">'+e(S.text)+'</textarea>';
+ else if(k==="terms2")h+='<div class="agree">'+H("What you\'re agreeing to, continued")+terms(3,5)+'</div>';
+ else if(k==="terms1")h+='<div class="agree">'+H("Just this once: what you're agreeing to")+terms(0,3)+'</div>';
+ else if(k==="terms3")h+='<div class="agree" id="agree">'+H("What you're agreeing to, last part")+terms(5)+'<p class="small">Full version: '+c.links.map(function(l){return link(l.url,l.label)}).join(", ")+'</p><label class="tick"><input type="checkbox" id="age"'+(S.age?" checked":"")+'><span>'+e(c.age)+'</span></label><label class="tick"><input type="checkbox" id="yes"'+(S.yes?" checked":"")+'><span>'+e(c.agree)+'</span></label></div>';
+ else{var q=F.questions.filter(function(x){return x.id===k})[0];h+=H(q.q)+opts(q.opts,S.a[k])}
+ h+='<p class="err" id="rerr" role="alert"'+(S.err?"":" hidden")+'>'+e(S.err||"")+'</p>';
+ if(S.i)h+='<div class="acts">'+btn("back","Back")+(last?btn("send","Submit","b pri"):btn("next",k==="text"||/^terms/.test(k)||S.a[k]?"Next":"Skip",k==="text"||/^terms/.test(k)?"b pri":"b"))+'</div>';
+ return h+'</div>';
 }
-function agreeHtml(f){var c=f.consent;return '<div class="agree" id="agree"><strong>Just this once: what you\\'re agreeing to</strong><ul>'+c.lines.map(function(l){return '<li><strong>'+e(l.b)+'</strong> '+e(l.t)+'</li>'}).join("")+'</ul><p class="small">Full version: '+c.links.map(function(l){return '<a href="'+e(safe(l.url))+'">'+e(l.label)+'</a>'}).join(", ")+'</p><label class="tick"><input type="checkbox" id="age"><span>'+e(c.age)+'</span></label><label class="tick"><input type="checkbox" id="yes"><span>'+e(c.agree)+'</span></label></div>'}
-function fail(t){var x=document.getElementById("rerr");x.textContent=t;x.hidden=false;document.getElementById("go").focus();size()}
+function go(i){S.i=i;S.at=i?"form":"";S.err="";draw(true)}
+function act(k,b){
+ if(k==="pick"){S.a[steps()[S.i]]=b.getAttribute("data-v");go(S.i+1)}
+ else if(k==="next")go(S.i+1);
+ else if(k==="back")go(S.i-1);
+ else if(k==="send")sendIt(b);
+}
+app.addEventListener("input",function(ev){var t=ev.target;if(t.id==="rt")S.text=t.value;if(t.id==="age")S.age=t.checked;if(t.id==="yes")S.yes=t.checked;if(S.err&&t.type==="checkbox"){S.err="";document.getElementById("rerr").hidden=true;size()}});
+function fail(t){S.err=t;var x=document.getElementById("rerr"),b=app.querySelector("[data-act=send]");x.textContent=t;x.hidden=false;if(b){b.disabled=false;b.textContent="Submit";b.focus()}size()}
 function callTool(name,args){
  if(window.openai&&window.openai.callTool)return window.openai.callTool(name,args).then(function(r){return r||null},function(){return null});
  return req("tools/call",{name:name,arguments:args},60000);
 }
-app.addEventListener("change",function(ev){var m=document.getElementById("more");if(ev.target.name==="outcome"&&m&&m.hidden){m.hidden=false;size()}}); // one question first; the rest opens after the first tap
-// A plain button, not a web form: some apps block forms inside cards, and then Submit would do nothing.
-app.addEventListener("click",function(ev){
- var btn=ev.target;if(btn.id!=="go")return;var f=F,form=document.getElementById("rf");if(!f||btn.disabled)return;
- var v=function(n){var i=form.querySelector('input[name="'+n+'"]:checked');return i?i.value:""},out=v("outcome");
- if(!out)return fail("Please say how it turned out.");
- var args={ticket:f.ticket,outcome:out,answers:{},text:document.getElementById("rt").value};
- f.questions.forEach(function(q){var x=v("a_"+q.id);if(x)args.answers[q.id]=x});
- if(document.getElementById("agree")){args.age_ok=document.getElementById("age").checked;args.consent_ok=document.getElementById("yes").checked;if(!args.age_ok||!args.consent_ok)return fail("Please tick both boxes, then press Submit.")}
+function sendIt(b){
+ var f=F,args={ticket:f.ticket,outcome:S.a.outcome,answers:{},text:S.text};
+ f.questions.forEach(function(q){if(S.a[q.id])args.answers[q.id]=S.a[q.id]});
+ if(S.ask){args.age_ok=!!S.age;args.consent_ok=!!S.yes;if(!S.age||!S.yes)return fail("Please tick both boxes, then press Submit.")}
  else args.receipt=getReceipt();
- document.getElementById("rerr").hidden=true;btn.disabled=true;btn.textContent="Sending…";
+ S.err="";document.getElementById("rerr").hidden=true;b.disabled=true;b.textContent="Sending…";
  callTool("submit_report",args).then(function(r){
+  if(F!==f)return;
   var m=r&&(r._meta||r.meta)&&(r._meta||r.meta)["eds/sent"],s=r&&r.structuredContent;
-  if(r&&!r.isError&&s&&s.kind==="sent"){if(m&&m.receipt)setReceipt(m.receipt);done(s.repeat,m&&m.code);return}
-  btn.disabled=false;btn.textContent="Submit";
+  if(r&&!r.isError&&s&&s.kind==="sent"){if(m&&m.receipt)setReceipt(m.receipt);S.sent={repeat:s.repeat,code:m&&m.code};S.at="form";draw(true);return}
   var t=r&&r.isError&&r.content&&r.content[0]&&r.content[0].text;
-  if(t&&/tick both boxes/.test(t)&&!document.getElementById("agree")){setReceipt(null);document.getElementById("rerr").insertAdjacentHTML("beforebegin",agreeHtml(f));t="Our wording has changed, so please read this and tick both boxes."}
+  if(t&&/tick both boxes/.test(t)&&!S.ask){setReceipt(null);S.ask=true;go(steps().indexOf("terms1"));S.err="Our wording has changed, so please read this and tick both boxes.";draw(true);return}
   fail(t||"We didn't get an answer, so we can't tell if it was sent. Press Submit again. It won't count twice.");
  });
-});
-function done(repeat,code){
- document.getElementById("rf").outerHTML='<div class="form" id="sent" tabindex="-1"><h2>'+(repeat?"We already have this one":"Thank you. We got your report")+'</h2><p class="q">'+(repeat?"It won't be counted twice.":"Someone checks it before it counts.")+'</p>'+(code?'<p class="q">This is your private code. Save it now, because we can\\'t show it again. You can use it to check on your report or delete it.</p><div class="code">'+e(code)+'</div><div class="acts">'+a("https://ethicaldatasource.com/my","Check or delete a report")+'</div>':'')+'</div>';
- var x=document.getElementById("sent");x.focus();size();
 }
+function sentHtml(){var x=S.sent;return '<div id="sent"><h2 tabindex="-1" id="qh">'+(x.repeat?"We already have this one":"Thank you. We got your report")+'</h2><p class="q">'+(x.repeat?"It won't be counted twice.":"Someone checks it before it counts.")+'</p>'+(x.code?'<p class="q">This is your private code. Save it now, because we can\\'t show it again. You can use it to check on your report or delete it.</p><div class="code">'+e(x.code)+'</div><div class="acts">'+a("https://ethicaldatasource.com/my","Check or delete a report")+'</div>':"")+'</div>'}
 /*endform*/
-function em(d){return d.emergency?'<div class="em"><strong>'+e(d.emergency.heading)+'</strong><div class="row">'+d.emergency.lines.map(function(l,i){return a(l.href,l.label,i===0?"red":"")}).join("")+'</div>'+(d.emergency.note?'<p class="small">'+e(d.emergency.note)+'</p>':'')+'</div>':''}
 function render(d,meta){
  if(!d||!d.kind||d.kind==="sent")return;
- if(F&&d.id&&d.id===app.getAttribute("data-t"))return; // the app sent the same result again: keep what the person typed
- app.setAttribute("data-t",d.id||"");app.removeAttribute("aria-live");
- var h="",f=F=(meta&&meta["eds/form"])||null;
- if(d.kind==="search"){
-  h=head(d.results.length?"Matching topics":"No matching topic yet");
-  if(d.results.length)h+='<ul>'+d.results.map(function(r){return '<li><a href="'+e(safe(r.url))+'" target="_blank" rel="noopener noreferrer">'+e(r.title)+'<span>'+e(r.area)+'</span></a></li>'}).join("")+'</ul>';
-  h+='<p class="small">Not what happened?</p><div class="acts">'+a(d.newTopicUrl,"Start a new topic on the website")+'</div>';
-  h+='<p class="small anon">'+e(d.anonNote)+'</p>';
- } else if(d.kind==="report"){
-  h=head(d.title)+'<p class="q">No account needed. Nothing has been submitted.</p>'+em(d);
-  if(f)h+=formHtml(f);
-  h+='<p class="small">'+e(d.anonNote)+'</p>';
-  h+='<div class="acts">'+a(d.reportUrl,f?"Write a longer report on our website":"Continue on Ethical Data Source",f?"":"pri")+'</div>';
- } else if(d.kind==="topic"){
-  h=head(d.title)+em(d);
-  if(f)h+=formHtml(f);
-  h+='<h2>What people told us</h2>'+(d.enough?'<div class="tease">'+e(d.teaser)+'</div><p class="small">'+e(d.warning)+'</p>':'<p class="q">Not enough reports yet.'+(f?'':' Did this happen to you?')+'</p>');
-  if(!f||d.enough)h+='<div class="acts">'+a(d.answerUrl,d.enough?"See the full result":"Tell us what happened","pri")+'</div>';
-  var rs=d.records||[];
-  if(rs.length)h+='<h2>What studies and records say</h2>'+rs.map(function(x){return '<details class="rec"><summary>'+e(x.title)+(x.period?' <span>('+e(x.period)+')</span>':'')+'</summary><ul>'+x.lines.map(function(l){return '<li>'+e(l)+'</li>'}).join("")+'</ul><p class="small">Source: '+e(x.source)+'</p></details>'}).join("");
-  h+='<p class="more">'+(d.guide?link(d.guide.url,"Read our guide")+' · ':'')+link(d.url,"All sources")+(f?' · '+link(d.answerUrl,"Longer report"):'')+'</p>';
-  h+='<p class="small anon">Not veterinary, medical or legal advice. This AI app can see what you share here.</p>';
- }
- app.innerHTML=h;[].forEach.call(app.querySelectorAll("details"),function(x){x.addEventListener("toggle",size)});size();
+ var key=d.id||d.reportUrl||"";if(S&&key&&S.key===key)return; // the app sent the same result again: keep the person's place
+ app.removeAttribute("aria-live");F=(meta&&meta["eds/form"])||null;S={d:d,key:key,at:"",page:0,i:0,a:{},text:""};
+ /*form*/if(F)S.ask=!agreed(F);/*endform*/
+ if(d.kind!=="search"){draw();return}
+ var h=head(d.results.length?"Matching topics":"No matching topic yet");
+ if(d.results.length)h+='<ul>'+d.results.slice(0,4).map(function(r){return '<li><a href="'+e(safe(r.url))+'" target="_blank" rel="noopener noreferrer">'+e(r.title)+'</a></li>'}).join("")+'</ul>';
+ app.innerHTML=h+'<div class="acts">'+a(d.newTopicUrl,"Start a new topic on the website")+'</div>';size();
 }
 app.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("a");if(!t)return;var u=t.getAttribute("href");if(!u||u==="#"){ev.preventDefault();return}
  if(window.openai&&window.openai.openExternal){ev.preventDefault();window.openai.openExternal({href:u});return}
