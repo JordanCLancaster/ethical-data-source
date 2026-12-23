@@ -29,8 +29,8 @@ export type McpDeps = {
 
 const ORIGIN = "https://ethicaldatasource.com";
 const WIDGET_URI = "ui://widget/eds-card-v5.html"; // a new number each time the card changes, so apps don't keep showing a saved copy
-const OLD_WIDGET_URIS = ["ui://widget/eds-card-v2.html", "ui://widget/eds-card-v3.html", "ui://widget/eds-card-v4.html"]; // still answer, for apps that saved an older tool list
-const FORM_WIDGET_URI = "ui://widget/eds-card-v6.html"; // the card with the report form; a new address so apps don't show a saved copy of the old one
+const OLD_WIDGET_URIS = ["ui://widget/eds-card-v2.html", "ui://widget/eds-card-v3.html", "ui://widget/eds-card-v4.html", "ui://widget/eds-card-v6.html"]; // still answer, for apps that saved an older tool list
+const FORM_WIDGET_URI = "ui://widget/eds-card-v8.html"; // the card with the report form; a new address so apps don't show a saved copy of the old one
 const UI_MIME = "text/html;profile=mcp-app";
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const SERVER_INFO = { name: "ethical-data-source", title: "Ed's Ethical Data Source", version: "1.1.0" };
@@ -330,8 +330,8 @@ button:focus-visible,textarea:focus-visible,a:focus-visible,input:focus-visible{
 /*form*/.opts{display:grid;gap:8px;margin:8px 0}.opts.two{grid-template-columns:1fr 1fr}
 .opts button{font:inherit;font-size:14px;line-height:1.3;text-align:left;min-height:46px;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:transparent;color:inherit;cursor:pointer}
 .opts button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:var(--card);font-weight:700}
-textarea{width:100%;min-height:84px;font:inherit;font-size:16px;color:inherit;background:transparent;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
-.agree ul{list-style:disc;padding-left:18px;margin:6px 0}.agree li{border:0;margin:4px 0;font-size:14px}.agree a{color:var(--navy)}
+textarea{width:100%;min-height:62px;font:inherit;font-size:16px;color:inherit;background:transparent;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.agree{font-size:13px;margin-top:8px}.agree ul{list-style:disc;padding-left:16px;margin:2px 0}.agree li{border:0;margin:2px 0;line-height:1.35}.agree .small{margin:2px 0}.agree .tick{font-size:15px}.agree a{color:var(--navy)}
 .tick{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.tick input{width:22px;height:22px;margin:0;flex:none}
 .err{color:var(--red);font-weight:700}.dark .err{color:#FCA5A5}.code{font:700 17px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0;user-select:all}/*endform*/
 .anon{border-top:2px dotted var(--line);margin:4px 0 0;padding-top:6px;font-size:12px}
@@ -377,20 +377,17 @@ app.addEventListener("click",function(ev){
 function getReceipt(){if(memo)return memo;try{memo=localStorage.getItem(KEY)}catch(x){}return memo}
 function setReceipt(v){memo=v;try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(x){}}
 function agreed(f){var r=getReceipt();return !!r&&r.indexOf(f.consent.version+".")===0}
-function steps(){return ["outcome"].concat(F.questions.map(function(q){return q.id}),["text"],S.ask?["terms1","terms2","terms3"]:[])}
+function steps(){return ["outcome"].concat(F.questions.map(function(q){return q.id}),["text"])}
 function opts(list,cur){var most=Math.max.apply(null,list.map(function(o){return o[1].length})),two=most<=30||(list.length>5&&most<=50);return '<div class="opts'+(two?" two":"")+'">'+list.map(function(o){return '<button type="button" data-act="pick" data-v="'+e(o[0])+'" aria-pressed="'+(cur===o[0])+'">'+e(o[1])+'</button>'}).join("")+'</div>'}
-function terms(from,to){return '<ul>'+F.consent.lines.slice(from,to).map(function(l){return '<li><strong>'+e(l.b)+'</strong> '+e(l.t)+'</li>'}).join("")+'</ul>'}
+function terms(){var c=F.consent;return '<div class="agree" id="agree"><ul>'+c.lines.map(function(l){return '<li>'+e(l)+'</li>'}).join("")+'</ul><p class="small">Asked once. '+c.links.map(function(l){return link(l.url,l.label)}).join(", ")+'</p><label class="tick"><input type="checkbox" id="yes"'+(S.yes?" checked":"")+'><span>'+e(c.agree)+'</span></label></div>'}
 function step(){
  if(S.sent)return sentHtml();
- var st=steps(),k=st[S.i],last=S.i===st.length-1,c=F.consent,h='<div id="rf"><p class="small">'+(S.i?"Step "+(S.i+1)+" of "+st.length:"")+'</p>',H=function(t){return '<h2 tabindex="-1" id="qh">'+e(t)+'</h2>'};
+ var st=steps(),k=st[S.i],last=S.i===st.length-1,h='<div id="rf"><p class="small">'+(S.i?"Step "+(S.i+1)+" of "+st.length:"")+'</p>',H=function(t){return '<h2 tabindex="-1" id="qh">'+e(t)+'</h2>'};
  if(k==="outcome")h+=H("Did this happen to you? How did it turn out?")+opts(F.outcomes,S.a.outcome);
- else if(k==="text")h+='<h2 tabindex="-1" id="qh"><label for="rt">Anything to add? (optional)</label></h2><textarea id="rt" maxlength="'+F.textMax+'" placeholder="No names, phone numbers or addresses, please">'+e(S.text)+'</textarea>';
- else if(k==="terms2")h+='<div class="agree">'+H("What you\'re agreeing to, continued")+terms(3,5)+'</div>';
- else if(k==="terms1")h+='<div class="agree">'+H("Just this once: what you're agreeing to")+terms(0,3)+'</div>';
- else if(k==="terms3")h+='<div class="agree" id="agree">'+H("What you're agreeing to, last part")+terms(5)+'<p class="small">Full version: '+c.links.map(function(l){return link(l.url,l.label)}).join(", ")+'</p><label class="tick"><input type="checkbox" id="age"'+(S.age?" checked":"")+'><span>'+e(c.age)+'</span></label><label class="tick"><input type="checkbox" id="yes"'+(S.yes?" checked":"")+'><span>'+e(c.agree)+'</span></label></div>';
+ else if(k==="text")h+='<h2 tabindex="-1" id="qh"><label for="rt">Anything to add? (optional)</label></h2><textarea id="rt" maxlength="'+F.textMax+'" placeholder="No names, phone numbers or addresses, please">'+e(S.text)+'</textarea>'+(S.ask?terms():"");
  else{var q=F.questions.filter(function(x){return x.id===k})[0];h+=H(q.q)+opts(q.opts,S.a[k])}
  h+='<p class="err" id="rerr" role="alert"'+(S.err?"":" hidden")+'>'+e(S.err||"")+'</p>';
- if(S.i)h+='<div class="acts">'+btn("back","Back")+(last?btn("send","Submit","b pri"):btn("next",k==="text"||/^terms/.test(k)||S.a[k]?"Next":"Skip",k==="text"||/^terms/.test(k)?"b pri":"b"))+'</div>';
+ if(S.i)h+='<div class="acts">'+btn("back","Back")+(last?btn("send","Submit","b pri"):btn("next",S.a[k]?"Next":"Skip"))+'</div>';
  return h+'</div>';
 }
 function go(i){S.i=i;S.at=i?"form":"";S.err="";draw(true)}
@@ -400,7 +397,7 @@ function act(k,b){
  else if(k==="back")go(S.i-1);
  else if(k==="send")sendIt(b);
 }
-app.addEventListener("input",function(ev){var t=ev.target;if(t.id==="rt")S.text=t.value;if(t.id==="age")S.age=t.checked;if(t.id==="yes")S.yes=t.checked;if(S.err&&t.type==="checkbox"){S.err="";document.getElementById("rerr").hidden=true;size()}});
+app.addEventListener("input",function(ev){var t=ev.target;if(t.id==="rt")S.text=t.value;if(t.id==="yes")S.yes=t.checked;if(S.err&&t.type==="checkbox"){S.err="";document.getElementById("rerr").hidden=true;size()}});
 function fail(t){S.err=t;var x=document.getElementById("rerr"),b=app.querySelector("[data-act=send]");x.textContent=t;x.hidden=false;if(b){b.disabled=false;b.textContent="Submit";b.focus()}size()}
 function callTool(name,args){
  if(window.openai&&window.openai.callTool)return window.openai.callTool(name,args).then(function(r){return r||null},function(){return null});
@@ -409,7 +406,7 @@ function callTool(name,args){
 function sendIt(b){
  var f=F,args={ticket:f.ticket,outcome:S.a.outcome,answers:{},text:S.text};
  f.questions.forEach(function(q){if(S.a[q.id])args.answers[q.id]=S.a[q.id]});
- if(S.ask){args.age_ok=!!S.age;args.consent_ok=!!S.yes;if(!S.age||!S.yes)return fail("Please tick both boxes, then press Submit.")}
+ if(S.ask){args.age_ok=args.consent_ok=!!S.yes;if(!S.yes)return fail("Please tick the box, then press Submit.")}
  else args.receipt=getReceipt();
  S.err="";document.getElementById("rerr").hidden=true;b.disabled=true;b.textContent="Sending…";
  callTool("submit_report",args).then(function(r){
@@ -417,7 +414,7 @@ function sendIt(b){
   var m=r&&(r._meta||r.meta)&&(r._meta||r.meta)["eds/sent"],s=r&&r.structuredContent;
   if(r&&!r.isError&&s&&s.kind==="sent"){if(m&&m.receipt)setReceipt(m.receipt);S.sent={repeat:s.repeat,code:m&&m.code};S.at="form";draw(true);return}
   var t=r&&r.isError&&r.content&&r.content[0]&&r.content[0].text;
-  if(t&&/tick both boxes/.test(t)&&!S.ask){setReceipt(null);S.ask=true;go(steps().indexOf("terms1"));S.err="Our wording has changed, so please read this and tick both boxes.";draw(true);return}
+  if(t&&/tick the box/.test(t)&&!S.ask){setReceipt(null);S.ask=true;S.err="Our wording has changed, so please read this and tick the box.";draw(true);return}
   fail(t||"We didn't get an answer, so we can't tell if it was sent. Press Submit again. It won't count twice.");
  });
 }
