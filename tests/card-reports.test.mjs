@@ -32,7 +32,7 @@ test("switched off, the connector is the read-only one that was listed", async()
     const {tools}=await rpc(env,"tools/list",{});assert.deepEqual(tools.map(t=>t.name),["search_topics","get_topic_result","start_report"]);assert.ok(tools.every(t=>t.annotations.readOnlyHint));
     assert.equal((await tool(env,"get_topic_result",{topic:"pets/dogs/raisins"}))._meta,undefined);
     const r=await (await post(env,{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"submit_report",arguments:{}}})).json();assert.match(r.error.message,/Unknown tool/);
-    const html=(await rpc(env,"resources/read",{uri:"ui://widget/eds-card-v4.html"})).contents[0].text;assert.doesNotMatch(html,/submit_report|id="rf"|textarea/);assert.doesNotMatch((await rpc(env,"resources/read",{uri:"ui://widget/eds-card-v3.html"})).contents[0].text,/submit_report/);
+    const html=(await rpc(env,"resources/read",{uri:"ui://widget/eds-card-v5.html"})).contents[0].text;assert.doesNotMatch(html,/submit_report|id="rf"|<textarea|localStorage/);assert.doesNotMatch((await rpc(env,"resources/read",{uri:"ui://widget/eds-card-v6.html"})).contents[0].text,/submit_report/);
     assert.equal(count(db),0);
   }
 });
@@ -137,11 +137,11 @@ test("each app is switched on by itself, and Claude gets the card address it exp
   const {env}=await world(),names=async(p)=>(await (await post(env,{jsonrpc:"2.0",id:1,method:"tools/list"},{},`https://ethicaldatasource.com${p}`)).json()).result.tools.length;
   assert.equal(await names("/mcp/claude"),4);for(const p of ["/mcp","/mcp/chatgpt","/mcp/grok"])assert.equal(await names(p),3,p);
   const {createHash}=await import("node:crypto"),want=createHash("sha256").update("https://ethicaldatasource.com/mcp/claude").digest("hex").slice(0,32)+".claudemcpcontent.com";
-  assert.equal((await rpc(env,"resources/read",{uri:"ui://widget/eds-card-v3.html"})).contents[0]._meta.ui.domain,want);
-  const odd=await (await post(env,{jsonrpc:"2.0",id:1,method:"resources/read",params:{uri:"ui://widget/eds-card-v3.html"}},{},"https://ethicaldatasource.com/mcp/claude/")).json();assert.equal(odd.result.contents[0]._meta.ui.domain,undefined);
+  assert.equal((await rpc(env,"resources/read",{uri:"ui://widget/eds-card-v6.html"})).contents[0]._meta.ui.domain,want);
+  const odd=await (await post(env,{jsonrpc:"2.0",id:1,method:"resources/read",params:{uri:"ui://widget/eds-card-v6.html"}},{},"https://ethicaldatasource.com/mcp/claude/")).json();assert.equal(odd.result.contents[0]._meta.ui.domain,undefined);
 });
 test("the card's script is valid with the form on and off", async()=>{
-  for(const [on,uri] of [["claude","ui://widget/eds-card-v3.html"],["","ui://widget/eds-card-v4.html"]]){
+  for(const [on,uri] of [["claude","ui://widget/eds-card-v6.html"],["","ui://widget/eds-card-v5.html"]]){
     const {env}=await world({CARD_REPORTS:on}),html=(await rpc(env,"resources/read",{uri})).contents[0].text;
     assert.doesNotThrow(()=>new Function(html.slice(html.indexOf("<script>")+8,html.lastIndexOf("</script>"))));assert.equal(/submit_report/.test(html),!!on);
   }

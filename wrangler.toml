@@ -27,10 +27,16 @@ namespace_id = "7102"
   limit = 12
   period = 60
 [[ratelimits]]
-name = "RL_READ"         # search and the MCP endpoint (each hits D1)
+name = "RL_READ"         # search (each hits D1)
 namespace_id = "7103"
   [ratelimits.simple]
   limit = 60
+  period = 60
+[[ratelimits]]
+name = "RL_MCP"          # the AI app connector: everyone using an app shares that company's few addresses, so 60 would lock people out
+namespace_id = "7104"
+  [ratelimits.simple]
+  limit = 1000
   period = 60
 
 # Private Worker (fraud checks, Willing Witness, restricted topics). Deploy eds-private FIRST, then uncomment:

@@ -70,7 +70,7 @@ export function cardConsent(via: string, days: number, origin: string): CardForm
       { b: "Next time:", t: "this yes also covers reports you send from this card later, until we change this wording. To remember it, the card keeps a random number that is saved with each report you send from it." },
     ],
     links: [{ label: "Terms", url: `${origin}/terms` }, { label: "Privacy Policy", url: `${origin}/privacy` }, { label: "Consent and your data", url: `${origin}/consent` }],
-    age: "I'm 18 or older.", agree: "I agree to the statement above.",
+    age: "I'm 18 or older.", agree: "I agree to this whole statement.",
   };
 }
 
