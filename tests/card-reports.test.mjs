@@ -32,7 +32,7 @@ test("switched off, the connector is the read-only one that was listed", async()
     const {tools}=await rpc(env,"tools/list",{});assert.deepEqual(tools.map(t=>t.name),["search_topics","get_topic_result","start_report"]);assert.ok(tools.every(t=>t.annotations.readOnlyHint));
     assert.equal((await tool(env,"get_topic_result",{topic:"pets/dogs/raisins"}))._meta,undefined);
     const r=await (await post(env,{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"submit_report",arguments:{}}})).json();assert.match(r.error.message,/Unknown tool/);
-    const html=(await rpc(env,"resources/read",{uri:"ui://widget/eds-card-v5.html"})).contents[0].text;assert.doesNotMatch(html,/submit_report|id="rf"|<textarea|localStorage/);assert.doesNotMatch((await rpc(env,"resources/read",{uri:"ui://widget/eds-card-v6.html"})).contents[0].text,/submit_report/);
+    const html=(await rpc(env,"resources/read",{uri:"ui://widget/eds-card-v5.html"})).contents[0].text;assert.doesNotMatch(html,/submit_report|id="rf"|<textarea|localStorage/);assert.doesNotMatch((await rpc(env,"resources/read",{uri:"ui://widget/eds-card-v8.html"})).contents[0].text,/submit_report/);
     assert.equal(count(db),0);
   }
 });
@@ -41,7 +41,7 @@ test("only the card can see the send tool, it is marked as a write, and the tick
   assert.deepEqual(s._meta.ui.visibility,["app"]);assert.equal(s._meta["openai/visibility"],"private");assert.equal(s.annotations.readOnlyHint,false);assert.equal(s.annotations.destructiveHint,false);
   const r=await tool(env,"get_topic_result",{topic:"pets/dogs/raisins"}),f=r._meta["eds/form"];
   assert.ok(!JSON.stringify([r.content,r.structuredContent]).includes(f.ticket));assert.ok(f.questions.length<=2);assert.equal(f.outcomes.length,5);
-  assert.match(JSON.stringify(f.consent),/Claude, so the company that runs it can see it too/);
+  assert.match(JSON.stringify(f.consent),/The company that runs Claude can see it too/);
   assert.equal(count(db),0,"looking something up saves nothing");
 });
 test("a first report is saved for review with its consent, app and private code, and the code stays out of the model's text", async()=>{
@@ -59,13 +59,13 @@ test("a first report is saved for review with its consent, app and private code,
 });
 test("no report without both yeses, a real answer and a real ticket", async()=>{
   const {db,env}=await world(),f=await formOf(env),base={ticket:f.ticket,outcome:"fine"};
-  const bad=[{...base},{...base,age_ok:true},{...base,consent_ok:true},{...base,age_ok:"true",consent_ok:"true"},{...base,receipt:"card-consent-v1.2026-12."+"0".repeat(32)+"."+"0".repeat(64)},{...base,...yes,outcome:"made-up"},{...base,...yes,outcome:"__proto__"},
+  const bad=[{...base},{...base,age_ok:true},{...base,consent_ok:true},{...base,age_ok:"true",consent_ok:"true"},{...base,receipt:"card-consent-v2-short.2026-12."+"0".repeat(32)+"."+"0".repeat(64)},{...base,...yes,outcome:"made-up"},{...base,...yes,outcome:"__proto__"},
     {...base,...yes,answers:{[f.questions[0].id]:"nonsense"}},{...base,...yes,ticket:f.ticket.replace("raisins","chocolate")},{...base,...yes,ticket:f.ticket.replace("|claude|","|chatgpt|")},{...base,...yes,ticket:""},{...base,...yes,ticket:{toString:1}},{...base,receipt:{toString:1}},{...yes}];
   for(const b of bad){const r=await tool(env,"submit_report",b);assert.equal(r.isError,true,JSON.stringify(b));assert.match(r.content[0].text,/Nothing was saved/);}
   assert.equal(count(db),0);assert.equal(env.RAW.m.size,0);
   const key=await card.cardKey("test-secret"),old=await card.makeTicket(key,"pets/dogs/raisins","claude",Date.now()-25*3600e3);
   assert.match((await tool(env,"submit_report",{...base,...yes,ticket:old})).content[0].text,/expired/);
-  assert.equal(await card.readReceipt(key,(await card.makeReceipt(key,"2026-12")).replace("card-consent-v1","card-consent-v0")),null,"old wording needs a new yes");
+  assert.equal(await card.readReceipt(key,(await card.makeReceipt(key,"2026-12")).replace("card-consent-v2-short","card-consent-v1")),null,"old wording needs a new yes");
 });
 test("pressing Submit twice makes one report and leaves the first one alone", async()=>{
   const {db,env}=await world(),f=await formOf(env);
@@ -137,11 +137,11 @@ test("each app is switched on by itself, and Claude gets the card address it exp
   const {env}=await world(),names=async(p)=>(await (await post(env,{jsonrpc:"2.0",id:1,method:"tools/list"},{},`https://ethicaldatasource.com${p}`)).json()).result.tools.length;
   assert.equal(await names("/mcp/claude"),4);for(const p of ["/mcp","/mcp/chatgpt","/mcp/grok"])assert.equal(await names(p),3,p);
   const {createHash}=await import("node:crypto"),want=createHash("sha256").update("https://ethicaldatasource.com/mcp/claude").digest("hex").slice(0,32)+".claudemcpcontent.com";
-  assert.equal((await rpc(env,"resources/read",{uri:"ui://widget/eds-card-v6.html"})).contents[0]._meta.ui.domain,want);
-  const odd=await (await post(env,{jsonrpc:"2.0",id:1,method:"resources/read",params:{uri:"ui://widget/eds-card-v6.html"}},{},"https://ethicaldatasource.com/mcp/claude/")).json();assert.equal(odd.result.contents[0]._meta.ui.domain,undefined);
+  assert.equal((await rpc(env,"resources/read",{uri:"ui://widget/eds-card-v8.html"})).contents[0]._meta.ui.domain,want);
+  const odd=await (await post(env,{jsonrpc:"2.0",id:1,method:"resources/read",params:{uri:"ui://widget/eds-card-v8.html"}},{},"https://ethicaldatasource.com/mcp/claude/")).json();assert.equal(odd.result.contents[0]._meta.ui.domain,undefined);
 });
 test("the card's script is valid with the form on and off", async()=>{
-  for(const [on,uri] of [["claude","ui://widget/eds-card-v6.html"],["","ui://widget/eds-card-v5.html"]]){
+  for(const [on,uri] of [["claude","ui://widget/eds-card-v8.html"],["","ui://widget/eds-card-v5.html"]]){
     const {env}=await world({CARD_REPORTS:on}),html=(await rpc(env,"resources/read",{uri})).contents[0].text;
     assert.doesNotThrow(()=>new Function(html.slice(html.indexOf("<script>")+8,html.lastIndexOf("</script>"))));assert.equal(/submit_report/.test(html),!!on);
   }

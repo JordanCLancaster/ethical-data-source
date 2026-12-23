@@ -9,12 +9,12 @@
 import { questionsFor, type Q } from "./survey";
 import { VIA } from "./via";
 
-export const CARD_CONSENT_VERSION = "card-consent-v1";
+export const CARD_CONSENT_VERSION = "card-consent-v2-short";
 export const CARD_TEXT_MAX = 300;
 const TICKET_MS = 24 * 3600 * 1000;
 export type CardForm = {
   ticket: string; outcomes: [string, string][]; questions: { id: string; q: string; opts: [string, string][] }[]; textMax: number;
-  consent: { version: string; lines: { b: string; t: string }[]; links: { label: string; url: string }[]; age: string; agree: string };
+  consent: { version: string; lines: string[]; links: { label: string; url: string }[]; agree: string };
 };
 export type CardArgs = { ticket?: unknown; outcome?: unknown; answers?: unknown; text?: unknown; age_ok?: unknown; consent_ok?: unknown; receipt?: unknown };
 
@@ -60,17 +60,14 @@ export function cardConsent(via: string, days: number, origin: string): CardForm
   const app = VIA[via] && via !== "ai-app" ? VIA[via] : "this AI app";
   return {
     version: CARD_CONSENT_VERSION,
+    // Three short lines on the same screen as Submit (Jordan, 23 Dec: no extra cards for this). The linked page has the full statement.
     lines: [
-      { b: "What we keep:", t: "this report, including any health details in it, and which app it came from. Please leave out names, phone numbers and addresses. We remove any we spot." },
-      { b: "Who else sees it:", t: `you're sending this through ${app}, so the company that runs it can see it too, and the private code we give you, under its own rules. For a more private report, use our website.` },
-      { b: "How we use it:", t: "we count it in public summaries. We never publish your report itself." },
-      { b: "Dangerous drugs:", t: "if one is reported, such as street fentanyl, we may tell public health and safety agencies the drug, area and outcome. We never say who you are." },
-      { b: "If you change your mind:", t: `delete it any time with the private code you get after sending. It's hidden straight away and erased after ${days} days. Backup copies can take up to six months to clear. Summaries already published stay up.` },
-      { b: "Not advice:", t: "reports come from the public and may be wrong. This isn't medical, veterinary or legal advice." },
-      { b: "Next time:", t: "this yes also covers reports you send from this card later, until we change this wording. To remember it, the card keeps a random number that is saved with each report you send from it." },
+      "We keep this report, health details included. We only publish totals.",
+      `The company that runs ${app} can see it too.`,
+      "If a dangerous drug is reported, we may tell health and safety agencies, never who you are.",
     ],
-    links: [{ label: "Terms", url: `${origin}/terms` }, { label: "Privacy Policy", url: `${origin}/privacy` }, { label: "Consent and your data", url: `${origin}/consent` }],
-    age: "I'm 18 or older.", agree: "I agree to this whole statement.",
+    links: [{ label: "Full terms", url: `${origin}/consent` }],
+    agree: "I'm 18 or older and I agree, for this and later reports.",
   };
 }
 
@@ -97,6 +94,6 @@ export async function checkCard(secret: string, args: CardArgs, lane: (topic: st
     answers[q.id] = v;
   }
   const old = await readReceipt(secret, args.receipt);
-  if (!old && (args.age_ok !== true || args.consent_ok !== true)) return no("Please tick both boxes: that you're 18 or older, and that you agree to the statement. Nothing was saved.");
+  if (!old && (args.age_ok !== true || args.consent_ok !== true)) return no("Please tick the box to say you're 18 or older and you agree. Nothing was saved.");
   return { ok: true, topic: t.topic, via: t.via, id: t.id, code: t.code, outcome, answers, text: typeof args.text === "string" ? args.text.slice(0, CARD_TEXT_MAX).trim() : "", ...await consentOf(secret, args.receipt, old, month, t.consentId) };
 }
