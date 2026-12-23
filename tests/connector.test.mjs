@@ -31,3 +31,7 @@ test("the setup page has the install link, the address, examples and support", a
   assert.match(h,/part of any of them/);assert.match(h,/hello@ethicaldatasource\.com/);
   assert.match(await (await worker.fetch(new Request("https://ethicaldatasource.com/sitemap.xml"),env())).text(),/ethicaldatasource\.com\/connect</);
 });
+test("the card never gives Claude an address it would refuse", async()=>{
+  const c=(await call("resources/read",{uri:"ui://widget/eds-card-v2.html"})).result.contents[0],d=c._meta.ui.domain;
+  assert.ok(d===undefined||/^[0-9a-f]{32}\.claudemcpcontent\.com$/.test(d),String(d));assert.equal(c._meta["openai/widgetDomain"],"https://ethicaldatasource.com");
+});
