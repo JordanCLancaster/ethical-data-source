@@ -153,6 +153,8 @@ type TRow = { topic: string; title: string; question?: string; lane?: string };
 async function reportCounts(env: Env): Promise<Record<string, number>> {
   return ((await env.VAULT.get("sum:counts", "json")) as Record<string, number> | null) ?? {};
 }
+// Stays by Ask Ed while someone reads, so it's there when they finish (Jordan, 23 Dec). app.js shows it after some scrolling and hides it at the questions.
+const reportFab = (href: string) => `<a class="reportfab" href="${esc(href)}" hidden>${icon("pen-line")} Submit a report</a>`;
 function topicRows(list: TRow[], counts: Record<string, number>, min: number, showArea = false): string {
   return `<ul class="trows">${list.map((r) => {
     const lane = r.lane ?? r.topic.split("/")[0];
@@ -481,7 +483,7 @@ main{padding-top:4px}.hero{padding:14px 0 4px}.hero h1{font-size:clamp(24px,4.4v
 .banner{padding:10px 12px;margin:10px 0}.banner h2{font-size:1.0625rem;margin:0 0 6px}.banner .btn{padding:8px 12px;font-size:0.9375rem}.banner .small{margin:6px 0 0}
 .stat{padding:12px;margin:14px 0}.stat strong{font-size:1.25rem}
 @media(max-width:599px){.banner .btns{gap:6px}.banner .btn{flex:1 1 auto;text-align:center}}
-.tgrp.none{display:none}
+.tgrp.none{display:none}.tmore{max-width:760px;margin:0 0 10px}.tmore>summary{cursor:pointer;display:flex;align-items:center;min-height:48px;padding:8px 12px;font-weight:700;color:#0C4A6E;text-decoration:underline;text-underline-offset:3px}.tmore[open]>summary{color:#475569}
 .herogrid>div{min-width:0}.tbs:empty{display:none}.tgrp .trow .lic{display:none}
 @media(max-width:599px){.trow .tq{display:none}.trow{min-height:44px;padding:8px 10px}.ttl{font-size:1rem}.tile .ttl{font-size:0.9375rem}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chips a{white-space:nowrap}}
 
@@ -739,7 +741,12 @@ async function lanePage(env: Env, place: string) {
   for (const r of mine) { const g = groupOf(r.topic); (groups.get(g) ?? groups.set(g, []).get(g)!).push({ ...r, question: (r.question ?? "").replace(/^["\u201c]|["\u201d]$/g, ""), lane }); }
   const gname = (g: string) => GROUP_NAMES[g] ?? (g ? g[0].toUpperCase() + g.slice(1).replace(/-/g, " ") : "General");
   const sorted = [...groups.entries()].sort((a, b) => b[1].length - a[1].length);
-  const items = sorted.map(([g, l]) => `<section class="tgrp"${g ? ` id="g-${esc(g)}"` : ""}>${groups.size > 1 ? `<h2 class="tgroup">${esc(gname(g))} <span class="small">${l.length}</span></h2>` : ""}${topicRows(l, counts, min)}</section>`).join("");
+  // Long groups show the topics with something to read first; the rest open with one tap. Every link is still in the page, for search engines and for the find box.
+  const worth = (r: TRow) => (counts[r.topic] ?? 0) * 100 + (ARTICLES.some((a) => a.topic === r.topic) ? 50 : 0) + Math.min(seedsFor(r.topic).length, 9);
+  const items = sorted.map(([g, l]) => {
+    const first = l.length > 12 ? [...l].sort((a, b) => worth(b) - worth(a)).slice(0, 8) : l, rest = l.filter((r) => !first.includes(r));
+    return `<section class="tgrp"${g ? ` id="g-${esc(g)}"` : ""}>${groups.size > 1 ? `<h2 class="tgroup">${esc(gname(g))} <span class="small">${l.length}</span></h2>` : ""}${topicRows(first, counts, min)}${rest.length ? `<details class="tmore"><summary>Show ${rest.length} more${groups.size > 1 ? ` in ${esc(gname(g))}` : " topics"}</summary>${topicRows(rest, counts, min)}</details>` : ""}</section>`;
+  }).join("");
   const jump = groups.size > 1 ? `<nav class="jump" aria-label="Jump to a group">${sorted.map(([g, l]) => `<a href="#g-${esc(g)}">${esc(gname(g))} <span>${l.length}</span></a>`).join("")}</nav>` : "";
   const sos = banner(undefined, lane) ? slimBanner(lane === "pets" ? "pets" : "people") : "";
   // "Something else" keeps its address for old links and for topics people start themselves; it points to the shelves first.
@@ -1006,7 +1013,7 @@ ${humanBox(env)}<button class="btn" style="width:100%">${ready ? "Show my result
   const res = page(topic.ti, `<article class="site-topic"><div class="topic-top"><p class="topic-tag"><a href="/${esc(placeOf(topic.t))}">${esc(placeName(placeOf(topic.t)))}</a></p>${shareIcon(shared)}</div>
 <h1>${esc(topic.t === "pets/dogs/single-grape" ? "Dog ate grapes" : topic.ti)}</h1>${topicAnswer(topic)}
 ${topicHelp(topic)}${firstSteps(topic)}${guideLine(topic)}${url.searchParams.get("from") === "share" ? askedBox(shared) : askLine("#survey")}${pub}${topicEditorial(sum, min, topic.t)}
-<details class="report-accordion" id="survey"${url.hash === "#survey" || url.searchParams.has("from") ? " open" : ""}><summary>Answer the topic questions</summary>${answer}</details>
+<details class="report-accordion" id="survey"${url.hash === "#survey" || url.searchParams.has("from") ? " open" : ""}><summary>Answer the topic questions</summary>${answer}</details>${reportFab("#survey")}
 <p class="small">${topic.t === PORCH_THEFT_TOPIC ? "" : `<a href="/report?topic=${encodeURIComponent(topic.t)}">Write a full report</a> · `}<a href="/report?new=1&lane=${esc(topic.l)}">Start a different topic</a></p>
 ${askOthers(shared, "Know someone this happened to?", "Ask them to answer too. The more people who do, the more this page can tell everyone.")}${topicShare(topic)}
 ${rel.length ? `<section aria-labelledby="related-title"><h2 id="related-title">Related topics</h2>${topicRows(rel.map((x) => ({ topic: x.t, title: x.ti, question: x.q, lane: x.l })), {}, min)}</section>` : ""}</article>`, topic.q, topicCard(topic) + topicLd(topic, sum.n) + (humanOn(env) ? TS_SCRIPT : ""));
@@ -1344,6 +1351,8 @@ async function adminPage(env: Env, who: string, msg = "") {
   const vrows = new Map(((await env.CORE.prepare("SELECT k,verdict,model,checked_at FROM verifications").all<any>()).results ?? []).map((r: any) => [r.k, r]));
   const claimRows = await Promise.all(claims.map(async (c) => ({ ...c, v: vrows.get(await verifKey(c.url, c.claim)) as any })));
   const btn = (action: string, id: string, label: string, cls = "out") => `<form method="post" action="/admin" style="display:inline"><input type="hidden" name="action" value="${action}"><input type="hidden" name="id" value="${esc(id)}"><button class="btn ${cls}" style="padding:6px 12px;font-size:15px">${label}</button></form>`;
+  const eraseBtn = (id: string) => `<details style="margin-top:6px"><summary class="small">Under 18, or must be deleted?</summary><form method="post" action="/admin"><input type="hidden" name="action" value="report_erase"><input type="hidden" name="id" value="${esc(id)}"><label class="small"><input type="checkbox" name="sure" value="1" required> Erase this report and every copy. This can't be undone.</label> <button class="btn red" style="padding:6px 12px;font-size:15px">Erase for good</button></form></details>`;
+  const paused = await pausedDeletions(env);
   const heldContent = (r: any) => {
     if (r.source === "card") {
       let a: Record<string, string> = {}; try { a = JSON.parse(r.closed_answers ?? "{}"); } catch { /* shown without answers */ }
@@ -1359,10 +1368,13 @@ async function adminPage(env: Env, who: string, msg = "") {
   const stat = (label: string, v: number) => `<div class="card" style="margin:0"><div class="small">${esc(label)}</div><div style="font-size:28px;font-weight:700">${v}</div></div>`;
   return withNoindex(page("Admin", `<h1>Admin</h1><p class="small">Signed in as ${esc(who)} through Cloudflare Access.</p>${msg ? `<p class="warn">${esc(msg)}</p>` : ""}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${stat("Reports counted", live)}${stat("Held for review", held)}${stat("Waiting for outcome", pending)}${stat("New this week", week)}${stat("New topic requests", cands)}${stat("Public records", refs)}</div>
+${paused.length ? `<div class="card"><h2 style="margin-top:0">Deletions on hold: ${paused.length}${paused.length >= 300 ? " or more" : ""}</h2><p class="small">More than ${MASS_DELETE_PER_HOUR} came in within an hour, so erasing stopped in case someone was misusing codes. These reports are already hidden. Release them if the requests look real. They're then erased ${graceDays(env)} days after each person asked, and people can still undo until then.</p>${btn("release_deletions", "", "Release them", "")}</div>` : ""}
 <h2>Reports from AI apps</h2>${viaRows.length ? `<ul class="list">${viaRows.map((r) => `<li>${esc(VIA[r.via] ?? r.via)}: <strong>${r.n}</strong></li>`).join("")}</ul>` : `<p>None yet.</p>`}
 <h2>Held reports</h2><p class="small">Held by the automatic checks (repeats, bursts, spam, restricted subjects) or because they're on a new topic. Restricted subjects (kids, self-harm, overdose) stay out of public numbers even if kept.</p>
-${heldRows.length ? `<ul class="trows">${heldRows.map((r: any) => `<li><div class="trow" style="display:block"><strong>${esc(r.topic)}</strong> <span class="small">${esc(r.period_month)} · weight ${esc(r.trust_weight)}</span>${heldContent(r)}${btn("report_live", r.report_id, "Count it", "")} ${btn("report_remove", r.report_id, "Remove")}</div></li>`).join("")}</ul>` : `<p>Nothing held.</p>`}
-${cardRows.length ? `<h2>Sent from AI app cards</h2><p class="small">These had no "are you a person" check. None of them count until you say so.</p><ul class="trows">${cardRows.map((r: any) => `<li><div class="trow" style="display:block"><strong>${esc(r.topic)}</strong> <span class="small">${esc(r.period_month)} · weight ${esc(r.trust_weight)}</span>${heldContent(r)}${btn("report_live", r.report_id, "Count it", "")} ${btn("report_remove", r.report_id, "Remove")}</div></li>`).join("")}</ul><p>${btn("cards_live", cardRows.filter((r: any) => !r.flag).map((r: any) => r.report_id).join(","), "Count all shown", "")} ${btn("cards_remove", cardRows.map((r: any) => r.report_id).join(","), "Remove all shown")}</p>` : ""}
+${heldRows.length ? `<ul class="trows">${heldRows.map((r: any) => `<li><div class="trow" style="display:block"><strong>${esc(r.topic)}</strong> <span class="small">${esc(r.period_month)} · weight ${esc(r.trust_weight)}</span>${heldContent(r)}${btn("report_live", r.report_id, "Count it", "")} ${btn("report_remove", r.report_id, "Remove")}${eraseBtn(r.report_id)}</div></li>`).join("")}</ul>` : `<p>Nothing held.</p>`}
+${cardRows.length ? `<h2>Sent from AI app cards</h2><p class="small">These had no "are you a person" check. None of them count until you say so.</p><ul class="trows">${cardRows.map((r: any) => `<li><div class="trow" style="display:block"><strong>${esc(r.topic)}</strong> <span class="small">${esc(r.period_month)} · weight ${esc(r.trust_weight)}</span>${heldContent(r)}${btn("report_live", r.report_id, "Count it", "")} ${btn("report_remove", r.report_id, "Remove")}${eraseBtn(r.report_id)}</div></li>`).join("")}</ul><p>${btn("cards_live", cardRows.filter((r: any) => !r.flag).map((r: any) => r.report_id).join(","), "Count all shown", "")} ${btn("cards_remove", cardRows.map((r: any) => r.report_id).join(","), "Remove all shown")}</p>` : ""}
+<h2>Someone asked us to delete a report</h2><p class="small">For requests by email. Ask them for their private code, or point them to /my, where they can delete it themselves and undo it for a while.</p>
+<form method="post" action="/admin" class="card" style="max-width:560px"><input type="hidden" name="action" value="code_erase"><label><strong>Their private code</strong><input type="text" name="code" autocomplete="off" required></label><p><label class="small"><input type="checkbox" name="sure" value="1" required> Erase this report and every copy. This can't be undone.</label></p><button class="btn red">Erase for good</button></form>
 <h2>New topic requests</h2>${candRows.length ? `<ul class="trows">${candRows.map((c: any) => { let t = ""; try { t = JSON.parse(c.draft_json ?? "{}").title ?? ""; } catch {} return `<li><div class="trow" style="display:block"><strong>${esc(t || c.proposed_topic)}</strong> <span class="small">${esc(LANES[c.lane] ?? c.lane)} · asked ${esc(c.demand)}×</span><p class="small" style="margin:6px 0">${esc(c.proposed_topic)}</p>${btn("cand_approve", c.candidate_id, "Approve topic", "")} ${btn("cand_reject", c.candidate_id, "Reject")}</div></li>`; }).join("")}</ul>` : `<p>No requests waiting.</p>`}
 <h2>Searches with no topic</h2>${misses.length ? `<ul class="list">${misses.map((m: any) => `<li>${esc(m.phrase_norm)} <span class="small">(${esc(m.hits)})</span></li>`).join("")}</ul>` : `<p>None yet.</p>`}
 <h2>Source checks</h2><p class="small">Set here, or load in bulk from the back-end checker through <code>POST /admin/api/verifications</code>.</p>
@@ -1376,6 +1388,20 @@ async function adminAction(req: Request, env: Env, who: string): Promise<Respons
   if (action === "report_live" || action === "report_remove") {
     await env.CORE.prepare("UPDATE reports SET status=? WHERE report_id=? AND status='held'").bind(action === "report_live" ? "live" : "removed", id).run();
     msg = action === "report_live" ? "Report counted." : "Report removed.";
+  } else if (action === "report_erase" || action === "code_erase") {
+    // Our policy: a report from someone under 18 is deleted, not just hidden. This also answers deletion requests sent by email.
+    const target = action === "report_erase" ? id : await tokGet(env, `code:${await sha(String(f.get("code") ?? "").trim().toUpperCase().replace(/\s+/g, ""))}`);
+    if (f.get("sure") !== "1") msg = "Tick the box first. Nothing was erased.";
+    else if (!target) msg = "That code didn't match a report. Nothing was erased.";
+    else msg = (await eraseReport(env, target)) ? "Report erased for good." : "That report was already erased.";
+    await adminAudit(env, who, action, { report: target ? await sha(target) : null });
+    return adminPage(env, who, msg);
+  } else if (action === "release_deletions") {
+    const list = await pausedDeletions(env);
+    for (const [k, d] of list) await env.VAULT.put(k, JSON.stringify({ ...d, frozen: false }));
+    msg = `${list.length} deletion${list.length === 1 ? "" : "s"} released.`;
+    await adminAudit(env, who, action, { released: list.length });
+    return adminPage(env, who, msg);
   } else if (action === "cards_live" || action === "cards_remove") { // only the reports that were on the page, never ones that arrived since
     const ids = id.split(",").filter((x) => /^C[0-9A-F]{25}$/.test(x)).slice(0, 25);
     if (ids.length) await env.CORE.batch(ids.map((x) => env.CORE.prepare("UPDATE reports SET status=? WHERE report_id=? AND source='card' AND status='held'").bind(action === "cards_live" ? "live" : "removed", x)));
@@ -1566,7 +1592,7 @@ ${(counts[a.topic] ?? 0) >= min
     : `<div class="card cta"><h2 style="margin-top:0">Has this happened to you?</h2><p>We don't have enough reports to show results for this yet. Tell us how it went for ${forYour}, and you'll help the next person who looks this up.</p>`}<a class="btn" href="/t/${a.topic}#survey">Answer the questions</a></div>
 ${rel.length ? `<h2>Related topics</h2>${topicRows(rel, counts, min)}` : ""}
 <h2>Sources</h2><ul class="list">${(await Promise.all(a.sources.map(async (s) => `<li>${await verifBadge(env, s.url, s.note)} <a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>. <span class="small">${esc(s.note)}</span></li>`))).join("")}</ul>
-<p class="small">Written by the Ed's Ethical Data Source team and checked against the sources above. Not yet reviewed by a ${person ? "doctor" : "veterinarian"}. Published ${esc(a.published)}, updated ${esc(a.updated)}. This is general information, not veterinary, medical or legal advice.</p></article>${CAVEAT}`;
+<p class="small">Written by the Ed's Ethical Data Source team and checked against the sources above. Not yet reviewed by a ${person ? "doctor" : "veterinarian"}. Published ${esc(a.published)}, updated ${esc(a.updated)}. This is general information, not veterinary, medical or legal advice.</p></article>${CAVEAT}${reportFab(answerUrl)}`;
   return page(a.title, html, a.description, `${t ? topicCard(t) : ""}<link rel="canonical" href="${ORIGIN}/guides/${a.slug}"><script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.description, datePublished: a.published, dateModified: a.updated,
     author: { "@type": "Organization", name: "Ed's Ethical Data Source", url: ORIGIN }, publisher: { "@type": "Organization", name: "Global Panopticon LLC", logo: { "@type": "ImageObject", url: `${ORIGIN}/brand/icon-512.png` } },
@@ -2095,7 +2121,7 @@ ${frozen ? `<p class="small">We're seeing unusual deletion activity, so permanen
     await env.AUDIT.put(`deletions/${month()}/${idh}-undo-${rand(6)}.json`, JSON.stringify({ action: "undo", month: month() }));
     return page("Restored", `<div class="card"><h1>Restored</h1><p>Your report is back.</p></div>`);
   }
-  const label = r.status === "withdrawn_pending" ? "Deleted, waiting to be erased" : r.status === "held" ? "Waiting for review" : "Counted";
+  const label = r.status === "withdrawn_pending" ? "Deleted, waiting to be erased" : r.status === "held" ? "Waiting for review" : r.status === "removed" ? "Not counted. We took it out during review" : r.status === "pending" ? "Saved. It counts once you tell us how it turned out" : "Counted";
   return page("Your report", `<div class="card"><h1>Your report</h1><p>Topic: ${esc(TOPIC_MAP.get(r.topic)?.ti ?? r.topic)}</p><p>Status: <strong>${label}</strong></p><p><a href="/my">Back</a></p></div>`);
 }
 
@@ -2496,6 +2522,7 @@ async function accountPage(req: Request, env: Env, intent: AccountIntent = "sign
     for (const r of rows.results ?? []) {
       if (r.status === "withdrawn_pending") continue;
       await env.CORE.prepare("UPDATE reports SET status='withdrawn_pending' WHERE report_id=?").bind(r.report_id).run();
+      await env.VAULT.delete(`fq:${r.report_id}`); // stops its follow-up emails too, the same as deleting one report
       await env.VAULT.put(`del:${r.report_id}`, JSON.stringify({ at: Date.now(), prev: r.status, frozen, acct: s.acct }));
     }
     await env.VAULT.put(`delacct:${s.acct}`, JSON.stringify({ at: Date.now(), frozen }));
@@ -2743,6 +2770,50 @@ async function route(req: Request, env: Env): Promise<Response> {
   return notFound();
 }
 
+// ---------------- erasing a report ----------------
+// Everything we hold about one report: the original copy, any follow-up notes, the row, its follow-up link and email, its place in an account,
+// and the new-topic request it came with if nobody else reported it. Originals go first, so a failed run can simply be run again.
+// The consent record stays (the policy keeps it), and the private code stays so /my can say the report was erased.
+async function eraseReport(env: Env, id: string): Promise<boolean> {
+  const r = await env.CORE.prepare("SELECT raw_key,topic FROM reports WHERE report_id=?").bind(id).first<{ raw_key: string; topic: string }>();
+  if (r) {
+    const [y, m] = (r.raw_key.match(/\/(\d{4}-\d\d)\//)?.[1] ?? "2026-12").split("-").map(Number);
+    for (let d = new Date(Date.UTC(y, m - 1, 1)); d.getTime() <= Date.now(); d.setUTCMonth(d.getUTCMonth() + 1)) {
+      const l = await env.RAW.list({ prefix: `followups/${d.toISOString().slice(0, 7)}/${id}-` });
+      for (const o of l.objects) await env.RAW.delete(o.key);
+    }
+    await env.RAW.delete(r.raw_key);
+  }
+  await env.VAULT.delete(`fq:${id}`);
+  await env.CORE.batch([
+    env.CORE.prepare("DELETE FROM reports WHERE report_id=?").bind(id),
+    env.CORE.prepare("DELETE FROM account_reports WHERE report_id=?").bind(id),
+    env.CORE.prepare("DELETE FROM moderation_queue WHERE report_id=?").bind(id),
+    env.CORE.prepare("DELETE FROM tokens WHERE h LIKE 'fu:%' AND instr(val,?)>0").bind(`"id":"${id}"`),
+    ...(r ? [env.CORE.prepare("DELETE FROM topic_candidates WHERE proposed_topic=? AND source='user_new' AND status!='approved' AND NOT EXISTS (SELECT 1 FROM reports WHERE topic=?)").bind(r.topic, r.topic)] : []),
+  ]);
+  await env.VAULT.delete(`del:${id}`);
+  await env.AUDIT.put(`deletions/${month()}/${await sha(id)}-erased.json`, JSON.stringify({ action: "erased", month: month() }));
+  return !!r;
+}
+// Deletions stopped by the mass-deletion tripwire. They stay hidden from everyone, and wait here for a person.
+async function pausedDeletions(env: Env, max = 300): Promise<[string, any][]> {
+  const out: [string, any][] = [];
+  for (const prefix of ["del:", "delacct:"]) {
+    let cursor: string | undefined;
+    do {
+      const l = await env.VAULT.list({ prefix, cursor });
+      for (const k of l.keys) {
+        if (out.length >= max) return out;
+        const d = (await env.VAULT.get(k.name, "json")) as any;
+        if (d?.frozen) out.push([k.name, d]);
+      }
+      cursor = l.list_complete ? undefined : l.cursor;
+    } while (cursor);
+  }
+  return out;
+}
+
 // ---------------- cron: batch summaries + purge ----------------
 async function runCron(env: Env) {
   await ensure(env);
@@ -2775,11 +2846,7 @@ async function runCron(env: Env) {
     for (const k of l.keys) {
       const d = (await env.VAULT.get(k.name, "json")) as any;
       if (!d || d.frozen || Date.now() - d.at < graceMs) continue;
-      const id = k.name.slice(4);
-      const r = await env.CORE.prepare("SELECT raw_key FROM reports WHERE report_id=?").bind(id).first<{ raw_key: string }>();
-      if (r) { await env.RAW.delete(r.raw_key); await env.CORE.prepare("DELETE FROM reports WHERE report_id=?").bind(id).run(); }
-      await env.VAULT.delete(k.name);
-      await env.AUDIT.put(`deletions/${month()}/${await sha(id)}-erased.json`, JSON.stringify({ action: "erased", month: month() }));
+      try { await eraseReport(env, k.name.slice(4)); } catch (e) { console.error("erase failed, will try again next run", e); } // one failure never holds up the rest
     }
     cursor = l.list_complete ? undefined : l.cursor;
   } while (cursor);
