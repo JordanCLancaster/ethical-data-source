@@ -497,7 +497,7 @@ main h1{font-size:clamp(1.5rem,5.5vw,2rem);margin:4px 0}
 .qstep{padding:10px 12px}.qstep legend{font-size:1.125rem;margin-bottom:2px}.tap label{min-height:44px;font-size:1rem;padding:6px 10px;margin:5px 0;gap:10px}.tap input{width:20px;height:20px}
 .survey-intro h2{font-size:1.25rem;margin:0 0 4px}.survey-intro p{margin:4px 0}
 .banner .btns{gap:6px}.banner .btn{padding:6px 10px;font-size:.9375rem}
-@media(max-width:599px){.banner .btn{flex:0 1 auto}.grid2>aside{margin-top:4px}}
+@media(max-width:599px){.banner .btn{flex:0 1 auto}.banner .btns{display:flex;flex-wrap:wrap}.banner .btn{white-space:nowrap;padding:6px 8px}.grid2>aside{margin-top:4px}}
 `;
 
 const ORIGIN = "https://ethicaldatasource.com";
