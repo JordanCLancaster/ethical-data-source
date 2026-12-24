@@ -8,6 +8,17 @@ export const VIA: Record<string, string> = {
 };
 export const viaOf = (v: unknown): string => { const s = String(v ?? ""); return Object.hasOwn(VIA, s) ? s : ""; };
 
+// Reports that came through the Grok marketplace listing (Grok, Grok Bot and Cursor all use /mcp/grok) are for our own public
+// counts only: never sold, never shared with researchers, never used to train AI (Jordan, 24 Dec; Cursor Marketplace
+// Publisher Terms 4.7(d) and 6.3). The mark is saved with the report. It rides on the app tag, so it can't cover someone who
+// takes the tag off.
+const OWN_USE_ONLY = new Set(["grok"]);
+export const dataLimits = (via: unknown): "own-use-only" | undefined => OWN_USE_ONLY.has(viaOf(via)) ? "own-use-only" : undefined;
+/** Any export of report-level data must use this condition: the person opted in, and nothing limits the report. */
+export const SHAREABLE_SQL = "json_extract(extra_json,'$.research_ok')=1 AND json_extract(extra_json,'$.limits') IS NULL";
+/** The optional "share with researchers" box isn't offered where we wouldn't share the report anyway. */
+export const dropResearchBox = (html: string): string => html.replace(/<div class="chk"><input type="checkbox" id="research_ok"[^]*?<\/div>/g, "");
+
 const HINTS: [RegExp, string][] = [[/claude|anthropic/i, "claude"], [/openai|chatgpt|codex/i, "chatgpt"], [/grok|\bxai\b/i, "grok"], [/gemini/i, "gemini"], [/copilot/i, "copilot"], [/perplexity/i, "perplexity"], [/mistral/i, "mistral"]];
 /** The app behind a connector call: its own address first, then what the request says about itself. */
 export function viaFromCall(path: string, userAgent: string, meta: unknown): string {
@@ -46,6 +57,7 @@ export async function viaPage(req: Request, res: Response): Promise<Response> {
     .replace(/href="(\/(?:t|report|guides)(?=[\/?#"])[^"]*)"/g, (_m, u: string) => `href="${withVia(u.replace(/&amp;/g, "&"), via).replace(/&/g, "&amp;")}"`)
     .replace(/(<form method="post" action=")(\/report\/search)(?=")/g, (_m, prefix, action) => prefix + withVia(action, via))
     .replace(/<form method="post" action="\/(?:report|t\/[^"]*)"[^>]*>/g, (m) => m + viaField(via));
+  const out = dataLimits(via) ? dropResearchBox(html) : html;
   const h = new Headers(res.headers); h.delete("content-length");
-  return new Response(html, { status: res.status, headers: h });
+  return new Response(out, { status: res.status, headers: h });
 }

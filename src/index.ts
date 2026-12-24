@@ -32,7 +32,7 @@ import CONSENT_DOC from "./consent.md";
 import { mcpEndpoint } from "./mcp";
 import { edChat, ED_MODELS, edNeedsUrgentHelp, edSearchWords } from "./edchat";
 import { adminIdentity } from "./admin";
-import { VIA, viaField, viaOf, viaPage } from "./via";
+import { VIA, dataLimits, viaField, viaOf, viaPage } from "./via";
 import { CARD_CONSENT_VERSION, CARD_TEXT_MAX, cardConsent, cardKey, cardQuestions, checkCard, makeTicket } from "./card";
 import { ARTICLES } from "./articles";
 import { SUPPORT_OPTIONS, isSupportOption, createSupportCheckout } from "./support";
@@ -1062,10 +1062,10 @@ async function porchSubmit(req: Request, env: Env, f: FormData): Promise<Respons
   if (await humanCheck(env,f)===false) return humanFail(`<p><a href="/t/${PORCH_THEFT_TOPIC}#survey">Back to the report</a></p>`);
   const id=rand(26),m=month(),rawKey=`reports/${m}/${id}.json`,via=viaOf(f.get("via"))||undefined;
   const outcome=`porch-${answers.package_recovery}`;
-  await env.RAW.put(rawKey,JSON.stringify({report_id:id,topic:PORCH_THEFT_TOPIC,lane:"other",answers,outcome,month:m,template:set.id,via}));
+  await env.RAW.put(rawKey,JSON.stringify({report_id:id,topic:PORCH_THEFT_TOPIC,lane:"other",answers,outcome,month:m,template:set.id,via,limits:dataLimits(via)}));
   // Closed choices still go to the existing private moderation queue. Never publish on intake.
   await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,subject_json,outcome,extra_json,trust_weight,status,created_at) VALUES (?,?,'other',?,?,1,'survey',1,1,?,?,?,?,1,'held',?)`)
-    .bind(id,rawKey,PORCH_THEFT_TOPIC,set.id,m,JSON.stringify(answers),outcome,via?JSON.stringify({via}):null,Date.now()).run();
+    .bind(id,rawKey,PORCH_THEFT_TOPIC,set.id,m,JSON.stringify(answers),outcome,via?JSON.stringify({via,limits:dataLimits(via)}):null,Date.now()).run();
   await env.AUDIT.put(`consents/${m}/${id}.json`,JSON.stringify({report_id:id,month:m,consent_text_version:REPORT_CONSENT_VERSION,age_ok:true,consent_ok:true,release_ok:true,release_text:RELEASE,template:set.id}));
   const code=rand(20);await tokPut(env,`code:${await sha(code)}`,id);
   const link=await linkReportIfChosen(req,env,f,id);
@@ -1134,9 +1134,9 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   const rawKey = `reports/${m}/${id}.json`;
   const via = viaOf(f.get("via")) || undefined;
   const quality = { short: short || undefined, sec: Math.round(sec), fast, mismatch: !!mismatch, confirmed: f.get("checked") === "1" };
-  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: topic.t, lane: topic.l, mode, answers: a, outcome, care, lasting, story: story ? scrub(story) : "", month: m, template: set.id, via, quality }));
+  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: topic.t, lane: topic.l, mode, answers: a, outcome, care, lasting, story: story ? scrub(story) : "", month: m, template: set.id, via, limits: dataLimits(via), quality }));
   await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,subject_json,outcome,extra_json,free_text_scrub,trust_weight,status,created_at) VALUES (?,?,?,?,?,1,'survey',1,1,?,?,?,?,?,?,?,?)`)
-    .bind(id, rawKey, topic.l, topic.t, set.id, m, JSON.stringify(a), outcome, mode === "done" ? JSON.stringify({ care: care || undefined, lasting: lasting || undefined, via }) : via ? JSON.stringify({ via }) : null, story ? scrub(story) : null, weight, held ? "held" : mode === "done" ? "live" : "pending", now).run();
+    .bind(id, rawKey, topic.l, topic.t, set.id, m, JSON.stringify(a), outcome, mode === "done" ? JSON.stringify({ care: care || undefined, lasting: lasting || undefined, via, limits: dataLimits(via) }) : via ? JSON.stringify({ via, limits: dataLimits(via) }) : null, story ? scrub(story) : null, weight, held ? "held" : mode === "done" ? "live" : "pending", now).run();
   await env.AUDIT.put(`consents/${m}/${id}.json`, JSON.stringify({ report_id: id, month: m, consent_text_version: REPORT_CONSENT_VERSION, age_ok: true, consent_ok: true, release_ok: true, release_text: RELEASE }));
   const code = rand(20);
   await tokPut(env, `code:${await sha(code)}`, id);
@@ -1829,7 +1829,7 @@ ${draft?.get("difference") ? `<label><strong>Additional note from your draft</st
 <p id="consent-hint" class="small" aria-live="polite">Please read to the end of the statement to unlock both boxes.</p>
 <div class="chk"><input type="checkbox" id="age_ok" name="age_ok" value="1" required${checked("age_ok")}><label for="age_ok">I'm 18 or older.</label></div>
 <div class="chk"><input type="checkbox" id="consent_ok" name="consent_ok" value="1" required${checked("consent_ok")}><label for="consent_ok">I agree to the consent statement above.</label></div>
-<div class="chk"><input type="checkbox" id="research_ok" name="research_ok" value="1"${checked("research_ok")}><label for="research_ok">Optional: include my report, with personal details removed, in data shared with approved researchers.</label></div>
+${dataLimits(draft?.get("via")) ? "" : `<div class="chk"><input type="checkbox" id="research_ok" name="research_ok" value="1"${checked("research_ok")}><label for="research_ok">Optional: include my report, with personal details removed, in data shared with approved researchers.</label></div>`}
 ${accountChoice}
 <p class="small">You'll get a private code to update or delete your report. This form does not ask for an email address. Want extra privacy? <a href="/anonymous#tips">How to stay anonymous</a>.</p>
 ${humanBox(env)}<button class="btn" style="width:100%">Send my report</button></div></aside></form>`, undefined, humanOn(env) ? TS_SCRIPT : "");
@@ -1998,12 +1998,12 @@ async function cardDeps(env: Env, req: Request): Promise<Parameters<typeof mcpEn
       const text = scrub(c.text), rawKey = `reports/${m}/${c.id}.json`, set = questionsFor(topic.t, topic.l), via = viaOf(c.via) || undefined;
       // The report and its private code go in together, so there is never a report without a code that can delete it.
       const put = await env.CORE.batch([env.CORE.prepare(`INSERT OR IGNORE INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,subject_json,outcome,extra_json,free_text_scrub,trust_weight,status,created_at) VALUES (?,?,?,?,?,1,'card',1,1,?,?,?,?,?,?,'held',?)`)
-        .bind(c.id, rawKey, topic.l, topic.t, set.id, m, JSON.stringify(c.answers), c.outcome, JSON.stringify({ via, card: true, flag }), text || null, weight, Date.now()),
+        .bind(c.id, rawKey, topic.l, topic.t, set.id, m, JSON.stringify(c.answers), c.outcome, JSON.stringify({ via, card: true, flag, limits: dataLimits(via) }), text || null, weight, Date.now()),
         env.CORE.prepare("INSERT OR REPLACE INTO tokens (h,val) VALUES (?,?)").bind(tokenKey, c.id)]);
       if (put[0].meta?.changes === 0) return repeat;
       try {
         await env.AUDIT.put(auditKey, JSON.stringify({ report_id: c.id, month: m, consent_text_version: CARD_CONSENT_VERSION, age_ok: true, consent_ok: true, given: c.consent === "given" ? "with this report" : "on an earlier card report", consent_id: c.consentId, consent_month: c.consentMonth }));
-        await env.RAW.put(rawKey, JSON.stringify({ report_id: c.id, topic: topic.t, lane: topic.l, mode: "card", answers: c.answers, outcome: c.outcome, story: text, month: m, template: set.id, via }));
+        await env.RAW.put(rawKey, JSON.stringify({ report_id: c.id, topic: topic.t, lane: topic.l, mode: "card", answers: c.answers, outcome: c.outcome, story: text, month: m, template: set.id, via, limits: dataLimits(via) }));
         return { ok: true as const, repeat: false, code, receipt };
       } catch {
         await undo(); await Promise.allSettled([env.RAW.delete(rawKey), env.AUDIT.delete(auditKey)]); // leave nothing behind, and pressing Submit again works
@@ -2067,15 +2067,15 @@ async function submitReport(req: Request, env: Env) {
   }
   const story = lim(f.get("story"));
   const diff = lim(f.get("difference"), 2000);
-  const research = f.get("research_ok") === "1";
-  const found = lim(f.get("found"), 20), via = viaOf(f.get("via")) || undefined;
+  const found = lim(f.get("found"), 20), via = viaOf(f.get("via")) || undefined, limits = dataLimits(via);
+  const research = f.get("research_ok") === "1" && !limits;
   const rawKey = `reports/${m}/${id}.json`;
   const later = timeline?.status || timeline?.deathInterval ? { status:timeline.status, death_interval:timeline.deathInterval } : undefined;
   const exactDate = timeline?.deathDate ? { death_date:timeline.deathDate } : undefined;
   const status = t && !(await restrictedHold(env, slug, lane, story)) ? "live" : "held";
-  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: slug, lane, outcome, story: scrub(story), difference: scrub(diff), found, via, month: m, research_ok: research, candidate, pet_follow_up:later, private_pet_timeline:exactDate }));
+  await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: slug, lane, outcome, story: scrub(story), difference: scrub(diff), found, via, limits, month: m, research_ok: research, candidate, pet_follow_up:later, private_pet_timeline:exactDate }));
   await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,outcome,extra_json,free_text_scrub,status) VALUES (?,?,?,?,'generic.v1',1,'web',1,1,?,?,?,?,?)`)
-    .bind(id, rawKey, lane, slug, m, outcome, JSON.stringify({ difference: scrub(diff), found, via, research_ok: research, pet_follow_up:later }), scrub(story), status).run();
+    .bind(id, rawKey, lane, slug, m, outcome, JSON.stringify({ difference: scrub(diff), found, via, limits, research_ok: research, pet_follow_up:later }), scrub(story), status).run();
   await env.AUDIT.put(`consents/${m}/${id}.json`, JSON.stringify({ report_id: id, month: m, consent_text_version: REPORT_CONSENT_VERSION, age_ok: true, consent_ok: true, research_ok: research }));
   const code = rand(20);
   await tokPut(env, `code:${await sha(code)}`, id);
