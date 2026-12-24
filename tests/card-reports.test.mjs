@@ -4,20 +4,20 @@ import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 // The admin page is behind Cloudflare Access; here its sign-in check is replaced so the page itself can be tested.
-const signedIn={name:"signed-in",setup(b){b.onLoad({filter:/src\/admin\.ts$/},()=>({contents:readFileSync("src/admin.ts","utf8").replace(/export async function adminIdentity\([^]*?\n}/,'export async function adminIdentity(){return "tester@example.com"}'),loader:"ts"}))}};
-const source=async(entry)=>{const {outputFiles:[f]}=await build({plugins:[signedIn],entryPoints:[entry],external:["node:crypto"],bundle:true,format:"esm",loader:{".md":"text"},write:false});return f.text;};
+const desk={name:"desk",setup(b){b.onResolve({filter:/^cloudflare:workers$/},()=>({path:"w",namespace:"cf"}));b.onLoad({filter:/.*/,namespace:"cf"},()=>({contents:"export class WorkerEntrypoint{constructor(ctx,env){this.ctx=ctx;this.env=env}}",loader:"js"}))}};
+const source=async(entry)=>{const {outputFiles:[f]}=await build({plugins:[desk],entryPoints:[entry],external:["node:crypto"],bundle:true,format:"esm",loader:{".md":"text"},write:false});return f.text;};
 const run=(text)=>import("data:text/javascript;base64,"+Buffer.from(text).toString("base64"));
-const site=await source("src/index.ts"),card=await run(await source("src/card.ts"));let made=0;
-const WORKERS=new WeakMap();
+const site=await source("src/worker.ts"),card=await run(await source("src/card.ts"));let made=0;
+const WORKERS=new WeakMap(),DESKS=new WeakMap();
 const bucket=()=>{const m=new Map();return {m,put:async(k,v)=>{m.set(k,v)},get:async k=>m.has(k)?{text:async()=>m.get(k)}:null,delete:async k=>{m.delete(k)},list:async({prefix=""}={})=>({objects:[...m.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key})),truncated:false})}};
 // The site sets its tables up once per copy, so every test world gets its own copy.
 async function world(over={}){
-  const {default:worker}=await run(`${site}\n//${made++}`);
+  const {default:worker,AdminDesk}=await run(`${site}\n//${made++}`);
   const db=new DatabaseSync(":memory:"),kv=new Map();
   const stmt=(sql,b=[])=>({bind:(...x)=>stmt(sql,x),first:async()=>db.prepare(sql).get(...b)??null,all:async()=>({results:db.prepare(sql).all(...b)}),run:async()=>{const r=db.prepare(sql).run(...b);return {success:true,meta:{changes:Number(r.changes)}}}});
   const env={CORE:{prepare:s=>stmt(s),batch:async l=>{const o=[];for(const s of l)o.push(await s.run());return o}},VAULT:{list:async({prefix=""}={})=>({keys:[...kv.keys()].filter(k=>k.startsWith(prefix)).map(name=>({name})),list_complete:true}),get:async (k,t)=>{const v=k.startsWith("mig:")?"done":kv.get(k)??null;return v!==null&&t==="json"?JSON.parse(v):v},put:async(k,v)=>{kv.set(k,v)},delete:async k=>{kv.delete(k)}},
     RAW:bucket(),AUDIT:bucket(),TURNSTILE_SECRET_KEY:"test-secret",CARD_REPORTS:"claude",PRIVATE:{evaluateRestrictedTopic:async i=>({restricted:/fentanyl/.test(`${i.title} ${i.text}`),publicSummary:true}),checkSubmissionIntegrity:async()=>{throw new Error("card reports must not use the shared address checks")}},...over};
-  WORKERS.set(env,worker);return {db,env};
+  WORKERS.set(env,worker);DESKS.set(env,AdminDesk);return {db,env};
 }
 const post=(env,body,headers={},url="https://ethicaldatasource.com/mcp/claude")=>WORKERS.get(env).fetch(new Request(url,{method:"POST",headers:{"content-type":"application/json",...headers},body:JSON.stringify(body)}),env,{waitUntil(){}});
 const rpc=async(env,method,params,headers)=>(await (await post(env,{jsonrpc:"2.0",id:1,method,params},headers)).json()).result;
@@ -96,6 +96,7 @@ test("every topic that offers a form offers one that can be sent", async()=>{
   for(const t of JSON.parse(readFileSync("src/topics.json","utf8"))){const m=(await tool(env,"start_report",{topic:t.t}))._meta;if(!m)continue;n++;const f=m["eds/form"];assert.ok(f.outcomes.length>=4&&f.questions.length<=2,t.t);for(const q of f.questions)assert.ok(q.opts.length>=2&&q.opts.length<=7,t.t);}
   assert.ok(n>100,String(n));
 });
+const door=(env)=>new (DESKS.get(env))({},{...env,ADMIN_EMAILS:"tester@example.com"}),view=(env)=>door(env).view("tester@example.com"),act=(env,f)=>door(env).act("tester@example.com",f);
 const page=async(env,path,fields)=>WORKERS.get(env).fetch(new Request(`https://ethicaldatasource.com${path}`,fields?{method:"POST",body:new URLSearchParams(fields)}:{}),env,{waitUntil(){}});
 const sendOne=async(env,args={})=>{const f=await formOf(env);return tool(env,"submit_report",{ticket:f.ticket,outcome:"vet",...yes,...args});};
 test("the private code deletes a card report, and it is erased for good after the waiting time", async()=>{
@@ -115,18 +116,17 @@ test("a save that stopped partway is finished by pressing Submit again, with a c
 test("the review page lists card reports apart from website ones, shows what they say, and warns before a risky one", async()=>{
   const {db,env}=await world();for(let i=0;i<26;i++)await sendOne(env,{text:i?"ok "+i:"<img src=x onerror=1> fentanyl"});
   db.exec("INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,age_ok,status) VALUES ('WEB1','k','pets','pets/dogs/sock','t',1,'web',1,'held')");
-  let h=await (await page(env,"/admin")).text();assert.match(h,/WEB1/,"25 card reports can't hide a website one");assert.match(h,/Sent from AI app cards/);assert.match(h,/Sent from Claude\. <strong>Needed a vet or doctor/);
-  db.exec("DELETE FROM reports WHERE free_text_scrub='ok 25' OR free_text_scrub='ok 24'");h=await (await page(env,"/admin")).text();
-  assert.match(h,/&lt;img src=x/);assert.doesNotMatch(h,/<img src=x/);assert.match(h,/may be about a restricted subject/);
-  const flagged=db.prepare("SELECT report_id i FROM reports WHERE json_extract(extra_json,'$.flag')='restricted'").get().i,all=h.match(/value="cards_live"><input type="hidden" name="id" value="([^"]*)"/)[1];
-  assert.ok(!all.includes(flagged),"Count all skips flagged ones");await page(env,"/admin",{action:"cards_live",id:all+",WEB1"});
+  let v=await view(env);assert.deepEqual(v.held.map(r=>r.id),["WEB1"],"25 card reports can't hide a website one");assert.equal(v.cards.length,25);assert.equal(v.cards[0].from,"Claude");assert.equal(v.cards[0].outcome,"Needed a vet or doctor");
+  db.exec("DELETE FROM reports WHERE free_text_scrub='ok 25' OR free_text_scrub='ok 24'");v=await view(env);
+  const flagged=db.prepare("SELECT report_id i FROM reports WHERE json_extract(extra_json,'$.flag')='restricted'").get().i;assert.equal(v.cards.find(r=>r.id===flagged).flag,"restricted");
+  assert.equal((await act(env,{action:"cards_live",id:v.cards.filter(r=>!r.flag).map(r=>r.id).join(",")+",WEB1"})).msg,"23 card reports counted.");
   assert.equal(db.prepare("SELECT COUNT(*) n FROM reports WHERE status='live'").get().n,23);assert.equal(db.prepare("SELECT status s FROM reports WHERE report_id='WEB1'").get().s,"held");
 });
 test("approving a new topic counts its website reports but not card reports", async()=>{
   const {db,env}=await world();await rpc(env,"tools/list",{});
   db.exec("INSERT INTO topic_candidates (candidate_id,proposed_topic,lane,source,draft_json,status,created_at) VALUES ('c1','pets/new/thing','pets','user_new','{\"title\":\"A thing\"}','queued',1)");
   for(const [id,src] of [["W","web"],["S","survey"],["K","card"]])db.prepare("INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,age_ok,status) VALUES (?,'k','pets','pets/new/thing','t',1,?,1,'held')").run(id,src);
-  await page(env,"/admin",{action:"cand_approve",id:"c1"});assert.deepEqual(db.prepare("SELECT report_id i,status s FROM reports ORDER BY i").all().map(r=>r.i+r.s),["Kheld","Slive","Wlive"]);
+  assert.equal((await act(env,{action:"cand_approve",id:"c1"})).ok,true);assert.equal((await act(env,{action:"cand_approve",id:"c1"})).ok,false,"a second press changes nothing");assert.deepEqual(db.prepare("SELECT report_id i,status s FROM reports ORDER BY i").all().map(r=>r.i+r.s),["Kheld","Slive","Wlive"]);
 });
 test("the connector address works with www and capital letters, and other www pages still redirect", async()=>{
   const {env}=await world();

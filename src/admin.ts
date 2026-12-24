@@ -1,7 +1,8 @@
-// Admin access: Cloudflare Access sits in front of /admin and signs every request it lets through.
+// For the import tool's two addresses (/admin/api/...). The admin page itself left this site on 24 Dec: see worker.ts.
+// Cloudflare Access sits in front of /admin and signs every request it lets through.
 // We check that signature here too (header Cf-Access-Jwt-Assertion, RS256, issuer = the team domain, audience =
 // the Access app's AUD tag), so a request that skipped Access gets a 404. Until ACCESS_TEAM_DOMAIN and ACCESS_AUD
-// are set, /admin stays closed. Optional ADMIN_EMAILS (comma list) narrows it further.
+// are set, they stay closed. Optional ADMIN_EMAILS (comma list) narrows it further.
 
 export type AdminEnv = { ACCESS_TEAM_DOMAIN?: string; ACCESS_AUD?: string; ADMIN_EMAILS?: string };
 let certCache: { at: number; keys: any[] } | null = null;
