@@ -28,9 +28,9 @@ export type McpDeps = {
 };
 
 const ORIGIN = "https://ethicaldatasource.com";
-const WIDGET_URI = "ui://widget/eds-card-v5.html"; // a new number each time the card changes, so apps don't keep showing a saved copy
-const OLD_WIDGET_URIS = ["ui://widget/eds-card-v2.html", "ui://widget/eds-card-v3.html", "ui://widget/eds-card-v4.html", "ui://widget/eds-card-v6.html"]; // still answer, for apps that saved an older tool list
-const FORM_WIDGET_URI = "ui://widget/eds-card-v8.html"; // the card with the report form; a new address so apps don't show a saved copy of the old one
+const WIDGET_URI = "ui://widget/eds-card-v9.html"; // a new number each time the card changes, so apps don't keep showing a saved copy
+const OLD_WIDGET_URIS = ["ui://widget/eds-card-v2.html", "ui://widget/eds-card-v3.html", "ui://widget/eds-card-v4.html", "ui://widget/eds-card-v5.html", "ui://widget/eds-card-v6.html", "ui://widget/eds-card-v8.html"]; // still answer, for apps that saved an older tool list
+const FORM_WIDGET_URI = "ui://widget/eds-card-v10.html"; // the card with the report form; a new address so apps don't show a saved copy of the old one
 const UI_MIME = "text/html;profile=mcp-app";
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const SERVER_INFO = { name: "ethical-data-source", title: "Ed's Ethical Data Source", version: "1.1.0" };
@@ -327,7 +327,7 @@ button.b.pri{background:var(--navy);border-color:var(--navy);color:var(--card)}b
 button.t{font:inherit;font-weight:600;background:none;border:0;padding:10px 0;min-height:44px;color:var(--navy);text-decoration:underline;cursor:pointer}
 button:focus-visible,textarea:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}h2:focus{outline:0}
 .small-top .ed{width:30px;height:32px}.small-top .brand{display:none}.small-top h1{font-size:15px}
-.study ul{list-style:disc;padding-left:18px;margin:6px 0}.study li{border:0;margin:4px 0;font-size:14px}[hidden]{display:none!important}
+.study ul{list-style:disc;padding-left:18px;margin:6px 0}.study li{border:0;margin:4px 0;font-size:14px}.study .acts{flex-wrap:nowrap;align-items:center}.study .acts .b{font-size:14px;line-height:22px;padding:9px 12px;min-height:44px;white-space:nowrap}.rep{margin-left:auto}@media(max-width:340px){.study .acts{gap:5px}.study .acts .b{font-size:13px;padding:9px}}[hidden]{display:none!important}
 /*form*/.opts{display:grid;gap:8px;margin:8px 0}.opts.two{grid-template-columns:1fr 1fr}
 .opts button{font:inherit;font-size:14px;line-height:1.3;text-align:left;min-height:46px;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:transparent;color:inherit;cursor:pointer}
 .opts button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:var(--card);font-weight:700}
@@ -355,7 +355,9 @@ function em(d){var m=d.emergency;return m?'<p class="em"><strong>Emergency?</str
 // Studies: short pages, so each one fits.
 function pages(d){var out=[];(d.records||[]).forEach(function(x){var pg=[],len=0;x.lines.forEach(function(l){if(pg.length&&len+l.length>250){out.push({x:x,l:pg});pg=[];len=0}pg.push(l);len+=l.length});if(pg.length)out.push({x:x,l:pg})});return out}
 function study(d){var p=pages(d),i=S.page,x=p[i].x;
- return '<div class="study"><h2 tabindex="-1" id="qh">'+e(x.title)+(x.period?" ("+e(x.period)+")":"")+'</h2><p class="small">Page '+(i+1)+' of '+p.length+'. From published records, not our reporters. It can\\'t tell you what will happen in your case.</p><ul>'+p[i].l.map(function(l){return '<li>'+e(l)+'</li>'}).join("")+'</ul><p class="small">Source: '+e(x.source)+'</p><div class="acts">'+btn("back","Back")+(i<p.length-1?btn("page","Next","b pri"):"")+'</div></div>'}
+ return '<div class="study"><h2 tabindex="-1" id="qh">'+e(x.title)+(x.period?" ("+e(x.period)+")":"")+'</h2><p class="small">Page '+(i+1)+' of '+p.length+'. From published records, not our reporters. It can\\'t tell you what will happen in your case.</p><ul>'+p[i].l.map(function(l){return '<li>'+e(l)+'</li>'}).join("")+'</ul><p class="small">Source: '+e(x.source)+'</p><div class="acts">'+btn("back","Back")+(i<p.length-1?btn("page","Next"):"")+report(d)+'</div></div>'}
+// Always in the bottom right corner of a study page (Jordan, 23 Dec). With the form it opens the first question here; without it, the website.
+function report(d){return '<span class="rep">'+(F?btn("report","Submit a report","b pri"):a(d.reportUrl,"Submit a report","pri"))+'</span>'}
 function foot(d,studies){return '<div class="more">'+(studies&&(d.records||[]).length?btn("study","What studies say","t"):"")+(d.guide?link(d.guide.url,"Our guide"):"")+link(d.url||d.reportUrl,d.url?"All sources":"Use our website")+'</div><p class="small anon">Not veterinary, medical or legal advice. This AI app can see what you share here.</p>'}
 function home(d){
  var h=d.enough?'<div class="tease">'+e(d.teaser)+'</div>':"";
@@ -371,6 +373,7 @@ app.addEventListener("click",function(ev){
  var b=ev.target.closest&&ev.target.closest("[data-act]");if(!b||!S||b.disabled)return;var k=b.getAttribute("data-act");
  if(k==="study"){S.at="study";S.page=0;draw(true);return}
  if(k==="page"){S.page++;draw(true);return}
+ if(k==="report"){S.page=0;go(0);return}
  if(k==="back"&&S.at==="study"){if(S.page)S.page--;else S.at="";draw(true);return}
  if(F)act(k,b);
 });

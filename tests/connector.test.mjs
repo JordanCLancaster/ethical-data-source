@@ -32,14 +32,14 @@ test("the setup page has the install link, the address, examples and support", a
   assert.match(await (await worker.fetch(new Request("https://ethicaldatasource.com/sitemap.xml"),env())).text(),/ethicaldatasource\.com\/connect</);
 });
 test("the card never gives Claude an address it would refuse", async()=>{
-  const c=(await call("resources/read",{uri:"ui://widget/eds-card-v5.html"})).result.contents[0],d=c._meta.ui.domain;
+  const c=(await call("resources/read",{uri:"ui://widget/eds-card-v9.html"})).result.contents[0],d=c._meta.ui.domain;
   assert.ok(d===undefined||/^[0-9a-f]{32}\.claudemcpcontent\.com$/.test(d),String(d));assert.equal(c._meta["openai/widgetDomain"],"https://ethicaldatasource.com");
 });
 test("search answers without a card of its own, and points on to the topic's card", async()=>{
   const {tools}=(await call("tools/list",{})).result,by=Object.fromEntries(tools.map(t=>[t.name,t]));
-  assert.equal(by.search_topics._meta,undefined);for(const n of ["get_topic_result","start_report"])assert.equal(by[n]._meta.ui.resourceUri,"ui://widget/eds-card-v5.html");
+  assert.equal(by.search_topics._meta,undefined);for(const n of ["get_topic_result","start_report"])assert.equal(by[n]._meta.ui.resourceUri,"ui://widget/eds-card-v9.html");
   assert.match((await tool("search_topics",{query:"old milk"})).content[0].text,/open it with get_topic_result/);
-  for(const v of [2,3,4,5])assert.ok((await call("resources/read",{uri:`ui://widget/eds-card-v${v}.html`})).result.contents[0].text.includes("What studies say"));
+  for(const v of [2,3,4,5,9])assert.ok((await call("resources/read",{uri:`ui://widget/eds-card-v${v}.html`})).result.contents[0].text.includes("What studies say"));
 });
 test("emergency help is one short line on the card, and every number stays in the app's own answer", async()=>{
   const r=await tool("get_topic_result",{topic:"pets/dogs/raisins"});assert.equal(r.structuredContent.emergency.brief.length,2);
