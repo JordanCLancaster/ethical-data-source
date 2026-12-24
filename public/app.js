@@ -306,8 +306,13 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
     function narrow(q) {
       if (!rows.length) return;
       var w = words(q);
+      [].forEach.call(document.querySelectorAll(".tmore"), function (d) { // a search looks inside the closed part of a long list too
+        if (w.length && d.was === undefined) { d.was = d.open; d.open = true; }
+        if (!w.length && d.was !== undefined) { d.open = d.was; d.was = undefined; }
+      });
       rows.forEach(function (li) { var t = li.textContent.toLowerCase(); li.hidden = w.length > 0 && !w.every(function (x) { return t.indexOf(x) >= 0; }); });
       [].forEach.call(document.querySelectorAll(".tgrp"), function (g) { g.classList.toggle("none", !g.querySelector(".trows li:not([hidden])")); });
+      [].forEach.call(document.querySelectorAll(".tmore"), function (d) { d.hidden = !d.querySelector("li:not([hidden])"); });
     }
     function show(items, q) {
       list.innerHTML = "";
@@ -353,6 +358,19 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
       a.addEventListener("click", function () { survey.open = true; });
     });
     window.addEventListener("hashchange", showSurvey); showSurvey();
+  }
+  // The report button while reading: shown once they've scrolled, gone when the questions themselves are on screen.
+  var rfab = document.querySelector(".reportfab");
+  if (rfab) {
+    var goal = survey || document.querySelector(".guide .cta"), waiting = false;
+    var place = function () {
+      waiting = false;
+      var b = goal && goal.getBoundingClientRect(), there = b && b.top < innerHeight - 90 && b.bottom > 90;
+      rfab.hidden = scrollY < 350 || !!there; document.body.classList.toggle("reading", !rfab.hidden);
+    };
+    var soon = function () { if (!waiting) { waiting = true; requestAnimationFrame(place); } };
+    addEventListener("scroll", soon, { passive: true }); addEventListener("resize", soon); place();
+    if (survey) { survey.addEventListener("toggle", soon); rfab.addEventListener("click", function () { survey.open = true; }); }
   }
   document.querySelectorAll("details[data-eds-map]").forEach(function (area) {
     var input = area.querySelector("input"), button = area.querySelector("button"), status = area.querySelector("[role=status]");

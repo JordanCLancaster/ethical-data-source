@@ -9,7 +9,7 @@ const source=async(entry)=>{const {outputFiles:[f]}=await build({plugins:[signed
 const run=(text)=>import("data:text/javascript;base64,"+Buffer.from(text).toString("base64"));
 const site=await source("src/index.ts"),card=await run(await source("src/card.ts"));let made=0;
 const WORKERS=new WeakMap();
-const bucket=()=>{const m=new Map();return {m,put:async(k,v)=>{m.set(k,v)},get:async k=>m.has(k)?{text:async()=>m.get(k)}:null,delete:async k=>{m.delete(k)}}};
+const bucket=()=>{const m=new Map();return {m,put:async(k,v)=>{m.set(k,v)},get:async k=>m.has(k)?{text:async()=>m.get(k)}:null,delete:async k=>{m.delete(k)},list:async({prefix=""}={})=>({objects:[...m.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key})),truncated:false})}};
 // The site sets its tables up once per copy, so every test world gets its own copy.
 async function world(over={}){
   const {default:worker}=await run(`${site}\n//${made++}`);

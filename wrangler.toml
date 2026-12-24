@@ -68,7 +68,7 @@ binding = "VAULT"
 id = "0b5253a95adb429e8e97eb2a29b9d174"
 
 [[r2_buckets]]
-binding = "RAW"          # store A - raw submissions, kept forever
+binding = "RAW"          # store A - raw submissions, kept until the person deletes the report or we erase it
 bucket_name = "eds-raw"
 [[r2_buckets]]
 binding = "PHOTO_TMP"    # store D - deleted after check; bucket rule deletes anything >1 day

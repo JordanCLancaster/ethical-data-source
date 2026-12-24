@@ -56,6 +56,10 @@ export const SITE_DESIGN = `
 .site-design .edfab img{height:31px;width:31px;border:0;background:#fff}
 .site-design .edfab .edlbl{display:inline}
 .site-design .edfab[hidden]{display:none}
+.site-design .reportfab{position:fixed;z-index:55;right:calc(max(14px,env(safe-area-inset-right)) + 54px);bottom:max(14px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:8px 16px;border-radius:999px;background:var(--slate);border:1px solid var(--slate);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 3px 12px #15292325}
+.site-design .reportfab[hidden],.site-design.eds-chat-open .reportfab{display:none}
+.site-design.reading .edfab{padding:5px;min-width:46px;justify-content:center}.site-design.reading .edfab .edlbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media print{.reportfab,.edfab{display:none!important}}
 html{scroll-padding-bottom:72px}
 html.lx .site-design h1,html.lx .site-design h2,html.lx .site-design h3{font-family:inherit}
 .site-design .edpanel .edform .btn{background:#234e45;border-color:#234e45}
