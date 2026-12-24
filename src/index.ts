@@ -402,7 +402,7 @@ footer{border-top:4px solid #E0A63E}
 .js #qform .qstep{display:none}.js #qform .qstep.on{display:block;animation:qin .2s ease-out}@keyframes qin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.js #qform .qstep.on{animation:none}}
 .qprog{font-weight:700;color:#0C4A6E;margin:12px 0 0}.qbar{height:8px;background:#E7DBC1;border-radius:4px;overflow:hidden;margin-top:6px}.qbar i{display:block;height:100%;background:#E0A63E}
-.qnav{margin:4px 0 12px}.warn{background:#FDF3DC;border-left:5px solid #E0A63E;border-radius:8px;padding:10px 12px;font-size:1rem}
+.qnav{margin:4px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}.qnav[hidden]{display:none}.qshort{font:inherit;font-weight:700;min-height:44px;padding:6px 4px;background:none;border:0;color:#0C4A6E;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.qshort[hidden]{display:none}.warn{background:#FDF3DC;border-left:5px solid #E0A63E;border-radius:8px;padding:10px 12px;font-size:1rem}
 .tease{font-size:1.3125rem;font-weight:700;color:#0F2A3D}
 .trows{list-style:none;padding:0;margin:10px 0 18px;display:grid;gap:8px;max-width:760px}.trows li{margin:0;max-width:none}
 .trow{display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 16px;background:#FFFCF4;border:1.5px solid #D9CCB2;border-radius:12px;box-shadow:3px 3px 0 #E7DBC1;text-decoration:none;color:#0F2A3D}
@@ -982,8 +982,9 @@ async function topicPage(req: Request, env: Env, slug: string, url: URL) {
   const radio = (name: string, opts: [string, string][], req = true) => `<div class="opts tap">${opts.map(([v, l]) => `<label><input type="radio" name="${name}" value="${esc(v)}"${req ? " required" : ""}> ${esc(l)}</label>`).join("")}</div>`;
   const steps = [
     step(`<legend>First, where are you with this?</legend>${radio("mode", [["now", "It's happening now, or just happened"], ["done", "It already happened, and I know how it turned out"], ["curious", "I'm just curious"]])}`),
-    ...set.qs.map((q) => step(`<legend>${esc(q.q)}</legend>${q.help ? `<p class="small">${esc(q.help)}</p>` : ""}${radio(`a_${q.id}`, q.opts)}${WRITE_IN.has(q.id) ? `<div class="opts tap"><label class="other"><input type="radio" name="a_${q.id}" value="other"> ${OTHER_LABEL}: <input type="text" name="ao_${q.id}" maxlength="80" placeholder="type it" aria-label="${esc(q.q)}: something else"></label></div>` : ""}`)),
+    // The outcome comes right after that (23 Dec): it's the answer that counts, and people who stop early have already given it.
     step(`<legend>How did it turn out?</legend>${radio("outcome", outcomeChoices(topic.t))}`, "", "done"),
+    ...set.qs.map((q) => step(`<legend>${esc(q.q)}</legend>${q.help ? `<p class="small">${esc(q.help)}</p>` : ""}${radio(`a_${q.id}`, q.opts)}${WRITE_IN.has(q.id) ? `<div class="opts tap"><label class="other"><input type="radio" name="a_${q.id}" value="other"> ${OTHER_LABEL}: <input type="text" name="ao_${q.id}" maxlength="80" placeholder="type it" aria-label="${esc(q.q)}: something else"></label></div>` : ""}`)),
     step(`<legend>${esc(careQuestion(topic.t))}</legend>${radio("care", careFor(topic.t))}`, "", "done"),
     step(`<legend>${esc(lastingQuestion(topic.t))}</legend>${radio("lasting", LASTING)}`, "", "done"),
     step(`<legend>Anything else about what happened? <span class="small">(optional)</span></legend><textarea name="story" maxlength="4000" placeholder="${esc(storyHint(topic.t))}"></textarea><p class="small">Please leave out names, phone numbers and addresses. We remove any we spot.</p><button type="button" class="btn out qnext">Next</button>`, "", "done"),
@@ -1001,9 +1002,9 @@ ${humanBox(env)}<button class="btn" style="width:100%">${ready ? "Show my result
 <p>We show results once a topic has ${min} reports. This one isn’t there yet, so yours helps get it there. At the end we’ll show you what published records say.</p>`}
 <a class="curious" href="/t/${topic.t}?view=teaser" rel="nofollow">${icon("compass", "ic")}<span><strong>Just curious?</strong> See the short version</span>${icon("chevron-right", "ic chev")}</a></section>
 <form method="post" action="/t/${topic.t}" id="qform" data-total="${set.qs.length + 1}">
-<input type="hidden" name="t0" value="${Date.now()}"><input type="hidden" name="ms" value="">
+<input type="hidden" name="t0" value="${Date.now()}"><input type="hidden" name="ms" value=""><input type="hidden" name="short" value="">
 <p class="qprog small" aria-live="polite" hidden></p>${steps.join("")}
-<div class="qnav" hidden><button type="button" class="btn out qback">Back</button></div></form>`;
+<div class="qnav" hidden><button type="button" class="btn out qback">Back</button><button type="button" class="qshort" hidden>Finish early</button></div></form>`;
   // One rule for search engines (SEO brief, approved by Jordan 2026-12-19): a topic page is indexable, and listed in the
   // sitemap, only when it shows real data: a public-record entry, or enough reports to publish numbers
   // (MIN_REPORTS_TO_PUBLISH). Empty topic pages stay live and linked from hubs and search, with "noindex, follow".
@@ -1082,8 +1083,12 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   const set = questionsFor(topic.t, topic.l);
   const back = `<p><a class="btn out" href="/t/${topic.t}#survey">Back to the questions</a></p>`;
   const a: Record<string, string> = {};
+  const short = f.get("short") === "1"; // they pressed "Finish early": what they left out is stored as not answered, never guessed
+  let answered = 0;
   for (const q of set.qs) {
     const v = String(f.get(`a_${q.id}`) ?? "");
+    if (short && !v) continue;
+    answered++;
     if (v === "other" && WRITE_IN.has(q.id)) { const t = scrub(lim(f.get(`ao_${q.id}`), 80)).trim(); a[q.id] = "other"; if (t) a[`${q.id}_other`] = t; continue; }
     if (!q.opts.some(([o]) => o === v)) return page("A question was missed", `<div class="card"><h1>A question was missed</h1><p>Please answer "${esc(q.q)}". Nothing was saved.</p>${back}</div>`);
     a[q.id] = v;
@@ -1092,13 +1097,13 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   const outcome = mode === "done" ? String(f.get("outcome") ?? "") : null;
   if (mode === "done" && !OUTCOMES.some(([k]) => k === outcome)) return page("A question was missed", `<div class="card"><p>Please say how it turned out. Nothing was saved.</p>${back}</div>`);
   const care = mode === "done" ? String(f.get("care") ?? "") : "", lasting = mode === "done" ? String(f.get("lasting") ?? "") : "";
-  if (mode === "done" && (!CARE.some(([k]) => k === care) || !LASTING.some(([k]) => k === lasting))) return page("A question was missed", `<div class="card"><p>Please answer the questions about care and lasting harm. Nothing was saved.</p>${back}</div>`);
+  if (mode === "done" && (!(CARE.some(([k]) => k === care) || (short && !care)) || !(LASTING.some(([k]) => k === lasting) || (short && !lasting)))) return page("A question was missed", `<div class="card"><p>Please answer the questions about care and lasting harm. Nothing was saved.</p>${back}</div>`);
   if (f.get("age_ok") !== "1" || f.get("consent_ok") !== "1" || f.get("release_ok") !== "1")
     return page("One more step", `<div class="card"><h1>One more step</h1><p>Please tick all three boxes at the end: that you're 18 or older, that you agree to the consent statement, and that you understand what these results are. Nothing was saved.</p>${back}</div>`);
   const hv = await humanCheck(env, f);
   if (hv === false) return humanFail(back);
   // Speed and consistency checks: flagged answers get one chance to be confirmed, then count for less.
-  const nq = set.qs.length + 1 + (mode === "done" ? 3 : 0);
+  const nq = answered + 1 + (mode === "done" ? 1 + (care ? 1 : 0) + (lasting ? 1 : 0) : 0);
   const serverSec = (Date.now() - Number(f.get("t0") ?? 0)) / 1000;
   const clientSec = Number(f.get("ms") ?? 0) / 1000;
   const sec = clientSec > 0 ? Math.min(clientSec, serverSec) : serverSec;
@@ -1110,7 +1115,7 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
     const keep = [...f.entries()].filter(([k]) => typeof k === "string" && k !== "cf-turnstile-response" && k !== "hv" && k !== REPORT_ACCOUNT_FIELD && k !== "via").map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(String(v))}">`).join("") + viaField(viaOf(f.get("via"))) + keepReportAccountChoice(f) + (typeof hv === "string" ? `<input type="hidden" name="hv" value="${esc(hv)}">` : "");
     return page("Check your answers", `<div class="card" style="max-width:720px"><h1>Check your answers</h1>
 <p>${mismatch ? esc(mismatch) + " " : ""}${fast ? "You went through those very quickly. " : ""}${ready ? "Your result is matched to these answers, so a wrong answer gets you the result for a different case." : "Please make sure they’re right, so your report counts for the right kind of case."}</p>
-<ul class="list">${set.qs.map((q) => `<li><strong>${esc(q.q)}</strong> ${esc(label(q.id))}</li>`).join("")}</ul>
+<ul class="list">${set.qs.filter((q) => a[q.id]).map((q) => `<li><strong>${esc(q.q)}</strong> ${esc(label(q.id))}</li>`).join("")}</ul>
 <form method="post" action="/t/${topic.t}">${keep}<input type="hidden" name="checked" value="1"><div class="btns"><button class="btn">These are right. ${ready ? "Show my result" : "Send my answers"}</button><a class="btn out" href="/t/${topic.t}#survey">Fix my answers</a></div></form></div>`);
   }
   let weight = fast || mismatch ? 0.5 : 1;
@@ -1128,10 +1133,10 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   }
   const rawKey = `reports/${m}/${id}.json`;
   const via = viaOf(f.get("via")) || undefined;
-  const quality = { sec: Math.round(sec), fast, mismatch: !!mismatch, confirmed: f.get("checked") === "1" };
+  const quality = { short: short || undefined, sec: Math.round(sec), fast, mismatch: !!mismatch, confirmed: f.get("checked") === "1" };
   await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: topic.t, lane: topic.l, mode, answers: a, outcome, care, lasting, story: story ? scrub(story) : "", month: m, template: set.id, via, quality }));
   await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,subject_json,outcome,extra_json,free_text_scrub,trust_weight,status,created_at) VALUES (?,?,?,?,?,1,'survey',1,1,?,?,?,?,?,?,?,?)`)
-    .bind(id, rawKey, topic.l, topic.t, set.id, m, JSON.stringify(a), outcome, mode === "done" ? JSON.stringify({ care, lasting, via }) : via ? JSON.stringify({ via }) : null, story ? scrub(story) : null, weight, held ? "held" : mode === "done" ? "live" : "pending", now).run();
+    .bind(id, rawKey, topic.l, topic.t, set.id, m, JSON.stringify(a), outcome, mode === "done" ? JSON.stringify({ care: care || undefined, lasting: lasting || undefined, via }) : via ? JSON.stringify({ via }) : null, story ? scrub(story) : null, weight, held ? "held" : mode === "done" ? "live" : "pending", now).run();
   await env.AUDIT.put(`consents/${m}/${id}.json`, JSON.stringify({ report_id: id, month: m, consent_text_version: REPORT_CONSENT_VERSION, age_ok: true, consent_ok: true, release_ok: true, release_text: RELEASE }));
   const code = rand(20);
   await tokPut(env, `code:${await sha(code)}`, id);
@@ -1140,7 +1145,7 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   const accountLink = await linkReportIfChosen(req, env, f, id);
 
   const res = await matchedResult(env, topic.t, set, a, min);
-  const whoLike = set.whoLike(a, label);
+  const whoLike = set.qs.some((q) => q.key && !a[q.id]) ? "cases that match the answers you gave" : set.whoLike(a, label);
   const dropped = set.qs.filter((q) => q.key && !res.use.includes(q.id) && a[q.id] && a[q.id] !== "unsure" && a[q.id] !== "skip").map((q) => q.q.replace(/\?$/, "").replace(/^(How|What|Where|Who) /, "").toLowerCase());
   let result: string;
   if (res.enough) {
@@ -1157,7 +1162,7 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
 <p>${tsum.n < min ? `We show results once a topic has ${min} reports. The last count here was ${tsum.n}. ${mode === "now" ? "Yours counts once you tell us how it turned out." : "Yours is added after our checks."}` : "There aren't enough reports from cases like yours to show a result safely yet."}</p>
 <p>Know someone else this happened to? Ask them to answer too. Your own answers are never in the link.</p><p>${shareButton(topicShareData(ORIGIN, topic), "Ask others", "share-main")}</p>`;
   }
-  const yours = `<details class="yours"><summary>Your answers</summary><ul class="list">${set.qs.map((q) => `<li>${esc(q.q)} <strong>${esc(label(q.id))}</strong></li>`).join("")}</ul></details>`;
+  const yours = `<details class="yours"><summary>Your answers</summary><ul class="list">${mode === "done" ? `<li>How did it turn out? <strong>${esc(outcomeChoices(topic.t).find(([k]) => k === outcome)?.[1] ?? "")}</strong></li>` : ""}${set.qs.filter((q) => a[q.id]).map((q) => `<li>${esc(q.q)} <strong>${esc(label(q.id))}</strong></li>`).join("")}</ul></details>`;
   const optin = `<form method="post" action="/f/${tok}" class="card followup"><h2 style="margin-top:0">${mode === "now" ? "Tell us how it turns out" : "Can we check back later?"}</h2>
 <p>${mode === "now" ? "Your answers count fully once we know how it ended. We can email you a short question or two when it's time." : "Some things change over months. We can email you a few short questions later to see how things are."}</p>
 <label><strong>Your email</strong><input type="email" name="email" required maxlength="254" autocomplete="email"></label>
