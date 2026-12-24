@@ -484,7 +484,7 @@ main{padding-top:4px}.hero{padding:14px 0 4px}.hero h1{font-size:clamp(24px,4.4v
 .banner{padding:10px 12px;margin:10px 0}.banner h2{font-size:1.0625rem;margin:0 0 6px}.banner .btn{padding:8px 12px;font-size:0.9375rem}.banner .small{margin:6px 0 0}
 .stat{padding:12px;margin:14px 0}.stat strong{font-size:1.25rem}
 @media(max-width:599px){.banner .btns{gap:6px}.banner .btn{flex:1 1 auto;text-align:center}}
-.tgrp.none{display:none}.use{border-collapse:collapse;min-width:680px}.use th,.use td{padding:8px 12px;border-bottom:1px solid #E2E8F0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.use th:first-child{text-align:left}.tmore{max-width:760px;margin:0 0 10px}.tmore>summary{cursor:pointer;display:flex;align-items:center;min-height:48px;padding:8px 12px;font-weight:700;color:#0C4A6E;text-decoration:underline;text-underline-offset:3px}.tmore[open]>summary{color:#475569}
+.tgrp.none{display:none}.tmore{max-width:760px;margin:0 0 10px}.tmore>summary{cursor:pointer;display:flex;align-items:center;min-height:48px;padding:8px 12px;font-weight:700;color:#0C4A6E;text-decoration:underline;text-underline-offset:3px}.tmore[open]>summary{color:#475569}
 .herogrid>div{min-width:0}.tbs:empty{display:none}.tgrp .trow .lic{display:none}
 @media(max-width:599px){.trow .tq{display:none}.trow{min-height:44px;padding:8px 10px}.ttl{font-size:1rem}.tile .ttl{font-size:0.9375rem}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chips a{white-space:nowrap}}
 
@@ -1332,94 +1332,86 @@ async function verifBadge(env: Env, url: string, claim: string): Promise<string>
   return `<details class="verif ${cls}"><summary aria-label="${esc(label)}">${icon(mark)}</summary><span class="small vtile">${when ? `<strong>Checked ${esc(when)}.</strong> ` : ""}${esc(label)}.${model ? ` By ${esc(model)}.` : ""}${methodsLine((v as any)?.methods)}${v?.note ? ` ${esc(v.note)}` : ""} <a href="/how-we-check">How we check</a>. Checks can miss things; open the source to read it yourself.</span></details>`;
 }
 
-// ---------------- admin dashboard (/admin) ----------------
-// Behind Cloudflare Access (see admin.ts). Shows what needs a decision and lets an admin make it.
+// ---------------- admin: what the back end shows and does ----------------
 // The import APIs take JSON from the back-end pipeline (an AI on our own computer checks sources, a person confirms).
 const VERDICTS = ["supported", "partly", "not_supported", "unreachable"];
 async function adminAudit(env: Env, who: string, action: string, detail: Record<string, unknown>) {
   await env.AUDIT.put(`admin/${month()}/${Date.now()}-${rand(6)}.json`, JSON.stringify({ who: await sha(who), action, ...detail, at: Date.now() }));
 }
-async function adminPage(env: Env, who: string, msg = "") {
+// What the Ethical Data tab of Jordan's own back end shows (24 Dec). It asks through a private
+// door between the two Workers (worker.ts, AdminDesk), which has no web address. Plain facts only: that site draws the page.
+export async function adminView(env: Env) {
+  await ensure(env);
   const n = async (q: string, ...b: unknown[]) => ((await env.CORE.prepare(q).bind(...b).first<{ n: number }>())?.n ?? 0);
-  const weekAgo = Date.now() - 7 * 86400000;
-  const [live, held, pending, week, cands, refs] = await Promise.all([
+  const rows = async (q: string, ...b: unknown[]) => (await env.CORE.prepare(q).bind(...b).all<any>()).results ?? [];
+  const [live, held, pending, week, topics, records] = await Promise.all([
     n("SELECT COUNT(*) AS n FROM reports WHERE status='live'"), n("SELECT COUNT(*) AS n FROM reports WHERE status='held'"),
-    n("SELECT COUNT(*) AS n FROM reports WHERE status='pending'"), n("SELECT COUNT(*) AS n FROM reports WHERE created_at > ?", weekAgo),
+    n("SELECT COUNT(*) AS n FROM reports WHERE status='pending'"), n("SELECT COUNT(*) AS n FROM reports WHERE created_at > ?", Date.now() - 7 * 86400000),
     n("SELECT COUNT(*) AS n FROM topic_candidates WHERE status='queued'"), n("SELECT COUNT(*) AS n FROM ref_records"),
   ]);
-  const viaRows = (await env.CORE.prepare("SELECT json_extract(extra_json,'$.via') AS via, COUNT(*) AS n FROM reports WHERE json_extract(extra_json,'$.via') IS NOT NULL AND status IN ('live','held','pending') GROUP BY 1 ORDER BY n DESC").all<{ via: string; n: number }>()).results ?? [];
-  const heldRows = (await env.CORE.prepare("SELECT report_id,topic,lane,period_month,trust_weight,free_text_scrub, source, outcome, CASE WHEN topic=? THEN subject_json ELSE NULL END AS closed_answers FROM reports WHERE status='held' AND source IS NOT 'card' ORDER BY rowid DESC LIMIT 25").bind(PORCH_THEFT_TOPIC).all<any>()).results ?? [];
-  // Card reports get their own list, so a pile of them can't push website reports out of sight.
-  const cardRows = (await env.CORE.prepare("SELECT report_id,topic,lane,period_month,trust_weight,free_text_scrub,source,outcome,subject_json AS closed_answers,json_extract(extra_json,'$.via') AS via,json_extract(extra_json,'$.flag') AS flag FROM reports WHERE status='held' AND source='card' ORDER BY rowid DESC LIMIT 25").all<any>()).results ?? [];
-  const candRows = (await env.CORE.prepare("SELECT candidate_id,proposed_topic,lane,draft_json,demand FROM topic_candidates WHERE status='queued' ORDER BY created_at DESC LIMIT 25").all<any>()).results ?? [];
-  const misses = (await env.CORE.prepare("SELECT phrase_norm,hits FROM search_misses ORDER BY hits DESC, last_seen DESC LIMIT 20").all<any>()).results ?? [];
-  const claims = ARTICLES.flatMap((a) => a.sources.map((s) => ({ guide: a.slug, name: s.name, url: s.url, claim: s.note })));
-  const vrows = new Map(((await env.CORE.prepare("SELECT k,verdict,model,checked_at FROM verifications").all<any>()).results ?? []).map((r: any) => [r.k, r]));
-  const claimRows = await Promise.all(claims.map(async (c) => ({ ...c, v: vrows.get(await verifKey(c.url, c.claim)) as any })));
-  const btn = (action: string, id: string, label: string, cls = "out") => `<form method="post" action="/admin" style="display:inline"><input type="hidden" name="action" value="${action}"><input type="hidden" name="id" value="${esc(id)}"><button class="btn ${cls}" style="padding:6px 12px;font-size:15px">${label}</button></form>`;
-  const eraseBtn = (id: string) => `<details style="margin-top:6px"><summary class="small">Under 18, or must be deleted?</summary><form method="post" action="/admin"><input type="hidden" name="action" value="report_erase"><input type="hidden" name="id" value="${esc(id)}"><label class="small"><input type="checkbox" name="sure" value="1" required> Erase this report and every copy. This can't be undone.</label> <button class="btn red" style="padding:6px 12px;font-size:15px">Erase for good</button></form></details>`;
-  const paused = await pausedDeletions(env);
-  const use = await connectorUse(env), sent = new Map(viaRows.map((r) => [r.via, r.n]));
-  const useRows = [...use, ...viaRows.filter((r) => !use.some((u) => u.app === r.via)).map((r) => ({ app: r.via, today: 0, week: 0, month: 0, total: 0, searches: 0, topics: 0, reports: 0 }))];
-  const heldContent = (r: any) => {
-    if (r.source === "card") {
-      let a: Record<string, string> = {}; try { a = JSON.parse(r.closed_answers ?? "{}"); } catch { /* shown without answers */ }
-      const set = questionsFor(r.topic, r.lane), out = outcomeChoices(r.topic).find(([k]) => k === r.outcome)?.[1] ?? r.outcome;
-      return `<p class="small" style="margin:6px 0">Sent from ${esc(VIA[r.via] ?? "an AI app")}. <strong>${esc(out)}</strong>${set.qs.filter((q) => a[q.id]).map((q) => ` · ${esc(q.q)} <strong>${esc(q.opts.find(([k]) => k === a[q.id])?.[1] ?? a[q.id])}</strong>`).join("")}</p>${r.free_text_scrub ? `<p class="small" style="margin:6px 0">${esc(r.free_text_scrub)}</p>` : ""}${r.flag ? `<p class="warn">${r.flag === "restricted" ? "The words may be about a restricted subject." : "The restricted-subject check didn't run on the words."} Read it before you count it.</p>` : ""}`;
-    }
-    if (r.topic !== PORCH_THEFT_TOPIC || !r.closed_answers) return `<p class="small" style="margin:6px 0">${esc(String(r.free_text_scrub ?? "").slice(0, 300)) || "<em>No written story.</em>"}</p>`;
-    let a: Record<string,string> = {};
-    try { a = JSON.parse(r.closed_answers); } catch { return "<p>Structured answers unavailable.</p>"; }
-    const set = questionsFor(PORCH_THEFT_TOPIC,"other");
-    return `<ul class="small">${set.qs.map(q=>`<li>${esc(q.q)} <strong>${esc(q.opts.find(([k])=>k===a?.[q.id])?.[1] ?? "Not available")}</strong></li>`).join("")}</ul>`;
+  const sent: { via: string; n: number }[] = await rows("SELECT json_extract(extra_json,'$.via') AS via, COUNT(*) AS n FROM reports WHERE json_extract(extra_json,'$.via') IS NOT NULL AND status IN ('live','held','pending') GROUP BY 1 ORDER BY n DESC");
+  const use = await connectorUse(env), none = { today: 0, week: 0, month: 0, total: 0, searches: 0, topics: 0, reports: 0 };
+  const apps = [...use, ...sent.filter((r) => !use.some((u) => u.app === r.via)).map((r) => ({ app: r.via, ...none }))]
+    .map((u) => ({ ...u, name: u.app === "ai-app" ? "Other or unknown" : VIA[u.app] ?? u.app, sent: sent.find((r) => r.via === u.app)?.n ?? 0 }));
+  const COLS = "report_id,topic,lane,period_month,trust_weight,free_text_scrub,outcome,json_extract(extra_json,'$.via') AS via,json_extract(extra_json,'$.flag') AS flag";
+  // Structured answers are read only where the page shows them: card reports, and package theft.
+  const heldRows = await rows(`SELECT ${COLS}, CASE WHEN topic=? THEN subject_json ELSE NULL END AS answers FROM reports WHERE status='held' AND source IS NOT 'card' ORDER BY rowid DESC LIMIT 25`, PORCH_THEFT_TOPIC);
+  const cardRows = await rows(`SELECT ${COLS}, subject_json AS answers FROM reports WHERE status='held' AND source='card' ORDER BY rowid DESC LIMIT 25`);
+  const report = (r: any, card: boolean) => {
+    let a: Record<string, string> = {}; try { a = JSON.parse(r.answers ?? "{}") ?? {}; } catch { /* shown without answers */ }
+    const qs = r.answers ? questionsFor(r.topic, card ? r.lane : "other").qs : [];
+    return { id: r.report_id, topic: r.topic, month: r.period_month, weight: r.trust_weight, words: String(r.free_text_scrub ?? ""),
+      answers: qs.filter((q) => a[q.id]).map((q) => ({ q: q.q, a: q.opts.find(([k]) => k === a[q.id])?.[1] ?? a[q.id] })),
+      ...(card ? { from: VIA[r.via] ?? "an AI app", outcome: outcomeChoices(r.topic).find(([k]) => k === r.outcome)?.[1] ?? r.outcome, flag: r.flag ?? null } : {}) };
   };
-  const stat = (label: string, v: number) => `<div class="card" style="margin:0"><div class="small">${esc(label)}</div><div style="font-size:28px;font-weight:700">${v}</div></div>`;
-  return withNoindex(page("Admin", `<h1>Admin</h1><p class="small">Signed in as ${esc(who)} through Cloudflare Access.</p>${msg ? `<p class="warn">${esc(msg)}</p>` : ""}
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${stat("Reports counted", live)}${stat("Held for review", held)}${stat("Waiting for outcome", pending)}${stat("New this week", week)}${stat("New topic requests", cands)}${stat("Public records", refs)}</div>
-${paused.length ? `<div class="card"><h2 style="margin-top:0">Deletions on hold: ${paused.length}${paused.length >= 300 ? " or more" : ""}</h2><p class="small">More than ${MASS_DELETE_PER_HOUR} came in within an hour, so erasing stopped in case someone was misusing codes. These reports are already hidden. Release them if the requests look real. They're then erased ${graceDays(env)} days after each person asked, and people can still undo until then.</p>${btn("release_deletions", "", "Release them", "")}</div>` : ""}
-<h2>AI app use</h2><p class="small">How many times each app looked something up here. It counts uses, not people, and includes our own tests. Counting began December 24, 2026. For active users in Claude, see <a href="https://claude.ai/directory/manage" rel="noopener">the listing page</a>.</p>
-${useRows.length ? `<div style="overflow-x:auto" tabindex="0" role="region" aria-label="AI app use"><table class="use"><thead><tr><th scope="col">App</th><th scope="col">Today</th><th scope="col">7 days</th><th scope="col">30 days</th><th scope="col">All time</th><th scope="col">Searches</th><th scope="col">Topics opened</th><th scope="col">Report links</th><th scope="col">Reports sent</th></tr></thead><tbody>${useRows.map((r) => `<tr><th scope="row">${esc(r.app === "ai-app" ? "Other or unknown" : VIA[r.app] ?? r.app)}</th>${[r.today, r.week, r.month, r.total, r.searches, r.topics, r.reports, sent.get(r.app) ?? 0].map((x) => `<td>${Number(x).toLocaleString("en-US")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p>None yet.</p>`}
-<h2>Held reports</h2><p class="small">Held by the automatic checks (repeats, bursts, spam, restricted subjects) or because they're on a new topic. Restricted subjects (kids, self-harm, overdose) stay out of public numbers even if kept.</p>
-${heldRows.length ? `<ul class="trows">${heldRows.map((r: any) => `<li><div class="trow" style="display:block"><strong>${esc(r.topic)}</strong> <span class="small">${esc(r.period_month)} · weight ${esc(r.trust_weight)}</span>${heldContent(r)}${btn("report_live", r.report_id, "Count it", "")} ${btn("report_remove", r.report_id, "Remove")}${eraseBtn(r.report_id)}</div></li>`).join("")}</ul>` : `<p>Nothing held.</p>`}
-${cardRows.length ? `<h2>Sent from AI app cards</h2><p class="small">These had no "are you a person" check. None of them count until you say so.</p><ul class="trows">${cardRows.map((r: any) => `<li><div class="trow" style="display:block"><strong>${esc(r.topic)}</strong> <span class="small">${esc(r.period_month)} · weight ${esc(r.trust_weight)}</span>${heldContent(r)}${btn("report_live", r.report_id, "Count it", "")} ${btn("report_remove", r.report_id, "Remove")}${eraseBtn(r.report_id)}</div></li>`).join("")}</ul><p>${btn("cards_live", cardRows.filter((r: any) => !r.flag).map((r: any) => r.report_id).join(","), "Count all shown", "")} ${btn("cards_remove", cardRows.map((r: any) => r.report_id).join(","), "Remove all shown")}</p>` : ""}
-<h2>Someone asked us to delete a report</h2><p class="small">For requests by email. Ask them for their private code, or point them to /my, where they can delete it themselves and undo it for a while.</p>
-<form method="post" action="/admin" class="card" style="max-width:560px"><input type="hidden" name="action" value="code_erase"><label><strong>Their private code</strong><input type="text" name="code" autocomplete="off" required></label><p><label class="small"><input type="checkbox" name="sure" value="1" required> Erase this report and every copy. This can't be undone.</label></p><button class="btn red">Erase for good</button></form>
-<h2>New topic requests</h2>${candRows.length ? `<ul class="trows">${candRows.map((c: any) => { let t = ""; try { t = JSON.parse(c.draft_json ?? "{}").title ?? ""; } catch {} return `<li><div class="trow" style="display:block"><strong>${esc(t || c.proposed_topic)}</strong> <span class="small">${esc(LANES[c.lane] ?? c.lane)} · asked ${esc(c.demand)}×</span><p class="small" style="margin:6px 0">${esc(c.proposed_topic)}</p>${btn("cand_approve", c.candidate_id, "Approve topic", "")} ${btn("cand_reject", c.candidate_id, "Reject")}</div></li>`; }).join("")}</ul>` : `<p>No requests waiting.</p>`}
-<h2>Searches with no topic</h2>${misses.length ? `<ul class="list">${misses.map((m: any) => `<li>${esc(m.phrase_norm)} <span class="small">(${esc(m.hits)})</span></li>`).join("")}</ul>` : `<p>None yet.</p>`}
-<h2>Source checks</h2><p class="small">Set here, or load in bulk from the back-end checker through <code>POST /admin/api/verifications</code>.</p>
-<div style="overflow-x:auto"><table class="list" style="width:100%;border-collapse:collapse;font-size:15px"><tr><th align="left">Guide</th><th align="left">Source</th><th align="left">Result</th><th align="left">Set</th></tr>${claimRows.map((c) => `<tr style="border-top:1px solid #E2E8F0"><td>${esc(c.guide)}</td><td><a href="${esc(c.url)}" rel="noopener">${esc(c.name)}</a></td><td>${c.v ? `${esc(c.v.verdict)}${c.v.model ? ` · ${esc(c.v.model)}` : ""}` : "not checked"}</td><td><form method="post" action="/admin" style="display:flex;gap:4px;flex-wrap:wrap"><input type="hidden" name="action" value="verify"><input type="hidden" name="url" value="${esc(c.url)}"><input type="hidden" name="claim" value="${esc(c.claim)}"><select name="verdict">${VERDICTS.map((v) => `<option${c.v?.verdict === v ? " selected" : ""}>${v}</option>`).join("")}</select><input name="model" placeholder="AI model used" value="${esc(c.v?.model ?? "")}" style="width:140px"><input name="methods" placeholder="Methods, e.g. M3 M4 M8" style="width:150px"><button class="btn out" style="padding:4px 10px;font-size:14px">Save</button></form></td></tr>`).join("")}</table></div>
-<h2 class="icon-heading">${icon("files")} Public records</h2><p class="small">${refs} records loaded. Load through <code>POST /admin/api/records</code>; only records marked supported or partly show on topic pages.</p>`));
+  const cands = await rows("SELECT candidate_id,proposed_topic,lane,draft_json,demand FROM topic_candidates WHERE status='queued' ORDER BY created_at DESC LIMIT 25");
+  const misses = await rows("SELECT phrase_norm,hits FROM search_misses ORDER BY hits DESC, last_seen DESC LIMIT 20");
+  const checked = new Map((await rows("SELECT k,verdict,model,methods FROM verifications")).map((r: any) => [r.k, r]));
+  const checks = await Promise.all(ARTICLES.flatMap((x) => x.sources.map(async (c) => {
+    const v = checked.get(await verifKey(c.url, c.note));
+    return { guide: x.slug, name: c.name, url: c.url, claim: c.note, verdict: v?.verdict ?? null, model: v?.model ?? null, methods: v?.methods ?? null };
+  })));
+  return {
+    counts: { live, held, pending, week, topics, records }, apps, countingSince: "2026-12-24",
+    paused: { n: (await pausedDeletions(env)).length, perHour: MASS_DELETE_PER_HOUR, days: graceDays(env) },
+    held: heldRows.map((r) => report(r, false)), cards: cardRows.map((r) => report(r, true)),
+    topics: cands.map((c) => { let title = ""; try { title = JSON.parse(c.draft_json ?? "{}").title ?? ""; } catch { /* no title */ } return { id: c.candidate_id, topic: c.proposed_topic, title: title || c.proposed_topic, lane: LANES[c.lane] ?? c.lane ?? "", demand: c.demand }; }),
+    misses: misses.map((m) => ({ phrase: m.phrase_norm, hits: m.hits })), checks, verdicts: VERDICTS,
+  };
 }
-async function adminAction(req: Request, env: Env, who: string): Promise<Response> {
-  const f = await req.formData();
-  const action = String(f.get("action") ?? ""), id = String(f.get("id") ?? "");
-  let msg = "Done.";
-  if (action === "report_live" || action === "report_remove") {
-    await env.CORE.prepare("UPDATE reports SET status=? WHERE report_id=? AND status='held'").bind(action === "report_live" ? "live" : "removed", id).run();
-    msg = action === "report_live" ? "Report counted." : "Report removed.";
-  } else if (action === "report_erase" || action === "code_erase") {
+type Did = { ok: boolean; msg: string };
+const did = (msg: string, ok = true): Did => ({ ok, msg });
+export async function adminDo(env: Env, who: string, f: Record<string, string>): Promise<Did> {
+  await ensure(env);
+  const action = String(f.action ?? ""), id = String(f.id ?? "");
+  if (action === "report_erase" || action === "code_erase") {
     // Our policy: a report from someone under 18 is deleted, not just hidden. This also answers deletion requests sent by email.
-    const target = action === "report_erase" ? id : await tokGet(env, `code:${await sha(String(f.get("code") ?? "").trim().toUpperCase().replace(/\s+/g, ""))}`);
-    if (f.get("sure") !== "1") msg = "Tick the box first. Nothing was erased.";
-    else if (!target) msg = "That code didn't match a report. Nothing was erased.";
-    else msg = (await eraseReport(env, target)) ? "Report erased for good." : "That report was already erased.";
-    await adminAudit(env, who, action, { report: target ? await sha(target) : null });
-    return adminPage(env, who, msg);
-  } else if (action === "release_deletions") {
+    const target = action === "report_erase" ? id : await tokGet(env, `code:${await sha(String(f.code ?? "").trim().toUpperCase().replace(/\s+/g, ""))}`);
+    const r = f.sure !== "1" ? did("Tick the box first. Nothing was erased.", false) : !target ? did("That code didn't match a report. Nothing was erased.", false)
+      : (await eraseReport(env, target)) ? did("Report erased for good.") : did("That report was already erased.");
+    await adminAudit(env, who, action, { report: target ? await sha(target) : null, ok: r.ok });
+    return r;
+  }
+  if (action === "release_deletions") {
     const list = await pausedDeletions(env);
     for (const [k, d] of list) await env.VAULT.put(k, JSON.stringify({ ...d, frozen: false }));
-    msg = `${list.length} deletion${list.length === 1 ? "" : "s"} released.`;
     await adminAudit(env, who, action, { released: list.length });
-    return adminPage(env, who, msg);
+    return did(`${list.length} deletion${list.length === 1 ? "" : "s"} released.`);
+  }
+  let r = did("Unknown action.", false);
+  if (action === "report_live" || action === "report_remove") {
+    const w = await env.CORE.prepare("UPDATE reports SET status=? WHERE report_id=? AND status='held'").bind(action === "report_live" ? "live" : "removed", id).run();
+    r = !w.meta.changes ? did("That report isn't waiting any more, so nothing changed.", false) : did(action === "report_live" ? "Report counted." : "Report removed.");
   } else if (action === "cards_live" || action === "cards_remove") { // only the reports that were on the page, never ones that arrived since
     const ids = id.split(",").filter((x) => /^C[0-9A-F]{25}$/.test(x)).slice(0, 25);
     if (ids.length) await env.CORE.batch(ids.map((x) => env.CORE.prepare("UPDATE reports SET status=? WHERE report_id=? AND source='card' AND status='held'").bind(action === "cards_live" ? "live" : "removed", x)));
-    msg = `${ids.length} card report${ids.length === 1 ? "" : "s"} ${action === "cards_live" ? "counted" : "removed"}.`;
+    r = did(`${ids.length} card report${ids.length === 1 ? "" : "s"} ${action === "cards_live" ? "counted" : "removed"}.`);
   } else if (action === "cand_approve" || action === "cand_reject") {
     const c = await env.CORE.prepare("SELECT * FROM topic_candidates WHERE candidate_id=? AND status='queued'").bind(id).first<any>();
-    if (c && action === "cand_approve") {
-      let title = c.proposed_topic; try { title = JSON.parse(c.draft_json ?? "{}").title || title; } catch {}
-      if (c.lane && (await restrictedHold(env, c.proposed_topic, c.lane, title))) msg = "Restricted subject: it stays out of public topics. Reports stay kept.";
+    if (!c) r = did("That request was already decided, so nothing changed.", false);
+    else if (action === "cand_approve") {
+      let title = c.proposed_topic; try { title = JSON.parse(c.draft_json ?? "{}").title || title; } catch { /* no title */ }
+      if (c.lane && (await restrictedHold(env, c.proposed_topic, c.lane, title))) r = did("Restricted subject: it stays out of public topics. Reports stay kept.", false);
       else {
         await env.CORE.batch([
           env.CORE.prepare("INSERT OR IGNORE INTO topics (topic,lane,title,question,status,approved_by,approved_at) VALUES (?,?,?,?,'live',?,?)").bind(c.proposed_topic, c.lane ?? "other", title, title, `admin:${await sha(who)}`, Date.now()),
@@ -1427,19 +1419,18 @@ async function adminAction(req: Request, env: Env, who: string): Promise<Respons
           env.CORE.prepare("UPDATE topic_candidates SET status='approved', decided_by=?, decided_at=? WHERE candidate_id=?").bind(`admin:${await sha(who)}`, Date.now(), id),
           env.CORE.prepare("UPDATE reports SET status='live' WHERE topic=? AND status='held' AND source IS NOT 'card'").bind(c.proposed_topic),
         ]);
-        msg = "Topic approved and live.";
+        r = did("Topic approved and live.");
       }
-    } else if (c) {
+    } else {
       await env.CORE.prepare("UPDATE topic_candidates SET status='rejected', decided_by=?, decided_at=? WHERE candidate_id=?").bind(`admin:${await sha(who)}`, Date.now(), id).run();
-      msg = "Topic request rejected.";
+      r = did("Topic request rejected.");
     }
   } else if (action === "verify") {
-    const v = String(f.get("verdict") ?? "");
-    if (VERDICTS.includes(v)) await saveVerification(env, String(f.get("url") ?? ""), String(f.get("claim") ?? ""), v, lim(f.get("model"), 80), lim(f.get("note"), 300), lim(f.get("methods"), 200));
-    msg = "Source check saved.";
-  } else msg = "Unknown action.";
-  await adminAudit(env, who, action, { id });
-  return adminPage(env, who, msg);
+    if (!VERDICTS.includes(f.verdict) || !f.url || !f.claim) r = did("Pick a result first. Nothing was saved.", false);
+    else { await saveVerification(env, String(f.url), String(f.claim), f.verdict, lim(f.model, 80), lim(f.note, 300), lim(f.methods, 200)); r = did("Source check saved."); }
+  }
+  await adminAudit(env, who, action, { id, ok: r.ok });
+  return r;
 }
 async function saveVerification(env: Env, url: string, claim: string, verdict: string, model: string, note: string, methods = "") {
   await env.CORE.prepare("INSERT OR REPLACE INTO verifications (k,url,claim,verdict,model,note,checked_at,methods) VALUES (?,?,?,?,?,?,?,?)").bind(await verifKey(url, claim), url.slice(0, 500), claim.slice(0, 1000), verdict, model || null, note || null, Date.now(), methods.slice(0, 200) || null).run();
@@ -1465,7 +1456,7 @@ async function adminApi(req: Request, env: Env, who: string, which: string): Pro
   return j({ saved, errors });
 }
 // Public records on a topic page, clearly apart from people's own reports. Two kinds:
-// 1. rows saved through /admin after a source check (check mark, confirmed by a person);
+// 1. rows saved on the back end's Ethical Data tab after a source check (check mark, confirmed by a person);
 // 2. counts we read straight from a public database (src/public-records.json). These show a grey check
 //    (grey check), until a person confirms them.
 type SeedRecord = { id: string; kind?: "agency-notice" | "export" | "study" | "survey" | "report" | "filing"; by?: string; read?: "abstract" | "paper"; topics: readonly string[]; source: string; source_url: string; title: string; lines: readonly string[]; period?: string; counted: string; methods?: string; note?: string; check?: SourceCheck };
@@ -2705,7 +2696,7 @@ async function route(req: Request, env: Env, ctx?: ExecutionContext): Promise<Re
   if (p === "/4bfd41a15579bfb4dda0a7e5b1516d3f.txt") return new Response("4bfd41a15579bfb4dda0a7e5b1516d3f", { headers: { "content-type": "text/plain" } }); // IndexNow key (Bing, Yandex and others)
   if (p === "/favicon.ico") return Response.redirect(`${ORIGIN}/brand/icon-32.png`, 301);
   if (p === "/donate") return Response.redirect(`${ORIGIN}/support`, 301);
-  if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /my\nDisallow: /account\nDisallow: /search\nDisallow: /admin\n\nSitemap: ${ORIGIN}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
+  if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /my\nDisallow: /account\nDisallow: /search\n\nSitemap: ${ORIGIN}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
   if (p === "/sitemap.xml") {
     const urls = ["/", "/explore", "/report", "/anonymous", "/witness", "/how-we-check", ...(RESEARCH_PUBLIC ? ["/research", ...(REGISTRY as any[]).map((r) => `/research/${r.id}`)] : []), "/support", "/licenses", "/connect", "/guides", ...ARTICLES.map((a) => `/guides/${a.slug}`), "/how-we-count", "/about", "/terms", "/privacy", "/health-data-privacy", "/consent", ...browsePlaces().map((l) => `/${l}`)];
     const withData = await topicsWithData(env); // empty topic pages are left out (and carry noindex) until they show data
@@ -2743,13 +2734,13 @@ async function route(req: Request, env: Env, ctx?: ExecutionContext): Promise<Re
   if (p === "/account/verify") return privateContribution(withNoindex(await accountFactorVerify(req, env)));
   if (p === "/account/security") return privateContribution(withNoindex(await accountFactorSettings(req, env)));
   if (p === "/account" || p === "/account/create" || p === "/account/recover" || p === "/account/email") return privateContribution(withNoindex(await accountPage(req, env, p === "/account/create" ? "create" : p === "/account/recover" ? "reset" : "signin")));
-  if (p === "/admin" || p.startsWith("/admin/")) {
+  // There is no admin page on this site: it is a tab of Jordan's own back end (worker.ts, AdminDesk; 24 Dec). What is left here is
+  // the import tool's two addresses, which show nothing and take only a request that Cloudflare Access has signed.
+  if (req.method === "POST" && (p === "/admin/api/verifications" || p === "/admin/api/records")) {
     const who = await adminIdentity(req, env);
     if (!who) return notFound();
     await ensure(env);
-    if (p === "/admin") return req.method === "POST" ? adminAction(req, env, who) : adminPage(env, who);
-    if (req.method === "POST" && (p === "/admin/api/verifications" || p === "/admin/api/records")) return adminApi(req, env, who, p.endsWith("records") ? "records" : "verifications");
-    return notFound();
+    return adminApi(req, env, who, p.endsWith("records") ? "records" : "verifications");
   }
   if (p === "/how-we-check") return howWeCheck();
   if (!RESEARCH_PUBLIC && (p === "/research" || p.startsWith("/research/"))) return Response.redirect(`${ORIGIN}/`, 302);

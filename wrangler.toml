@@ -1,6 +1,6 @@
 # Ethical Data Source - Cloudflare Worker config (resources created 19 Dec 2026)
 name = "ethicaldatasource"
-main = "src/index.ts"
+main = "src/worker.ts"   # the site, plus the private door for the back end
 compatibility_date = "2026-12-01"
 # Top-level key: must sit above the first [table], or TOML files it under that table
 routes = [
