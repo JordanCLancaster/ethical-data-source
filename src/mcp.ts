@@ -28,9 +28,9 @@ export type McpDeps = {
 };
 
 const ORIGIN = "https://ethicaldatasource.com";
-const WIDGET_URI = "ui://widget/eds-card-v9.html"; // a new number each time the card changes, so apps don't keep showing a saved copy
-const OLD_WIDGET_URIS = ["ui://widget/eds-card-v2.html", "ui://widget/eds-card-v3.html", "ui://widget/eds-card-v4.html", "ui://widget/eds-card-v5.html", "ui://widget/eds-card-v6.html", "ui://widget/eds-card-v8.html"]; // still answer, for apps that saved an older tool list
-const FORM_WIDGET_URI = "ui://widget/eds-card-v10.html"; // the card with the report form; a new address so apps don't show a saved copy of the old one
+const WIDGET_URI = "ui://widget/eds-card-v11.html"; // a new number each time the card changes, so apps don't keep showing a saved copy
+const OLD_WIDGET_URIS = ["ui://widget/eds-card-v2.html", "ui://widget/eds-card-v3.html", "ui://widget/eds-card-v4.html", "ui://widget/eds-card-v5.html", "ui://widget/eds-card-v6.html", "ui://widget/eds-card-v8.html", "ui://widget/eds-card-v9.html", "ui://widget/eds-card-v10.html"]; // still answer, for apps that saved an older tool list
+const FORM_WIDGET_URI = "ui://widget/eds-card-v12.html"; // the card with the report form; a new address so apps don't show a saved copy of the old one
 const UI_MIME = "text/html;profile=mcp-app";
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const SERVER_INFO = { name: "ethical-data-source", title: "Ed's Ethical Data Source", version: "1.1.0" };
@@ -204,7 +204,7 @@ async function callTool(name: string, args: any, d: McpDeps, via: string) {
       _meta: { "eds/form": form },
     };
     return {
-      content: [{ type: "text", text: `${title}: ${reportUrl}\nNo account needed. Nothing has been submitted. ${ANON_NOTE}` }],
+      content: [{ type: "text", text: `${title}: ${reportUrl}\nPut this link in your reply too, because some apps don't open the button on the card.\nNo account needed. Nothing has been submitted. ${ANON_NOTE}` }],
       structuredContent: { kind: "report", title, reportUrl, anonNote: ANON_NOTE },
     };
   }
@@ -327,7 +327,7 @@ button.b.pri{background:var(--navy);border-color:var(--navy);color:var(--card)}b
 button.t{font:inherit;font-weight:600;background:none;border:0;padding:10px 0;min-height:44px;color:var(--navy);text-decoration:underline;cursor:pointer}
 button:focus-visible,textarea:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}h2:focus{outline:0}
 .small-top .ed{width:30px;height:32px}.small-top .brand{display:none}.small-top h1{font-size:15px}
-.study ul{list-style:disc;padding-left:18px;margin:6px 0}.study li{border:0;margin:4px 0;font-size:14px}.study .acts{flex-wrap:nowrap;align-items:center}.study .acts .b{font-size:14px;line-height:22px;padding:9px 12px;min-height:44px;white-space:nowrap}.rep{margin-left:auto}@media(max-width:340px){.study .acts{gap:5px}.study .acts .b{font-size:13px;padding:9px}}[hidden]{display:none!important}
+.study ul{list-style:disc;padding-left:18px;margin:6px 0}.study li{border:0;margin:4px 0;font-size:14px}.study .acts{flex-wrap:nowrap;align-items:center}.study .acts .b{font-size:14px;line-height:22px;padding:9px 12px;min-height:44px;white-space:nowrap}.rep{margin-left:auto}.lnk{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:13px;color:var(--mut)}.lnk div{display:flex;gap:8px;margin-top:6px;align-items:center;flex-wrap:wrap}.lnk a.b{min-height:44px;line-height:26px}.lnk input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--mut);border-radius:8px;padding:8px 10px;min-height:44px}@media(max-width:340px){.study .acts{gap:5px}.study .acts .b{font-size:13px;padding:9px}}[hidden]{display:none!important}
 /*form*/.opts{display:grid;gap:8px;margin:8px 0}.opts.two{grid-template-columns:1fr 1fr}
 .opts button{font:inherit;font-size:14px;line-height:1.3;text-align:left;min-height:46px;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:transparent;color:inherit;cursor:pointer}
 .opts button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:var(--card);font-weight:700}
@@ -348,7 +348,7 @@ function send(m){try{window.parent.postMessage(m,"*")}catch(x){}}
 function req(method,params,ms){var id=nextId++;send({jsonrpc:"2.0",id:id,method:method,params:params});return new Promise(function(r){pending[id]=r;setTimeout(function(){if(pending[id]){delete pending[id];r(null)}},ms||4000)})}
 function head(title,sub){return '<div class="top">'+ed+'<div><div class="brand">Ed\\'s Ethical Data Source'+(sub?' · '+e(sub):'')+'</div><h1>'+e(title)+'</h1></div></div>'}
 // One thing on the screen at a time (Jordan, 23 Dec): Claude cuts off a card that is too tall on a phone, and a card can't scroll.
-var F=null,S=null;
+var F=null,S=null,direct=false;
 function btn(act,label,cls){return '<button type="button" class="'+(cls||"b")+'" data-act="'+act+'">'+e(label)+'</button>'}
 // Emergency help is one tiny line at the top (Jordan, 23 Dec). The app's own answer still gives every number in full.
 function em(d){var m=d.emergency;return m?'<p class="em"><strong>Emergency?</strong> '+(m.brief||m.lines.slice(0,2)).map(function(l){return link(l.href,l.label)}).join(" ")+'</p>':""}
@@ -434,9 +434,20 @@ function render(d,meta){
  if(d.results.length)h+='<ul>'+d.results.slice(0,4).map(function(r){return '<li><a href="'+e(safe(r.url))+'" target="_blank" rel="noopener noreferrer">'+e(r.title)+'</a></li>'}).join("")+'</ul>';
  app.innerHTML=h+'<div class="acts">'+a(d.newTopicUrl,"Start a new topic on the website")+'</div>';size();
 }
-app.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("a");if(!t)return;var u=t.getAttribute("href");if(!u||u==="#"){ev.preventDefault();return}
- if(window.openai&&window.openai.openExternal){ev.preventDefault();window.openai.openExternal({href:u});return}
- ev.preventDefault();req("ui/open-link",{url:u}).then(function(r){if(r===null)window.open(u,"_blank","noopener")})});
+app.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("a");if(!t)return;var u=t.getAttribute("href");if(!u||u==="#"){ev.preventDefault();return}if(t.id==="lnko")return; // a plain browser link, on purpose
+ var web=u.indexOf("https:")===0;if(web&&direct){setTimeout(function(){stuck(u)},1500);return} // this app says it can't open links for us: let the browser do it
+ ev.preventDefault();var late=web&&setTimeout(function(){stuck(u)},1500);
+ if(window.openai&&window.openai.openExternal){window.openai.openExternal({href:u});return}
+ req("ui/open-link",{url:u}).then(function(r){if(r===null){try{window.open(u,"_blank","noopener")}catch(x){}}if(web&&(r===null||r.isError)){clearTimeout(late);stuck(u)}})});
+// Some apps refuse to open a link, or do nothing and say it worked. So the address is always there to copy (Jordan, 24 Dec).
+function stuck(u){var o=document.getElementById("lnk");if(o)o.parentNode.removeChild(o);
+ app.insertAdjacentHTML("beforeend",'<div id="lnk" class="lnk" role="status"><div><span>Didn\\'t open?</span><a class="b pri" id="lnko" href="'+e(u)+'" target="_blank" rel="noopener noreferrer">Open in your browser</a></div><div><input id="lnku" aria-label="Link to copy" readonly value="'+e(u)+'"><button type="button" class="b" id="lnkc">Copy</button></div></div>');
+ var i=document.getElementById("lnku"),b=document.getElementById("lnkc");
+ function pick(){i.focus();i.select();i.setSelectionRange(0,u.length)}
+ i.addEventListener("focus",function(){i.select()});
+ b.addEventListener("click",function(){pick();var ok=false;try{ok=document.execCommand("copy")}catch(x){}
+  if(ok){b.textContent="Copied";return}
+  var c=navigator.clipboard;if(c&&c.writeText)c.writeText(u).then(function(){b.textContent="Copied"},function(){b.textContent="Selected"});else b.textContent="Selected"});size()}
 function size(){send({jsonrpc:"2.0",method:"ui/notifications/size-changed",params:{width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight}})}
 window.addEventListener("message",function(ev){
  if(ev.source!==window.parent)return;var m=ev.data;if(!m||m.jsonrpc!=="2.0")return;
@@ -447,7 +458,7 @@ window.addEventListener("message",function(ev){
 function missing(){app.innerHTML=head("We couldn\\'t find that topic")+'<div class="acts">'+a("https://ethicaldatasource.com/","Search on our website","pri")+'</div>';size()}
 function theme(c){if(c&&c.theme)document.documentElement.className=c.theme==="dark"?"dark":""}
 req("ui/initialize",{protocolVersion:"2026-01-26",appInfo:{name:"eds-card",version:"1.0.0"},appCapabilities:{}}).then(function(r){
- if(r){theme(r.hostContext);send({jsonrpc:"2.0",method:"ui/notifications/initialized",params:{}})}
+ if(r){theme(r.hostContext);var hc=r.hostCapabilities;direct=!!hc&&!hc.openLinks&&!(window.openai&&window.openai.openExternal);send({jsonrpc:"2.0",method:"ui/notifications/initialized",params:{}})}
 });
 var shown=null;
 function fromOpenAI(){var o=window.openai;if(o){if(o.theme)theme({theme:o.theme});if(o.toolOutput&&o.toolOutput!==shown){shown=o.toolOutput;render(o.toolOutput,o.toolResponseMetadata)}}}
