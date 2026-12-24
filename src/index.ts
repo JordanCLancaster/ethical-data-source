@@ -240,6 +240,7 @@ const DDL = [
   `CREATE TABLE IF NOT EXISTS account_email_send_limits (email_hash TEXT PRIMARY KEY, bucket INTEGER NOT NULL, uses INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS account_report_preferences (account_id TEXT PRIMARY KEY NOT NULL REFERENCES accounts(account_id) ON DELETE CASCADE, save_by_default INTEGER NOT NULL CHECK (save_by_default IN (0,1)))`,
   `CREATE TABLE IF NOT EXISTS account_reports (account_id TEXT NOT NULL, report_id TEXT NOT NULL, PRIMARY KEY (account_id, report_id))`,
+  `CREATE TABLE IF NOT EXISTS connector_use (day TEXT NOT NULL, app TEXT NOT NULL, tool TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, app, tool))`,
   `CREATE TABLE IF NOT EXISTS followup_stats (variant TEXT NOT NULL, step INTEGER NOT NULL, month TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (variant, step, month))`,
   `CREATE TABLE IF NOT EXISTS tokens (h TEXT PRIMARY KEY, val TEXT NOT NULL)`, // hashed report codes + follow-up tokens (moved off KV 19 Dec: KV free = 1,000 writes/day)
   `CREATE TABLE IF NOT EXISTS verifications (k TEXT PRIMARY KEY, url TEXT NOT NULL, claim TEXT NOT NULL, verdict TEXT NOT NULL, model TEXT, note TEXT, checked_at INTEGER NOT NULL)`, // AI source checks (Jordan, 19 Dec)
@@ -483,7 +484,7 @@ main{padding-top:4px}.hero{padding:14px 0 4px}.hero h1{font-size:clamp(24px,4.4v
 .banner{padding:10px 12px;margin:10px 0}.banner h2{font-size:1.0625rem;margin:0 0 6px}.banner .btn{padding:8px 12px;font-size:0.9375rem}.banner .small{margin:6px 0 0}
 .stat{padding:12px;margin:14px 0}.stat strong{font-size:1.25rem}
 @media(max-width:599px){.banner .btns{gap:6px}.banner .btn{flex:1 1 auto;text-align:center}}
-.tgrp.none{display:none}.tmore{max-width:760px;margin:0 0 10px}.tmore>summary{cursor:pointer;display:flex;align-items:center;min-height:48px;padding:8px 12px;font-weight:700;color:#0C4A6E;text-decoration:underline;text-underline-offset:3px}.tmore[open]>summary{color:#475569}
+.tgrp.none{display:none}.use{border-collapse:collapse;min-width:680px}.use th,.use td{padding:8px 12px;border-bottom:1px solid #E2E8F0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.use th:first-child{text-align:left}.tmore{max-width:760px;margin:0 0 10px}.tmore>summary{cursor:pointer;display:flex;align-items:center;min-height:48px;padding:8px 12px;font-weight:700;color:#0C4A6E;text-decoration:underline;text-underline-offset:3px}.tmore[open]>summary{color:#475569}
 .herogrid>div{min-width:0}.tbs:empty{display:none}.tgrp .trow .lic{display:none}
 @media(max-width:599px){.trow .tq{display:none}.trow{min-height:44px;padding:8px 10px}.ttl{font-size:1rem}.tile .ttl{font-size:0.9375rem}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chips a{white-space:nowrap}}
 
@@ -1358,6 +1359,8 @@ async function adminPage(env: Env, who: string, msg = "") {
   const btn = (action: string, id: string, label: string, cls = "out") => `<form method="post" action="/admin" style="display:inline"><input type="hidden" name="action" value="${action}"><input type="hidden" name="id" value="${esc(id)}"><button class="btn ${cls}" style="padding:6px 12px;font-size:15px">${label}</button></form>`;
   const eraseBtn = (id: string) => `<details style="margin-top:6px"><summary class="small">Under 18, or must be deleted?</summary><form method="post" action="/admin"><input type="hidden" name="action" value="report_erase"><input type="hidden" name="id" value="${esc(id)}"><label class="small"><input type="checkbox" name="sure" value="1" required> Erase this report and every copy. This can't be undone.</label> <button class="btn red" style="padding:6px 12px;font-size:15px">Erase for good</button></form></details>`;
   const paused = await pausedDeletions(env);
+  const use = await connectorUse(env), sent = new Map(viaRows.map((r) => [r.via, r.n]));
+  const useRows = [...use, ...viaRows.filter((r) => !use.some((u) => u.app === r.via)).map((r) => ({ app: r.via, today: 0, week: 0, month: 0, total: 0, searches: 0, topics: 0, reports: 0 }))];
   const heldContent = (r: any) => {
     if (r.source === "card") {
       let a: Record<string, string> = {}; try { a = JSON.parse(r.closed_answers ?? "{}"); } catch { /* shown without answers */ }
@@ -1374,7 +1377,8 @@ async function adminPage(env: Env, who: string, msg = "") {
   return withNoindex(page("Admin", `<h1>Admin</h1><p class="small">Signed in as ${esc(who)} through Cloudflare Access.</p>${msg ? `<p class="warn">${esc(msg)}</p>` : ""}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${stat("Reports counted", live)}${stat("Held for review", held)}${stat("Waiting for outcome", pending)}${stat("New this week", week)}${stat("New topic requests", cands)}${stat("Public records", refs)}</div>
 ${paused.length ? `<div class="card"><h2 style="margin-top:0">Deletions on hold: ${paused.length}${paused.length >= 300 ? " or more" : ""}</h2><p class="small">More than ${MASS_DELETE_PER_HOUR} came in within an hour, so erasing stopped in case someone was misusing codes. These reports are already hidden. Release them if the requests look real. They're then erased ${graceDays(env)} days after each person asked, and people can still undo until then.</p>${btn("release_deletions", "", "Release them", "")}</div>` : ""}
-<h2>Reports from AI apps</h2>${viaRows.length ? `<ul class="list">${viaRows.map((r) => `<li>${esc(VIA[r.via] ?? r.via)}: <strong>${r.n}</strong></li>`).join("")}</ul>` : `<p>None yet.</p>`}
+<h2>AI app use</h2><p class="small">How many times each app looked something up here. It counts uses, not people, and includes our own tests. Counting began December 24, 2026. For active users in Claude, see <a href="https://claude.ai/directory/manage" rel="noopener">the listing page</a>.</p>
+${useRows.length ? `<div style="overflow-x:auto" tabindex="0" role="region" aria-label="AI app use"><table class="use"><thead><tr><th scope="col">App</th><th scope="col">Today</th><th scope="col">7 days</th><th scope="col">30 days</th><th scope="col">All time</th><th scope="col">Searches</th><th scope="col">Topics opened</th><th scope="col">Report links</th><th scope="col">Reports sent</th></tr></thead><tbody>${useRows.map((r) => `<tr><th scope="row">${esc(r.app === "ai-app" ? "Other or unknown" : VIA[r.app] ?? r.app)}</th>${[r.today, r.week, r.month, r.total, r.searches, r.topics, r.reports, sent.get(r.app) ?? 0].map((x) => `<td>${Number(x).toLocaleString("en-US")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p>None yet.</p>`}
 <h2>Held reports</h2><p class="small">Held by the automatic checks (repeats, bursts, spam, restricted subjects) or because they're on a new topic. Restricted subjects (kids, self-harm, overdose) stay out of public numbers even if kept.</p>
 ${heldRows.length ? `<ul class="trows">${heldRows.map((r: any) => `<li><div class="trow" style="display:block"><strong>${esc(r.topic)}</strong> <span class="small">${esc(r.period_month)} · weight ${esc(r.trust_weight)}</span>${heldContent(r)}${btn("report_live", r.report_id, "Count it", "")} ${btn("report_remove", r.report_id, "Remove")}${eraseBtn(r.report_id)}</div></li>`).join("")}</ul>` : `<p>Nothing held.</p>`}
 ${cardRows.length ? `<h2>Sent from AI app cards</h2><p class="small">These had no "are you a person" check. None of them count until you say so.</p><ul class="trows">${cardRows.map((r: any) => `<li><div class="trow" style="display:block"><strong>${esc(r.topic)}</strong> <span class="small">${esc(r.period_month)} · weight ${esc(r.trust_weight)}</span>${heldContent(r)}${btn("report_live", r.report_id, "Count it", "")} ${btn("report_remove", r.report_id, "Remove")}${eraseBtn(r.report_id)}</div></li>`).join("")}</ul><p>${btn("cards_live", cardRows.filter((r: any) => !r.flag).map((r: any) => r.report_id).join(","), "Count all shown", "")} ${btn("cards_remove", cardRows.map((r: any) => r.report_id).join(","), "Remove all shown")}</p>` : ""}
@@ -2627,7 +2631,7 @@ function secure(res: Response): Response {
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
 }
 
-async function route(req: Request, env: Env): Promise<Response> {
+async function route(req: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
   const url = new URL(req.url);
   // A connector sends POSTs, and a redirect breaks those, so /mcp answers on www and in any letter case (Jordan hit this on 23 Dec).
   const mcpPath = /^\/mcp(\/[a-z-]+)?\/*$/i.test(url.pathname);
@@ -2657,6 +2661,7 @@ async function route(req: Request, env: Env): Promise<Response> {
       guide: (t) => { const g = guideFor(t); return g ? { title: g.title, url: `${ORIGIN}/guides/${g.slug}` } : null; },
       areaOf: (t) => placeName(placeOf(t)),
       card: await cardDeps(env, req),
+      used: (app, tool) => { const p = countUse(env, app, tool); ctx?.waitUntil(p); },
     });
   }
   if (req.method === "POST") {
@@ -2775,6 +2780,22 @@ async function route(req: Request, env: Env): Promise<Response> {
   return notFound();
 }
 
+// ---------------- how much the connector gets used ----------------
+// One number per app, per tool, per day (Jordan, 24 Dec). Never who asked, what they asked or which topic it was: topics here can be about health.
+const usDay = (at = Date.now()) => new Date(at).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+async function countUse(env: Env, app: string, tool: string): Promise<void> {
+  try {
+    await env.CORE.prepare("INSERT INTO connector_use (day,app,tool,n) VALUES (?,?,?,1) ON CONFLICT(day,app,tool) DO UPDATE SET n=n+1").bind(usDay(), app, tool).run();
+  } catch (e) { console.error("connector count failed", e); } // a missed count never costs someone their answer
+}
+type UseRow = { app: string; today: number; week: number; month: number; total: number; searches: number; topics: number; reports: number };
+async function connectorUse(env: Env): Promise<UseRow[]> {
+  const day = 86400000, now = Date.now();
+  return (await env.CORE.prepare(`SELECT app, SUM(CASE WHEN day=?1 THEN n ELSE 0 END) AS today, SUM(CASE WHEN day>=?2 THEN n ELSE 0 END) AS week, SUM(CASE WHEN day>=?3 THEN n ELSE 0 END) AS month, SUM(n) AS total,
+    SUM(CASE WHEN tool='search_topics' THEN n ELSE 0 END) AS searches, SUM(CASE WHEN tool='get_topic_result' THEN n ELSE 0 END) AS topics, SUM(CASE WHEN tool='start_report' THEN n ELSE 0 END) AS reports
+    FROM connector_use GROUP BY app ORDER BY month DESC, total DESC`).bind(usDay(now), usDay(now - 6 * day), usDay(now - 29 * day)).all<UseRow>()).results ?? [];
+}
+
 // ---------------- erasing a report ----------------
 // Everything we hold about one report: the original copy, any follow-up notes, the row, its follow-up link and email, its place in an account,
 // and the new-topic request it came with if nobody else reported it. Originals go first, so a failed run can simply be run again.
@@ -2874,13 +2895,13 @@ async function runCron(env: Env) {
 }
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     try {
       if (req.method === "HEAD") {
         const r = secure(await ogUrl(req, await viaPage(new Request(req.url), await route(new Request(req.url, { method: "GET", headers: req.headers }), env))));
         return new Response(null, { status: r.status, headers: r.headers });
       }
-      return secure(await ogUrl(req, await viaPage(req, await route(req, env))));
+      return secure(await ogUrl(req, await viaPage(req, await route(req, env, ctx))));
     } catch (e) {
       console.error(e);
       return secure(new Response("Something went wrong on our side. Please try again.", { status: 500 }));

@@ -27,7 +27,7 @@ It has three tools. All of them only read. None can send, change or delete anyth
 - **Start a report:** gives you a link to our website. Reports are only made here, never inside the chat.
 
 ## Your privacy
-- Claude sends us a few search words or a topic name, not your whole chat. We use them to answer and don't save them.
+- Claude sends us a few search words or a topic name, not your whole chat. We use them to answer and don't save them. We keep a daily total of how often each app uses these tools, with no words, topics or people in it.
 - If you follow a link from the app to our form, we save which app it was with your report. The form tells you, and you can leave it out.
 - We use your connection's address for a moment to stop overuse.
 - What you type into an AI app is handled by the company that runs it, under its own rules, so it isn't anonymous. For the most private report, use this website directly. See [how to stay anonymous](/anonymous).
