@@ -56,16 +56,19 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
   var all = [].slice.call(form.querySelectorAll(".qstep"));
   var prog = form.querySelector(".qprog"), nav = form.querySelector(".qnav"), back = form.querySelector(".qback");
   var msIn = form.querySelector("input[name=ms]"), started = 0, cur = 0, mode = "";
+  var shortBtn = form.querySelector(".qshort"), shortIn = form.querySelector("input[name=short]"), quit = -1; // quit: the question they stopped at
+  function given(s) { var t = s.querySelector("textarea"); return !!s.querySelector("input[type=radio]:checked") || !!(t && t.value.trim()); }
   function live() { return all.filter(function (s) { var o = s.getAttribute("data-only"); return !o || o === mode; }); }
   function show(i) {
     var steps = live(); cur = Math.max(0, Math.min(i, steps.length - 1));
     all.forEach(function (s) {
       var on = s === steps[cur]; s.classList.toggle("on", on);
-      var skip = steps.indexOf(s) < 0; // answers for skipped steps are left out entirely
+      var skip = steps.indexOf(s) < 0 || (quit >= 0 && s !== steps[steps.length - 1] && !given(s)); // answers for skipped steps are left out entirely
       [].forEach.call(s.querySelectorAll("input,textarea,button"), function (el) { if (skip) { if (!el.disabled) { el.disabled = true; el.setAttribute("data-skipd", "1"); } } else if (el.getAttribute("data-skipd")) { el.disabled = false; el.removeAttribute("data-skipd"); } });
     });
     prog.hidden = false; nav.hidden = cur === 0;
-    prog.innerHTML = "Question " + (cur + 1) + " of " + steps.length + '<span class="qbar"><i style="width:' + Math.round(100 * (cur + 1) / steps.length) + '%"></i></span>';
+    if (shortBtn) shortBtn.hidden = quit >= 0 || cur < 2 || cur >= steps.length - 1;
+    if (quit >= 0) { prog.textContent = "Last step"; } else prog.innerHTML = "Question " + (cur + 1) + " of " + steps.length + '<span class="qbar"><i style="width:' + Math.round(100 * (cur + 1) / steps.length) + '%"></i></span>';
     var lg = steps[cur].querySelector("legend"); if (lg && cur > 0) { lg.tabIndex = -1; lg.focus({ preventScroll: true }); }
     var top = form.getBoundingClientRect().top + window.scrollY - 90; if (window.scrollY > top) window.scrollTo({ top: top });
   }
@@ -83,7 +86,9 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
   // "Something else": typing picks the option, and a Next button appears (no auto-advance while typing).
   function showNext(el) { var st = el.closest(".qstep"); if (st && !st.querySelector(".qnext")) { var b = document.createElement("button"); b.type = "button"; b.className = "btn out qnext"; b.textContent = "Next"; b.style.marginTop = "6px"; st.appendChild(b); } }
   form.addEventListener("input", function (ev) { var el = ev.target; if (el && el.type === "text" && el.name && el.name.indexOf("ao_") === 0) { var r = el.parentNode.querySelector("input[type=radio]"); if (r && !r.checked) { r.checked = true; if (!started) started = Date.now(); } showNext(r); } });
-  back.addEventListener("click", function () { show(cur - 1); });
+  back.addEventListener("click", function () { var to = cur - 1; if (quit >= 0) { to = quit; quit = -1; if (shortIn) shortIn.value = ""; } show(to); });
+  // "Finish early": straight to the last step with whatever they've answered. Back returns to the question they left.
+  if (shortBtn) shortBtn.addEventListener("click", function () { quit = cur; shortIn.value = "1"; show(live().length - 1); });
   form.addEventListener("submit", function () { if (started) msIn.value = String(Date.now() - started); });
   show(0);
   // Answers given to Ed in the side chat: put them in, then open the last step. Nothing is sent until the

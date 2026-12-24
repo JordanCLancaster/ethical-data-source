@@ -56,7 +56,7 @@ const PETS: QSet = {
   ],
   mismatch: (a) => {
     if ((a.species === "cat" || a.species === "bird" || a.species === "small" || a.species === "reptile") && (a.size === "large" || a.size === "giant")) return "You picked a small kind of animal and a large size.";
-    if (a.species === "bird" && a.size !== "tiny" && a.size !== "toy") return "Most pet birds are under 2 lb.";
+    if (a.species === "bird" && a.size && a.size !== "tiny" && a.size !== "toy") return "Most pet birds are under 2 lb.";
     return null;
   },
 };
