@@ -1390,36 +1390,80 @@ ${cardRows.length ? `<h2>Sent from AI app cards</h2><p class="small">These had n
 <div style="overflow-x:auto"><table class="list" style="width:100%;border-collapse:collapse;font-size:15px"><tr><th align="left">Guide</th><th align="left">Source</th><th align="left">Result</th><th align="left">Set</th></tr>${claimRows.map((c) => `<tr style="border-top:1px solid #E2E8F0"><td>${esc(c.guide)}</td><td><a href="${esc(c.url)}" rel="noopener">${esc(c.name)}</a></td><td>${c.v ? `${esc(c.v.verdict)}${c.v.model ? ` · ${esc(c.v.model)}` : ""}` : "not checked"}</td><td><form method="post" action="/admin" style="display:flex;gap:4px;flex-wrap:wrap"><input type="hidden" name="action" value="verify"><input type="hidden" name="url" value="${esc(c.url)}"><input type="hidden" name="claim" value="${esc(c.claim)}"><select name="verdict">${VERDICTS.map((v) => `<option${c.v?.verdict === v ? " selected" : ""}>${v}</option>`).join("")}</select><input name="model" placeholder="AI model used" value="${esc(c.v?.model ?? "")}" style="width:140px"><input name="methods" placeholder="Methods, e.g. M3 M4 M8" style="width:150px"><button class="btn out" style="padding:4px 10px;font-size:14px">Save</button></form></td></tr>`).join("")}</table></div>
 <h2 class="icon-heading">${icon("files")} Public records</h2><p class="small">${refs} records loaded. Load through <code>POST /admin/api/records</code>; only records marked supported or partly show on topic pages.</p>`));
 }
-async function adminAction(req: Request, env: Env, who: string): Promise<Response> {
-  const f = await req.formData();
-  const action = String(f.get("action") ?? ""), id = String(f.get("id") ?? "");
-  let msg = "Done.";
-  if (action === "report_live" || action === "report_remove") {
-    await env.CORE.prepare("UPDATE reports SET status=? WHERE report_id=? AND status='held'").bind(action === "report_live" ? "live" : "removed", id).run();
-    msg = action === "report_live" ? "Report counted." : "Report removed.";
-  } else if (action === "report_erase" || action === "code_erase") {
+// What the Ethical Data tab of Jordan's own back end shows (backend.propertymgmtbot.com, 24 Dec). It asks through a private
+// door between the two Workers (worker.ts, AdminDesk), which has no web address. Plain facts only: that site draws the page.
+export async function adminView(env: Env) {
+  await ensure(env);
+  const n = async (q: string, ...b: unknown[]) => ((await env.CORE.prepare(q).bind(...b).first<{ n: number }>())?.n ?? 0);
+  const rows = async (q: string, ...b: unknown[]) => (await env.CORE.prepare(q).bind(...b).all<any>()).results ?? [];
+  const [live, held, pending, week, topics, records] = await Promise.all([
+    n("SELECT COUNT(*) AS n FROM reports WHERE status='live'"), n("SELECT COUNT(*) AS n FROM reports WHERE status='held'"),
+    n("SELECT COUNT(*) AS n FROM reports WHERE status='pending'"), n("SELECT COUNT(*) AS n FROM reports WHERE created_at > ?", Date.now() - 7 * 86400000),
+    n("SELECT COUNT(*) AS n FROM topic_candidates WHERE status='queued'"), n("SELECT COUNT(*) AS n FROM ref_records"),
+  ]);
+  const sent: { via: string; n: number }[] = await rows("SELECT json_extract(extra_json,'$.via') AS via, COUNT(*) AS n FROM reports WHERE json_extract(extra_json,'$.via') IS NOT NULL AND status IN ('live','held','pending') GROUP BY 1 ORDER BY n DESC");
+  const use = await connectorUse(env), none = { today: 0, week: 0, month: 0, total: 0, searches: 0, topics: 0, reports: 0 };
+  const apps = [...use, ...sent.filter((r) => !use.some((u) => u.app === r.via)).map((r) => ({ app: r.via, ...none }))]
+    .map((u) => ({ ...u, name: u.app === "ai-app" ? "Other or unknown" : VIA[u.app] ?? u.app, sent: sent.find((r) => r.via === u.app)?.n ?? 0 }));
+  const COLS = "report_id,topic,lane,period_month,trust_weight,free_text_scrub,outcome,json_extract(extra_json,'$.via') AS via,json_extract(extra_json,'$.flag') AS flag";
+  // Structured answers are read only where the page shows them: card reports, and package theft.
+  const heldRows = await rows(`SELECT ${COLS}, CASE WHEN topic=? THEN subject_json ELSE NULL END AS answers FROM reports WHERE status='held' AND source IS NOT 'card' ORDER BY rowid DESC LIMIT 25`, PORCH_THEFT_TOPIC);
+  const cardRows = await rows(`SELECT ${COLS}, subject_json AS answers FROM reports WHERE status='held' AND source='card' ORDER BY rowid DESC LIMIT 25`);
+  const report = (r: any, card: boolean) => {
+    let a: Record<string, string> = {}; try { a = JSON.parse(r.answers ?? "{}") ?? {}; } catch { /* shown without answers */ }
+    const qs = r.answers ? questionsFor(r.topic, card ? r.lane : "other").qs : [];
+    return { id: r.report_id, topic: r.topic, month: r.period_month, weight: r.trust_weight, words: String(r.free_text_scrub ?? ""),
+      answers: qs.filter((q) => a[q.id]).map((q) => ({ q: q.q, a: q.opts.find(([k]) => k === a[q.id])?.[1] ?? a[q.id] })),
+      ...(card ? { from: VIA[r.via] ?? "an AI app", outcome: outcomeChoices(r.topic).find(([k]) => k === r.outcome)?.[1] ?? r.outcome, flag: r.flag ?? null } : {}) };
+  };
+  const cands = await rows("SELECT candidate_id,proposed_topic,lane,draft_json,demand FROM topic_candidates WHERE status='queued' ORDER BY created_at DESC LIMIT 25");
+  const misses = await rows("SELECT phrase_norm,hits FROM search_misses ORDER BY hits DESC, last_seen DESC LIMIT 20");
+  const checked = new Map((await rows("SELECT k,verdict,model,methods FROM verifications")).map((r: any) => [r.k, r]));
+  const checks = await Promise.all(ARTICLES.flatMap((x) => x.sources.map(async (c) => {
+    const v = checked.get(await verifKey(c.url, c.note));
+    return { guide: x.slug, name: c.name, url: c.url, claim: c.note, verdict: v?.verdict ?? null, model: v?.model ?? null, methods: v?.methods ?? null };
+  })));
+  return {
+    counts: { live, held, pending, week, topics, records }, apps, countingSince: "2026-12-24",
+    paused: { n: (await pausedDeletions(env)).length, perHour: MASS_DELETE_PER_HOUR, days: graceDays(env) },
+    held: heldRows.map((r) => report(r, false)), cards: cardRows.map((r) => report(r, true)),
+    topics: cands.map((c) => { let title = ""; try { title = JSON.parse(c.draft_json ?? "{}").title ?? ""; } catch { /* no title */ } return { id: c.candidate_id, topic: c.proposed_topic, title: title || c.proposed_topic, lane: LANES[c.lane] ?? c.lane ?? "", demand: c.demand }; }),
+    misses: misses.map((m) => ({ phrase: m.phrase_norm, hits: m.hits })), checks, verdicts: VERDICTS,
+  };
+}
+type Did = { ok: boolean; msg: string };
+const did = (msg: string, ok = true): Did => ({ ok, msg });
+export async function adminDo(env: Env, who: string, f: Record<string, string>): Promise<Did> {
+  await ensure(env);
+  const action = String(f.action ?? ""), id = String(f.id ?? "");
+  if (action === "report_erase" || action === "code_erase") {
     // Our policy: a report from someone under 18 is deleted, not just hidden. This also answers deletion requests sent by email.
-    const target = action === "report_erase" ? id : await tokGet(env, `code:${await sha(String(f.get("code") ?? "").trim().toUpperCase().replace(/\s+/g, ""))}`);
-    if (f.get("sure") !== "1") msg = "Tick the box first. Nothing was erased.";
-    else if (!target) msg = "That code didn't match a report. Nothing was erased.";
-    else msg = (await eraseReport(env, target)) ? "Report erased for good." : "That report was already erased.";
-    await adminAudit(env, who, action, { report: target ? await sha(target) : null });
-    return adminPage(env, who, msg);
-  } else if (action === "release_deletions") {
+    const target = action === "report_erase" ? id : await tokGet(env, `code:${await sha(String(f.code ?? "").trim().toUpperCase().replace(/\s+/g, ""))}`);
+    const r = f.sure !== "1" ? did("Tick the box first. Nothing was erased.", false) : !target ? did("That code didn't match a report. Nothing was erased.", false)
+      : (await eraseReport(env, target)) ? did("Report erased for good.") : did("That report was already erased.");
+    await adminAudit(env, who, action, { report: target ? await sha(target) : null, ok: r.ok });
+    return r;
+  }
+  if (action === "release_deletions") {
     const list = await pausedDeletions(env);
     for (const [k, d] of list) await env.VAULT.put(k, JSON.stringify({ ...d, frozen: false }));
-    msg = `${list.length} deletion${list.length === 1 ? "" : "s"} released.`;
     await adminAudit(env, who, action, { released: list.length });
-    return adminPage(env, who, msg);
+    return did(`${list.length} deletion${list.length === 1 ? "" : "s"} released.`);
+  }
+  let r = did("Unknown action.", false);
+  if (action === "report_live" || action === "report_remove") {
+    const w = await env.CORE.prepare("UPDATE reports SET status=? WHERE report_id=? AND status='held'").bind(action === "report_live" ? "live" : "removed", id).run();
+    r = !w.meta.changes ? did("That report isn't waiting any more, so nothing changed.", false) : did(action === "report_live" ? "Report counted." : "Report removed.");
   } else if (action === "cards_live" || action === "cards_remove") { // only the reports that were on the page, never ones that arrived since
     const ids = id.split(",").filter((x) => /^C[0-9A-F]{25}$/.test(x)).slice(0, 25);
     if (ids.length) await env.CORE.batch(ids.map((x) => env.CORE.prepare("UPDATE reports SET status=? WHERE report_id=? AND source='card' AND status='held'").bind(action === "cards_live" ? "live" : "removed", x)));
-    msg = `${ids.length} card report${ids.length === 1 ? "" : "s"} ${action === "cards_live" ? "counted" : "removed"}.`;
+    r = did(`${ids.length} card report${ids.length === 1 ? "" : "s"} ${action === "cards_live" ? "counted" : "removed"}.`);
   } else if (action === "cand_approve" || action === "cand_reject") {
     const c = await env.CORE.prepare("SELECT * FROM topic_candidates WHERE candidate_id=? AND status='queued'").bind(id).first<any>();
-    if (c && action === "cand_approve") {
-      let title = c.proposed_topic; try { title = JSON.parse(c.draft_json ?? "{}").title || title; } catch {}
-      if (c.lane && (await restrictedHold(env, c.proposed_topic, c.lane, title))) msg = "Restricted subject: it stays out of public topics. Reports stay kept.";
+    if (!c) r = did("That request was already decided, so nothing changed.", false);
+    else if (action === "cand_approve") {
+      let title = c.proposed_topic; try { title = JSON.parse(c.draft_json ?? "{}").title || title; } catch { /* no title */ }
+      if (c.lane && (await restrictedHold(env, c.proposed_topic, c.lane, title))) r = did("Restricted subject: it stays out of public topics. Reports stay kept.", false);
       else {
         await env.CORE.batch([
           env.CORE.prepare("INSERT OR IGNORE INTO topics (topic,lane,title,question,status,approved_by,approved_at) VALUES (?,?,?,?,'live',?,?)").bind(c.proposed_topic, c.lane ?? "other", title, title, `admin:${await sha(who)}`, Date.now()),
@@ -1427,19 +1471,21 @@ async function adminAction(req: Request, env: Env, who: string): Promise<Respons
           env.CORE.prepare("UPDATE topic_candidates SET status='approved', decided_by=?, decided_at=? WHERE candidate_id=?").bind(`admin:${await sha(who)}`, Date.now(), id),
           env.CORE.prepare("UPDATE reports SET status='live' WHERE topic=? AND status='held' AND source IS NOT 'card'").bind(c.proposed_topic),
         ]);
-        msg = "Topic approved and live.";
+        r = did("Topic approved and live.");
       }
-    } else if (c) {
+    } else {
       await env.CORE.prepare("UPDATE topic_candidates SET status='rejected', decided_by=?, decided_at=? WHERE candidate_id=?").bind(`admin:${await sha(who)}`, Date.now(), id).run();
-      msg = "Topic request rejected.";
+      r = did("Topic request rejected.");
     }
   } else if (action === "verify") {
-    const v = String(f.get("verdict") ?? "");
-    if (VERDICTS.includes(v)) await saveVerification(env, String(f.get("url") ?? ""), String(f.get("claim") ?? ""), v, lim(f.get("model"), 80), lim(f.get("note"), 300), lim(f.get("methods"), 200));
-    msg = "Source check saved.";
-  } else msg = "Unknown action.";
-  await adminAudit(env, who, action, { id });
-  return adminPage(env, who, msg);
+    if (!VERDICTS.includes(f.verdict) || !f.url || !f.claim) r = did("Pick a result first. Nothing was saved.", false);
+    else { await saveVerification(env, String(f.url), String(f.claim), f.verdict, lim(f.model, 80), lim(f.note, 300), lim(f.methods, 200)); r = did("Source check saved."); }
+  }
+  await adminAudit(env, who, action, { id, ok: r.ok });
+  return r;
+}
+async function adminAction(req: Request, env: Env, who: string): Promise<Response> {
+  return adminPage(env, who, (await adminDo(env, who, Object.fromEntries([...(await req.formData())].map(([k, v]) => [k, String(v)])))).msg);
 }
 async function saveVerification(env: Env, url: string, claim: string, verdict: string, model: string, note: string, methods = "") {
   await env.CORE.prepare("INSERT OR REPLACE INTO verifications (k,url,claim,verdict,model,note,checked_at,methods) VALUES (?,?,?,?,?,?,?,?)").bind(await verifKey(url, claim), url.slice(0, 500), claim.slice(0, 1000), verdict, model || null, note || null, Date.now(), methods.slice(0, 200) || null).run();
