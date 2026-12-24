@@ -29,7 +29,7 @@ It has three tools that only read. In Claude, the card can also send a short rep
 - **After you send one,** you get a private code to check on it or delete it. Someone checks each card report before it counts.
 
 ## Your privacy
-- Claude sends us a few search words or a topic name, not your whole chat. We use them to answer and don't save them. We only save a report if you press Submit.
+- Claude sends us a few search words or a topic name, not your whole chat. We use them to answer and don't save them. We keep a daily total of how often each app uses these tools, with no words, topics or people in it. We only save a report if you press Submit.
 - If you follow a link from the app to our form, we save which app it was with your report. The form tells you, and you can leave it out. A report sent from a card always includes the app's name.
 - We use your connection's address for a moment to stop overuse.
 - What you type into an AI app is handled by the company that runs it, under its own rules, so it isn't anonymous. That includes a report you send from a card and the private code you get back. For the most private report, use this website directly. See [how to stay anonymous](/anonymous).

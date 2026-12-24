@@ -8,7 +8,10 @@ import type { CardArgs, CardForm } from "./card";
 
 export type McpTopic = { t: string; l: string; ti: string; q: string; f: string[] };
 export type McpRecord = { title: string; period: string; lines: readonly string[]; source: string; url: string };
+// Only these are counted, by app and by day. The words and the topic never reach the counter.
+const COUNTED = new Set(["search_topics", "get_topic_result", "start_report"]);
 export type McpDeps = {
+  used?: (app: string, tool: string) => void;
   findTopic: (slug: string) => Promise<McpTopic | undefined>;
   searchTopics: (q: string, limit: number) => Promise<{ topic: string; title: string }[]>;
   topicSummary: (slug: string) => Promise<{ n: number; o: Record<string, number> }>;
@@ -237,7 +240,9 @@ async function handle(msg: any, d: McpDeps, req: Request): Promise<object | null
     case "ping": return isNote ? null : ok(msg.id, {});
     case "tools/list": return ok(msg.id, { tools: toolsFor(d) });
     case "tools/call": {
-      const r = await callTool(String(p.name ?? ""), p.arguments ?? {}, d, viaFromCall(new URL(req.url).pathname.toLowerCase(), req.headers.get("user-agent") ?? "", p._meta));
+      const app = viaFromCall(new URL(req.url).pathname.toLowerCase(), req.headers.get("user-agent") ?? "", p._meta), name = String(p.name ?? "");
+      const r = await callTool(name, p.arguments ?? {}, d, app);
+      if (r && !(r as { isError?: boolean }).isError && COUNTED.has(name)) d.used?.(app, name);
       return r ? ok(msg.id, r) : err(msg.id, -32602, `Unknown tool: ${p.name}`);
     }
     case "resources/list": return ok(msg.id, { resources: [{ uri: d.card ? FORM_WIDGET_URI : WIDGET_URI, name: "eds-card", title: "Ed's result card", mimeType: UI_MIME }] });
