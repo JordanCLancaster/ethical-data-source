@@ -22,8 +22,9 @@ import PUBLIC_RECORDS from "./public-records.json"; // counts read straight from
 // Checked research is parked (Jordan, 2026-12-19): hidden from the site until there is something substantial to show. Flip to true to bring back the pages, the home section, the footer link and the sitemap entries.
 const RESEARCH_PUBLIC = false; // checked-research registry, written by the private repo's tools/forensics/scan_papers.py
 import MOVES from "./topic-moves.json"; // 19 Dec topic review: merged ids -> target, dropped ids -> lane
-const REDIRECTS = (MOVES as any).redirects as Record<string, string>;
-const DROPPED = (MOVES as any).dropped as Record<string, string>;
+// No prototype, so an address like /t/constructor finds nothing instead of a built-in function.
+const REDIRECTS: Record<string, string> = Object.assign(Object.create(null), (MOVES as any).redirects);
+const DROPPED: Record<string, string> = Object.assign(Object.create(null), (MOVES as any).dropped);
 import LEGAL from "./legal.md";
 import CONNECT_MD from "./connect.md";
 import ABOUT_MD from "./about.md";
@@ -32,6 +33,7 @@ import CONSENT_DOC from "./consent.md";
 import { mcpEndpoint } from "./mcp";
 import { edChat, ED_MODELS, edNeedsUrgentHelp, edSearchWords } from "./edchat";
 import { adminIdentity } from "./admin";
+import { capBody, clientKey, decodePath } from "./guard";
 import { VIA, dataLimits, viaField, viaOf, viaPage } from "./via";
 import { CARD_CONSENT_VERSION, CARD_TEXT_MAX, cardConsent, cardKey, cardQuestions, checkCard, makeTicket } from "./card";
 import { ARTICLES } from "./articles";
@@ -75,8 +77,7 @@ type RateLimit = { limit(o: { key: string }): Promise<{ success: boolean }> };
 // Returns a 429 page when this visitor is over the limit; null otherwise (or when the binding isn't set up).
 async function overLimit(rl: RateLimit | undefined, req: Request, what: string): Promise<Response | null> {
   if (!rl) return null;
-  const ip = req.headers.get("cf-connecting-ip") ?? "unknown";
-  try { if ((await rl.limit({ key: `${what}:${ip}` })).success) return null; } catch { return null; }
+  try { if ((await rl.limit({ key: `${what}:${clientKey(req)}` })).success) return null; } catch { return null; }
   return new Response("Too many requests in a short time. Please wait a minute and try again.", { status: 429, headers: { "retry-after": "60", "content-type": "text/plain; charset=utf-8" } });
 }
 
@@ -783,7 +784,7 @@ async function search(env: Env, q: string) {
     const r = await env.CORE.prepare("SELECT topic,title FROM topics_fts WHERE topics_fts MATCH ? ORDER BY rank LIMIT 30").bind(terms.map((t) => `"${t}"*`).join(" OR ")).all<{ topic: string; title: string }>();
     results = r.results ?? [];
   }
-  if (!results.length && terms.length) {
+  if (!results.length && terms.length && scrub(qq) === qq) { // never keep a search that has contact details in it
     const now = Date.now();
     await env.CORE.prepare("INSERT INTO search_misses (phrase_norm,hits,first_seen,last_seen) VALUES (?,1,?,?) ON CONFLICT(phrase_norm) DO UPDATE SET hits=hits+1,last_seen=excluded.last_seen").bind(terms.join(" "), now, now).run();
   }
@@ -1119,6 +1120,7 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
 <ul class="list">${set.qs.filter((q) => a[q.id]).map((q) => `<li><strong>${esc(q.q)}</strong> ${esc(label(q.id))}</li>`).join("")}</ul>
 <form method="post" action="/t/${topic.t}">${keep}<input type="hidden" name="checked" value="1"><div class="btns"><button class="btn">These are right. ${ready ? "Show my result" : "Send my answers"}</button><a class="btn out" href="/t/${topic.t}#survey">Fix my answers</a></div></form></div>`);
   }
+  if (!await spendHumanPass(env, f, hv)) return humanFail(back);
   let weight = fast || mismatch ? 0.5 : 1;
   const id = rand(26), m = month(), now = Date.now();
   const story = mode === "done" ? lim(f.get("story"), 4000) : "";
@@ -1126,11 +1128,11 @@ async function topicSubmit(req: Request, env: Env, slug: string) {
   let held = false;
   if (env.PRIVATE) {
     try {
-      const ig = await env.PRIVATE.checkSubmissionIntegrity({ topic: topic.t, lane: topic.l, nq, clientMs: Number(f.get("ms") ?? 0) || undefined, serverSec, mismatch, story, ip: req.headers.get("cf-connecting-ip") ?? "" });
+      const ig = await env.PRIVATE.checkSubmissionIntegrity({ topic: topic.t, lane: topic.l, nq, clientMs: Number(f.get("ms") ?? 0) || undefined, serverSec, mismatch, story, ip: clientKey(req) });
       weight = Math.min(weight, ig.weight); held = ig.hold;
       const rs = await env.PRIVATE.evaluateRestrictedTopic({ topic: topic.t, lane: topic.l, title: topic.ti, text: story });
       if (!rs.publicSummary) held = true;
-    } catch (e) { console.error("private checks unavailable"); }
+    } catch (e) { held = true; console.error("private checks unavailable"); } // unchecked reports wait for a person
   }
   const rawKey = `reports/${m}/${id}.json`;
   const via = viaOf(f.get("via")) || undefined;
@@ -1835,6 +1837,7 @@ ${humanBox(env)}<button class="btn" style="width:100%">Send my report</button></
 // A token can be used once, so after it passes we hand the page a short-lived signed pass ("hv") for the
 // "check your answers" / "did you mean" steps that post the same form again.
 const TS_SCRIPT = `<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>`;
+const HUMAN_PASS_MS = 2 * 3600 * 1000;
 const humanOn = (env: Env) => !!(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY);
 function humanBox(env: Env): string {
   return humanOn(env) ? `<div class="cf-turnstile" data-sitekey="${esc(env.TURNSTILE_SITE_KEY)}" data-size="flexible" data-theme="light" style="margin:12px 0"></div>` : "";
@@ -1848,8 +1851,8 @@ async function humanCheck(env: Env, f: FormData): Promise<boolean | string> {
   if (!humanOn(env)) return true;
   const secret = env.TURNSTILE_SECRET_KEY!;
   const hv = String(f.get("hv") ?? "");
-  const m = /^(\d{10,13})\.([a-f0-9]{64})$/.exec(hv);
-  if (m && Date.now() - Number(m[1]) < 2 * 3600 * 1000 && (await hmacHex(secret, `hv:${m[1]}`)) === m[2]) return hv;
+  const m = /^((\d{10,13})\.[A-Z0-9]{16})\.([a-f0-9]{64})$/.exec(hv);
+  if (m && Date.now() - Number(m[2]) < HUMAN_PASS_MS && (await hmacHex(secret, `hv:${m[1]}`)) === m[3]) return hv;
   const token = String(f.get("cf-turnstile-response") ?? "");
   if (!token || token.length > 2048) return false;
   try {
@@ -1858,8 +1861,14 @@ async function humanCheck(env: Env, f: FormData): Promise<boolean | string> {
     const d = (await r.json()) as { success?: boolean; hostname?: string };
     if (!d.success) return false;
   } catch { return false; }
-  const ts = String(Date.now());
-  return `${ts}.${await hmacHex(secret, `hv:${ts}`)}`;
+  const pass = `${Date.now()}.${rand(16)}`;
+  return `${pass}.${await hmacHex(secret, `hv:${pass}`)}`;
+}
+/** Call right before saving. A carried pass saves one report, then it's used up; without this, one solved check could send reports for two hours. */
+async function spendHumanPass(env: Env, f: FormData, hv: boolean | string): Promise<boolean> {
+  if (typeof hv !== "string" || f.get("hv") !== hv) return hv !== false; // a fresh Turnstile token already works only once
+  const r = await env.CORE.prepare("INSERT OR IGNORE INTO tokens (h,val) VALUES (?,?)").bind(`hv:${await sha(hv)}`, String(Date.now() + HUMAN_PASS_MS)).run();
+  return r.meta.changes === 1;
 }
 const humanFail = (back: string) => page("One more step", `<div class="card"><h1>One more step</h1><p>Please finish the quick check that you're a person (the box just above the button), then press the button again. Nothing was saved.</p>${back}</div>`);
 
@@ -1932,6 +1941,7 @@ async function witnessSubmit(req: Request, env: Env) {
   if (!W_CATS.some(([k]) => k === cat)) return page("One more step", `<div class="card"><h1>One more step</h1><p>Please pick what kind of thing you saw. Nothing was saved.</p>${backTxt}</div>`);
   if (f.get("age_ok") !== "1") return page("One more step", `<div class="card"><h1>One more step</h1><p>You need to be 18 or older to send this. Nothing was saved.</p></div>`);
   if (f.get("not_emergency") !== "1") return page("Call 911", `<div class="banner" role="alert"><p><strong>If anyone is in danger right now, call 911.</strong></p></div>${backTxt}`);
+  if (!await spendHumanPass(env, f, hv)) return humanFail(backTxt);
   const role = cat === "drug-activity" ? "witness" : f.get("role") === "victim" ? "victim" : "witness"; // victims and witnesses both feed the area counts
   const pkgRaw = String(f.get("pkg") ?? ""); const pkg = cat === "package-theft" && ["never-arrived", "taken", "unsure"].includes(pkgRaw) ? pkgRaw : undefined;
   const channels = witnessChannels(cat, carrier);
@@ -1951,7 +1961,7 @@ async function witnessSubmit(req: Request, env: Env) {
 
 async function restrictedHold(env: Env, topic: string, lane: string, text: string): Promise<boolean> {
   if (!env.PRIVATE) return false;
-  try { return !(await env.PRIVATE.evaluateRestrictedTopic({ topic, lane, text })).publicSummary; } catch { return false; }
+  try { return !(await env.PRIVATE.evaluateRestrictedTopic({ topic, lane, text })).publicSummary; } catch { console.error("private checks unavailable"); return true; } // unchecked means held
 }
 // ---------------- short reports sent from the card in an AI app (src/card.ts) ----------------
 const CARD_DAILY_MAX = 300; // a flood stops here and people are sent to the website, which has the person check
@@ -2029,7 +2039,7 @@ async function submitReport(req: Request, env: Env) {
   if (slug === PORCH_THEFT_TOPIC) return redirect(`/t/${PORCH_THEFT_TOPIC}#survey`);
   const t = slug && !DROPPED[slug] ? await findTopicAny(env, slug) : undefined;
   let lane = t?.l ?? String(f.get("lane") ?? "other");
-  if (!LANES[lane]) lane = "other";
+  if (!Object.hasOwn(LANES, lane)) lane = "other";
   const timeline = lane === "pets" ? petTimeline(f) : null;
   if (timeline?.invalidDate) return reportForm(req, env, new URL(req.url), { draft:f, topic:t, error:"Use a valid past date, or leave the date blank. Nothing was saved." });
   const id = rand(26);
@@ -2052,6 +2062,7 @@ async function submitReport(req: Request, env: Env) {
 <button class="btn" name="confirm_new" value="1">None of these. Add my new topic</button></form></div>`);
     }
   }
+  if (!await spendHumanPass(env, f, hv)) return humanFail(`<p><a href="/report">Back to the form</a></p>`);
   if (!t) {
     const title = scrub(lim(f.get("new_title"), 160).trim()) || "Untitled";
     const base = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "untitled";
@@ -2067,7 +2078,13 @@ async function submitReport(req: Request, env: Env) {
   const rawKey = `reports/${m}/${id}.json`;
   const later = timeline?.status || timeline?.deathInterval ? { status:timeline.status, death_interval:timeline.deathInterval } : undefined;
   const exactDate = timeline?.deathDate ? { death_date:timeline.deathDate } : undefined;
-  const status = t && !(await restrictedHold(env, slug, lane, story)) ? "live" : "held";
+  // The same repeat, burst and spam checks as the topic questions, so this form isn't a way around them.
+  let hold = !t || await restrictedHold(env, slug, lane, story);
+  if (!hold && env.PRIVATE) {
+    try { hold = (await env.PRIVATE.checkSubmissionIntegrity({ topic: slug, lane, nq: 1, serverSec: 0, story: `${story}\n${diff}`, ip: clientKey(req) })).hold; }
+    catch { hold = true; console.error("private checks unavailable"); }
+  }
+  const status = hold ? "held" : "live";
   await env.RAW.put(rawKey, JSON.stringify({ report_id: id, topic: slug, lane, outcome, story: scrub(story), difference: scrub(diff), found, via, limits, month: m, research_ok: research, candidate, pet_follow_up:later, private_pet_timeline:exactDate }));
   await env.CORE.prepare(`INSERT INTO reports (report_id,raw_key,lane,topic,template_id,template_ver,source,confirmed,age_ok,period_month,outcome,extra_json,free_text_scrub,status) VALUES (?,?,?,?,'generic.v1',1,'web',1,1,?,?,?,?,?)`)
     .bind(id, rawKey, lane, slug, m, outcome, JSON.stringify({ difference: scrub(diff), found, via, limits, research_ok: research, pet_follow_up:later }), scrub(story), status).run();
@@ -2143,8 +2160,10 @@ async function getSession(req: Request, env: Env): Promise<{ acct: string; at: n
   // Toggling the password UI off must not make invalidated sessions valid again.
   const security = await env.CORE.prepare(`SELECT
     (SELECT changed_at FROM account_credentials WHERE account_id=?) AS changed_at,
-    (SELECT id FROM account_totp WHERE account_id=? AND state='active') AS factor`)
-    .bind(v.acct, v.acct).first<{ changed_at: number | null; factor: string | null }>();
+    (SELECT id FROM account_totp WHERE account_id=? AND state='active') AS factor,
+    EXISTS(SELECT 1 FROM accounts WHERE account_id=?) AS live`)
+    .bind(v.acct, v.acct, v.acct).first<{ changed_at: number | null; factor: string | null; live: number }>();
+  if (security?.live === 0) return null; // the account was erased; its old sign-ins end with it
   if (security?.changed_at != null && security.changed_at > v.at) return null;
   if (security?.factor && security.factor !== v.factor) return null;
   return { acct: v.acct, at: v.at, key };
@@ -2423,7 +2442,7 @@ async function accountFactorSettings(req: Request, env: Env) {
   await env.VAULT.delete(s.key);
   return res;
 }
-async function accountPage(req: Request, env: Env, intent: AccountIntent = "signin"): Promise<Response> {
+async function accountPage(req: Request, env: Env, intent: AccountIntent = "signin", ctx?: ExecutionContext): Promise<Response> {
   const create = intent === "create";
   const passwords = passwordAuthEnabled(env);
   if (intent === "reset" && !passwords) return redirect("/account");
@@ -2445,7 +2464,7 @@ async function accountPage(req: Request, env: Env, intent: AccountIntent = "sign
       const failed = () => signInForm("Email or password didn’t match. You can also sign in with an email code.", email, intent, passwords);
       if (!validPassword(pw)) return failed();
       const authenticatedAt = Date.now();
-      const stored = acct ? await passwordRecord(env, acct, authenticatedAt) : null;
+      const stored = await passwordRecord(env, acct ?? "", authenticatedAt); // the same work with or without an account
       if (!(await verifyPassword(pw, stored?.verifier ?? null)) || !stored || !acct || stored.changed_at > authenticatedAt) return failed();
       await releasePasswordBudget(env, acct, stored.verifier);
       return advanceAccount(env, acct, authenticatedAt);
@@ -2453,19 +2472,20 @@ async function accountPage(req: Request, env: Env, intent: AccountIntent = "sign
     if (action === "send") {
       if (create ? !acct : !!acct) {
         // Keep eligibility out of the response; don't send accounts down the wrong path.
-        const r = await sendCode(env, email, eh, intent);
-        if (r === "fail") console.warn("Account email could not be sent");
+        // Send after answering, too: waiting for the email here would make the page slower only when the address has an account.
+        const sent = sendCode(env, email, eh, intent).catch(() => "fail").then((r) => { if (r === "fail") console.warn("Account email could not be sent"); });
+        if (ctx) ctx.waitUntil(sent); else await sent;
       }
       return codeForm(email, intent, "", passwords);
     }
     if (create && (f.get("age_ok") !== "1" || f.get("consent_ok") !== "1")) return codeForm(email, intent, "Please tick both boxes to create an account.", passwords);
-    if (create ? !!acct : !acct) return codeForm(email, intent, "That code didn’t match or has expired. Check the address and request a new code.", passwords);
     const setPassword = passwords && intent !== "signin";
     const pw = String(f.get("password") ?? "");
     if (setPassword && !validPassword(pw)) return codeForm(email, intent, "Use a password with at least 15 characters and at most 256.", passwords);
     const authenticatedAt = Date.now();
     const ok = await checkCode(env, eh, intent, String(f.get("code") ?? ""));
-    if (ok !== "ok") return codeForm(email, intent, "That code didn’t match or has expired. Check the address and request a new code.", passwords);
+    // Whether the address has an account is checked only after the code, in the same breath, so no answer gives it away.
+    if (ok !== "ok" || (create ? !!acct : !acct)) return codeForm(email, intent, "That code didn’t match or has expired. Check the address and request a new code.", passwords);
     const verifier = setPassword ? await protectPassword(pw) : null;
     if (!acct && create) {
       acct = "A" + rand(20);
@@ -2624,6 +2644,11 @@ function secure(res: Response): Response {
 
 async function route(req: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
   const url = new URL(req.url);
+  if (req.method === "POST" && !url.pathname.startsWith("/admin/api/")) { // the import tool sends big files and is signed in
+    const capped = await capBody(req);
+    if (!capped) return new Response("That's too much to send at once.", { status: 413, headers: { "content-type": "text/plain; charset=utf-8" } });
+    req = capped;
+  }
   // A connector sends POSTs, and a redirect breaks those, so /mcp answers on www and in any letter case (Jordan hit this on 23 Dec).
   const mcpPath = /^\/mcp(\/[a-z-]+)?\/*$/i.test(url.pathname);
   if (mcpPath) { url.hostname = url.hostname.replace(/^www\./, ""); url.pathname = url.pathname.toLowerCase(); }
@@ -2733,7 +2758,7 @@ async function route(req: Request, env: Env, ctx?: ExecutionContext): Promise<Re
   if (p === "/my") return withNoindex(await myPage(req, env));
   if (p === "/account/verify") return privateContribution(withNoindex(await accountFactorVerify(req, env)));
   if (p === "/account/security") return privateContribution(withNoindex(await accountFactorSettings(req, env)));
-  if (p === "/account" || p === "/account/create" || p === "/account/recover" || p === "/account/email") return privateContribution(withNoindex(await accountPage(req, env, p === "/account/create" ? "create" : p === "/account/recover" ? "reset" : "signin")));
+  if (p === "/account" || p === "/account/create" || p === "/account/recover" || p === "/account/email") return privateContribution(withNoindex(await accountPage(req, env, p === "/account/create" ? "create" : p === "/account/recover" ? "reset" : "signin", ctx)));
   // There is no admin page on this site: it is a tab of Jordan's own back end (worker.ts, AdminDesk; 24 Dec). What is left here is
   // the import tool's two addresses, which show nothing and take only a request that Cloudflare Access has signed.
   if (req.method === "POST" && (p === "/admin/api/verifications" || p === "/admin/api/records")) {
@@ -2745,7 +2770,7 @@ async function route(req: Request, env: Env, ctx?: ExecutionContext): Promise<Re
   if (p === "/how-we-check") return howWeCheck();
   if (!RESEARCH_PUBLIC && (p === "/research" || p.startsWith("/research/"))) return Response.redirect(`${ORIGIN}/`, 302);
   if (p === "/research") return researchList(url);
-  if (p.startsWith("/research/")) { const r = researchPaper(decodeURIComponent(p.slice(10))); if (r) return r; }
+  if (p.startsWith("/research/")) { const r = researchPaper(decodePath(p.slice(10)) ?? ""); if (r) return r; }
   if (p === "/witness") return req.method === "POST" ? witnessSubmit(req, env) : witnessPage(env, url);
   if (p === "/anonymous") return anonymousPage();
   if (p === "/offline") return page("You're offline", `<div class="card" style="max-width:640px"><h1>You're offline</h1><p>Ed can't reach the internet right now. Check your connection and try again.</p><p>If an animal or person is in danger, call your vet, Poison Control at 1-800-222-1222, or 911. Those don't need this site.</p><p><a class="btn" href="/">Try again</a></p></div>`);
@@ -2759,7 +2784,8 @@ async function route(req: Request, env: Env, ctx?: ExecutionContext): Promise<Re
   if (p === "/guides") return guidesIndex();
   if (p.startsWith("/guides/")) return guidePage(env, p.slice(8), url.searchParams.get("from") === "share");
   if (p.startsWith("/t/")) {
-    const slug = decodeURIComponent(p.slice(3)).toLowerCase();
+    const slug = decodePath(p.slice(3))?.toLowerCase();
+    if (!slug) return notFound();
     if (REDIRECTS[slug]) return Response.redirect(`${ORIGIN}/t/${REDIRECTS[slug]}`, 301);
     if (DROPPED[slug]) return Response.redirect(`${ORIGIN}/${DROPPED[slug]}`, 301);
     if (req.method === "POST") return privateContribution(withNoindex(await topicSubmit(req, env, slug)));
@@ -2837,6 +2863,7 @@ async function runCron(env: Env) {
   await env.CORE.batch([
     env.CORE.prepare("DELETE FROM account_email_challenges WHERE expires_at<=?").bind(Date.now()),
     env.CORE.prepare("DELETE FROM account_email_send_limits WHERE bucket<?").bind(Math.floor(Date.now()/3600000)-1),
+    env.CORE.prepare("DELETE FROM tokens WHERE h LIKE 'hv:%' AND CAST(val AS INTEGER)<?").bind(Date.now()),
   ]);
   const rows = await env.CORE.prepare("SELECT topic, outcome, COUNT(*) AS n FROM reports WHERE status='live' GROUP BY topic, outcome").all<{ topic: string; outcome: string; n: number }>();
   const by = new Map<string, Sum>();

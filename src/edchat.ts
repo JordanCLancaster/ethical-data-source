@@ -1,3 +1,4 @@
+import { clientKey } from "./guard";
 import { isCloseTopic, questionKind } from "./topic-match";
 // Ed, the site's built-in assistant (side chat). Go from Jordan 19 Dec 2026.
 // Runs on Workers AI inside Jordan's Cloudflare account (no outside AI company API). Chats are not stored.
@@ -51,7 +52,7 @@ ${cards || "(none matched)"}`;
 
 export async function edChat(req: Request, env: { AI?: Ai }, deps: EdDeps): Promise<Response> {
   const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
-  const ip = req.headers.get("cf-connecting-ip") ?? "x", m = Math.floor(Date.now() / 60000);
+  const ip = clientKey(req), m = Math.floor(Date.now() / 60000);
   const h = hits.get(ip); if (h && h.m === m && h.n >= PER_MIN) return json({ reply: "I need a short breather. Try again in a minute.", topics: [] }, 429);
   hits.set(ip, h && h.m === m ? { m, n: h.n + 1 } : { m, n: 1 }); if (hits.size > 5000) hits.clear();
 
